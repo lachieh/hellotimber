@@ -10,8 +10,6 @@ export const PACKED_FRAME_BYTES = 504;
 export const MIN_WAKE_MS = 10;
 /** Saved bytes per game: the record lives in the phone's EEPROM store and is rewritten whole. */
 export const MAX_STORAGE_BYTES = 1024;
-/** Packages persist in the host's storage and are compiled inside the load watchdog. */
-export const MAX_PACKAGE_BYTES = 512 * 1024;
 /** Bounds the host's validation work and memory per reply. */
 export const MAX_EFFECTS_PER_REPLY = 64;
 export const MAX_NOTES_PER_REPLY = 8192;

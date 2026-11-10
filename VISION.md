@@ -1398,7 +1398,7 @@ Decisions made without blocking on input — flag if any is wrong:
 
 These contracts describe behaviour being built by plan 28; they are not shipped guarantees.
 
-Extra games are opt-in through `games`, after Pairs II: stock games keep 8-1…8-4, extras take 8-5 onward, and Settings stays 8-6 with zero or one extra, then becomes 8-(5+n). Their gameplay and composed error note are non-stock screens. Games request wakes on the kernel session clock, which stops during suspension. D19 limits only protect the host: 504-byte frames, 1024-byte storage, 512 KiB packages, 64 effects and 8192 notes per reply, 1000/5000 ms play/load watchdogs, 10 ms minimum wakes, i32 time and scores, and labels that fit stock glyphs and widgets; other counts and durations belong to the game.
+Extra games are opt-in through `games`, after Pairs II: stock games keep 8-1…8-4, extras take 8-5 onward, and Settings stays 8-6 with zero or one extra, then becomes 8-(5+n). Their gameplay and composed error note are non-stock screens. Games request wakes on the kernel session clock, which stops during suspension. D19 limits only protect the host: 504-byte frames, 1024-byte storage, 64 effects and 8192 notes per reply, 1000/5000 ms play/load watchdogs, 10 ms minimum wakes, i32 time and scores, and labels that fit stock glyphs and widgets; other counts and durations belong to the game.
 
 ### `@hellotimber/nokia-games-sdk` (new)
 
@@ -1411,7 +1411,6 @@ export const PACKED_FRAME_BYTES = 504;
 /** The host limits (D19); the only caps on a game. */
 export const MIN_WAKE_MS = 10;
 export const MAX_STORAGE_BYTES = 1024;
-export const MAX_PACKAGE_BYTES = 512 * 1024;
 export const MAX_EFFECTS_PER_REPLY = 64;
 export const MAX_NOTES_PER_REPLY = 8192;
 export const MAX_SESSION_MS = 2 ** 31 - 1; // also the largest score

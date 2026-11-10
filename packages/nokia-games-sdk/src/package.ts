@@ -3,7 +3,6 @@
 
 import { decodeBase64 } from "./base64";
 import type { GameManifest } from "./contract";
-import { MAX_PACKAGE_BYTES } from "./limits";
 import { validateManifest } from "./manifest";
 
 export const GAME_PACKAGE_FORMAT = "nokia-game 1";
@@ -23,51 +22,19 @@ function fail(problem: string): never {
   throw new Error(`Invalid game package: ${problem}`);
 }
 
-/** The length of `text` as UTF-8, counted here because an SES compartment has no TextEncoder. */
-function utf8Bytes(text: string): number {
-  let bytes = 0;
-  for (let i = 0; i < text.length; i++) {
-    const unit = text.charCodeAt(i);
-    if (unit < 0x80) bytes += 1;
-    else if (unit < 0x800) bytes += 2;
-    else if (unit >= 0xd800 && unit < 0xdc00 && (text.charCodeAt(i + 1) & 0xfc00) === 0xdc00) {
-      bytes += 4;
-      i++;
-    } else bytes += 3;
-  }
-  return bytes;
-}
-
-function checkSize(text: string): void {
-  const bytes = utf8Bytes(text);
-  if (bytes > MAX_PACKAGE_BYTES) {
-    fail(`${bytes} bytes; a package holds at most ${MAX_PACKAGE_BYTES}`);
-  }
-}
-
 /**
  * Checks a `nokia-game 1` package and returns a frozen copy with its Wasm bytes decoded. `value`
  * is the package as data, or its JSON text. Throws `Invalid game package: …`, or
- * `validateManifest`'s error for the manifest. A package's size (D19) is that of its JSON text:
- * the text given, or the compact JSON of the data.
+ * `validateManifest`'s error for the manifest. A package has no size limit.
  */
 export function parseGamePackage(value: unknown): GamePackage {
   let data: unknown = value;
   if (typeof value === "string") {
-    checkSize(value);
     try {
       data = JSON.parse(value);
     } catch {
       fail("expected JSON text");
     }
-  } else {
-    let json: string | undefined;
-    try {
-      json = JSON.stringify(value);
-    } catch {
-      fail("expected JSON data");
-    }
-    if (json !== undefined) checkSize(json);
   }
   if (typeof data !== "object" || data === null || Array.isArray(data)) fail("expected an object");
 

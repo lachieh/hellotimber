@@ -368,7 +368,7 @@ source, bundled to one script, is the user-JS package (D14). Running identical c
 what makes the parity replays meaningful.
 
 **D14 - User game packages: `nokia-game 1` JSON (new).** `{ "format": "nokia-game 1",
-"manifest": {…}, "js": "<script>" }` or `"wasm": "<base64>"`, at most 512 KB (D19). The script's
+"manifest": {…}, "js": "<script>" }` or `"wasm": "<base64>"`, of any size (D19). The script's
 completion value is a `GameFactory`; it has no imports (SES rejects `import(`, F4) and receives
 the SDK as its argument. On install the sandbox evaluates it once and requires the factory's
 manifest to equal the package's, so the menu the host builds is the menu the code declares.
@@ -392,6 +392,10 @@ Installed packages persist in the page's localStorage under `nokia-os-demo/games
 `STOCK_STORAGE_PREFIX`, so Erase EEPROM leaves them installed. Their scores live in the
 `sdk-games` record. The menu is built at phone creation, so any change power-cycles the phone, as
 the SIM select does.
+
+Packages have no size limit (D19), and localStorage holds about 5 MB per origin. A package that
+does not fit stays installed for the page's life and the panel says it was not saved. Storage for
+large packages (IndexedDB) is for the plan that ships one.
 
 **D16 - Snake II and plan 24's games stay on their own code: new games only (decided by Lachlan
 2026-10-15).** This is a scope choice, not an impossibility. Every off-grid timing of Snake II is
@@ -442,7 +446,7 @@ game could otherwise hurt the phone:
 | Frame size        | exactly 504 bytes packed (84×48 bits)                                                                                 | it is the LCD; a frame of another length is a broken or hostile game                                                                                                      |
 | Wasm memory       | none: the module exports its own `memory`, as large as it declares (Lachlan, 2026-11-10)                              | the 1 MiB cap was dropped: larger games need the room, and JS heaps were never capped (D7 (1))                                                                            |
 | Storage quota     | `storageBytes` ≤ 1024 per game                                                                                        | the record lives in the phone's EEPROM store (localStorage in browsers, shared with the phone and every installed game) and is rewritten whole on each save               |
-| Package size      | ≤ 512 KB                                                                                                              | packages persist in the host's localStorage and are parsed and compiled inside the 5000 ms load watchdog                                                                  |
+| Package size      | none (Lachlan, 2026-11-10)                                                                                            | the 512 KB cap was dropped for large games; a host that persists packages picks storage that holds them, and compiling still runs inside the 5000 ms load watchdog        |
 | Effects per reply | ≤ 64 effects and ≤ 8192 notes in total                                                                                | bounds the host's validation work and memory per message; 8192 notes of 100 ms is over 13 minutes of tune, so no honest sound meets it                                    |
 | Watchdog          | 1000 ms per reply while playing; 5000 ms for load                                                                     | an infinite loop or a stuck worker cannot hold the phone; it bounds how long a hostile game burns CPU                                                                     |
 | Minimum wake      | `MIN_WAKE_MS` = 10 ms; shorter delays are raised to it                                                                | a game returning 0 cannot busy-loop the worker or the main thread (at most 100 calls a second); finer timing is below one display frame, so no visible behaviour needs it |
@@ -494,7 +498,6 @@ export const PACKED_FRAME_BYTES = 504;
 /** The host limits (D19); the only caps on a game. */
 export const MIN_WAKE_MS = 10;
 export const MAX_STORAGE_BYTES = 1024;
-export const MAX_PACKAGE_BYTES = 512 * 1024;
 export const MAX_EFFECTS_PER_REPLY = 64;
 export const MAX_NOTES_PER_REPLY = 8192;
 export const MAX_SESSION_MS = 2 ** 31 - 1; // also the largest score
@@ -1191,6 +1194,9 @@ the export is refused. Link errors that `Module.imports` cannot show (an import 
 signature) fail the session at start as `game: …`. `mode()` and `choice(i)` return -1 when the
 start's mode or the i-th choice does not exist; `load` copies at most `max` bytes and returns how
 many are saved.
+
+Deviation (packages): the package size limit is gone (Lachlan, 2026-11-10), with `MAX_PACKAGE_BYTES`
+and the UTF-8 size count.
 
 Deviation (packages and conformance): `parseGamePackage` takes the package as data or as JSON
 text, measures the text (or the data's compact JSON) in UTF-8 bytes, refuses unknown fields and

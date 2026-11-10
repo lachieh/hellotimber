@@ -1,7 +1,6 @@
 import { describe, expect, it } from "vite-plus/test";
 import {
   GameScreen,
-  MAX_PACKAGE_BYTES,
   encodeBase64,
   encodeFrame,
   parseGamePackage,
@@ -101,54 +100,9 @@ describe("parseGamePackage", () => {
     );
   });
 
-  describe("the package size limit", () => {
-    /** A package whose compact JSON is exactly `bytes` long. */
-    function sized(
-      bytes: number,
-      filler = "x",
-    ): { format: string; manifest: GameManifest; js: string } {
-      const base = JSON.stringify({ ...jsPackage, js: "" }).length;
-      return { ...jsPackage, js: filler.repeat((bytes - base) / filler.length) };
-    }
-
-    it("accepts 512 KB and refuses one byte more", () => {
-      const most = sized(MAX_PACKAGE_BYTES);
-      expect(JSON.stringify(most).length).toBe(MAX_PACKAGE_BYTES);
-      expect(parseGamePackage(most).manifest.id).toBe("tiny");
-      expect(parseGamePackage(JSON.stringify(most)).manifest.id).toBe("tiny");
-      const over = sized(MAX_PACKAGE_BYTES + 1);
-      const message = `Invalid game package: ${MAX_PACKAGE_BYTES + 1} bytes; a package holds at most ${MAX_PACKAGE_BYTES}`;
-      expect(() => parseGamePackage(over)).toThrow(message);
-      expect(() => parseGamePackage(JSON.stringify(over))).toThrow(message);
-    });
-
-    it("counts bytes of UTF-8, not characters", () => {
-      // "é" is two bytes, "€" three and "😀" four (two UTF-16 units).
-      const base = JSON.stringify({ ...jsPackage, js: "" }).length;
-      for (const [filler, width] of [
-        ["é", 2],
-        ["€", 3],
-        ["😀", 4],
-      ] as const) {
-        const count = Math.floor((MAX_PACKAGE_BYTES - base) / width) + 1;
-        const value = { ...jsPackage, js: filler.repeat(count) };
-        expect(JSON.stringify(value).length).toBeLessThan(MAX_PACKAGE_BYTES);
-        expect(() => parseGamePackage(value)).toThrow(/^Invalid game package: \d+ bytes; /);
-        expect(parseGamePackage({ ...jsPackage, js: filler.repeat(count - 1) }).manifest.id).toBe(
-          "tiny",
-        );
-      }
-    });
-
-    it("measures text as it was given", () => {
-      const padded = `${" ".repeat(MAX_PACKAGE_BYTES)}${JSON.stringify(jsPackage)}`;
-      expect(() => parseGamePackage(padded)).toThrow(/^Invalid game package: \d+ bytes; /);
-    });
-
-    it("refuses a value that is not JSON data", () => {
-      const cyclic: Record<string, unknown> = { ...jsPackage };
-      cyclic.manifest = cyclic;
-      expect(() => parseGamePackage(cyclic)).toThrow("Invalid game package: expected JSON data");
-    });
+  it("has no size limit", () => {
+    const large = { ...jsPackage, js: "x".repeat(8 * 1024 * 1024) };
+    expect(parseGamePackage(large).manifest.id).toBe("tiny");
+    expect(parseGamePackage(JSON.stringify(large)).manifest.id).toBe("tiny");
   });
 });

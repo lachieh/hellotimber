@@ -126,7 +126,7 @@ are `0`-`9`, `*`, `#`, `up` and `down`. `checkReplay(module, replay, { advanceMs
 ## Limits
 
 `src/limits.ts` holds the only caps on a game, each with its reason: the 504-byte frame,
-`MIN_WAKE_MS`, the storage and package sizes, the per-reply effect bounds, the session clock's
+`MIN_WAKE_MS`, the storage size, the per-reply effect bounds, the session clock's
 width and the watchdog. Everything else (levels, options, notes, splash length, instruction
 length) is the game's choice.
 
