@@ -1,5 +1,5 @@
-// The band: eight simulated voices, who each one is, what it is singing at a time, and which of
-// them the display shows. Pure.
+// The band: eight simulated voices, who each one is, what it is singing at a time, and when it
+// may bop. Pure.
 import type { BeatboxPart, VoicePart } from "./plan";
 import { BAR_S, LEAD_IN_S, PARTS, SECTIONS } from "./score";
 
@@ -22,10 +22,6 @@ export const CAST: readonly Performer[] = [
   { id: "choir3", name: "Choir", plays: "bottom", body: "female" },
   { id: "bass", name: "Hummer", plays: "bass", body: "male" },
 ];
-
-const ALL = CAST.map((p) => p.id);
-const CHOIR = ["choir1", "choir2", "choir3"];
-const RHYTHM = ["drums", "hats", "bass"];
 
 // ---------------------------------------------------------------- cues
 
@@ -91,103 +87,4 @@ export function bopping(t: number): boolean {
   if (section === undefined || !GROOVES.has(section.id)) return false;
   // The trade's last bar is the break: the band stops on its first beat.
   return !(section.id === "trade" && bar >= section.bar + section.bars - 1);
-}
-
-// ---------------------------------------------------------------- shots
-
-/** The bar the title is first sung in: the opening scat comes before it. */
-const CALL_BAR = SECTIONS.find((section) => section.id === "call")!.bar;
-
-/** The shots from the title on, in bars counted from the bar it is first sung in. */
-const FROM_THE_CALL: readonly (readonly [bar: number, ids: readonly string[]])[] = [
-  [1, ALL],
-  [3, ["riff"]],
-  [4.6, ["lead"]],
-  [6, RHYTHM],
-  [8.6, ["lead"]],
-  [11, CHOIR],
-  [13, ALL],
-  [15, ["riff", "lead"]],
-  // The roll call: the lead, and whoever answers for the part it names.
-  [17, ["lead", "hats"]],
-  [18, ["lead", ...CHOIR]],
-  [19, ["lead", "hats"]],
-  [21, ["lead", "bass"]],
-  [22, ["lead", "hats"]],
-  [24, ALL],
-  // The trade: the lead, then its answer.
-  [25, ["lead"]],
-  [26, ["riff"]],
-  [27, ["lead"]],
-  [28, CHOIR],
-  [29, ["lead"]],
-  [30, ["drums", "hats"]],
-  [31, ["lead", ...CHOIR]],
-  [32, ["lead"]],
-  [33, ALL],
-  [35, ["lead", "riff"]],
-  [37, RHYTHM],
-  [39, ALL],
-  [40.6, ["lead", ...CHOIR]],
-  [42, ALL],
-];
-
-/** The shot list: from its bar on, the display shows these performers. The opening scat and the
- *  title after it are the lead's alone. */
-export const SHOTS: readonly (readonly [bar: number, ids: readonly string[]])[] = [
-  [0, ["lead"]],
-  ...FROM_THE_CALL.map(([bar, ids]) => [CALL_BAR + bar, ids] as const),
-];
-
-/** The performers on the display at `t`: everyone before the song starts. */
-export function shownAt(t: number): readonly string[] {
-  if (t <= 0) return ALL;
-  const bar = (t - LEAD_IN_S) / BAR_S;
-  let shot = SHOTS[0]!;
-  for (const next of SHOTS) if (bar >= next[0]) shot = next;
-  return shot[1];
-}
-
-export interface Cell {
-  readonly id: string;
-  /** Its box on the display, as fractions of the display's width and height. */
-  readonly x: number;
-  readonly y: number;
-  readonly width: number;
-  readonly height: number;
-}
-
-/** A head needs a box at least this wide for its height, or it is drawn smaller to fit across. */
-const HEAD_ASPECT = 0.72;
-
-/** How many heads across a tall display shows `count` at their largest, preferring fewer across
- *  unless more makes them a tenth bigger. */
-function acrossTall(count: number, aspect: number): number {
-  const size = (across: number) =>
-    Math.min(1 / Math.ceil(count / across), aspect / across / HEAD_ASPECT);
-  const choices = [1, 2, 3].filter((across) => across <= count);
-  const best = Math.max(...choices.map(size));
-  return choices.find((across) => size(across) >= 0.9 * best)!;
-}
-
-/**
- * Boxes for `ids` on a display `aspect` wide per high. A wide display: one row for up to four,
- * two rows beyond. A tall one (a phone held upright, a reel): the heads stack, as many across
- * (three at most) as shows them largest. Each box is no wider than a head needs, so a lone
- * singer is not lost in a wide screen.
- */
-export function layout(ids: readonly string[], aspect: number): Cell[] {
-  const across =
-    aspect < 1 ? acrossTall(ids.length, aspect) : ids.length > 4 ? Math.ceil(ids.length / 2) : 4;
-  const rows = Math.max(1, Math.ceil(ids.length / across));
-  const perRow = Math.ceil(ids.length / rows);
-  const height = 1 / rows;
-  // A head and the words in front of its mouth sit well in a box about as wide as it is tall.
-  const width = Math.min(1 / perRow, (height * 1.15) / aspect);
-  return ids.map((id, i) => {
-    const row = Math.floor(i / perRow);
-    const inRow = Math.min(perRow, ids.length - row * perRow);
-    const left = (1 - width * inRow) / 2;
-    return { id, x: left + (i - row * perRow) * width, y: row * height, width, height };
-  });
 }

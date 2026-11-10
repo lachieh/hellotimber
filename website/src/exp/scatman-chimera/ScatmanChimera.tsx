@@ -51,8 +51,8 @@ export default function ScatmanChimera() {
     }),
     [],
   );
-  /** The heads, once CHIMERA's engine and what it recorded have loaded. */
-  const [Heads, setHeads] = useState<ComponentType<{ song: Song }>>();
+  /** The band's display, once CHIMERA's engine and what it recorded have loaded. */
+  const [Display, setDisplay] = useState<ComponentType<{ song: Song }>>();
   const [loading, setLoading] = useState<Loading>("idle");
   const [playing, setPlaying] = useState(false);
   const [time, setTime] = useState(0);
@@ -61,8 +61,8 @@ export default function ScatmanChimera() {
   const [reel, setReel] = useState(false);
 
   // CHIMERA's engine (it shapes every head) and what the performers did load with the page, so
-  // the band is on the display before Play. The heads' code reaches the engine as it loads, so
-  // it is fetched only once the engine is up.
+  // the band is on the display before Play. The display's code reaches the engine as it loads,
+  // so it is fetched only once the engine is up.
   useEffect(() => {
     let live = true;
     void Promise.all([
@@ -71,11 +71,11 @@ export default function ScatmanChimera() {
       initChimera(`${FILES}/chimera.wasm`),
     ])
       .then(async ([tracks, tele]) => {
-        const heads = await import("./Heads");
+        const wall = await import("./Wall");
         if (!live) return;
         song.tracks = new Tracks(tracks);
         song.tele = tele;
-        setHeads(() => heads.default);
+        setDisplay(() => wall.default);
       })
       .catch(() => live && setLoading("failed"));
     return () => {
@@ -97,7 +97,7 @@ export default function ScatmanChimera() {
 
   const toggle = useCallback(async () => {
     if (transport.current !== undefined) return transport.current.toggle();
-    if (Heads === undefined || loading === "loading") return;
+    if (Display === undefined || loading === "loading") return;
     setLoading("loading");
     try {
       const loaded = await Transport.load(`${FILES}/mix.mp3`);
@@ -108,7 +108,7 @@ export default function ScatmanChimera() {
     } catch {
       setLoading("failed");
     }
-  }, [Heads, loading]);
+  }, [Display, loading]);
 
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
@@ -123,12 +123,12 @@ export default function ScatmanChimera() {
   const bar = Math.max(1, Math.floor((time - LEAD_IN_S) / BAR_S) + 1);
   const label = playing ? "Pause" : loading === "loading" ? "Loading the band…" : "Play";
   const lit = sounding.split(" ");
-  const waiting = Heads === undefined || loading === "loading";
+  const waiting = Display === undefined || loading === "loading";
 
   return (
     <div className="chim">
       <div className="chim-stage" data-format={reel ? "reel" : "wide"}>
-        <div className="chim-frame">{Heads !== undefined && <Heads song={song} />}</div>
+        <div className="chim-frame">{Display !== undefined && <Display song={song} />}</div>
         {!playing && time === 0 && (
           <div className="chim-start">
             <button

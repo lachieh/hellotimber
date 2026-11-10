@@ -1,0 +1,193 @@
+// One singer as CHIMERA draws a voice: its head (CHIMERA's own 3D renderer, ./chimera), moved by
+// the telemetry the engine recorded while it sang. A display renders `head.scene` as it likes.
+//
+// This module reaches CHIMERA's engine at import (its catalogue): load it only once
+// `initChimera` has resolved.
+import type * as THREE from "three";
+import { VoiceModel } from "./chimera/ui/analysis.ts";
+import { V } from "./chimera/ui/colors.ts";
+import type { ViewFlags } from "./chimera/ui/render/anatomy.ts";
+import { Anatomy3D } from "./chimera/ui/render/anatomy3d.ts";
+import { Beams, Poly } from "./chimera/ui/render/beams3d.ts";
+import { bopping } from "./cast";
+import type { Performer } from "./cast";
+import { BEAT_S, LEAD_IN_S } from "./score";
+import { TeleTrack } from "./tele";
+import type { TeleFile } from "./tele";
+
+/** The heads as CHIMERA's duet page shows them: the airway lit by its pressure, the breath as
+ *  particles, no measurements. */
+const VIEW: ViewFlags = { pressure: true, particles: true, grid: false, calipers: false };
+
+const BODY_MIX = {
+  male: { female: 0, child: 0 },
+  female: { female: 1, child: 0 },
+  child: { female: 0, child: 1 },
+} as const;
+
+/** The song moving back, or on by more than this between two frames (s), is a jump: a head drops
+ *  its motion's history. */
+const JUMP_S = 0.25;
+
+/**
+ * What makes the lead Scatman John: a fedora and a moustache, drawn in the head's own beams and
+ * in its own coordinates (template cm: x forward, y up, z across), so they turn and nod with it.
+ */
+class Costume {
+  readonly #beams = new Beams();
+  readonly #line = new Poly();
+  readonly #scale: number;
+  readonly #head: THREE.Object3D;
+
+  /** `head` is the group the renderer moves the head by. */
+  constructor(scene: THREE.Scene, head: THREE.Object3D, scale: number) {
+    this.#head = head;
+    this.#scale = scale;
+    scene.add(this.#beams.group);
+  }
+
+  resize(width: number, height: number): void {
+    this.#beams.setResolution(width, height);
+  }
+
+  /** A ring round the head at height `y`: `rx` front to back about `cx`, `rz` across. `lift`
+   *  curls its sides up and dips its front, as a brim does. */
+  #ring(cx: number, y: number, rx: number, rz: number, colour: string, width: number, lift = 0) {
+    const k = this.#scale;
+    const line = this.#line.reset();
+    for (let i = 0; i < 48; i++) {
+      const angle = (i / 48) * Math.PI * 2;
+      const dip = lift * (Math.sin(angle) ** 2 - 0.8 * Math.max(0, Math.cos(angle)) ** 2);
+      line.p((cx + rx * Math.cos(angle)) * k, (y + dip) * k, rz * Math.sin(angle) * k);
+    }
+    this.#beams.poly(line, colour, width, { close: true, alpha: 0.9 });
+  }
+
+  draw(): void {
+    const k = this.#scale;
+    const beams = this.#beams;
+    beams.group.position.copy(this.#head.position);
+    beams.group.quaternion.copy(this.#head.quaternion);
+    beams.group.scale.copy(this.#head.scale);
+    beams.begin();
+    // The fedora, pulled down to the brow: a brim, a crown of four rings pinched along its
+    // top, and a band.
+    const crown = [
+      [-0.1, 17.8, 8.6, 8.0],
+      [-0.2, 19.6, 8.4, 7.8],
+      [-0.3, 21.7, 7.9, 7.2],
+      [-0.5, 23.7, 6.9, 5.9],
+    ] as const;
+    this.#ring(0.2, 17.6, 12.2, 11.0, V.white, 1.3, 0.7);
+    this.#ring(0.2, 17.5, 11.9, 10.7, V.white, 0.85, 0.7);
+    for (const [cx, y, rx, rz] of crown) this.#ring(cx, y, rx, rz, V.white, 1.05);
+    for (const y of [18.4, 19.1]) this.#ring(-0.15, y, 8.6, 8.0, V.amber, 1.3);
+    for (let i = 0; i < 8; i++) {
+      const angle = ((i + 0.5) / 8) * Math.PI * 2;
+      const line = this.#line.reset();
+      for (const [cx, y, rx, rz] of crown) {
+        line.p((cx + rx * Math.cos(angle)) * k, y * k, rz * Math.sin(angle) * k);
+      }
+      beams.poly(line, V.white, 0.85, { alpha: 0.5 });
+    }
+    for (const z of [-2.4, 0, 2.4]) {
+      const depth = z === 0 ? 1.3 : 0.5;
+      const line = this.#line.reset();
+      for (let i = 0; i <= 12; i++) {
+        const u = i / 12;
+        line.p((-7.2 + 13.4 * u) * k, (23.7 - depth * Math.sin(Math.PI * u)) * k, z * k);
+      }
+      beams.poly(line, V.white, 0.85, { alpha: 0.8 });
+    }
+    // The moustache: from under the nose out past the corners of the mouth, and up.
+    const half = [
+      [7.6, 10.15, 0],
+      [7.5, 10.0, 0.9],
+      [7.25, 9.75, 1.9],
+      [6.85, 9.6, 2.7],
+      [6.45, 9.85, 3.3],
+      [6.3, 10.25, 3.5],
+    ] as const;
+    for (const side of [-1, 1]) {
+      for (const dy of [-0.2, 0, 0.2]) {
+        const line = this.#line.reset();
+        for (const [x, y, z] of half) line.p(x * k, (y + dy * (1 - z / 4)) * k, side * z * k);
+        beams.poly(line, V.white, 1.6, { hot: true });
+      }
+    }
+    beams.end();
+  }
+
+  dispose(): void {
+    this.#beams.group.removeFromParent();
+    this.#beams.dispose();
+  }
+}
+
+type Frame = ReturnType<VoiceModel["frame"]>;
+type Artic = ReturnType<typeof VoiceModel.articFromArray>;
+
+/** A performer's voice model, its head, and the lead's costume, following the song. */
+export class Singer {
+  readonly model: VoiceModel;
+  readonly head = new Anatomy3D();
+  /** The lead's hat and moustache: its lines need the display's size too (`resize`). */
+  readonly costume: Costume | undefined;
+  /** The tract's shape and the articulators at the last `update`. */
+  shape: Frame;
+  artic: Artic;
+  readonly #track: TeleTrack;
+  #last = performance.now();
+  #heard = -1;
+
+  constructor(performer: Performer, tele: TeleFile) {
+    this.model = new VoiceModel(BODY_MIX[performer.body], 48000);
+    this.#track = new TeleTrack(tele, performer.id, performer.body);
+    this.head.centred = true;
+    if (performer.id === "lead") {
+      this.costume = new Costume(
+        this.head.scene,
+        this.head.scene.children[0]!,
+        this.model.tract.scale,
+      );
+    }
+    // At rest, before the song: where its lips are, for a display that frames its mouth.
+    this.artic = VoiceModel.articFromArray(this.#track.message(0, -1).t.artic);
+    this.shape = this.model.frame(this.artic);
+  }
+
+  /**
+   * Move the head to the song's time `t`; `now` is the frame's own clock (ms). Returns the
+   * seconds since the head last moved, for what else animates with it.
+   *
+   * A head bops on the beat only when that is polite (cast.ts `bopping`): CHIMERA's face nods as
+   * the sixteenth it is told moves on, harder into each bar. Paused, a head holds the moment it
+   * was paused in, word and lit airway and all (CHIMERA's own pages bring it to rest instead).
+   */
+  update(t: number, now: number): number {
+    const dt = Math.min(0.05, (now - this.#last) / 1000);
+    const wall = Math.min(0.5, (now - this.#last) / 1000);
+    this.#last = now;
+    const moved = this.#heard < 0 ? 0 : t - this.#heard;
+    this.#heard = t;
+    const jumped = moved < 0 || moved > JUMP_S;
+    if (jumped) this.head.resetMotion();
+    // The face keeps the song's time while the song moves (so its nods fall on the beat however
+    // the frames come), and the wall's while it stands still.
+    const elapsed = moved > 0 && !jumped ? moved : wall;
+    const sixteenth = Math.floor(((t - LEAD_IN_S) / BEAT_S) * 4);
+    const tele = this.#track.message(t, bopping(t) ? sixteenth % 16 : -1);
+    this.artic = VoiceModel.articFromArray(tele.t.artic);
+    this.head.face.update(tele, elapsed);
+    this.shape = this.model.frame(this.artic);
+    this.head.update(this.model, this.shape, this.artic, tele, VIEW, dt);
+    this.costume?.draw();
+    return dt;
+  }
+
+  dispose(): void {
+    this.costume?.dispose();
+    this.head.dispose();
+    this.model.dispose();
+  }
+}
