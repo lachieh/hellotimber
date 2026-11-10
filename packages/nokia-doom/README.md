@@ -8,8 +8,8 @@ a host receives the package as data.
 The engine starts the chosen map at the chosen skill, runs on the host's session clock and is
 played with the whole keypad. Its 320×200 view becomes three tones on the LCD (ink, a
 checkerboard, clear) under a HUD of health and ammunition, its PC speaker effects sound on the
-phone's one voice, and a session ends with a score. It runs in Node and in the SDK's hosts; putting
-it on the phone's Games menu is still to do (plan 34 Task 6).
+phone's one voice, and a session ends with a score. It runs in Node, in the SDK's hosts and on
+the phone: installed into the nokia-os demo it is `DOOM` in Menu › Games ("On the phone").
 
 ## Build
 
@@ -41,6 +41,26 @@ With the cache present the build needs no network, recompiles only the units who
 changed, and gives the same bytes for the same inputs, wherever the checkout is: the module has
 no debug sections (`-g0`), which would hold the directory's path, and the sources are compiled
 by relative paths. After editing one file in `platform/` it takes about a second.
+
+## On the phone
+
+The nokia-os demo installs the built package by URL and runs it in the game sandbox
+(`@hellotimber/nokia-games-sandbox`): a worker under SES with no network. nokia-os does not depend
+on this package; it is handed the file.
+
+```sh
+mise exec -- vp run @hellotimber/nokia-doom#build
+mise exec -- vp run @hellotimber/nokia-os#demo-game packages/nokia-doom/dist/doom.nokia-game.json
+mise exec -- vp run @hellotimber/nokia-os#demo      # http://localhost:5173
+```
+
+The second command copies the package to nokia-os's gitignored `demo/public/games/`, which the
+demo's server serves as `/games/doom.nokia-game.json`. In the page, under **Install from a URL**,
+press **Install from URL** (the field's placeholder is that address). The package is kept in the
+page's IndexedDB, so this is needed once. Then tick **Skip boot**, press **Power**, and on the
+phone: Navi (Menu), `8` (Games), ▼ to `DOOM`, Navi. After the title, **New game**. Play with the
+keyboard's digits (below) or the on-screen keypad; Escape or Enter pauses the game and **Continue**
+resumes it at the next key. **Factory settings** in the demo turns the phone's sounds on.
 
 ## Use
 

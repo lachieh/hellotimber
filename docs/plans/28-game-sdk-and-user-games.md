@@ -397,6 +397,14 @@ Packages have no size limit (D19), and localStorage holds about 5 MB per origin.
 does not fit stays installed for the page's life and the panel says it was not saved. Storage for
 large packages (IndexedDB) is for the plan that ships one.
 
+Changed by plan 34 Task 6 (2026-11-10), which ships one: every installed package, small or
+large, is kept in the page's IndexedDB (database `nokia-os-demo`, store `games`, one record per
+game id with the package's JSON text), not in localStorage. One store serves files and URLs
+alike; fetching a URL again at each load was rejected because a file has no URL and a URL may
+stop answering. It is still outside `STOCK_STORAGE_PREFIX`, so Erase EEPROM leaves the games
+installed, and a package the browser will not keep still stays for the page's life with `not
+saved` beside it.
+
 **D16 - Snake II and plan 24's games stay on their own code: new games only (decided by Lachlan
 2026-10-15).** This is a scope choice, not an impossibility. Every off-grid timing of Snake II is
 a requested wake in the D4 contract: the per-level first-tick offsets (`SNAKE_FIRST_TICK`, about
@@ -1743,7 +1751,7 @@ of its own.
   - Sandbox self-test, with its report in the status area.
     Persistence in `nokia-os-demo/games`; any change recreates the phone. The status line names
     the open application, as today.
-- [ ] `boundaries.test.ts`: nokia-os `src/` and `tests/` import neither `@hellotimber/nokia-games`
+- [x] `boundaries.test.ts`: nokia-os `src/` and `tests/` import neither `@hellotimber/nokia-games`
       nor `@hellotimber/nokia-games-sandbox` (D1).
 - [ ] Verify with `mise exec -- vp run @hellotimber/nokia-os#demo` and `agent-browser` (headless:
       drive by the `[role=status]` line, Skip boot):
@@ -1769,6 +1777,62 @@ of its own.
   - sandbox: the layers, guarantees and residual risks (D7), CSP and `src` hosting, self-test;
   - nokia-os: `games`, `validateStockGame`, D3 numbering.
 - [ ] Commit: `feat(nokia-os): extra and user games in the demo`.
+
+Note (plan 34 Task 6, 2026-11-10): part of this task is done, because Doom needed the panel. The
+first and third boxes stay open for the lane that finishes them.
+
+Done:
+
+- `demo/panels/games.ts` (`gamesPanel`, one export line in `demo/panels/index.ts`) with the Extra
+  games box, Install game… from a file, Install from a URL the page fetches, the installed list
+  with Remove, and Sandbox self-test, whose report is in the status line beside the installed
+  ids (`games: doom · sandbox self-test: ok (fetch blocked, …)`). Any change restarts the phone;
+  the self-test only redraws the status line (`DemoHost.refreshStatus`, new).
+- Persistence, in IndexedDB and not localStorage (D15, changed): `demo/games-store.ts`.
+- The boundaries check, in `tests/package-boundaries.test.ts`: nokia-os's `src/` and `tests/`
+  import none of `@hellotimber/nokia-games`, `@hellotimber/nokia-games-sandbox` and
+  `@hellotimber/nokia-doom`, nokia-os lists the first two in `devDependencies` at most, and no
+  package but nokia-doom imports or depends on nokia-doom.
+- `@hellotimber/nokia-games-sandbox` is a devDependency of nokia-os, for the demo.
+- Verified in headless Chromium 152 with Doom as the user game (plan 34 Task 6 has the run, the
+  screenshots and the measurements): steps 2 to 4 and 6 of the list above with `DOOM` in place of
+  2048 (`DOOM` at 8-5 and Settings at 8-6, the splash, New game, Navi and C with `Continue`
+  heading the list, the board standing until a key, game over as `Your score:` and as fireworks,
+  Top score, every self-test probe `blocked`), install from a URL and from a file, Remove, and a
+  reload restoring the package.
+
+Left for the Task 12 lane:
+
+- **The Extra games seam.** `EXTRA_GAMES` in `demo/panels/games.ts` is an empty list of
+  `GameModule`s that run in the page; the box is disabled while it is empty. 2048 (Task 6) goes
+  there as `localGame(…)` from `@hellotimber/nokia-games`, which then becomes a devDependency of
+  nokia-os. An installed package whose id an extra game has is refused.
+- Copy replay. The panel already wraps every module it gives the phone (`tracked`, which keeps
+  the sessions to dispose them when the phone restarts and times a sandboxed one); `recording`
+  goes in the same place.
+- Steps 1, 5, 7 and 8 of the verification (2048, the example packages, the hostile package in
+  the demo, the replay), Firefox and Safari, and the four READMEs' game sections. The nokia-os
+  README's Demo section does describe the panel.
+
+Deviations:
+
+- **`vp run @hellotimber/nokia-os#demo-game <file>…`** (`scripts/demo-game.ts`, new) copies built
+  packages into the gitignored `demo/public/games/`, which the demo's server serves as
+  `/games/<file>`: how a package built elsewhere in the workspace reaches the URL field without
+  nokia-os depending on its package.
+- **The demo's clock moves 1 s at most per animation frame** (`demo/main.ts`). It was
+  `performance.now()`: after a hidden tab the phone got all the missed time in one tick, and a
+  sandboxed game that cannot play it through within the 1000 ms watchdog ended in `Game error`
+  (measured with Doom, plan 34 Task 6). A host that stops ticking must not hand a session the
+  gap; whether the shell should enforce that is open (plan 34 Task 6, "Still open").
+- **Two fixes to the demo found on the way:** `demo/panels/sound.ts` scheduled a late sound at a
+  negative WebAudio time, which throws and stopped the animation loop; `demo/main.ts` now
+  releases the keyboard's held keys when the window loses focus.
+- The panel shows the timings of the last sandboxed session (first frame, replies, key to
+  frame) and puts them on `window.nokiaGameTiming` for a scripted check.
+- A phone-refused game (`validateStockGame`, or an id an extra game has) is refused at install
+  with its problems, so the phone never fails to start over an installed game.
+- The file is `tests/package-boundaries.test.ts`, as "Execution" says, not `boundaries.test.ts`.
 
 ### Task 13 - Verification gate and closeout
 

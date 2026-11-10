@@ -483,13 +483,160 @@ touch `platform/{lcd,hud}.c`.
 
 ### Task 6 - On the phone (after plan 28 Tasks 7-12)
 
-- [ ] The nokia-os demo installs `dist/doom.nokia-game.json` by URL. It is too large for
-      localStorage (7.7 MB as JSON): the demo fetches it again on each load, or keeps it in
-      IndexedDB. Decide when plan 28 Task 12 exists.
-- [ ] In the sandbox worker: load inside the 5000 ms load watchdog, play inside the 1000 ms one.
+- [x] The nokia-os demo installs `dist/doom.nokia-game.json` by URL. It is too large for
+      localStorage (6.2 MB as JSON): the demo keeps it in IndexedDB (decided below).
+- [x] In the sandbox worker: load inside the 5000 ms load watchdog, play inside the 1000 ms one.
       Measure both in a browser and record them.
-- [ ] agent-browser verification on the demo: start from Games, play, pause with C, Continue, die,
+- [x] agent-browser verification on the demo: start from Games, play, pause with C, Continue, die,
       Top score.
+
+**Recorded (2026-11-10).** Plan 28 Task 12's Games panel did not exist; this task built the parts
+of it that Doom needs (plan 28, the note under Task 12).
+
+**To play it** (`packages/nokia-doom/README.md`, "On the phone"):
+
+```sh
+mise install && mise exec -- vp install
+mise exec -- vp run @hellotimber/nokia-doom#build
+mise exec -- vp run @hellotimber/nokia-os#demo-game packages/nokia-doom/dist/doom.nokia-game.json
+mise exec -- vp run @hellotimber/nokia-os#demo      # http://localhost:5173
+```
+
+In the page: **Install from URL** (the field's placeholder is `/games/doom.nokia-game.json`),
+once; tick **Skip boot**; **Power**; then Navi, `8`, ▼ four times to `DOOM`, Navi, and after the
+title **New game**. Keys as D8, on the keyboard's digits or the on-screen keypad; Escape (C) or
+Enter (Navi) pauses.
+
+**Decisions.**
+
+- **Persistence is IndexedDB, for every package.** Database `nokia-os-demo`, store `games`, one
+  record per game id holding the package's JSON text, its source and when it was installed
+  (`packages/nokia-os/demo/games-store.ts`). Fetching again at each load was rejected: it works
+  only for a URL that still answers and not at all for a file, so the demo would need two
+  mechanisms. localStorage is not used for small packages either: one store, one code path. The
+  phone's EEPROM stays in localStorage, so Erase EEPROM leaves the games installed. A package the
+  browser will not keep stays for the page's life and the list says `not saved`.
+- **The file reaches the page as a copy the demo serves.** `vp run
+@hellotimber/nokia-os#demo-game <file>…` (`packages/nokia-os/scripts/demo-game.ts`) copies any
+  `nokia-game 1` package into `packages/nokia-os/demo/public/games/`, which Vite serves as
+  `/games/<file>` and the root `.gitignore` excludes (the copy holds the WAD). The script takes
+  paths and knows no game; nokia-os neither imports nor depends on nokia-doom, and
+  `packages/nokia-os/tests/package-boundaries.test.ts` now fails if any package but nokia-doom
+  imports it or lists it as a dependency.
+
+**Measured** (agent-browser 0.34.0, headless Chromium 152, Apple M1, the demo under `vp dev`; all
+through the real shell and the real sandbox: an `<iframe sandbox>`, a worker per session, SES
+`lockdown()`, the 4,621,927-byte module):
+
+| What                                                                     | n    | min  | median | max |
+| ------------------------------------------------------------------------ | ---- | ---- | ------ | --- |
+| fetch of the 6,163,964-character package from the dev server, ms         | 4    | 8    | 9      | 11  |
+| install: parse, and one load in a worker (load watchdog 5000 ms), ms     | 5    | 110  | 110    | 122 |
+| the same with the sandbox's self-test before it (a page's first install) | 1    |      | 150    |     |
+| restore at page load: IndexedDB read, self-test, load, ms                | 5    | 552  | 562    | 659 |
+| session start: `start()` to the reply with the first frame, ms           | 9    | 41   | 46     | 62  |
+| a reply while playing (play watchdog 1000 ms), one 30 s session, ms      | 1125 | 0.3  | 2.2    | 8.2 |
+| key-down to the next frame the phone was given, taps while standing, ms  | 36   | 16.3 | 18.9   | 37  |
+
+- A session start is a new worker, the lockdown, a structured clone of the module, its compile
+  and `update(0)`: 46 ms, a hundredth of the load watchdog. The 99th percentile of a reply is
+  6.5 ms, and the worst seen in any session 9.4 ms.
+- **Lazy compiling is not a risk in V8.** The first five replies of a session took 2.4, 1.4, 1.3,
+  1.6 and 1.9 ms: the functions a tic first calls compile inside those. Firefox and Safari
+  compile differently and are not measured.
+- **Key to frame.** A key is sent at once and acts in the engine's next tic (up to 29 ms later),
+  which the shell runs at the next animation frame; its reply arrives about 2 ms later and is
+  shown at the frame after that. So a key's effect is on the LCD 17 to 62 ms after the key. The
+  table's row is the next frame of any kind (monsters were moving); seven taps in a still room
+  measured 31 to 48 ms. One sample of 139 ms came straight after a screenshot stalled the page.
+  The one animation frame between a reply's arrival and its display is the shell's (a session's
+  results lag by the round trip, plan 28 D8) and is not chased.
+- **Sound** (Factory settings; checked in the demo's sound log, not by ear): a shot is a `notes`
+  cue on the buzzer, 26 tones over 193 ms, starting 150 ms after the key (the pistol fires on
+  its fifth tic, as in Doom). The shell cues `stop` at the session's end; `over` comes 2000 ms
+  after the death (D7), longer than any effect the death starts, so nothing should be cut short
+  (not checked in the log). With Keypad tones on, every key pressed in the game also beeps
+  (900 Hz, 145 ms), as on any screen: the SDK gives a game no way to ask for a silent key.
+- **Workers** (counted over CDP under the sandbox's frame): none at the game menu, one while
+  playing, one while suspended (the session and its engine wait there), still one after New game
+  over a suspended game, none after the game is over, after power-off, and after the demo
+  restarts the phone (the panel disposes the old phone's sessions).
+- **Holds.** A key held on the keyboard or with the pointer on the on-screen keypad reaches the
+  engine as one key-down and one key-up: 41 frames changed in a second of `2` held, none in the
+  second after it was released. The keyboard holds several keys at once, the pointer one.
+
+**The run** (screenshots in `docs/plans/assets/34/phone/`: the demo's LCD canvas at 6×, and page
+chrome):
+
+1. `01-games-menu`: Menu › Games lists `DOOM` at 8-5, after Pairs II; Settings is 8-6.
+2. `02-splash`: Select plays the title for 3 s (any key skips it). `03-game-menu`: New game,
+   Level, Map, Top score, Instructions.
+3. `04-new-game`, `05-walk` (`2` held), `06-turn` (`6` held), `07-fire` (`5` held: ammunition 49).
+4. `08-paused-continue`: C suspends and `Continue` heads the menu; nothing is sent to the worker
+   while it stands (the reply count stood for 3 s). `09-continued`: Continue shows the frame the
+   game stopped at until a key, then plays on.
+5. `10-level-5`: Level 5 (Nightmare). `11-fight`: the computer room, health 46. `12-death-view`:
+   health 0, the view on the floor for 2 s.
+6. `13-top-score-fireworks`: the first death scored 4 and beat the top score: fireworks, then
+   `TOP SCORE: 4` (read in the status line; not captured as a picture). `14-game-over-your-score`:
+   a second death, `Game over!` / `Your score:` / `4`. `15-top-score`: the game's Top score page.
+7. `16-games-panel-page`: the panel after the sandbox self-test (`fetch`, `WebSocket`,
+   `importScripts`, `Worker` and `XMLHttpRequest` all `blocked`). `17-phone-page`: the page
+   during play.
+
+The package also installed from a file (the file input), survived a reload (restored from
+IndexedDB) and was removed with Remove; a URL that does not answer with a package and a file
+holding only a format and an empty manifest were refused with the SDK's message.
+
+**Bugs found and fixed** (none in nokia-doom, the sandbox, the shell or the SDK: Doom ran in the
+sandbox as built).
+
+- **A game left in a hidden tab ended in `Game error`.** The demo's clock was
+  `performance.now()`, so a tab that had been hidden gave the phone all the missed time in one
+  tick, and the session one `advance` to play it through. Doom takes 13 to 16 ms for each second
+  it catches up: clock jumps of 10, 30 and 60 s gave replies of 163, 481 and 800 ms, and 120 s
+  hit the 1000 ms watchdog. The demo's clock (`demo/main.ts`) now moves 1 s at most per
+  animation frame, so the phone stands still while the page does: after jumps of 2 and of 10
+  minutes the game played on (the reply after the 2-minute jump took 14 ms). Another host must do the same or suspend its games when it stops
+  ticking: neither the shell nor the SDK bounds what one `advance` may ask for (see "Still
+  open").
+- **The demo froze on a late sound.** With a new or suspended `AudioContext` (`currentTime` 0),
+  a sound event stamped before a late frame was scheduled at a negative time; WebAudio throws,
+  the throw left the animation loop, and the phone stopped for good (first seen as a splash that
+  never ended). `demo/panels/sound.ts` now plays such an event at once.
+- **A key held while the window lost focus stayed down** (no `keyup` arrives): the player kept
+  walking. `demo/main.ts` releases the keyboard's keys on `blur`.
+
+**Deviations.**
+
+- The copy task and the panel are nokia-os's, not this package's: nokia-doom gains only its
+  README section.
+- The panel shows the last sandboxed session's timings and puts them on
+  `window.nokiaGameTiming`, which is how the table above was read.
+- The score counts every monster that dies, as the engine's single-player count does: a run with
+  no shot fired scored 4 on Nightmare (monsters kill each other, and barrels kill them).
+
+**Unverified.**
+
+- Sound by ear: the cues were read in the demo's log; headless Chromium plays nothing.
+- Firefox and Safari: agent-browser drives Chromium only. Their Wasm compilers are eager, so the
+  5000 ms load watchdog and a session's first replies are the numbers to measure there; the
+  sandbox's self-test fails closed where a browser does not report the policy's blocks (plan 28).
+- A person's hands: every key here was a synthetic keyboard or pointer event. Key rollover on a
+  real keyboard and touch on the keypad are not tried.
+- A really hidden tab: the clock jump was made by moving `performance.now()` in the page.
+- Maps other than E1M1, the intermission and the finale on the phone (Task 4's tests cover them
+  under `localGame`).
+
+**Still open** (for Lachlan).
+
+- Whether the shell should bound a session's catch-up itself (session time standing while the
+  host's clock skips more than a second or so), so that every host is safe, or whether it stays
+  each host's rule as now. It changes plan 28 D4's "session time is the kernel time played".
+- Keypad tones in a game: with them on, holding `2` to walk beeps once and each tap of `5`
+  beeps before the shot. A manifest flag for silent keys would be an SDK change.
+- The pause is the shell's menu: after Continue the frame stands until a key, and that key is
+  delivered to the game (tried with `4`: the view turned), so resuming with `5` should fire.
 
 ### Task 7 - Closeout
 
