@@ -92,7 +92,8 @@ export const PLAIN_MANIFEST: GameManifest = {
  *   6 over(count)   7 over(the start's top score)   * over(the top score + 5)   # over()
  *   8 throws   9 asks for a wake in 250 ms   0 sleeps until a key
  *
- * Mode "sleep" never asks for a wake; otherwise an update comes every PROBE_PERIOD_MS.
+ * Mode "sleep" never asks for a wake; otherwise an update comes every PROBE_PERIOD_MS. With the
+ * choice `mazes` on its second option, every update plays `eat`.
  */
 function instance(ctx: GameContext, calls: FixtureCall[]): GameInstance {
   let count = 0;
@@ -102,6 +103,7 @@ function instance(ctx: GameContext, calls: FixtureCall[]): GameInstance {
     update(at) {
       calls.push({ call: "update", at });
       count++;
+      if (ctx.start.choices.mazes === 1) ctx.sound("eat");
       return sleepy ? null : PROBE_PERIOD_MS;
     },
     keyDown(key, at): GameWake | undefined {

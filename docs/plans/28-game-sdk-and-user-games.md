@@ -1363,7 +1363,7 @@ tests cover the page, and `tests/sdk-menu.test.ts` holds this task's.
 `src/sound/sounder.ts` (`notes` cue), `src/widgets/game-over.ts` (a top-score number source
 other than Snake II's), `src/index.ts`, `tests/sdk-session.test.ts` (new), `tests/sounder.test.ts`.
 
-- [ ] TDD the session widget with the fixture games through `localGame`:
+- [x] TDD the session widget with the fixture games through `localGame`:
   - New game runs `update(0)` and shows its frame at the next kernel tick;
   - each requested wake runs at its exact session ms, also when one kernel tick spans several
     wakes; the screen changes at the tick containing the wake (within one display frame);
@@ -1374,20 +1374,55 @@ other than Snake II's), `src/index.ts`, `tests/sdk-session.test.ts` (new), `test
   - the session time stands while suspended; Continue's board stands until a key, which is
     delivered at the suspension time, and a pending wake resumes from there;
   - a session survives standby; power-off and New game dispose it.
-- [ ] TDD the end: `over(score)` beating the top score writes it, plays the fireworks timeline
+- [x] TDD the end: `over(score)` beating the top score writes it, plays the fireworks timeline
       with `TOP SCORE:` and cues `top-score`; otherwise `Your score:`; `scores: false` returns
       directly; every path returns to New game on the top row; `failure` shows `Game\nerror`.
-- [ ] TDD effects: `save` → record; `eat`/`crash`/`notes` → sounder with the plan 16 D13 gating
+- [x] TDD effects: `save` → record; `eat`/`crash`/`notes` → sounder with the plan 16 D13 gating
       (Warning tones and Games Sounds); `vibrate` gated by Shakes and Vibrating alert; times are
       the kernel time of the call that made them; a long tune is stopped by suspend and by the
       session's end.
-- [ ] A fake remote session (frames and wakes arriving a call late, then `failure`) shows the
+- [x] A fake remote session (frames and wakes arriving a call late, then `failure`) shows the
       previous frame until the first arrives, sends `advance` only at its known wake, and ends on
       `Game\nerror`.
-- [ ] `StockPhoneConfig.games` wired through `createStockPhone`; a failing validation throws;
+- [x] `StockPhoneConfig.games` wired through `createStockPhone`; a failing validation throws;
       the seed is `mixSeed` over the clock and kernel time; `createStockPhoneWith({ seed })`.
-- [ ] `mise exec -- vp run @hellotimber/nokia-os#test`, `vp run -r test`, `vp run website#build`.
-- [ ] Commit: `feat(nokia-os): host SDK games with the stock game screens`.
+- [x] `mise exec -- vp run @hellotimber/nokia-os#test`, `vp run -r test`, `vp run website#build`.
+- [x] Commit: `feat(nokia-os): host SDK games with the stock game screens`.
+
+Deviation (lane H, 2026-11-10): the files are `src/games/sdk/session.ts` (the session widget and
+`createSdkShell`), `src/firmware/phone.ts` (`StockPhoneConfig.games`, validation, the shell, the
+seed, power-off) and `tests/sdk-session.test.ts`. `src/firmware/{cues,menu}.ts`, the sounder,
+`src/widgets/game-over.ts` and `src/index.ts` needed nothing more: lane C's `notes` and `stop`
+cues and the unchanged `gameOver` were enough, Task 7 added the menu seam and exported
+`validateStockGame`, and the `games` field reaches hosts through the exported
+`StockPhoneConfig`.
+
+Deviation: SDK games do not use `StockGames.suspended` (typed by `StockGameId`): the shell keeps
+its own map of suspended sessions by game id, which power-off disposes with the phone's. Plan
+25's light rule for Snake II's play therefore does not see SDK games (`Lights` is out of scope).
+
+Deviation: the screen kept before a session's first frame is the kernel's last snapshot, painted
+and packed into a `game-frame` model. Its text description is `Game screen` during that wait.
+Only a session that answers late shows it; a `localGame` session has its frame when `start`
+returns.
+
+Deviation: `over()` with no score from a game that keeps scores returns straight to the menu, as
+a game with `scores: false` does. A module whose `start` throws, a session call that throws, a
+frame that is not 504 bytes and an effect the shell cannot play (notes that are not positive
+whole Hz and ms, a save over `storageBytes`, a score out of range) all end in `Game error`.
+The note has no warning tone (`NOTE_SOUNDS` has none for its text).
+
+Deviation: the end of a session cues `stop` at the kernel time of the call that ended it, before
+the `top-score` cue. A sound or vibration made in the same call as `over` is therefore stopped at
+once (the conformance game's final `crash`): a game that wants its last sound heard delays `over`
+with a wake, as D5 says of end animations.
+
+Deviation: a ring (plan 22) or an alert falling due (plan 21) leaves an SDK game as Navi does:
+it suspends, or quits a game without `suspend`. A game left by a path or by C held ends (its
+session is disposed) unless Navi or C suspended it first. Besides the plan's cases, the tests
+play `CONFORMANCE_REPLAY` through the phone as user JS and as Wasm (frames, effects, save, top
+score). `docs/specs/stock/` has no page for the shell's screens yet: `Game error` is still to be
+listed there as non-stock (Task 12 or 13).
 
 ### Task 9 - User packages: 2048 as user JS, and Dot in Wasm (TDD)
 

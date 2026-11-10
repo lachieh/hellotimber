@@ -8,11 +8,16 @@ import {
   type PhoneSnapshot,
   type ScreenModel,
 } from "@hellotimber/phone-core";
+import { mixSeed, type GameModule } from "@hellotimber/nokia-games-sdk";
+import { gameSeed } from "@hellotimber/nokia-kit/apps/games/seed";
 import type { StockServices } from "./features/feature";
+import { SDK_GAMES_RECORD } from "../games/sdk/record";
+import { createSdkShell } from "../games/sdk/session";
+import { stockGameProblems } from "../games/sdk/validate";
 import { VISIBLE_ROWS } from "@hellotimber/nokia-kit/ui/display/list-rows";
 import { BOOT_TIMELINE, missingStockGlyphs } from "@hellotimber/nokia-kit/ui/resources";
 import type { StockCueSink } from "@hellotimber/nokia-kit/system/cues";
-import { createMemoryStorage, StockEeprom, type StockStorage } from "./eeprom";
+import { createMemoryStorage, StockEeprom, type EepromRecord, type StockStorage } from "./eeprom";
 import { composerOf } from "./features/composer";
 import { invalidShortcut } from "./leaves";
 import { firmwareMenu, STOCK_SHORTCUT_WINDOW_MS, stockMessaging, stockServices } from "./menu";
@@ -128,6 +133,12 @@ export interface StockPhoneConfig extends StockPorts {
    * firmware does. Without it, T9 English is unavailable (Dictionary off, plan 18 behaviour).
    */
   t9?: { readonly english?: T9Dictionary };
+  /**
+   * Plan 28: extra games, appended to Games after Pairs II in this order (D3). Default: none,
+   * which is the stock phone. Throws when a game fails `validateStockGame` or two share an id,
+   * naming the game.
+   */
+  games?: readonly GameModule[];
 }
 
 /** The envelope's blink while the SIM's message slots are full (`sms/full-arrival`: 478-482 ms). */
@@ -217,10 +228,21 @@ export function createStockPhoneWith(
   // Plan 30 D9, D10: the host's IMEI and preload, checked before anything is written.
   const imei = config.imei === undefined ? undefined : checkImei(config.imei);
   const preload = checkPreload(config.preload);
+  // Plan 28 D12: every extra game must be drawable by the stock screens around it.
+  const extraGames = config.games ?? [];
+  const gameProblems = stockGameProblems(extraGames.map((module) => module.manifest));
+  if (gameProblems.length > 0) throw new Error(gameProblems.join(" "));
   const { clock, date } = config;
   const firmware = internals.firmware ?? STOCK_FIRMWARE;
   const storage = config.storage ?? createMemoryStorage();
-  const eeprom = new StockEeprom(storage, firmwareRecords(firmware));
+  const records = firmwareRecords(firmware);
+  // The games' record is the Games feature's; a firmware composed without it still keeps scores.
+  const eeprom = new StockEeprom(
+    storage,
+    extraGames.length === 0 || records.includes(SDK_GAMES_RECORD as EepromRecord<unknown>)
+      ? records
+      : [...records, SDK_GAMES_RECORD as EepromRecord<unknown>],
+  );
   const t9 = stockT9(eeprom, config.t9?.english);
   // Plan 18b D5: without a T9 dictionary the virgin editor is multi-tap (Dictionary off).
   const settings = createStockSettings(eeprom, t9.english ? {} : NO_T9_VIRGIN_CHOICES, firmware);
@@ -265,6 +287,21 @@ export function createStockPhoneWith(
     // Plan 21: an alert falling due pauses Snake II (it shows at standby, D3).
     events: () => phoneTime.alerts.queued,
   };
+  // Plan 28: the shell that runs the extra games. A New game is seeded from the clock's minutes
+  // of the day and the kernel time (`internals.seed` overrides it, as for Snake II); a session
+  // with no frame yet keeps the screen the kernel last showed, the game menu.
+  let kernelScreen: ScreenModel | undefined;
+  const shell =
+    extraGames.length === 0
+      ? undefined
+      : createSdkShell({
+          eeprom,
+          games,
+          seed: () =>
+            internals.seed ??
+            mixSeed(gameSeed(ports.clock?.(), ports.date?.()) ?? 0, Math.floor(now) >>> 0),
+          screen: () => (kernelScreen === undefined ? undefined : packedScreen(kernelScreen)),
+        });
   const network = config.network ?? createSyntheticNetwork();
   const messaging = stockMessaging(eeprom, settings, simCard, network);
   messaging.connect();
@@ -316,7 +353,11 @@ export function createStockPhoneWith(
   registerTelephone(eeprom, telephone, power);
   let keyguardCall: PhoneApplication | undefined;
   const phone: Phone = createPhone({
-    menu: firmwareMenu(menuServices, simCard),
+    menu: firmwareMenu(
+      menuServices,
+      simCard,
+      shell === undefined ? undefined : { modules: extraGames, shell },
+    ),
     // Plan 18 D11: the envelope while Inbox holds unread messages, blinking while every slot is
     // used (`sms/full-arrival`: 480 ms steps; its phase is UNVERIFIED). Plan 17 D6: the silent
     // icon while the active profile's Incoming call alert is Off. Plan 21 D10: the alarm, timer
@@ -434,7 +475,11 @@ export function createStockPhoneWith(
   let poweredOn = false;
   let booting = false;
   phone.subscribe((snapshot) => {
-    if (!snapshot.poweredOn) powerOffGames(games);
+    kernelScreen = snapshot.screen;
+    if (!snapshot.poweredOn) {
+      powerOffGames(games);
+      shell?.powerOff();
+    }
     // Plan 18 D9: messages delivered while off land once power-on reaches standby, or the menu
     // path a host's navigate() sent the boot to instead (a website's deep link).
     if (snapshot.poweredOn && (snapshot.screen.kind === "standby" || snapshot.path !== "standby")) {
@@ -490,6 +535,16 @@ export function createStockPhoneWith(
     | { readonly under: PhoneSnapshot["screen"]; readonly screen: PhoneSnapshot["screen"] }
     | undefined;
   const paint = firmwarePainter(firmware);
+  /** `screen` as a packed frame (84×48 bits, row-major, MSB first), as a game's frames are. */
+  function packedScreen(screen: ScreenModel): Uint8Array {
+    const fb = new Framebuffer();
+    paint(fb, screen);
+    const packed = new Uint8Array(Math.ceil(fb.pixels.length / 8));
+    fb.pixels.forEach((ink, i) => {
+      if (ink) packed[i >> 3]! |= 0x80 >> (i & 7);
+    });
+    return packed;
+  }
   const withHandset = (screen: PhoneSnapshot["screen"]): PhoneSnapshot["screen"] => {
     if (!poweredOn || !telephone.handsetOverlay()) {
       handset = undefined;
