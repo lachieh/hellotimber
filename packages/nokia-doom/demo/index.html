@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+    />
+    <title>Doom on the 3310: playtest</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        font-family: system-ui, sans-serif;
+      }
+      body {
+        margin: 0;
+        padding: 12px;
+        background: #1c1f1c;
+        color: #d8ddd3;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 12px;
+        touch-action: manipulation;
+        -webkit-user-select: none;
+        user-select: none;
+      }
+      h1 {
+        font-size: 1rem;
+        margin: 0;
+      }
+      canvas {
+        width: min(100%, 672px);
+        aspect-ratio: 84 / 48;
+        image-rendering: pixelated;
+        background: #c7f0d8;
+        border: 8px solid #43523d;
+        border-radius: 6px;
+        box-sizing: border-box;
+      }
+      .row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        align-items: center;
+        justify-content: center;
+      }
+      button,
+      select {
+        font: inherit;
+        padding: 8px 12px;
+        border-radius: 6px;
+        border: 1px solid #5d6b57;
+        background: #2c332a;
+        color: inherit;
+      }
+      .keypad {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(72px, 110px));
+        gap: 8px;
+      }
+      .keypad button {
+        padding: 14px 4px;
+        font-size: 1.1rem;
+        line-height: 1.2;
+      }
+      .keypad button small {
+        display: block;
+        font-size: 0.65rem;
+        opacity: 0.7;
+      }
+      .keypad button.down {
+        background: #5d6b57;
+      }
+      #status {
+        min-height: 1.4em;
+        margin: 0;
+      }
+      p.help {
+        max-width: 672px;
+        font-size: 0.8rem;
+        opacity: 0.75;
+        margin: 0;
+        text-align: center;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Doom on the 3310: playtest</h1>
+    <canvas id="lcd" width="84" height="48"></canvas>
+    <p id="status" role="status" aria-live="polite">Loading…</p>
+    <div class="row">
+      <label>
+        Level
+        <select id="level">
+          <option value="1">1 Too young to die</option>
+          <option value="2">2 Not too rough</option>
+          <option value="3" selected>3 Hurt me plenty</option>
+          <option value="4">4 Ultra-violence</option>
+          <option value="5">5 Nightmare</option>
+        </select>
+      </label>
+      <label
+        >Map
+        <select id="map"></select
+      ></label>
+      <button id="start" type="button" disabled>New game</button>
+      <button id="pause" type="button" disabled>Pause</button>
+      <label><input id="sound" type="checkbox" checked /> Sound</label>
+    </div>
+    <div class="keypad" id="keypad"></div>
+    <div class="row">
+      <button type="button" data-key="up">▲ <small>prev weapon</small></button>
+      <button type="button" data-key="down">▼ <small>next weapon</small></button>
+    </div>
+    <p class="help">
+      Keyboard: the digits, <kbd>*</kbd> and <kbd>#</kbd> as on the phone. Also arrows to walk and
+      turn, <kbd>A</kbd>/<kbd>D</kbd> sidestep, <kbd>Space</kbd> fire, <kbd>E</kbd> use,
+      <kbd>M</kbd> map, <kbd>[</kbd>/<kbd>]</kbd> weapons, <kbd>P</kbd> pause.
+    </p>
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>
