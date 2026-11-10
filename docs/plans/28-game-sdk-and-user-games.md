@@ -1743,7 +1743,7 @@ of its own.
 `packages/nokia-games-sdk/README.md`, `packages/nokia-games/README.md`,
 `packages/nokia-games-sandbox/README.md`, `packages/nokia-os/tests/boundaries.test.ts` (new).
 
-- [ ] Demo Games panel per D15:
+- [x] Demo Games panel per D15:
   - Extra games toggle;
   - Install game… (file input; URL field, fetched by the page);
   - installed list with Remove;
@@ -1753,7 +1753,7 @@ of its own.
     the open application, as today.
 - [x] `boundaries.test.ts`: nokia-os `src/` and `tests/` import neither `@hellotimber/nokia-games`
       nor `@hellotimber/nokia-games-sandbox` (D1).
-- [ ] Verify with `mise exec -- vp run @hellotimber/nokia-os#demo` and `agent-browser` (headless:
+- [x] Verify with `mise exec -- vp run @hellotimber/nokia-os#demo` and `agent-browser` (headless:
       drive by the `[role=status]` line, Skip boot):
   1. Extra games on; Menu › Games shows `2048` at `8-5` and Settings at `8-6`;
   2. Select plays the splash, then the menu;
@@ -1770,13 +1770,13 @@ of its own.
      `vp run @hellotimber/nokia-games#replays` adds its golden.
      Screenshots in the completion note. Repeat steps 6-7 in Firefox and Safari if
      `agent-browser` offers them; otherwise list them as UNVERIFIED.
-- [ ] READMEs:
+- [x] READMEs:
   - SDK: writing a game, the wake-based contract, D19's limits and why, replays, packages, the
     Wasm ABI;
   - nokia-games: 2048's design, regenerating examples and replays;
   - sandbox: the layers, guarantees and residual risks (D7), CSP and `src` hosting, self-test;
   - nokia-os: `games`, `validateStockGame`, D3 numbering.
-- [ ] Commit: `feat(nokia-os): extra and user games in the demo`.
+- [x] Commit: `feat(nokia-os): extra and user games in the demo`.
 
 Note (plan 34 Task 6, 2026-11-10): part of this task is done, because Doom needed the panel. The
 first and third boxes stay open for the lane that finishes them.
@@ -1833,6 +1833,74 @@ Deviations:
 - A phone-refused game (`validateStockGame`, or an id an extra game has) is refused at install
   with its problems, so the phone never fails to start over an installed game.
 - The file is `tests/package-boundaries.test.ts`, as "Execution" says, not `boundaries.test.ts`.
+
+Completion note (Task 12 lane, 2026-11-10): what the note above left is done.
+
+- **2048 behind Extra games.** `EXTRA_GAMES` is `recording(localGame(game2048))`;
+  `@hellotimber/nokia-games` is a devDependency of nokia-os (a workspace link, no new npm package).
+  The box is ticked at first (Open question 2); unticked, the phone gets no first-party game.
+- **Copy replay** gives the last session of an extra game as `game-replay 1` text, on the
+  clipboard and in a read-only box under the buttons (headless Chromium refuses the clipboard
+  without a user gesture, so the box is also the scripted way to read it). After a sandboxed
+  session it says that it serves the extra games only: `recording` plays the keys again through
+  the module, which must answer at once (Task 3's deviation).
+- **READMEs:** the SDK's (the wake-based contract, packages, the Wasm ABI, sandboxed hosts, the
+  limits as a table with their reasons, and that packages and Wasm memory have no cap),
+  nokia-games' (2048's design, the three sources of replay inputs), the sandbox's (what was
+  verified) and nokia-os's (a new "Extra games" section: `games`, `validateStockGame`, D3's
+  numbering, the shell, what is not stock; the Demo section).
+
+Deviation (one id, two games): the packaged 2048 and the first-party 2048 share the id `2048`,
+and the phone refuses two games with one id (their scores are one `sdk-games` entry). The note
+above planned to refuse the install. Instead **an installed package takes the place of the extra
+game with its id** until it is removed: one rule that also covers a package installed while the
+box was unticked and found there when it is ticked again, which a refusal at install cannot. The
+panel says so at install and in the list (`in place of the extra game`), and the status line
+lists the games in menu order with a sandboxed one marked (`games: 2048 (sandbox), dot (sandbox)`;
+it was `games: doom`). It makes step 5 a direct comparison: the same game, in the same menu
+position, with the same top score, now in the sandbox. Step 5's "Settings moves to `8-8`" assumed
+three games; with the two examples installed there are two (Settings at `8-7`), and `8-8` was
+seen with the hostile package as the third.
+
+Deviation (the win golden): Task 6 had none. `packages/nokia-games/scripts/win-2048.ts`
+(`vp run @hellotimber/nokia-games#win-input`) is a bot that follows the seeded generator, so it
+knows every spawn, and searches five moves ahead on a snake-weighted board. Seed 1 loses; seed 2
+makes the 2048 tile at 143 100 ms (954 keys, one every 150 ms, score 20 208). The replay runs the
+whole blink (`until` 145 600) and stops there, without `over`. `goldens/2048/win.input.txt` and
+its `win.replay.txt` are committed; the last frame was read by eye (a filled `2048` tile bottom
+left, 20208 on both sides of the HUD). `tests/2048-replays.test.ts` asserts the win notes once at
+the last key and no `over`; its "anything else fails" case now moves the last effect, whatever
+its kind. No win was played by hand.
+
+Browser run (agent-browser 0.34.0, headless Chromium 152.0.0.0 on macOS, Apple M1; the demo on
+port 5328, driven by synthetic key events and read from the `[role=status]` line and the LCD
+canvas's pixels; Skip boot ticked). Screenshots are in `docs/plans/assets/28/`.
+
+| Step | Result                                                                                                                                                                                                                                                                                                                                                                                                                                              | Evidence        |
+| ---- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------- |
+| 1    | pass: `Games: 2048 (5 of 6)` with `8-5` on the LCD, `Settings (6 of 6)`                                                                                                                                                                                                                                                                                                                                                                             | `01`, `02`      |
+| 2    | pass: Select shows the splash (`stock:intro:games/2048`), then `2048: New game (1 of 4) [Menu 8-5]`                                                                                                                                                                                                                                                                                                                                                 | `03`, `04`      |
+| 3    | pass: New game; 8 then 6 merged the two opening tiles (score 4); Navi gave `2048: Continue (1 of 5)`; Continue showed the same board; 161 scripted keys later `Game over: TOP SCORE: 1404` with the fireworks (the first score beats 0). A second game, in the sandbox, ended in `Your score: 1000`                                                                                                                                                 | `05`-`10`, `17` |
+| 4    | pass: `Note: Top score: 1404`, then the menu                                                                                                                                                                                                                                                                                                                                                                                                        | `11`            |
+| 5    | pass, with the id rule above: both examples installed from `/games/…` (54 ms and 31 ms); `2048 (5 of 7)`, `Dot (6 of 7)`, `Settings (7 of 7)`; the sandboxed 2048 started in 80 ms with 1404 as its top score and played to game over; Dot started in 43 ms, its dot moved with 6, 6 and 8, and its 30 s ended in the menu. Idle: 9 messages after three keys (down, up and the spawn's wake for each), and still 9 after 6 s. Key to frame 6-16 ms | `13`-`16`, `18` |
+| 6    | pass: `sandbox self-test: ok (fetch blocked, WebSocket blocked, importScripts blocked, Worker blocked, XMLHttpRequest blocked)`                                                                                                                                                                                                                                                                                                                     | `20`            |
+| 7    | pass: a package whose `update` loops forever (`Loop`, built in a scratch directory, not committed) installs, since install only evaluates the factory. New game showed `Game error` 1061 ms after the key and the menu 2.9 s later; a 4 ms interval on the page never waited more than 11.5 ms; Dot then started and played as before. Settings was `8 of 8` with it installed                                                                      | `21`, `22`      |
+| 8    | pass: Copy replay after step 3's game gave 29 561 characters; its header is `goldens/2048/demo.input.txt` (with a `note:` added), and `vp run @hellotimber/nokia-games#replays` wrote `demo.replay.txt`, which equals the copied text apart from the note: the seed, 163 keys, `crash` at 36 983 ms and `over 1404` at 38 983 ms, the score the phone showed                                                                                        | `12`            |
+
+Also seen: a reload restored the three packages from IndexedDB; Remove on the packaged 2048 put
+the built-in one back (`games: 2048, dot (sandbox)`); unticking Extra games left `games: dot
+(sandbox)`.
+
+Not seen in the browser: Dot's own game-over note (the script looked after it had gone; Task 8's
+tests play Dot's `over` through the phone), and "the board stands until a key" as something
+visible, since 2048 has no pending wake at a suspend (Task 8's tests cover it with a ticking
+game).
+
+**UNVERIFIED: Firefox and Safari.** agent-browser 0.34 drives Chrome and Lightpanda; its only
+Safari is the iOS Simulator through Appium, which this machine does not have (and tools are not
+installed outside mise). Steps 6 and 7 were therefore run in Chromium only. F11 stays open for
+Safari; in either browser a failing self-test refuses user games and leaves first-party ones
+alone.
 
 ### Task 13 - Verification gate and closeout
 

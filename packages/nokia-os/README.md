@@ -117,7 +117,10 @@ names and free locations, and ▼ at standby opens the list. The **SIM content**
 phone with a sample SIM (plan 30: three messages, one unread from a named sender; Menu 14 with a
 text page, and a list whose `Office` asks to call; an IMEI and a preloaded Welcome note); the status
 line then reads each screen as plain text (`text: …`, `describeStockScreen`). The **games** controls
-(plan 28 D15) install user games, which appear in Menu › Games after Pairs II: a `nokia-game 1`
+(plan 28 D15; "Extra games" below) add games to Menu › Games after Pairs II. The **Extra games**
+box, ticked at first, adds 2048 (`@hellotimber/nokia-games`, a devDependency used by the demo
+only), which runs in the page; unticked, the phone is the strict stock one. A user game is
+installed: a `nokia-game 1`
 package from a file, or from a URL the page fetches, is loaded into the game sandbox
 (`@hellotimber/nokia-games-sandbox`, a devDependency used by the demo only) and listed with
 **Remove**; packages are kept in the page's IndexedDB (`nokia-os-demo`, store `games`), so they
@@ -126,8 +129,14 @@ copies built packages into the gitignored `demo/public/games/`, served as `/game
 (Doom: `packages/nokia-doom/README.md`, "On the phone"). **Sandbox self-test** probes that the
 browser denies the sandbox the network and shows the report in the status line, which also lists
 the installed games. A line under the list times the last sandboxed session (its first frame,
-its replies against the 1000 ms watchdog, key to frame). The **Extra games** box is for
-first-party games that run in the page; none is built yet. The demo's clock moves 1 s at most per
+its replies against the 1000 ms watchdog, key to frame). Two games cannot share an id, so an
+installed package with an extra game's id takes its place in the menu until it is removed: the
+example `packages/nokia-games/examples/2048.nokia-game.json` then plays in the sandbox where the
+built-in 2048 was, with the same top score. The status line lists the games in menu order, a
+sandboxed one as `2048 (sandbox)`. **Copy replay** gives the last session of an extra game as
+`game-replay 1` text, on the clipboard and in a box under the buttons (a sandboxed session has no
+replay: the keys are played again through the module, which must answer at once). Saved as
+`packages/nokia-games/goldens/2048/<name>.input.txt`, it becomes a replay golden. The demo's clock moves 1 s at most per
 animation frame, so the phone stands still while its tab is hidden. In dev it also lays any committed golden over the LCD, as an overlay or as a pixel
 difference; the list groups the goldens by top-level menu (`tree/05-tones`) and kind (`menu`,
 `probe`, `game`).
@@ -348,6 +357,52 @@ opening-wave declarations come from committed LCD evidence. Full level-0 replay 
 at image `ah`; collisions, later waves, RNG consumption, bonuses, bosses, game over, seeded
 splash and the remaining sound programs are unfinished; the ordinary shot program is generated. The retained clock-seed fallback and other accepted
 defaults remain UNVERIFIED. See `docs/specs/stock/space-impact.md` and plan 24 for the checkpoint.
+
+## Extra games (plan 28, not stock)
+
+A host can add games to Menu › Games without touching the firmware. A game is a `GameModule` of
+`@hellotimber/nokia-games-sdk`: `localGame(definition)` for one that runs in the page, or what a
+sandbox's `install` returns for a user package. nokia-os imports no game and no sandbox; the
+host passes them in.
+
+```ts
+import { game2048 } from "@hellotimber/nokia-games";
+import { localGame } from "@hellotimber/nokia-games-sdk";
+import { createStockPhone, validateStockGame } from "@hellotimber/nokia-os";
+
+const game = localGame(game2048);
+validateStockGame(game.manifest); // []: the problems the phone would refuse it for
+const phone = createStockPhone({ games: [game] });
+```
+
+- **Numbering.** Extra games follow Pairs II in the order given. Snake II to Pairs II keep 8-1 to
+  8-4 and the extras take 8-5 onward. Settings is 8-6 with no extra game (stock: 8-5 is the
+  firmware's hidden gap) or with one, which fills the gap, and 8-(5 + n) with n ≥ 2. Slugs never
+  move (`menu/games/settings`, `menu/games/<id>`). Without `games` the phone is the stock one,
+  and every golden passes unchanged.
+- **The shell.** Select on a game plays its splash (any key skips it) and opens its menu, built
+  from the manifest with stock widgets: `play` items start a session, `level` is Snake II's Level
+  page, `choice` a stock option list with its `… selected` note, `top-score` the animated Top
+  score note, `instructions` wrapped text pages. With `suspend`, Navi or C leaves the game and
+  `Continue` heads the menu; Continue shows the board, which stands until a key, and that key
+  reaches the game, as Snake II's does. `ctx.over(score)` ends in the stock `Game over!` note, or
+  the fireworks on a new top score.
+- **Timing.** A game is called at session time 0, at the times it asked for and on game keys,
+  always with the exact session time; a sleeping game costs one comparison per tick. The session
+  time stands while the game is suspended.
+- **Sound.** `eat`, `crash`, a game's notes and its vibration go through the sounder with Snake
+  II's gating (Warning tones and Games › Settings › Sounds; Shakes and Vibrating alert). Keypad
+  tones beep on game keys, as they do in Snake II (`sound/game/snake-keys`).
+- **Storage.** Top scores, levels, choices and a game's saved bytes live in the `sdk-games`
+  EEPROM record by game id. Restore factory settings keeps it, and so does removing a game.
+- **`validateStockGame(manifest)`** returns the problems of a manifest as text: the SDK's
+  structural check, a name or option label that does not fit one small-face row, a `… selected`
+  note over the note's lines, a glyph the stock faces lack, an id that is a stock Games slug.
+  `createStockPhone` throws with the same text, and for two games with one id.
+- **Not stock.** A game that throws, breaks a limit or the protocol, or is stopped by a sandbox's
+  watchdog ends in the composed `Game` / `error` note, in the timeline of `Not allowed`
+  (≈2.9 s). Extra games' own screens have no firmware ground truth
+  (`docs/specs/stock/extra-games.md`).
 
 ## Snake II
 

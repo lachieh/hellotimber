@@ -269,6 +269,9 @@ importers:
         specifier: workspace:*
         version: link:../phone-services
     devDependencies:
+      '@hellotimber/nokia-games':
+        specifier: workspace:*
+        version: link:../nokia-games
       '@hellotimber/nokia-games-sandbox':
         specifier: workspace:*
         version: link:../nokia-games-sandbox

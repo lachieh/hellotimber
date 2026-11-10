@@ -10,6 +10,7 @@
   "scripts": {
     "test": "vp test run",
     "replays": "node --import ./scripts/resolve-sources.ts scripts/record-replays.ts",
+    "win-input": "node --import ./scripts/resolve-sources.ts scripts/win-2048.ts",
     "export-packages": "node --import ./scripts/resolve-sources.ts scripts/export-packages.ts"
   },
   "dependencies": {

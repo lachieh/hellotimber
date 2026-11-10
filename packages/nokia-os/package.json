@@ -31,6 +31,7 @@
     "@hellotimber/phone-services": "workspace:*"
   },
   "devDependencies": {
+    "@hellotimber/nokia-games": "workspace:*",
     "@hellotimber/nokia-games-sandbox": "workspace:*",
     "@types/node": "catalog:",
     "typescript": "catalog:",

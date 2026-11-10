@@ -75,8 +75,11 @@ policy for a response header. The page's own `frame-src`/`child-src` must allow 
 - **Browser bugs** in sandboxing and CSP inheritance, which the self-test probes at run time, and
   the supply chain of `ses`.
 
-Verified in Chromium 152. Firefox and Safari are not verified; a browser in which a sandboxed
-frame cannot start a `blob:` worker fails the self-test and refuses user games.
+Verified in headless Chromium 152, on a scratch page and in the nokia-os demo: all five probes
+blocked, and a game that loops forever ends in the phone's `Game error` note about 1 s after it
+started while the page keeps running. Firefox and Safari are not verified; a browser in which a
+sandboxed frame cannot start a `blob:` worker, or which does not report the policy violations to
+the worker, fails the self-test and refuses user games.
 
 ## Other exports
 

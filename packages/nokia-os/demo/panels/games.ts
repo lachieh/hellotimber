@@ -3,18 +3,29 @@
 // fetches) is installed into the sandbox (`@hellotimber/nokia-games-sandbox`, a devDependency of
 // the demo only), where each session runs in a worker with no network. Installed packages are
 // kept in IndexedDB (`../games-store`). The menu is built with the phone, so every change
-// restarts it. Nothing here knows any game: Doom (plan 34) is a package installed by URL.
-import type { GameModule, GameSession } from "@hellotimber/nokia-games-sdk";
+// restarts it. The one game this file names is 2048 (`@hellotimber/nokia-games`, a devDependency
+// of the demo only), the extra game; every other, Doom (plan 34) included, is a package a user
+// installs.
+import { game2048 } from "@hellotimber/nokia-games";
+import {
+  localGame,
+  recording,
+  type GameModule,
+  type GameSession,
+} from "@hellotimber/nokia-games-sdk";
 import { createGameSandbox, type GameSandbox } from "@hellotimber/nokia-games-sandbox";
 import { validateStockGame } from "../../src/index";
 import { forgetGame, storeGame, storedGames, type StoredGame } from "../games-store";
 import { byId, html, type DemoHost, type DemoPanel } from "../panel";
 
+/** A module that runs in the page and remembers its last session's keys (Copy replay). */
+type RecordedGame = GameModule & { lastReplay(): string | undefined };
+
 /**
- * The first-party games behind the Extra games box: `GameModule`s that run in the page, in menu
- * order. Plan 28 Task 6 adds 2048 here (`localGame(…)` from `@hellotimber/nokia-games`).
+ * The first-party games behind the Extra games box: modules that run in the page, in menu order.
+ * An installed package with the id of one takes its place in the menu (`extraGames`).
  */
-const EXTRA_GAMES: readonly GameModule[] = [];
+const EXTRA_GAMES: readonly RecordedGame[] = [recording(localGame(game2048))];
 
 /** A user's game in the sandbox. */
 interface InstalledGame {
@@ -43,12 +54,15 @@ let installed: InstalledGame[] = [];
 let selfTest = "not run";
 let timing: SessionTiming | undefined;
 let timingShown = 0;
+/** The game of the last session started, and its replay if it runs in the page. */
+let lastPlayed: { readonly name: string; readonly replay?: () => string | undefined } | undefined;
 /** The sessions of the running phone: a new phone ends them, and with them their workers. */
 const sessions = new Set<GameSession>();
 
 let extra: HTMLInputElement | undefined;
 let list: HTMLUListElement | undefined;
 let note: HTMLParagraphElement | undefined;
+let replayBox: HTMLTextAreaElement | undefined;
 let timingLine: HTMLParagraphElement | undefined;
 
 const message = (cause: unknown): string =>
@@ -86,12 +100,16 @@ function timingText(): string {
  * `module` with its sessions known to the panel: they end with the phone, and a sandboxed
  * session (one with `settled()`) is timed against the watchdogs.
  */
-function tracked(module: GameModule): GameModule {
+function tracked(module: GameModule | RecordedGame): GameModule {
   return {
     manifest: module.manifest,
     start(start, fonts) {
       const session = module.start(start, fonts);
       sessions.add(session);
+      lastPlayed = {
+        name: module.manifest.name,
+        replay: "lastReplay" in module ? () => module.lastReplay() : undefined,
+      };
       const settled = (session as { settled?: () => Promise<void> }).settled?.bind(session);
       if (settled === undefined) return session;
 
@@ -147,10 +165,22 @@ function tracked(module: GameModule): GameModule {
   };
 }
 
+/**
+ * The extra games in the menu: those of the ticked box whose id no installed game has. Two games
+ * cannot share an id (the phone refuses, and their scores are one record), so an installed
+ * package takes the extra game's place until it is removed: the example `2048.nokia-game.json`
+ * then plays in the sandbox where the built-in 2048 was, with the same top score.
+ */
+function extraGames(): RecordedGame[] {
+  if (!extra?.checked) return [];
+  return EXTRA_GAMES.filter((game) => !installed.some((each) => each.id === game.manifest.id));
+}
+
+const replaced = (id: string): boolean =>
+  extra?.checked === true && EXTRA_GAMES.some((game) => game.manifest.id === id);
+
 function games(): GameModule[] {
-  return [...(extra?.checked ? EXTRA_GAMES : []), ...installed.map((game) => game.module)].map(
-    tracked,
-  );
+  return [...extraGames(), ...installed.map((game) => game.module)].map(tracked);
 }
 
 function showList(): void {
@@ -161,7 +191,9 @@ function showList(): void {
         `<li><span></span> <button type="button">Remove</button></li>`,
       );
       item.querySelector("span")!.textContent =
-        `${game.name} (${game.id}), from ${game.source}${game.saved ? "" : ", not saved"}`;
+        `${game.name} (${game.id}), from ${game.source}${game.saved ? "" : ", not saved"}${
+          replaced(game.id) ? ", in place of the extra game" : ""
+        }`;
       item.querySelector("button")!.addEventListener("click", () => void remove(game.id));
       return item;
     }),
@@ -176,9 +208,6 @@ async function load(text: string, source: string, saved: boolean): Promise<Insta
   const { id, name } = module.manifest;
   // The phone would refuse to start with it: say why here instead.
   const problems = validateStockGame(module.manifest);
-  if (EXTRA_GAMES.some((game) => game.manifest.id === id)) {
-    problems.push(`Game "${id}": an extra game has this id.`);
-  }
   if (problems.length > 0) throw new Error(problems.join(" "));
   return { id, name, source, module, saved };
 }
@@ -203,7 +232,11 @@ async function install(text: string, source: string): Promise<void> {
   installed = [...installed.filter((each) => each.id !== game.id), { ...game, saved }];
   const size = `${(text.length / 1e6).toFixed(text.length < 1e5 ? 3 : 1)} MB`;
   say(
-    `Installed ${game.name} (${size}) in ${ms(took)} ms.${saved ? "" : " It could not be saved: it stays until the page reloads."}`,
+    `Installed ${game.name} (${size}) in ${ms(took)} ms.${
+      replaced(game.id)
+        ? ` It has the id of the extra game "${game.id}" and takes its place in the menu until it is removed.`
+        : ""
+    }${saved ? "" : " It could not be saved: it stays until the page reloads."}`,
     !saved,
   );
   showList();
@@ -239,6 +272,42 @@ async function restore(): Promise<void> {
   else say(`Loaded ${games} from IndexedDB in ${ms(performance.now() - began)} ms.`);
   showList();
   host?.restart();
+}
+
+/**
+ * The last session as `game-replay 1` text, in the box and on the clipboard. `recording` plays
+ * the logged keys again through the module, which must answer at once: a game in the page does,
+ * a sandboxed one does not.
+ */
+async function copyReplay(): Promise<void> {
+  if (lastPlayed === undefined) {
+    say("No replay: no game has been played since the page loaded.", true);
+    return;
+  }
+  const { name, replay } = lastPlayed;
+  if (replay === undefined) {
+    say(`No replay: ${name} runs in the sandbox, and Copy replay serves the extra games.`, true);
+    return;
+  }
+  let text: string | undefined;
+  try {
+    text = replay();
+  } catch (cause) {
+    say(`No replay of ${name}: ${message(cause)}`, true);
+    return;
+  }
+  if (text === undefined || replayBox === undefined) return;
+  replayBox.value = text;
+  replayBox.hidden = false;
+  const copied = await navigator.clipboard.writeText(text).then(
+    () => true,
+    () => false,
+  );
+  say(
+    copied
+      ? `Copied the replay of the last ${name} session; it is also in the box.`
+      : `The clipboard refused: the replay of the last ${name} session is in the box.`,
+  );
 }
 
 async function runSelfTest(): Promise<void> {
@@ -279,27 +348,37 @@ export const gamesPanel: DemoPanel = {
         </form>
         <ul id="installed-games" class="installed-games" aria-label="Installed games"></ul>
         <div class="buttons">
+          <button id="copy-replay" type="button">Copy replay</button>
           <button id="sandbox-self-test" type="button">Sandbox self-test</button>
         </div>
         <p id="games-note" class="note" role="alert"></p>
+        <textarea id="game-replay" class="game-replay" readonly hidden rows="6"
+          aria-label="Replay of the last session"></textarea>
         <p id="games-timing" class="note"></p>
         <p class="note">
           Games appear in Menu › Games after Pairs II. A user game runs in a sandboxed worker with
           no network; the self-test checks that this browser denies it. Installed packages are
           kept in this page's IndexedDB and survive Erase EEPROM. Any change restarts the phone.
+          An installed game with an extra game's id takes its place. Copy replay gives the last
+          session of an extra game as <code>game-replay 1</code> text: saved as
+          <code>packages/nokia-games/goldens/2048/&lt;name&gt;.input.txt</code>, it becomes a
+          golden.
           Files copied with <code>vp run @hellotimber/nokia-os#demo-game &lt;file&gt;</code> are
           served under <code>/games/</code>.
         </p>
       </div>`);
     extra = byId<HTMLInputElement>(root, "extra-games");
     const names = EXTRA_GAMES.map((game) => game.manifest.name).join(", ");
-    byId(root, "extra-games-label").textContent =
-      `Extra games (${names || "none are built yet"}; restarts the phone)`;
-    extra.disabled = EXTRA_GAMES.length === 0;
-    extra.addEventListener("change", () => demo.restart());
+    byId(root, "extra-games-label").textContent = `Extra games (${names}; restarts the phone)`;
+    extra.addEventListener("change", () => {
+      showList();
+      demo.restart();
+    });
     list = byId<HTMLUListElement>(root, "installed-games");
     note = byId<HTMLParagraphElement>(root, "games-note");
     timingLine = byId<HTMLParagraphElement>(root, "games-timing");
+    replayBox = byId<HTMLTextAreaElement>(root, "game-replay");
+    byId(root, "copy-replay").addEventListener("click", () => void copyReplay());
 
     const file = byId<HTMLInputElement>(root, "game-file");
     file.addEventListener("change", () => {
@@ -347,8 +426,8 @@ export const gamesPanel: DemoPanel = {
   status: () =>
     `games: ${
       [
-        ...(extra?.checked ? EXTRA_GAMES.map((game) => game.manifest.id) : []),
-        ...installed.map((game) => game.id),
+        ...extraGames().map((game) => game.manifest.id),
+        ...installed.map((game) => `${game.id} (sandbox)`),
       ].join(", ") || "none"
     } · sandbox self-test: ${selfTest}`,
 };

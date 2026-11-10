@@ -39,15 +39,41 @@ The game sleeps between moves. It asks for a wake 100 ms after a move (the spawn
 while the first 2048 tile blinks, and 2000 ms after the spawn that leaves no move, when it calls
 `over(score)`.
 
+## 2048 on the 84×48 LCD
+
+The rules are the standard game's. A 1-bit LCD has no colour, so a tile's value shows as its
+numeral and one of two weights:
+
+- The HUD is the score from the left edge and the top score at the right, in the SDK's game
+  digits, over a full-width rule. The top score rises with the score once passed.
+- A tile is a 19×9 box. The 4×4 board fills the screen below the rule; the 3×3 board (the `Board`
+  choice) uses the same tiles, centred. An empty cell is one dot.
+- Tiles up to 64 are outlines with the numeral in ink. Tiles from 128 are filled with the numeral
+  cleared. Five digits fit a tile exactly.
+- A merge sounds `eat`. The first 2048 tile plays three notes and blinks between filled and
+  outline for 2 s; play goes on. When no move is left the game sounds `crash`, vibrates, lets
+  the board stand for 2 s and calls `over(score)`.
+- The menu animation is five frames: two `2` tiles approach, merge into a `4`, then `2048` large
+  and framed.
+
 ## Goldens
 
 `goldens/2048/` holds `splash.txt` (the menu animation's frames) and replays (`game-replay 1`,
 see the SDK's README). Each `<name>.replay.txt` is recorded from `<name>.input.txt`: a replay's
-header, which is the start, the keys and `until`. Four inputs come from a bot
-(`scripts/bot-2048.ts`). To add one, save a replay or its header as `<name>.input.txt`.
+header, which is the start, the keys and `until`.
+
+| Input                                   | Where it comes from                                                                                                          |
+| --------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
+| `bot-*`, `fast-keys`, `fireworks-ready` | a greedy corner bot (`scripts/bot-2048.ts`); the recorder writes these inputs too                                            |
+| `win`                                   | a bot that knows the seeded spawns and looks five moves ahead (`scripts/win-2048.ts`): the 2048 tile and the whole win blink |
+| `demo`                                  | a session played in the nokia-os demo and copied with its Copy replay button                                                 |
+
+To add one, save a replay or its header as `<name>.input.txt`: the demo's **Copy replay** gives
+the last session of 2048 in that form.
 
 ```sh
-mise exec -- vp run @hellotimber/nokia-games#replays   # rewrites goldens/2048/, never by hand
+mise exec -- vp run @hellotimber/nokia-games#replays     # rewrites goldens/2048/, never by hand
+mise exec -- vp run @hellotimber/nokia-games#win-input   # searches again for win.input.txt (3 s)
 mise exec -- vp run @hellotimber/nokia-games#test
 ```
 

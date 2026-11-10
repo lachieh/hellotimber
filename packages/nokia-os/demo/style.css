@@ -261,3 +261,10 @@ input {
     height: 192px;
   }
 }
+
+.game-replay {
+  width: 100%;
+  font: inherit;
+  font-family: ui-monospace, monospace;
+  font-size: 0.8em;
+}

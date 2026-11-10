@@ -8,6 +8,7 @@ import {
   inputFilesOnDisk,
   parseInput,
 } from "../scripts/record-replays";
+import { BLINK_MS, BLINK_TOGGLES, WIN_NOTES } from "../src/2048/game";
 import { game2048 } from "../src/index";
 
 const module = localGame(game2048);
@@ -49,8 +50,9 @@ describe.each(replayFiles)("%s", (file) => {
   });
 
   it("fails the check when the game does anything else", () => {
-    const later = replay.effects.map((effect) =>
-      effect.kind === "over" ? { ...effect, at: effect.at + 1 } : effect,
+    // The last effect a ms late: `over`, or the win's notes in a replay that ends before it.
+    const later = replay.effects.map((effect, index) =>
+      index === replay.effects.length - 1 ? { ...effect, at: effect.at + 1 } : effect,
     );
     expect(checkReplay(module, { ...replay, effects: later })?.message).toMatch(/^effect \d+/);
     expect(checkReplay(module, { ...replay, hash: replay.hash ^ 1 })).toBeDefined();
@@ -97,5 +99,24 @@ describe("the bot's games", () => {
     expect(new Set(downs.map((key) => key.key))).toEqual(new Set(["up", "down", "4", "6"]));
     // Merges sound at the keys, 60 ms apart: no spawn waited for its wake.
     expect(fast.effects.filter((effect) => effect.kind === "sound").length).toBeGreaterThan(20);
+  });
+});
+
+describe("win", () => {
+  const replay = replayOf("win");
+  const downs = replay.input.filter((key) => key.down);
+  const wonAt = downs.at(-1)!.at;
+
+  it("makes the 2048 tile at its last key: the win notes, once", () => {
+    const notes = replay.effects.filter(
+      (effect) => effect.kind === "sound" && typeof effect.sound !== "string",
+    );
+    expect(notes).toEqual([{ kind: "sound", at: wonAt, sound: { notes: WIN_NOTES } }]);
+    expect(replay.effects.some((effect) => effect.kind === "over")).toBe(false);
+  });
+
+  it("runs the whole blink, and the board then stands", () => {
+    expect(replay.until).toBeGreaterThan(wonAt + BLINK_MS * BLINK_TOGGLES);
+    expect(replay.frames.at(-1)!.at).toBe(replay.until);
   });
 });

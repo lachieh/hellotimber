@@ -2,7 +2,7 @@
 
 What a game for the 84×48 phone and its hosts share: the game contract, the screen, drawing
 helpers, the game digits, the seeded generator, the host limits, manifest validation, in-process
-sessions and replay goldens. No
+sessions, replay goldens, game packages, the Wasm ABI and the worker protocol a sandbox speaks. No
 runtime dependencies, and nothing from the DOM or Node: it runs in a page, a worker, Node and an
 SES compartment. Plan 28 (`docs/plans/28-game-sdk-and-user-games.md`) is the design.
 
@@ -48,6 +48,27 @@ export const counter: GameDefinition = {
 
 A user game is the same thing as a `GameFactory`: a function that takes `sdk` as its argument and
 returns the definition, so its source needs no imports.
+
+## The contract: wakes, not ticks
+
+The only time a game sees is the session time: whole milliseconds since New game on the phone's
+clock, standing still while the game is suspended. The game never reads a wall clock, and its
+only randomness is `ctx.random()`, seeded by the host. A replay of the start and the keys
+therefore reproduces every call.
+
+- `update(nowMs)` runs at session time 0 and then at each time the game asked for. It returns the
+  delay to its next wake in ms, or `null` to sleep until a key. `nowMs` is always exactly the time
+  requested, whatever the host's frame rate.
+- `keyDown(key, nowMs)` and `keyUp(key, nowMs)` deliver the game keys (`0`-`9`, `*`, `#`, `up`,
+  `down`). A returned delay or `null` replaces the pending wake; returning nothing keeps it. A
+  wake due at the same ms as a key runs first. Holds and auto-repeat are the game's to build.
+- `draw(screen)` follows every call.
+- `ctx.sound("eat" | "crash" | { notes })`, `ctx.vibrate(ms)`, `ctx.save(bytes)` and
+  `ctx.over(score?)` are the game's effects. `ctx.start` holds the level, mode, choices, top
+  score and saved bytes it was started with, and `ctx.fonts` the host's fonts.
+
+Navi and C are the host's (suspend or quit), and the game never sees them. A game that sleeps
+costs the host nothing: an idle board makes no calls.
 
 ## The pieces
 
@@ -123,12 +144,83 @@ are `0`-`9`, `*`, `#`, `up` and `down`. `checkReplay(module, replay, { advanceMs
 `advance` on that grid, which must change nothing. `recording(module)` wraps a module so that
 `lastReplay()` returns the replay text of the session just played.
 
+## Packages
+
+A user game travels as a `nokia-game 1` package, a JSON file of any size:
+
+```json
+{ "format": "nokia-game 1", "manifest": { "sdk": 1, "id": "counter", "…": "…" }, "js": "<script>" }
+```
+
+or `"wasm": "<base64>"` in place of `js`. The script's completion value is a `GameFactory`. It has
+no imports: it receives the SDK as its argument, and a sandbox refuses text with `import(` in it.
+The factory's manifest must equal the package's, so the menu a host builds from the data is the
+menu the code declares.
+
+`parseGamePackage(dataOrJsonText)` validates a package and returns it with the manifest frozen and
+a Wasm module decoded to bytes. It refuses unknown fields. Running the package is the host's job:
+a browser host gives it to `@hellotimber/nokia-games-sandbox`; a test evaluates the script with
+`(0, eval)(pkg.js)` or passes the bytes to `wasmGame`.
+
+## The Wasm ABI (v1)
+
+`wasmGame(manifest, bytes)` makes a definition from a module. The module imports only functions
+of the module `nokia`, and any other import refuses it:
+
+| Import                  | Meaning                                                              |
+| ----------------------- | -------------------------------------------------------------------- |
+| `random() -> i32`       | the session generator, as `ctx.random`                               |
+| `level() -> i32`        | `start.level`                                                        |
+| `mode() -> i32`         | the index of the started `play` item among the `play` items, or -1   |
+| `choice(i: i32) -> i32` | the stored option of the i-th `choice` item, or -1                   |
+| `top_score() -> i32`    | `start.topScore`                                                     |
+| `load(ptr, max) -> i32` | copies at most `max` saved bytes into memory; returns how many exist |
+| `save(ptr, len) -> i32` | 1 saved, 0 over the manifest's quota                                 |
+| `sound(id: i32)`        | 0 `eat`, 1 `crash`                                                   |
+| `notes(ptr, count)`     | `count` pairs of little-endian u32 (hz, ms) from memory              |
+| `vibrate(ms: i32)`      | as `ctx.vibrate`                                                     |
+| `over(score: i32)`      | as `ctx.over`; -1 is no score                                        |
+
+It exports its own `memory` (as large as it declares: there is no cap), `update(now_ms) -> i32`,
+`key_down(key, now_ms) -> i32`, `key_up(key, now_ms) -> i32` and `draw() -> i32`. Keys are 0-9 for
+the digits, 10 `*`, 11 `#`, 12 up and 13 down. The timed exports return a delay in ms, -1 to sleep
+until a key, or (keys only) -2 to keep the pending wake. `draw` returns a pointer to a 504-byte
+packed frame in memory, or -1 when the screen has not changed. A trap, any other return value and
+a pointer out of bounds fail the session. `packages/nokia-games/examples/dot/dot.wat` is a
+complete game in about 130 lines.
+
+## Sandboxed hosts
+
+A host that runs a game in a worker uses the same session surface over messages:
+`serveGame(port, load)` is the worker's side, a `localGame` session behind a
+`postMessage`/`onmessage` port, and `remoteGameModule(manifest, connect, options)` is the host's
+side, a `GameModule` whose sessions cache the newest frame, effects and wake that have arrived.
+The host sends a message only for a key and when the last reply's wake falls due, so a sleeping
+game exchanges nothing. Every reply is validated as untrusted input, and a watchdog fails the
+session (`watchdog`) when a message goes unanswered. `checkRemoteReplay(module, replay)` checks a
+replay through such a session. `CONFORMANCE_PACKAGES` and `CONFORMANCE_REPLAY` are a script
+package, a Wasm package and the replay both must pass, for testing a host.
+
 ## Limits
 
-`src/limits.ts` holds the only caps on a game, each with its reason: the 504-byte frame,
-`MIN_WAKE_MS`, the storage size, the per-reply effect bounds, the session clock's
-width and the watchdog. Everything else (levels, options, notes, splash length, instruction
-length) is the game's choice.
+`src/limits.ts` holds the only caps on a game. Each exists because a broken or hostile game could
+otherwise hurt the phone:
+
+| Limit        | Value                                                      | Why                                                              |
+| ------------ | ---------------------------------------------------------- | ---------------------------------------------------------------- |
+| Frame        | exactly 504 bytes (`PACKED_FRAME_BYTES`)                   | it is the LCD                                                    |
+| Minimum wake | `MIN_WAKE_MS` = 10 ms; shorter delays are raised to it     | a game returning 0 cannot busy-loop its host                     |
+| Storage      | `storageBytes` ≤ `MAX_STORAGE_BYTES` = 1024                | the bytes live in the phone's own store, rewritten on every save |
+| Effects      | 64 effects and 8192 notes per game call                    | bounds the host's work per message                               |
+| Clock        | session time and scores below 2^31 (`MAX_SESSION_MS`)      | the Wasm ABI's `i32`; 24.8 days of play                          |
+| Watchdog     | `WATCHDOG_MS`: 1000 ms per reply in play, 5000 ms for load | a stuck game in a worker cannot hold the phone                   |
+
+Everything else is the game's choice: the levels, a choice's options, the notes of a sound and
+their lengths, the splash's frames and durations, the length of the instructions, how often it
+wakes. A package has no size limit and a Wasm module's memory has no cap (both were dropped on
+2026-11-10); a host that keeps packages picks storage that holds them. `localGame` enforces the
+same limits as a sandbox, so a game that passes in process passes there. Whether a label can be
+drawn in the host's fonts is the host's check (`validateStockGame` in `@hellotimber/nokia-os`).
 
 ## Tests
 
