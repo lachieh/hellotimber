@@ -16,6 +16,16 @@ export { localGame } from "./local";
 export { recording } from "./recording";
 export { wasmGame } from "./wasm";
 export { GAME_PACKAGE_FORMAT, parseGamePackage, type GamePackage } from "./package";
+export { PROTOCOL_VERSION, type GamePort, type HostMessage, type WorkerMessage } from "./protocol";
+export { serveGame } from "./serve";
+export {
+  checkRemoteReplay,
+  remoteGameModule,
+  type GameConnection,
+  type RemoteGameModule,
+  type RemoteGameOptions,
+  type RemoteGameSession,
+} from "./remote";
 export {
   ReplayFormatError,
   checkReplay,
