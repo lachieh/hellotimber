@@ -1586,6 +1586,14 @@
       "factory": null
     },
     {
+      "name": "sdk-games",
+      "version": 1,
+      "initial": {
+        "games": {}
+      },
+      "factory": null
+    },
+    {
       "name": "security",
       "version": 1,
       "initial": {

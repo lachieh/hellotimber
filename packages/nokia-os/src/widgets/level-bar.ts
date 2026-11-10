@@ -19,7 +19,8 @@ export function levelBar(options: { readonly bars: string; readonly softkey: str
 }
 
 export interface LevelPageOptions {
-  readonly settings: StockSettings;
+  /** Where the level is read and stored (plan 28: an SDK game's is its record's). */
+  readonly settings: Pick<StockSettings, "number" | "setNumber">;
   /** The numeric setting the page edits (`games/snake/level`). */
   readonly key: string;
   /** The highest level ▲ reaches (Snake II: 9). */

@@ -11,6 +11,8 @@ import { NO_CUES, type StockCueSink } from "@hellotimber/nokia-kit/system/cues";
 import type { StockPorts } from "@hellotimber/nokia-kit/system/ports";
 import { nextSibling } from "../tree";
 import { STOCK_TREE } from "../generated/stock-tree";
+import type { EepromRecord } from "../eeprom";
+import { SDK_GAMES_RECORD } from "../../games/sdk/record";
 import type { LeadEntry, NoteEndBinding, StockFeature, StockServices } from "./feature";
 
 /**
@@ -213,4 +215,6 @@ export const gamesFeature: StockFeature = {
     ],
     restoreKeeps: ["games/pairs-ii/time-trial/top-score", "games/pairs-ii/puzzle/top-score"],
   },
+  // Plan 28 D9: what extra games keep (top scores, levels, choices, saved bytes).
+  records: [SDK_GAMES_RECORD as EepromRecord<unknown>],
 };

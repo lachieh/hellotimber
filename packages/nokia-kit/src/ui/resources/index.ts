@@ -23,6 +23,9 @@ import type { SoundProgram } from "../sound/program";
 
 export type StockFontName = "small" | "large" | "digits" | "thin";
 
+/** The four fonts as glyph rows of `#`/`.` (plan 28 D12: what a game on the phone draws with). */
+export { STOCK_FONT_DATA };
+
 type TimelineData = (typeof BOOT_DATA)["timeline"];
 
 function timeline(data: TimelineData): Timeline {

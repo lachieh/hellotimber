@@ -1280,15 +1280,15 @@ game's `move(spawn(state, ctx.random), direction)` covers a key that arrives bef
 the SDK, one with every menu item, a level `max` of 20 and a long instructions page),
 `tests/settings.test.ts`, `tests/widgets-info.test.ts`.
 
-- [ ] Guard: `GAME_DIGITS` equals `SNAKE_SPRITES['digit/0'..'9']` (D12).
-- [ ] TDD `validateStockGame`: name glyphs (small) and row fit, option label glyphs and row fit,
+- [x] Guard: `GAME_DIGITS` equals `SNAKE_SPRITES['digit/0'..'9']` (D12).
+- [x] TDD `validateStockGame`: name glyphs (small) and row fit, option label glyphs and row fit,
       `… selected` notes (large, the note's three lines), instruction text (thin glyphs only;
       long text passes), id not a stock Games slug (read from `STOCK_TREE`), duplicate ids;
       messages name the game, the field and the glyph.
-- [ ] TDD the `sdk-games` record (plan 15 D2/D9): virgin `{ games: {} }`; defaults from the
+- [x] TDD the `sdk-games` record (plan 15 D2/D9): virgin `{ games: {} }`; defaults from the
       manifest; stale fields of installed games dropped; unknown ids kept; data over quota
       dropped; no `factory` (Restore keeps it); listed in `STOCK_RECORDS`.
-- [ ] TDD the Games level:
+- [x] TDD the Games level:
   - no `games` gives a menu graph equal to today's (a structural comparison of every node: slug,
     order, label, options);
   - one game gives `8-5` and Settings at `8-6`; two give `8-5`, `8-6` and Settings at `8-7`;
@@ -1302,12 +1302,12 @@ the SDK, one with every menu item, a level `max` of 20 and a long instructions p
   - Top score reads the record and returns as Snake II's;
   - Instructions: the long page wraps into several three-line screens, `More` steps through them
     and cycles; the stock Snake II pages are unchanged.
-- [ ] Shell screens asserted per the fidelity standard: settled frames pixel-exact against the
+- [x] Shell screens asserted per the fidelity standard: settled frames pixel-exact against the
       stock widgets' goldens, timings within one display frame.
-- [ ] Every nokia-os test and golden passes unchanged.
-- [ ] `mise exec -- vp run @hellotimber/nokia-os#test`, `vp run -r test`, `vp run website#build`,
+- [x] Every nokia-os test and golden passes unchanged.
+- [x] `mise exec -- vp run @hellotimber/nokia-os#test`, `vp run -r test`, `vp run website#build`,
       `vp check --fix`.
-- [ ] Commit: `feat(nokia-os): extra games in the Games menu`.
+- [x] Commit: `feat(nokia-os): extra games in the Games menu`.
 
 Groundwork (lane C): the SDK-free parts exist; none imports the SDK and no golden changed.
 `levelPage` (`packages/nokia-os/src/widgets/level-bar.ts`) takes an optional `maxBars` (default
@@ -1322,6 +1322,40 @@ into its captured pages. `GameFrameModel` (`{ kind: "game-frame", frame }`), `ga
 gains `{ kind: "notes", notes }`, played at the exported `GAME_NOTE_VOLUME` under the sounds'
 gating, and `{ kind: "stop" }`, which ends every sound and vibration that game cues started and
 leaves other sounds playing. `gameOver` is unchanged: it already takes the score in `ending`.
+
+Deviation (lane H, 2026-11-10): the shell's menu half is `src/games/sdk/{record,validate,fonts,menu,splash}.ts`.
+`src/firmware/{leaves,records}.ts` did not change: the record is the Games feature's
+(`gamesFeature.records`, so `STOCK_RECORDS` lists it), and the level is built by one seam,
+`firmwareMenu(services, sim, games?)` in `src/firmware/menu.ts`, which inserts the game levels
+before Settings and numbers Settings `max(6, 5 + n)`. A firmware with no top-level `games` node
+throws when given games. The menu asks an `SdkShell` (`store`, `suspended(id)`, `play`, `resume`)
+for the game screens, so this task's tests use a shell that records what was opened;
+`StockPhoneConfig.games` and the real shell are Task 8's.
+
+Deviation: the record cannot know which games are installed, so `SDK_GAMES_RECORD.decode` throws
+on a wrong type and drops only what no game could have written (a negative score, a level below 1,
+a fractional index, data that is not base64 or is over `MAX_STORAGE_BYTES`). What is stale for an
+installed game's manifest (a level above `level.max`, an index past the options, a choice slug
+the manifest lacks, data over `storageBytes`) is dropped when `SdkGameStore` reads it, and stays
+in storage until that game next writes. The plan-32 schema pin
+(`tests/__snapshots__/stock-settings-schema.txt`) gained the record's eight lines.
+
+Deviation: `validateStockGame` first runs the SDK's `validateManifest` and reports its message as
+the one problem. One manifest cannot show a duplicate id, so duplicates are reported by
+`stockGameProblems(manifests)` (internal), which the phone runs over `config.games`. A row label
+must also hold no `\n`. The `selected` note fills large-face lines with the option's words: the
+option must fit two lines of 84 columns (a word wider than a line is refused).
+
+Deviation: `wrapTextPages` (nokia-kit) now breaks a line at `\n`, each part wrapping on its own;
+an empty part between two breaks is a blank line and none starts or ends a text. No stock text
+has a `\n`, so `tests/text-pages-wrap.test.ts` is unchanged. nokia-kit's `ui/resources` exports
+`STOCK_FONT_DATA` for `ctx.fonts`.
+
+Deviation: OK on an SDK game's Level page stores the level and keeps a suspended game (D5 says
+only "OK stores"); Snake II's captured discard of the suspended game stays Snake II's. The
+Level page's ▲/▼ after its Top score note (`noteMoves`) is Snake II's too and is not copied.
+`tests/settings.test.ts` and `tests/widgets-info.test.ts` did not change: lane C's `levelPage`
+tests cover the page, and `tests/sdk-menu.test.ts` holds this task's.
 
 ### Task 8 - Shell II: sessions, end screens and effects (TDD)
 

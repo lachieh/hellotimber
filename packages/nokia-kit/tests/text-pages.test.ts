@@ -77,6 +77,23 @@ describe("wrapTextPages", () => {
     ]);
   });
 
+  it("breaks a line at a `\\n`, each part wrapping on its own (plan 28: a game's instructions)", () => {
+    expect(wrapTextPages(["Keys:\n5 counts."])).toEqual([["Keys:", "5 counts."]]);
+    // The break does not start a screen: lines still fill screens of three.
+    expect(wrapTextPages(["One\nTwo\nThree\nFour"])).toEqual([["One", "Two", "Three"], ["Four"]]);
+    const long = "Make the snake grow longer by directing it\nto the food.";
+    expect(wrapTextPages([long])).toEqual([
+      ["Make the snake", "grow longer by", "directing it"],
+      ["to the food."],
+    ]);
+  });
+
+  it("keeps an empty part between two breaks as a blank line, and none at a text's ends", () => {
+    expect(wrapTextPages(["One\n\nTwo"])).toEqual([["One", "", "Two"]]);
+    expect(wrapTextPages(["\nOne\n"])).toEqual([["One"]]);
+    expect(wrapTextPages(["\n"])).toEqual([[]]);
+  });
+
   it("makes screens the stock painter draws", () => {
     for (const lines of wrapTextPages(["W".repeat(200), "a b c ".repeat(40)])) {
       expect(() =>

@@ -17,7 +17,7 @@ const TEXT_PAGE_LINES = 3;
  * not drawn. A word wider than a line is not captured: it starts a line and breaks where it
  * overflows, as in the editor.
  */
-function wrapLines(text: string): string[] {
+function wrapParagraph(text: string): string[] {
   const lines: string[] = [];
   let line = "";
   let x = 0;
@@ -48,6 +48,22 @@ function wrapLines(text: string): string[] {
   }
   lines.push(line);
   return lines.map((each) => each.trimEnd()).filter((each) => each !== "");
+}
+
+/**
+ * `text` as text-page lines, where a `\n` breaks the line (plan 28: an SDK game's instructions;
+ * no stock text has one). Each part between breaks wraps as `wrapParagraph` does, and an empty
+ * part between two others is a blank line.
+ */
+function wrapLines(text: string): string[] {
+  const lines = text.split("\n").flatMap((part) => {
+    const wrapped = wrapParagraph(part);
+    return wrapped.length === 0 ? [""] : wrapped;
+  });
+  // Blank lines only separate: none starts or ends a text.
+  while (lines[0] === "") lines.shift();
+  while (lines.at(-1) === "") lines.pop();
+  return lines;
 }
 
 /**

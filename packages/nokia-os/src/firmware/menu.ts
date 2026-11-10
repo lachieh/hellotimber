@@ -45,6 +45,7 @@ import { StockMessages } from "@hellotimber/phone-services/messaging/store";
 import { SET_1_CENTRE_KEY } from "./features/messages";
 import { NO_T9_VIRGIN_CHOICES } from "../messages/bindings";
 import { stockT9, type StockT9 } from "@hellotimber/nokia-kit/system/t9/service";
+import { sdkGameEntries, type ExtraGames } from "../games/sdk/menu";
 
 /** The first-digit dots turn into the menu number 2948 ms after Menu (menu/01-phone-book.anim). */
 export const STOCK_SHORTCUT_WINDOW_MS = 2948;
@@ -55,7 +56,16 @@ interface Builder {
   readonly settings: StockSettings;
   readonly services: StockServices;
   readonly leaves: LeafBinder;
+  /** Plan 28: the extra games the Games level lists after its stock games. */
+  readonly games?: ExtraGames;
 }
+
+/** Plan 28 D3: the top-level node extra games join, and its child they come before. */
+const GAMES_SLUG = "games";
+const GAMES_SETTINGS_SLUG = "settings";
+
+/** The menu order of a tree node: its number's last segment. */
+const orderOf = (node: StockTreeNode): number => Number(node.number.split("-").at(-1));
 
 /**
  * The value a stock page shows: the host's where a feature reads it (the Clock pages: the clock
@@ -92,7 +102,7 @@ function entryOf(
   const node = path[path.length - 1]!;
   const parent = path[path.length - 2];
   const slug = new MenuSlug(node.slug);
-  const order = new MenuOrder(Number(node.number.split("-").at(-1)) + orderOffset);
+  const order = new MenuOrder(orderOf(node) + orderOffset);
   const spec = node.opens;
   if (spec.kind !== "submenu") {
     const moves = movesOf(parent, index);
@@ -126,10 +136,37 @@ function entryOf(
           lead.label,
           b.leaves.lead(path, lead),
         );
-  const children = treeChildren.map((child, i) =>
-    entryOf([...path, child], i, b, leadEntry !== undefined && i >= leadAt ? 1 : 0),
-  );
+  // Plan 28 D3: extra games follow the stock games, before Settings, taking the menu numbers
+  // after the last stock game's (5, 6, …: the first fills the hidden 8-5). Settings keeps its
+  // number (6) unless two or more games reach it; its slug, and so every path, setting key and
+  // binding below it, never changes.
+  const extras =
+    path.length === 1 && node.slug === GAMES_SLUG && (b.games?.modules.length ?? 0) > 0
+      ? b.games
+      : undefined;
+  if (extras !== undefined && lead !== undefined) {
+    throw new Error(`${node.number}: a level with a lead entry takes no extra games.`);
+  }
+  const settingsAt = treeChildren.findIndex((c) => c.slug === GAMES_SETTINGS_SLUG);
+  const extrasAt = extras === undefined ? -1 : settingsAt < 0 ? treeChildren.length : settingsAt;
+  const firstExtra = extrasAt <= 0 ? 1 : orderOf(treeChildren[extrasAt - 1]!) + 1;
+  let lastOrder = firstExtra + (extras?.modules.length ?? 0) - 1;
+  const children = treeChildren.map((child, i) => {
+    if (extras === undefined || i < extrasAt) {
+      return entryOf([...path, child], i, b, leadEntry !== undefined && i >= leadAt ? 1 : 0);
+    }
+    lastOrder = Math.max(orderOf(child), lastOrder + 1);
+    return entryOf([...path, child], i, b, lastOrder - orderOf(child));
+  });
   if (leadEntry !== undefined) children.splice(leadAt, 0, leadEntry);
+  if (extras !== undefined) {
+    const levelPath = path.map((n) => n.slug).join("/");
+    children.splice(
+      extrasAt,
+      0,
+      ...sdkGameEntries(extras, firstExtra, levelPath, b.services.noteSound),
+    );
+  }
   const key = settingKey(path);
   const setter = b.firmware.setterLevel(node.number);
   const bySlug = (s: string | undefined) => children.find((child) => child.slug.value === s);
@@ -220,15 +257,28 @@ export function createStockMenu(
 /**
  * The menu of `services.firmware` over one phone's services: its tree's top level as the
  * carousel, each node with its own graphic or its slug's stock icon, and (plan 30 D5) SIM
- * services after it when the firmware has the slot and `sim` has a toolkit.
+ * services after it when the firmware has the slot and `sim` has a toolkit. Plan 28 D3: `games`
+ * are appended to its Games level (none: the level as the tree has it).
  */
-export function firmwareMenu(services: StockServices, sim?: NormalisedSimCard): PhoneMenu {
+export function firmwareMenu(
+  services: StockServices,
+  sim?: NormalisedSimCard,
+  games?: ExtraGames,
+): PhoneMenu {
+  if (
+    games !== undefined &&
+    games.modules.length > 0 &&
+    !services.firmware.tree.some((node) => node.slug === GAMES_SLUG)
+  ) {
+    throw new Error("This firmware has no Games menu for extra games.");
+  }
   const builder: Builder = {
     firmware: services.firmware,
     ports: services.ports,
     settings: services.settings,
     services,
     leaves: new LeafBinder(services),
+    ...(games === undefined ? {} : { games }),
   };
   const { tree, simServices } = services.firmware;
   const entries = tree.map(

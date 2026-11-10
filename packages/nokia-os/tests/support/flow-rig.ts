@@ -4,6 +4,7 @@
 import type {
   ApplicationContext,
   MenuIndicator,
+  PhoneApplication,
   PhoneApplicationSession,
   PhoneKey,
 } from "@hellotimber/phone-core";
@@ -32,6 +33,14 @@ export function flowRig(
   root: () => Widget,
   indicator: MenuIndicator = { segments: [], awaitingNext: false },
 ): FlowRig {
+  return applicationRig(new StockFlowApplication("stock:test", root), indicator);
+}
+
+/** Starts `application` (a menu entry's flow) at time 0, positioned where `indicator` says. */
+export function applicationRig(
+  application: PhoneApplication,
+  indicator: MenuIndicator = { segments: [], awaitingNext: false },
+): FlowRig {
   let now = 0;
   const exits: { atMs: number; options: ExitOptions }[] = [];
   const context: ApplicationContext = {
@@ -41,7 +50,7 @@ export function flowRig(
     },
     menuIndicator: () => indicator,
   };
-  const session = new StockFlowApplication("stock:test", root).createSession(context);
+  const session = application.createSession(context);
   const rig: FlowRig = {
     session,
     exits,

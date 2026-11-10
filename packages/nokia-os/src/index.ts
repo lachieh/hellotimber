@@ -28,6 +28,8 @@ export type { StockPhoneConfig } from "./firmware/phone";
 export type { StockSoundEvent, StockSoundPort } from "@hellotimber/nokia-kit/ui/sound/port";
 export type { StockLightEvent, StockLightsPort } from "@hellotimber/nokia-kit/system/lights";
 export { stockMenu, stockMenuFor } from "./firmware/menu";
+// Plan 28: whether the stock phone can show a game (`StockPhoneConfig.games`).
+export { validateStockGame } from "./games/sdk/validate";
 export { missingStockGlyphs } from "@hellotimber/nokia-kit/ui/resources";
 export type { StockFontName } from "@hellotimber/nokia-kit/ui/resources";
 export { createSyntheticNetwork } from "@hellotimber/phone-services/messaging/network";
