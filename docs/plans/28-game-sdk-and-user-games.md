@@ -1126,15 +1126,15 @@ the same reason: it serves in-process modules. A remote module needs the replay 
 `scripts/conformance.ts` (new; `watr`), `package.json` (`watr` devDependency, `conformance`
 script), `pnpm-workspace.yaml` (catalog `watr`), `tests/{protocol,wasm,package,conformance}.test.ts`.
 
-- [ ] TDD `wasmGame` against a WAT fixture compiled in the test (`watr`): imports checked with
+- [x] TDD `wasmGame` against a WAT fixture compiled in the test (`watr`): imports checked with
       `Module.imports` (unknown import → error naming it), required exports with
       `Module.exports`, the host memory's 16-page cap (`memory.grow` beyond it returns −1), key
       codes, the timed exports' returns (delay, −1 sleep, −2 keep from keys, −2 from `update` and
       other negatives → `failure`), `draw` pointer bounds, `notes` decoding (u32 pairs), a trap →
       `failure`.
-- [ ] TDD `parseGamePackage`: `nokia-game 1`, exactly one of `js`/`wasm`, the package size
+- [x] TDD `parseGamePackage`: `nokia-game 1`, exactly one of `js`/`wasm`, the package size
       limit, `validateManifest`.
-- [ ] TDD `serveGame` + `remoteGameModule` over a Node `MessageChannel` with an injected clock and
+- [x] TDD `serveGame` + `remoteGameModule` over a Node `MessageChannel` with an injected clock and
       injected reply delays:
   - no message while the game sleeps; `advance` only once the session time reaches the last
     reply's `wake`, never two in flight;
@@ -1143,14 +1143,63 @@ script), `pnpm-workspace.yaml` (catalog `watr`), `tests/{protocol,wasm,package,c
   - `frame()` lags until the reply and then equals `localGame`'s, for random delays of 0-30 ms;
   - the watchdog (no reply in `watchdogMs` → `failure: "watchdog"` and the injected `terminate`
     called); each protocol violation of "Message protocol" → `failure: "protocol"`; `dispose`.
-- [ ] Conformance fixtures: `conformance.js` (a factory script, no imports, exercising every ctx
+- [x] Conformance fixtures: `conformance.js` (a factory script, no imports, exercising every ctx
       call, sleeping and waking) and `conformance.wat` (the same game in Wasm).
       `scripts/conformance.ts` writes `src/generated/conformance.ts` (the JS source text, the
       compiled bytes, the manifest, and the replay recorded through `localGame`). A freshness
       test regenerates in-process. A test evaluates the JS with `new Function` in Node, runs the
       Wasm through `wasmGame`, and both pass `CONFORMANCE_REPLAY`.
-- [ ] Run the generator twice; no diff.
-- [ ] Commit: `feat(nokia-games-sdk): worker protocol, Wasm ABI and game packages`.
+- [x] Run the generator twice; no diff.
+- [x] Commit: `feat(nokia-games-sdk): worker protocol, Wasm ABI and game packages`.
+
+Deviation (the reply bounds): D19's effect bounds are held per game call, not per reply, as Task 3
+left them. The host works out from its own clock how many calls a reply can carry: wakes are
+`MIN_WAKE_MS` apart at least and the worker ran those due by the message before, so a reply holds
+at most `ceil((now - the previous message's now) / MIN_WAKE_MS)` wakes, one more call for a key,
+and two for a start (`create` and `update(0)`). It accepts 64 effects and 8192 notes for each, and
+requires every effect's `at` to lie between the two messages' times and never to go back. A host
+that fell behind therefore fails no game that passes in-process, and a hostile worker can send no
+more than an honest game could have made in that time.
+
+Deviation (the protocol): messages carry a `type` field (`load`, `start`, `key`, `advance`,
+`dispose`; `loaded`, `error`, `done`) and `seq` counts from 0. `done` gains `failure?`: the
+session's own failure (`game: …`, `wake: …`, `effect: …`, `limit: …`, `clock`), sent with the
+effects and frame made before it, so a remote session ends exactly as the local one does. `error`
+answers a package that did not load (the host fails `game: <message>`) and any message the worker
+cannot take (the host fails `protocol`). The session sends `load` itself and `start` right behind
+it, without waiting, so `remoteGameModule(manifest, connect, options?)` takes the package as
+`options.package` and `connect()` returns `{ port, terminate }` for a new worker.
+`serveGame(port, load)` hands the package to `load` as it arrived; the loader validates it. The
+host also checks the `loaded` manifest against its own. The watchdog is one timer, injected as
+`setTimer(callback, ms)` (default `setTimeout`), for the oldest unanswered message, started when
+that message becomes the oldest (D8). After `over`, replies to messages already sent must be
+empty. `wake()` is null while an advance is in flight and also while a later message already
+sent will run the cached wake. Because one advance is in flight at a time, a wake that falls due
+during a round trip is shown up to two round trips late; the game still sees its exact time. A
+valid `wake` is any whole ms after the message's `now`, with no upper bound, as in `localGame`.
+The port shape is `GamePort` (`postMessage(message, transfer)`, `onmessage`): a browser
+`MessagePort` or `Worker` fits as it is, and Node's needs a three-line adapter because its types
+omit `onmessage`. Remote sessions add `settled()` and `violation` (what broke the protocol).
+
+Deviation (replays through a remote session): `checkRemoteReplay(module, replay)` is the async
+runner. It makes the calls `checkReplay` makes, waits for each reply (`settled()`), and then gives
+`checkReplay` what arrived, so the comparison and its reports are the same code. Task 10 uses it
+with a real worker and a real timer.
+
+Deviation (Wasm): `wasmGame` also refuses a module that defines a memory of its own, which the
+16-page cap would not cover (multi-memory). Link errors that `Module.imports` cannot show (a memory
+import asking for more than one page, an import with the wrong signature) fail the session at
+start as `game: …`. `mode()` and `choice(i)` return -1 when the start's mode or the i-th choice
+does not exist; `load` copies at most `max` bytes and returns how many are saved. Tables and
+Wasm GC objects are not bounded by the memory cap.
+
+Deviation (packages and conformance): `parseGamePackage` takes the package as data or as JSON
+text, measures the text (or the data's compact JSON) in UTF-8 bytes, refuses unknown fields and
+returns `GamePackage` with `wasm` decoded. The fixtures are evaluated with indirect `eval`, not
+`new Function`: the script's completion value is the factory, which is what a compartment's
+`evaluate` returns. `CONFORMANCE_PACKAGES` (`js`, `wasm`) holds both fixtures as `nokia-game 1`
+packages. `watr` and its catalog entry came from the foundation; `scripts/conformance.ts` runs
+under plain Node with a resolve hook for the SDK's extensionless imports.
 
 ### Task 5 - 2048 I: the engine (TDD)
 

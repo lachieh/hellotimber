@@ -39,6 +39,13 @@ export {
   type ReplayKey,
   type ReplayMismatch,
 } from "./replay";
+export {
+  CONFORMANCE_JS,
+  CONFORMANCE_MANIFEST,
+  CONFORMANCE_PACKAGES,
+  CONFORMANCE_REPLAY,
+  CONFORMANCE_WASM,
+} from "./conformance";
 
 /** The helpers a game factory receives as its argument, so game code needs no imports. */
 export const sdk: GameSdk = Object.freeze({
