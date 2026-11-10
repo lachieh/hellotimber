@@ -95,9 +95,11 @@ export function bopping(t: number): boolean {
 
 // ---------------------------------------------------------------- shots
 
-/** The shot list: from its bar on, the display shows these performers. */
-export const SHOTS: readonly (readonly [bar: number, ids: readonly string[]])[] = [
-  [0, ["lead"]],
+/** The bar the title is first sung in: the opening scat comes before it. */
+const CALL_BAR = SECTIONS.find((section) => section.id === "call")!.bar;
+
+/** The shots from the title on, in bars counted from the bar it is first sung in. */
+const FROM_THE_CALL: readonly (readonly [bar: number, ids: readonly string[]])[] = [
   [1, ALL],
   [3, ["riff"]],
   [4.6, ["lead"]],
@@ -128,6 +130,13 @@ export const SHOTS: readonly (readonly [bar: number, ids: readonly string[]])[] 
   [39, ALL],
   [40.6, ["lead", ...CHOIR]],
   [42, ALL],
+];
+
+/** The shot list: from its bar on, the display shows these performers. The opening scat and the
+ *  title after it are the lead's alone. */
+export const SHOTS: readonly (readonly [bar: number, ids: readonly string[]])[] = [
+  [0, ["lead"]],
+  ...FROM_THE_CALL.map(([bar, ids]) => [CALL_BAR + bar, ids] as const),
 ];
 
 /** The performers on the display at `t`: everyone before the song starts. */

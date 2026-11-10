@@ -1,14 +1,14 @@
 {
-  "plan": "061995792634f8b6",
-  "seconds": 77.48235294117646,
+  "plan": "6696dac8ba61c587",
+  "seconds": 82.77647058823528,
   "parts": [
     {
       "id": "lead",
-      "notes": 159,
-      "read": 149,
-      "meanCents": 0,
-      "worstCents": 48,
-      "inTune": 149,
+      "notes": 212,
+      "read": 197,
+      "meanCents": 7,
+      "worstCents": 49,
+      "inTune": 197,
       "onsets": {}
     },
     {
@@ -16,7 +16,7 @@
       "notes": 224,
       "read": 224,
       "meanCents": -3,
-      "worstCents": 43,
+      "worstCents": 34,
       "inTune": 224,
       "onsets": {}
     },
@@ -24,9 +24,9 @@
       "id": "choir1",
       "notes": 74,
       "read": 74,
-      "meanCents": 0,
-      "worstCents": 41,
-      "inTune": 74,
+      "meanCents": -1,
+      "worstCents": 53,
+      "inTune": 73,
       "onsets": {}
     },
     {
@@ -34,7 +34,7 @@
       "notes": 74,
       "read": 74,
       "meanCents": -1,
-      "worstCents": 45,
+      "worstCents": 46,
       "inTune": 74,
       "onsets": {}
     },
@@ -42,8 +42,8 @@
       "id": "choir3",
       "notes": 22,
       "read": 22,
-      "meanCents": 2,
-      "worstCents": 53,
+      "meanCents": -1,
+      "worstCents": 65,
       "inTune": 21,
       "onsets": {}
     },
@@ -74,28 +74,28 @@
       "inTune": 0,
       "onsets": {
         "t": [
-          -8.8,
+          -8.2,
           0.1
         ],
         "tss": [
-          -6.5,
+          -8.5,
           0.1
         ],
         "kch": [
-          -39.6,
-          -1.8
+          -39.9,
+          -2.5
         ],
         "!": [
-          -2.6,
+          -2.8,
           2
         ],
         "P!": [
-          -4,
-          -0.3
+          -9.2,
+          -0.5
         ],
         "^K": [
-          -7.4,
-          -7.2
+          -6.8,
+          -6.7
         ]
       }
     },
@@ -103,13 +103,13 @@
       "id": "bass",
       "notes": 191,
       "read": 191,
-      "meanCents": 5,
-      "worstCents": 23,
+      "meanCents": 6,
+      "worstCents": 25,
       "inTune": 191,
       "onsets": {
         "m": [
-          1.5,
-          12.1
+          2.1,
+          12.3
         ]
       }
     }

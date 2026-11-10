@@ -12,7 +12,7 @@ export const BEAT_S = 60 / BPM;
 export const BAR_S = 4 * BEAT_S;
 /** Silence before bar 0: room for the first breath. */
 export const LEAD_IN_S = 0.6;
-export const BARS = 43;
+export const BARS = 46;
 
 /** When `beat` (0-3, fractions for the notes between; past 4 runs into the next bar) of `bar` falls. */
 export function at(bar: number, beat = 0): number {
@@ -22,7 +22,7 @@ export function at(bar: number, beat = 0): number {
 /** The length of every stem: the last bar, and its tail. */
 export const DURATION_S = at(BARS) + 1;
 
-export type SectionId = "call" | "riff" | "hook1" | "anatomy" | "trade" | "hook2" | "tag";
+export type SectionId = "intro" | "call" | "riff" | "hook1" | "anatomy" | "trade" | "hook2" | "tag";
 
 export interface Section {
   readonly id: SectionId;
@@ -31,16 +31,19 @@ export interface Section {
 }
 
 export const SECTIONS: readonly Section[] = [
-  { id: "call", bar: 0, bars: 1 },
-  { id: "riff", bar: 1, bars: 8 },
-  { id: "hook1", bar: 9, bars: 8 },
-  { id: "anatomy", bar: 17, bars: 8 },
-  { id: "trade", bar: 25, bars: 8 },
-  { id: "hook2", bar: 33, bars: 8 },
-  { id: "tag", bar: 41, bars: 2 },
+  { id: "intro", bar: 0, bars: 3 },
+  { id: "call", bar: 3, bars: 1 },
+  { id: "riff", bar: 4, bars: 8 },
+  { id: "hook1", bar: 12, bars: 8 },
+  { id: "anatomy", bar: 20, bars: 8 },
+  { id: "trade", bar: 28, bars: 8 },
+  { id: "hook2", bar: 36, bars: 8 },
+  { id: "tag", bar: 44, bars: 2 },
 ];
 
 const start = (id: SectionId) => SECTIONS.find((s) => s.id === id)!.bar;
+const INTRO = start("intro");
+const CALL = start("call");
 const RIFF = start("riff");
 const HOOK_1 = start("hook1");
 const ANATOMY = start("anatomy");
@@ -101,6 +104,126 @@ function phrase(bar: number, notes: readonly Sung[], tail: number): SungNote[] {
 /** The harmony loops every four bars from the riff's first: D♭, F minor, E♭, E♭. */
 const ROOTS = ["Db", "F", "Eb", "Eb"] as const;
 const loopBar = (bar: number) => (((bar - RIFF) % 4) + 4) % 4;
+
+// ---------------------------------------------------------------- the figure
+
+/** The record's scat figure, two bars on one note: its rhythm as the reference has it, with the
+ *  syllables the choir sings it on against the riff. */
+const FIGURE: readonly (readonly [beat: number, ipa: string, text: string])[] = [
+  [0, "bɑ", "ba"],
+  [0.25, "dɑ", "da"],
+  [0.5, "bɑ", "ba"],
+  [0.75, "dɑ", "da"],
+  [1, "bɑp", "bop"],
+  [1.5, "bɑp", "bop"],
+  [2, "bɑ", "ba"],
+  [2.25, "dɑ", "da"],
+  [2.75, "bɑp", "bop"],
+  [5.5, "bɑp", "bop"],
+  [6, "bɑ", "ba"],
+  [6.25, "dɑ", "da"],
+  [6.75, "bɑp", "bop"],
+];
+/** The figure's breaths: one for its first bar, one for its second. */
+const FIGURE_BREATHS = [0, 9, FIGURE.length];
+
+// ---------------------------------------------------------------- the opening
+
+/** A syllable of the opening scat: when its vowel starts (seconds after the downbeat of the
+ *  song's first bar), its pitch, the syllable and its spelling. */
+type Scatted = readonly [s: number, pitch: string, ipa: string, text: string];
+
+/**
+ * The record's opening scat, alone and in one breath: three bars at ten syllables a second, and
+ * in places twice that, which is faster than this voice can move its mouth. Every pulse of the
+ * record's voice is a syllable here all the same.
+ *
+ * It is transcribed from the record by measurement: each syllable's time and pitch are read off
+ * it, and so is its vowel's colour (open or close, front or back). The consonants are the ones
+ * the lyric sheets hear ("skap-badabadabadoo-belidab…": b, d and l), placed by how the sound dips
+ * between vowels (a silence is a stop, a soft dip an l) and alternating lips and tongue, which is
+ * also what the voice articulates fastest.
+ *
+ * It falls from G4 through F4 and E4 in its first bar, chants on C4 for most of the other two,
+ * steps down through B♭3 and A3, and drops to a spoken F2 for its last two syllables.
+ */
+const OPENING: readonly Scatted[] = [
+  [0.125, "G4", "skæp", "skap"],
+  [0.305, "Gb4", "bɑ", "ba"],
+  [0.415, "G4", "dɑ", "da"],
+  [0.54, "G4", "bɑ", "ba"],
+  [0.655, "Gb4", "dɑ", "da"],
+  [0.775, "G4", "bɑ", "ba"],
+  [0.89, "E4", "du", "doo"],
+  [0.975, "E4", "bɛ", "be"],
+  [1.035, "F4", "li", "li"],
+  [1.1, "F4", "dɑb", "dab"],
+  [1.26, "F4", "bʌ", "buh"],
+  [1.335, "F4", "lɛ", "leh"],
+  [1.445, "E4", "di", "dee"],
+  [1.56, "E4", "jɔ", "yo"],
+  [1.65, "Eb4", "bɑ", "ba"],
+  [1.775, "E4", "dɑb", "dab"],
+  [1.925, "D4", "blɑ", "bla"],
+  [2.005, "C4", "dɑ", "da"],
+  [2.08, "C4", "bɛ", "be"],
+  [2.135, "C4", "lɑ", "la"],
+  [2.195, "B3", "bɑ", "ba"],
+  [2.32, "C4", "bɑb", "bab"],
+  // The chant.
+  [2.42, "C4", "dɑ", "da"],
+  [2.53, "C4", "bʌ", "buh"],
+  [2.6, "C4", "lɛ", "leh"],
+  [2.675, "B3", "bɪ", "bi"],
+  [2.735, "C4", "li", "li"],
+  [2.79, "C4", "bɛ", "be"],
+  [2.865, "C4", "dɛ", "de"],
+  [2.995, "C4", "bʌ", "buh"],
+  [3.09, "C4", "lɛ", "leh"],
+  [3.175, "C4", "bæ", "ba"],
+  [3.26, "C4", "dʌ", "duh"],
+  [3.34, "C4", "bɪ", "bi"],
+  [3.45, "C4", "lɪ", "li"],
+  [3.555, "C4", "bɑ", "ba"],
+  [3.62, "C4", "lɛ", "leh"],
+  [3.725, "C4", "bʌ", "buh"],
+  [3.815, "B3", "dʌ", "duh"],
+  [3.895, "C4", "bɛ", "be"],
+  [3.94, "C4", "dæ", "da"],
+  [4.07, "C4", "bʌ", "buh"],
+  [4.155, "C4", "dʌ", "duh"],
+  [4.265, "B3", "bɑ", "ba"],
+  [4.325, "C4", "lɑ", "la"],
+  [4.385, "C4", "bæ", "ba"],
+  // The way down.
+  [4.48, "Bb3", "du", "doo"],
+  [4.595, "Bb3", "bɛ", "be"],
+  [4.71, "A3", "li", "li"],
+  [4.81, "Bb3", "do", "do"],
+  [4.925, "Ab3", "bɛ", "be"],
+  [5.025, "F2", "lo", "lo"],
+  [5.14, "F2", "bo", "bo"],
+];
+
+/** The opening, one breath from the song's first bar: each syllable lasts to the next, the last
+ *  to the bar the title is sung in. */
+function opening(): SungNote[] {
+  return OPENING.map(([s, pitch, ipa, text], i) => {
+    const next = OPENING[i + 1];
+    const t = at(INTRO) + s;
+    const end = next === undefined ? at(CALL) : at(INTRO) + next[0];
+    return { t, dur: end - t, midi: midi(pitch), ipa, text };
+  });
+}
+
+/** The title as the record first has it, alone after the scat, an octave above the rest of the
+ *  lead: it starts a semitone under its note and holds "man" up to the band's entry. */
+const THE_FIRST_TITLE: readonly Sung[] = [
+  [1.08, "E4", "aɪm", "I'm"],
+  [1.63, "F4", "ðə", "the"],
+  [2.1, "Ab4", "skæt", "Scat"],
+  [3, "F4", "mæn", "man"],
+];
 
 // ---------------------------------------------------------------- lead
 
@@ -234,12 +357,9 @@ const LEAD: VoicePart = {
   vibrato: 15,
   source: { roughness: 0.25 },
   phrases: [
-    // Alone, before anything else: the title, off the first beat.
-    phrase(
-      0,
-      I_AM_THE_SCATMAN.map(([beat, ...rest]): Sung => [beat - 2, ...rest]),
-      1.2,
-    ),
+    // Alone, before anything else: the record's opening scat, then the title.
+    opening(),
+    phrase(CALL, THE_FIRST_TITLE, 1),
     phrase(RIFF + 3, I_AM_THE_SCATMAN, 1.5),
     ...hook(HOOK_1),
     ...ROLL_CALL.map(([ipa, text], i) => phrase(ANATOMY + i, [[0, "F3", ipa, text]], 1.3)),
@@ -321,24 +441,6 @@ const CHOIR = [
   { id: "choir3", body: "female", vowel: "ɑ", text: "aah" },
 ] as const;
 
-/** A one-note scat figure, two bars long, against the riff. */
-const FIGURE: readonly (readonly [beat: number, ipa: string, text: string])[] = [
-  [0, "bɑ", "ba"],
-  [0.25, "dɑ", "da"],
-  [0.5, "bɑ", "ba"],
-  [0.75, "dɑ", "da"],
-  [1, "bɑp", "bop"],
-  [1.5, "bɑp", "bop"],
-  [2, "bɑ", "ba"],
-  [2.25, "dɑ", "da"],
-  [2.75, "bɑp", "bop"],
-  [5.5, "bɑp", "bop"],
-  [6, "bɑ", "ba"],
-  [6.25, "dɑ", "da"],
-  [6.75, "bɑp", "bop"],
-];
-/** The figure's breaths: one for its first bar, one for its second. */
-const FIGURE_BREATHS = [0, 9, FIGURE.length];
 /** The figure's note over D♭ and F minor, and over E♭, per voice; the third rests. */
 const FIGURE_NOTES: readonly (readonly [string, string] | undefined)[] = [
   ["Ab4", "G4"],

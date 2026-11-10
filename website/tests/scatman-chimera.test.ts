@@ -22,6 +22,9 @@ import type { TeleFile } from "../src/exp/scatman-chimera/tele";
 const file = (name: string) =>
   readFileSync(new URL(`../public/exp/scatman-chimera/${name}`, import.meta.url), "utf8");
 
+/** The bar a section starts on. */
+const barOf = (id: string) => SECTIONS.find((section) => section.id === id)!.bar;
+
 /** When each part sounds: its notes' or hits' starts. */
 function starts(id: string): number[] {
   const part = PARTS.find((p) => p.id === id)!;
@@ -37,8 +40,9 @@ describe("the score", () => {
       bar += section.bars;
     }
     expect(DURATION_S).toBeCloseTo(at(bar) + 1);
-    expect(sectionAt(0).id).toBe("call");
-    expect(sectionAt(at(17)).id).toBe("anatomy");
+    expect(sectionAt(0).id).toBe("intro");
+    expect(sectionAt(at(barOf("call"))).id).toBe("call");
+    expect(sectionAt(at(barOf("anatomy"))).id).toBe("anatomy");
     expect(sectionAt(DURATION_S).id).toBe("tag");
   });
 
@@ -51,6 +55,36 @@ describe("the score", () => {
       expect(Math.min(...starts(part.id)), part.id).toBeGreaterThanOrEqual(0);
       expect(Math.max(...ends), part.id).toBeLessThan(DURATION_S);
     }
+  });
+
+  it("opens on the lead alone: three bars of fast scat in one breath, then the title", () => {
+    const before = at(barOf("riff"));
+    for (const part of PARTS) {
+      if (part.id === "lead") continue;
+      expect(
+        starts(part.id).filter((t) => t < before - 0.01),
+        part.id,
+      ).toEqual([]);
+    }
+    const lead = PARTS.find((p) => p.id === "lead")!;
+    if (lead.kind !== "voice") throw new Error("the lead sings");
+    const [scat, title] = [...lead.phrases].sort((x, y) => x[0]!.t - y[0]!.t);
+    // The record's opening: ten syllables a second, from G4 down to a spoken F2.
+    expect(scat![0]!.t - at(0)).toBeLessThan(0.2);
+    expect(scat![0]!.text).toBe("skap");
+    expect(scat!.at(-1)!.t + scat!.at(-1)!.dur).toBeCloseTo(at(barOf("call")));
+    expect(scat!.length / (3 * BAR_S)).toBeGreaterThanOrEqual(10);
+    expect(scat![0]!.midi).toBe(67);
+    expect(scat!.at(-1)!.midi).toBe(41);
+    scat!.forEach((note, i) => {
+      // It only ever falls, but for a step back up to a neighbouring note.
+      if (i > 0) expect(note.midi - scat![i - 1]!.midi, note.text).toBeLessThanOrEqual(2);
+    });
+    // Then the title in the bar before the band, an octave above where the lead sings it later.
+    expect(title!.map((note) => note.text)).toEqual(["I'm", "the", "Scat", "man"]);
+    expect(title!.map((note) => note.midi)).toEqual([64, 65, 68, 65]);
+    expect(title![0]!.t).toBeGreaterThan(at(barOf("call")));
+    expect(title!.at(-1)!.t + title!.at(-1)!.dur).toBeCloseTo(before);
   });
 
   it("gives a singer one breath at a time", () => {
@@ -218,24 +252,45 @@ describe("the display", () => {
   });
 
   it("finds what a singer is singing at a time", () => {
-    expect(cueAt("lead", at(0, 2) + 0.05)?.text).toBe("Scat");
-    expect(cueAt("lead", at(17) + 0.05)?.text).toBe("lungs");
-    expect(cueAt("drums", at(1) + 0.01)?.text).toBe("B");
-    expect(cueAt("bass", at(1) + 0.05)?.text).toBe("mm");
+    expect(cueAt("lead", at(0) + 0.15)?.text).toBe("skap");
+    expect(cueAt("lead", at(barOf("call"), 2.2))?.text).toBe("Scat");
+    expect(cueAt("lead", at(barOf("anatomy")) + 0.05)?.text).toBe("lungs");
+    expect(cueAt("drums", at(barOf("riff")) + 0.01)?.text).toBe("B");
+    expect(cueAt("bass", at(barOf("riff")) + 0.05)?.text).toBe("mm");
     expect(cueAt("lead", 0)).toBeUndefined();
   });
 
   it("lets a head bop only while the band keeps a beat for it", () => {
     // The riff, the hooks and the trade.
-    for (const bar of [1, 8, 9, 16, 25, 31, 33, 40])
-      expect(bopping(at(bar, 2)), `bar ${bar}`).toBe(true);
+    const riff = barOf("riff");
+    for (const at_ of [
+      riff,
+      riff + 7,
+      riff + 8,
+      riff + 15,
+      riff + 24,
+      riff + 30,
+      riff + 32,
+      riff + 39,
+    ]) {
+      expect(bopping(at(at_, 2)), `bar ${at_}`).toBe(true);
+    }
     // Before the song, the a cappella call, the roll call while the lead speaks, the break, the
     // tag and after it.
     expect(bopping(0)).toBe(false);
-    for (const bar of [0, 17, 20, 24, 32, 41, 42]) {
-      expect(bopping(at(bar, 2)), `bar ${bar}`).toBe(false);
-    }
-    expect(bopping(at(32) - 0.01)).toBe(true);
+    const still = [
+      0,
+      3,
+      barOf("call"),
+      riff + 16,
+      riff + 19,
+      riff + 23,
+      riff + 31,
+      riff + 40,
+      riff + 41,
+    ];
+    for (const at_ of still) expect(bopping(at(at_, 2)), `bar ${at_}`).toBe(false);
+    expect(bopping(at(riff + 31) - 0.01)).toBe(true);
     expect(bopping(DURATION_S)).toBe(false);
   });
 
@@ -250,6 +305,8 @@ describe("the display", () => {
     }
     expect(shownAt(0)).toEqual(ids);
     expect(shownAt(at(0, 1))).toEqual(["lead"]);
+    expect(shownAt(at(barOf("call"), 1))).toEqual(["lead"]);
+    expect(shownAt(at(barOf("riff"), 1))).toEqual(ids);
     expect(shownAt(DURATION_S)).toEqual(ids);
   });
 

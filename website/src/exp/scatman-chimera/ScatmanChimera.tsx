@@ -16,6 +16,7 @@ const FILES = "/exp/scatman-chimera";
 
 /** What each section of the song is called on the readout. */
 const SECTION_NAMES: Readonly<Record<SectionId, string>> = {
+  intro: "The opening scat",
   call: "The call",
   riff: "The riff, sung",
   hook1: "Hook",
