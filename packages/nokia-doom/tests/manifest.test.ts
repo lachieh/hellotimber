@@ -1,23 +1,100 @@
 import { parseGamePackage, validateManifest } from "@hellotimber/nokia-games-sdk";
 import { encodeBase64 } from "@hellotimber/nokia-games-sdk";
 import { describe, expect, it } from "vite-plus/test";
-import { ENGINE, ENGINE_UNITS, WAD, packageText, units, wadProblem } from "../scripts/build.ts";
+import {
+  ENGINE,
+  ENGINE_UNITS,
+  WAD,
+  packageText,
+  splashModule,
+  units,
+  wadProblem,
+} from "../scripts/build.ts";
 import { sampled } from "../scripts/frames.ts";
 import { LCD_HEIGHT, LCD_WIDTH, framePng } from "../scripts/png.ts";
 import { parseKeys } from "../scripts/session.ts";
-import { DOOM_MANIFEST } from "../src/index.ts";
+import { DOOM_INSTRUCTIONS, DOOM_MANIFEST, DOOM_MAPS, doomSplash } from "../src/index.ts";
+import { SPLASH_FRAMES } from "../src/splash.generated.ts";
 
 describe("DOOM_MANIFEST", () => {
   it("is a valid manifest", () => {
     expect(validateManifest(DOOM_MANIFEST)).toEqual(DOOM_MANIFEST);
   });
 
-  it("is Doom, with its five skills as the level and a first item that plays", () => {
+  it("is Doom, with its five skills as the level", () => {
     expect(DOOM_MANIFEST.id).toBe("doom");
     expect(DOOM_MANIFEST.name).toBe("DOOM");
     expect(DOOM_MANIFEST.level).toEqual({ max: 5, initial: 3 });
-    expect(DOOM_MANIFEST.menu[0]!.kind).toBe("play");
+  });
+
+  it("has the shell's game menu: New game, Level, Map, Top score, Instructions", () => {
+    expect(DOOM_MANIFEST.menu.map((item) => item.kind)).toEqual([
+      "play",
+      "level",
+      "choice",
+      "top-score",
+      "instructions",
+    ]);
+    expect(DOOM_MANIFEST.menu[0]).toEqual({ kind: "play", slug: "new-game", label: "New game" });
+  });
+
+  it("offers the episode's nine maps as its one choice, E1M1 first", () => {
+    // The module reads `nokia.choice(0)`: the first choice item is the map.
+    const choices = DOOM_MANIFEST.menu.filter((item) => item.kind === "choice");
+    expect(choices).toEqual([
+      { kind: "choice", slug: "map", label: "Map", options: DOOM_MAPS, initial: 0 },
+    ]);
+    expect(DOOM_MAPS).toEqual([
+      "E1M1",
+      "E1M2",
+      "E1M3",
+      "E1M4",
+      "E1M5",
+      "E1M6",
+      "E1M7",
+      "E1M8",
+      "E1M9",
+    ]);
+  });
+
+  it("suspends on Navi and C, keeps a top score and saves nothing", () => {
+    expect(DOOM_MANIFEST.suspend).toBe(true);
+    expect(DOOM_MANIFEST.scores).not.toBe(false);
     expect(DOOM_MANIFEST.storageBytes).toBe(0);
+  });
+
+  it("names every key of the game in its instructions", () => {
+    const pages = DOOM_MANIFEST.menu.find((item) => item.kind === "instructions")!.pages;
+    expect(pages).toBe(DOOM_INSTRUCTIONS);
+    const text = pages.join(" ");
+    for (const key of ["2", "8", "4", "6", "1", "3", "5", "0", "#", "*", "scroll keys"]) {
+      expect(text).toContain(key);
+    }
+    // Plain words that wrap: no line breaks to depend on, and short enough for one screen.
+    for (const page of pages) {
+      expect(page).not.toContain("\n");
+      expect(page.length).toBeLessThanOrEqual(56);
+    }
+  });
+
+  it("shows the committed title frame as its splash", () => {
+    expect(DOOM_MANIFEST.splash).toEqual(doomSplash(SPLASH_FRAMES));
+    expect(DOOM_MANIFEST.splash.steps).toEqual([{ frame: 0, ms: 3000 }]);
+    expect(SPLASH_FRAMES).toHaveLength(1);
+    const frame = Buffer.from(SPLASH_FRAMES[0]!, "base64");
+    expect(frame).toHaveLength(504);
+    // A picture: neither blank nor solid.
+    const ink = frame.reduce((sum, byte) => sum + byte.toString(2).replaceAll("0", "").length, 0);
+    expect(ink).toBeGreaterThan(400);
+    expect(ink).toBeLessThan(84 * 48 - 400);
+  });
+});
+
+describe("splashModule", () => {
+  it("writes the frames as the module the manifest imports", () => {
+    expect(splashModule(["QUJD", "REVG"])).toMatch(
+      /^(\/\/ .*\n)+export const SPLASH_FRAMES: readonly string\[\] = \[\n {2}"QUJD",\n {2}"REVG",\n\];\n$/,
+    );
   });
 });
 
@@ -38,6 +115,11 @@ describe("the build's inputs", () => {
     expect(new Set(ENGINE_UNITS).size).toBe(ENGINE_UNITS.length);
     expect(all).toHaveLength(ENGINE_UNITS.length + 3);
     expect(new Set(all.map((unit) => unit.object)).size).toBe(all.length);
+  });
+
+  it("leaves out the engine's sound interface: platform/sound.c is it", () => {
+    expect(ENGINE_UNITS).not.toContain("i_sound");
+    expect(ENGINE_UNITS).toContain("s_sound");
   });
 
   it("silences the engine's warnings and fails on ours", () => {

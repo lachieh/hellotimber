@@ -7,8 +7,10 @@ import {
   wasmGame,
 } from "@hellotimber/nokia-games-sdk";
 import { describe, expect, it } from "vite-plus/test";
+import { splashFrames } from "../scripts/build.ts";
 import { DEFAULT_START, parseKeys, playSession, type SessionFrame } from "../scripts/session.ts";
 import { DOOM_MANIFEST, DOOM_PACKAGE_URL, DOOM_WASM_URL } from "../src/index.ts";
+import { SPLASH_FRAMES } from "../src/splash.generated.ts";
 
 // The module holds the WAD, so it is built, not committed (plan 34 D5).
 const built = existsSync(DOOM_WASM_URL);
@@ -29,7 +31,7 @@ describe.skipIf(!built)(suite, () => {
   /** The engine's own startup lines, from a session started at `level`. */
   function startupLog(level: number): string {
     const instance = new WebAssembly.Instance(new WebAssembly.Module(wasm), {
-      nokia: { level: () => level, choice: () => -1 },
+      nokia: { level: () => level, choice: () => -1, notes() {}, over() {} },
     });
     const exports = instance.exports as unknown as {
       memory: WebAssembly.Memory;
@@ -62,6 +64,13 @@ describe.skipIf(!built)(suite, () => {
     expect(parsed.manifest).toEqual(DOOM_MANIFEST);
     // Compared as buffers: the matcher walks 5.7 MB an element at a time.
     expect(Buffer.compare(parsed.wasm!, wasm)).toBe(0);
+  });
+
+  it("has the committed splash: the title picture through this module's LCD conversion", () => {
+    // After a change to the conversion, the build rewrites src/splash.generated.ts: commit it.
+    expect(splashFrames(wasm, (bytes) => Buffer.from(bytes).toString("base64"))).toEqual(
+      SPLASH_FRAMES,
+    );
   });
 
   it("starts the engine inside the play watchdog and draws a first frame", () => {

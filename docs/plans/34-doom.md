@@ -231,13 +231,73 @@ packages/nokia-doom/
 Owns `platform/{keys,sound}.c`, `src/index.ts` and the session flow in `platform/abi.c`; does not
 touch `platform/{lcd,hud}.c`.
 
-- [ ] `DOOM_MANIFEST` (D7), passing `validateManifest`; splash frames made from the title picture
+- [x] `DOOM_MANIFEST` (D7), passing `validateManifest`; splash frames made from the title picture
       through `lcd_convert`.
-- [ ] Skill from `nokia.level`, map from `nokia.choice`; keys (D8) with holds.
-- [ ] Death and the end of E1M8 end the session with `over(kills)` (D7).
-- [ ] Sound (D10): `DP*` lumps to `notes`; tests for the merge and for one-voice replacement.
-- [ ] Tests under `localGame`: each key's effect on the player, a death ends the session with a
+- [x] Skill from `nokia.level`, map from `nokia.choice`; keys (D8) with holds.
+- [x] Death and the end of E1M8 end the session with `over(kills)` (D7).
+- [x] Sound (D10): `DP*` lumps to `notes`; tests for the merge and for one-voice replacement.
+- [x] Tests under `localGame`: each key's effect on the player, a death ends the session with a
       score, a different skill and map start where they should.
+
+**Recorded (2026-11-10).**
+
+- **Splash.** One frame, the engine's `TITLEPIC` through `lcd_convert`, shown for 3000 ms. The
+  module exports `debug_title`; the build calls it and writes `src/splash.generated.ts`, which is
+  committed (our own 504-byte rendering, none of the WAD's bytes), so the manifest and its tests
+  need no build. Regenerating is the build itself: it rewrites the file when the conversion gives
+  other frames and says so. `tests/boot.test.ts` fails while the committed frame is not what the
+  built module draws. **After Task 3 merges: build once and commit the file.**
+- **Instructions.** Six pages of plain words, each wrapping to one screen (two or three lines)
+  in the thin face. No `\n`: the contract says it breaks a line, but nokia-kit's `wrapTextPages`
+  at this commit does not break at it, so the pages do not depend on it.
+- **Keys.** D8's table as written. `#` and ▼ are the engine's next-weapon key, ▲ its
+  previous-weapon key (bound to Page Down and Page Up, which Doom uses for nothing); run is the
+  engine's always-run. A tap is held for one tic: the engine acts on the keys that are down after
+  it has read a tic's events, so a key-down and key-up in the same tic (the replay syntax's
+  `400:5`) did nothing. `keys.c` now keeps such a key-up for the next tic. `7` and `9` are unbound.
+- **The session's end.** `abi.c` looks at the game after each tic. A dead player: keys are locked,
+  the automap closes, a reborn is undone (use held at the death would restart the map), and
+  `over(kills)` follows 70 tics (2000 ms) after the tic the death was seen in. E1M8: the engine's
+  finale text runs; `over(kills)` when it is done (about 45 s; the art screen after it would wait
+  for the engine's menu) or at any key-down once the text has shown for 2000 ms. Kills are summed
+  over maps: the engine's count restarts when a map loads. The intermission is Doom's: it waits
+  for fire or use (`5`, `0`), not for any key.
+- **Sound.** `platform/sound.c` is the engine's sound interface; the engine's `i_sound.c` is left
+  out of the build (no patch). Tone index to Hz is the PC timer's 1 193 181 Hz over DMX's divisors
+  (the table of Chocolate Doom's `i_pcsound.c`, GPL), in whole Hz. A note's ms is the difference
+  of its ends rounded to the ms, so an effect's notes add up to its length (a sample is 7 or 8 ms).
+  - _Short notes._ The sounder has no minimum: the `notes` cue takes any whole ms from 1, the
+    sequencer changes its output at any ms, and the website's audio schedules each change on the
+    audio clock. The shortest note here is one sample, 7 ms, so no note is merged for being short;
+    only equal consecutive tones are.
+  - _Rests._ A `notes` cue has no rest (hz and ms are positive), and 28 of the 55 effects have
+    one. An effect is cut at each rest of a tic (4 samples) or more (10 effects have one), and
+    the part after it is its own cue, sent in the tic it is due: a part due between two tics goes
+    with the next one, without the samples already past, so the effect ends on time. A rest
+    shorter than a tic cannot be a gap between two cues, so the tone before it is held through it
+    (the effect is not shortened). 20 effects have such rests (the player's pain alternates tone
+    and rest sample by sample); they lose that rasp. Keeping it needs a rest in the SDK's `notes`
+    (hz 0), which is not this plan's to add.
+  - _One voice._ One cue at most per `update`: of the effects the engine starts in a tic, the last
+    has the voice, and a cue replaces the one playing in the host. Volume and stereo are ignored.
+    The host cannot stop a cue, so an effect the engine stops plays out what was sent.
+  - As in DOS Doom on the PC speaker, six effects are never played: the monsters' idle sounds,
+    two pain sounds and the idling chainsaw (`posact`, `bgact`, `dmact`, `dmpain`, `popain`,
+    `sawidl`).
+- **Debug exports** for the tests (`platform/debug.c`): `debug_state`, `debug_arm`, `debug_hurt`,
+  `debug_massacre`, `debug_exit`, `debug_scratch`, `debug_sound`; in `abi.c`, `debug_kills` and
+  `debug_title`. The tests reach them beside a `localGame` session (`tests/support/doom.ts`).
+- **Budget.** A tic with its frame: median 0.16 ms, 99th percentile 0.26 ms, at most 1.0 ms.
+  The module is 5,777,919 bytes.
+
+**For Task 5.**
+
+- The module now imports `nokia.level`, `nokia.choice`, `nokia.notes` and `nokia.over`: an
+  instance made by hand needs all four.
+- A replay's start needs `choices: { map: 0 }` or none (E1M1), and its taps work as written
+  (`400:5` fires). Firing gives one `sound` effect per shot; a replay holds them.
+- `over` comes 2000 ms after a death, so a replay that dies ends there and `wake()` is null.
+- `scripts/frames.ts` has no `--map` option yet; `playSession` takes any `GameStart`.
 
 ### Task 5 - Replay golden, budgets, README (after Tasks 3 and 4)
 
