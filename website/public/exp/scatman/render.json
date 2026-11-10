@@ -1,0 +1,133 @@
+{
+  "plan": "31cff2002a5f4d20",
+  "seconds": 62.429230000000004,
+  "master": 0.4952436902407139,
+  "parts": [
+    {
+      "id": "lead",
+      "notes": 146,
+      "read": 136,
+      "tooShort": 0,
+      "meanCents": 1,
+      "worstCents": 44,
+      "onsets": {}
+    },
+    {
+      "id": "choir1",
+      "notes": 38,
+      "read": 38,
+      "tooShort": 0,
+      "meanCents": -1,
+      "worstCents": 24,
+      "onsets": {}
+    },
+    {
+      "id": "choir2",
+      "notes": 38,
+      "read": 38,
+      "tooShort": 0,
+      "meanCents": -3,
+      "worstCents": 21,
+      "onsets": {}
+    },
+    {
+      "id": "choir3",
+      "notes": 12,
+      "read": 12,
+      "tooShort": 0,
+      "meanCents": 0,
+      "worstCents": 38,
+      "onsets": {}
+    },
+    {
+      "id": "drums",
+      "notes": 0,
+      "read": 0,
+      "tooShort": 0,
+      "meanCents": null,
+      "worstCents": null,
+      "onsets": {
+        "Pf": [
+          -6.8,
+          1.8
+        ],
+        "B": [
+          -10.8,
+          3.2
+        ]
+      }
+    },
+    {
+      "id": "hats",
+      "notes": 0,
+      "read": 0,
+      "tooShort": 0,
+      "meanCents": null,
+      "worstCents": null,
+      "onsets": {
+        "t": [
+          -7.9,
+          0.1
+        ],
+        "tss": [
+          -6.8,
+          0.1
+        ],
+        "kch": [
+          -39.9,
+          -1.6
+        ]
+      }
+    },
+    {
+      "id": "bass",
+      "notes": 164,
+      "read": 164,
+      "tooShort": 0,
+      "meanCents": 5,
+      "worstCents": 24,
+      "onsets": {
+        "m": [
+          1.7,
+          11.2
+        ]
+      }
+    },
+    {
+      "id": "gator",
+      "notes": 26,
+      "read": 25,
+      "tooShort": 0,
+      "meanCents": -1,
+      "worstCents": 21,
+      "onsets": {}
+    },
+    {
+      "id": "elephant",
+      "notes": 0,
+      "read": 0,
+      "tooShort": 0,
+      "meanCents": null,
+      "worstCents": null,
+      "onsets": {}
+    },
+    {
+      "id": "seal",
+      "notes": 8,
+      "read": 8,
+      "tooShort": 0,
+      "meanCents": -7,
+      "worstCents": 11,
+      "onsets": {}
+    },
+    {
+      "id": "bird",
+      "notes": 82,
+      "read": 82,
+      "tooShort": 0,
+      "meanCents": 2,
+      "worstCents": 4,
+      "onsets": {}
+    }
+  ]
+}

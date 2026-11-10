@@ -1,0 +1,102 @@
+---
+title: Scatman, for twelve Nokia 3310s
+lcd: 3310 Scatman
+date: 2026-11-10
+summary: "A minute of Scatman John's Scatman as a music video for twelve 3310s. One phone plays the riff on its buzzer at the Composer's own timing; every other part is sung, beatboxed, hummed or trumpeted by a physical model of a voice."
+draft: false
+---
+
+[This](/exp/scatman) is a music video. Twelve Nokia 3310s stand on a riser and perform about a minute of Scatman John's "Scatman (Ski-Ba-Bop-Ba-Dop-Bop)": the riff, the hook twice, and a section in the middle where the lead trades bars with an elephant, a seal and a songbird.
+
+One phone plays the riff on its buzzer. Everything else comes from [CHIMERA](https://github.com/jamesondh/chimera-vocal-synth), jamesondh's physical model of a voice: lungs, vocal folds, a throat, a tongue and lips, simulated as air moving through a tube. It has no samples in it. I gave it the whole band.
+
+<Listen
+  src="/exp/scatman/mix.mp3"
+  caption="The whole minute. The video is the better way to hear it: the faces on the phones are the mouths that made the sound."
+/>
+
+## The band
+
+A voice is one instrument, so the arrangement is cast like a choir that has lost its accompanist:
+
+- **Lead.** A male body, scatting. Its syllables are mine, picked for what its mouth articulates cleanly at this speed.
+- **Choir.** Two female bodies and a child, on a one-note scat figure when the band comes in and a pad under the hooks.
+- **Drums.** Two beatboxers. CHIMERA's drums are mouth gestures: the kick is a lip burst on air the larynx compresses, the snare a lip burst into a hiss against the teeth. One throat makes one sound at a time, so kick and snare take one beatboxer and the hi-hats another.
+- **Bass.** A third body hums the bassline through its nose, and an alligator doubles it an octave lower.
+- **Bestiary.** CHIMERA also models a songbird's syrinx, a seal's larynx, an alligator and an elephant. They get the middle of the song.
+
+<Listen
+  src="/exp/scatman/solo/drums.mp3"
+  caption="The two beatboxers alone, four bars. Nothing here is a drum."
+/>
+
+## The phone is the clock
+
+The riff is an arpeggio, one note at a time, which is all a 3310's buzzer can do. So the phone plays it for real: as a tone typed into the Composer, at the note lengths the firmware uses.
+
+```text
+8c2 8f1 16#g1 8f1 8c2 8f1 8#g1 16f1 8#g1   (twice)
+8#a1 8#d1 16g1 8#d1 8#a1 8#d1 8g1 16#d1 8g1   (twice)
+```
+
+That's 36 of the Composer's 50 notes. The song is 136 BPM, and the Composer's Tempo list goes 112, 125, 140. Neither neighbour is what it says, either: the firmware counts notes in timer units of 7.745 ms and rounds, so at "125" an eighth note is 29 units and a sixteenth is 14, not 14.5. A bar of this riff is seven eighths and two sixteenths, 231 units, 1789 ms. That's 134.15 BPM, and it's the closest the phone gets.
+
+So the band plays at 134.15. Every other part is timed to the bar the phone's tone comes out at, and a test holds the riff to the firmware: its note starts, stops and pitches have to equal the program `nokia-os` builds for that tone.
+
+<Listen
+  src="/exp/scatman/solo/phone.mp3"
+  caption="The riff, four bars, as the buzzer plays it at the Composer's tempo 125."
+/>
+
+On the page, the riff isn't in the audio file. It's a square-wave oscillator switched note by note, scheduled on the same audio clock as the band, and the phone that plays it presses the Composer's key for each note: 1 to 7 are c to b.
+
+## Singing from a score
+
+The score is a TypeScript module: phrases of notes for each singer, hits for each beatboxer, and gates, pitches and calls for each creature. A small Rust tool, `tools/chimera-band`, renders it on the engine, one stem per performer.
+
+Scat needs phonemes. CHIMERA reads English through a pronouncing dictionary, and the dictionary knows "ba" as the letters B and A, so my first seven-syllable test line came back as nine. The score spells every syllable in IPA instead: `bɑ`, `dɑ`, `bɑp`, `boʊp`.
+
+<Listen src="/exp/scatman/solo/lead.mp3" caption="The lead alone through the first hook." />
+
+The renderer measures what it made. For every sung note it finds the pitch that came out, over the vowel the planner laid down; for every drum it finds where the sound started.
+
+- **Lead:** 136 of its 146 notes read as a pitch, all within 44 cents of the note asked for. The other ten are pickup syllables about 60 ms long.
+- **Choir:** every note within 38 cents.
+- **Hummed bass:** all 164 notes within 24 cents.
+- **Songbird:** all 82 notes within 4 cents.
+- **Drums and bass:** every kick, snare, hi-hat and hum starts within 12 ms of its beat.
+
+Those numbers are in the repo next to the audio, and a test fails if they slip or if the audio is older than the score.
+
+## What the physics wouldn't do
+
+A physical model isn't obliged to do what the score says. Four things it refused:
+
+**The elephant can't be tuned.** Its trumpet is a valve buzzing into two metres of trunk, and like a bugle it locks to the tube's resonances. I asked it for eight different notes and got 374, 374, 749, 428, 374, 374, 499 and 749 Hz. None of those is in F minor. So in the trade, where the seal and the songbird answer the lead in key, the elephant answers with its own call.
+
+**The alligator has one setting that holds a pitch.** Its "chaos" parameter runs from period doubling to noise. At zero it sits within 21 cents of the bass notes, around 35 to 44 Hz. Anywhere above that it stops having a pitch at all. It drones at zero and gets to roar once, before the break.
+
+**One throat can't start a hum before it ends the last one.** The first bassline lost the notes at the end of every bar, where they come half a beat apart. The hums were written longer than that gap, and where two overlapped there was no pitch left to measure. Each hum now takes two thirds of the time to the next.
+
+**An accented snare is early.** Hit hard, the snare sounded 11 to 19 ms before its beat. The score nudges it 12 ms later.
+
+<Listen
+  src="/exp/scatman/solo/trade.mp3"
+  caption="The trade: the lead scats a bar; the elephant, the seal and the songbird answer; the alligator roars under the last line; the seal falls through the break."
+/>
+
+## The faces
+
+Each phone's LCD is drawn from the same render. The tool records what every body did, sixty times a second: how far apart its lips were, how far forward, and how loud it was. A singer's face is two eyes and a mouth, and the mouth's height and width are those two numbers. The lip-sync isn't animated to match the audio. It's the articulation that produced it.
+
+A lit screen means that performer has sounded in the last second, which is how you can tell who's playing in the wide shots. The creatures open with their level. The riff phone shows the Composer's notes, the sounding one in inverse video.
+
+## Twelve phones and one clock
+
+The 3D phone was built to be alone on a page. Twelve of them needed two changes to `phone-3d`: a screen can report its version through a function read every frame, so a dozen animated LCDs don't each re-render React thirty times a second, and the three point lights that spill the backlight onto the bezel can be turned off, because every light costs every lit material in the scene.
+
+The band is one MP3 and the riff is live, so they have to agree on when the song starts, and MP3 decoders are allowed to add a delay to the front of the audio. The file starts with a quarter second of silence holding a single click. The player finds the click in the decoded audio, works out where time zero landed, and starts playback after it. You never hear it.
+
+## What isn't here
+
+The verses. This is the riff and the hook, about a minute of a three-and-a-half-minute song by John Larkin and Antonio Nunzio Catania. The rest of it is theirs, and so is the idea that a stutter could be the instrument.
