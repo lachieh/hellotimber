@@ -47,3 +47,6 @@ tmp/
 # Game packages copied for the nokia-os demo (vp run @hellotimber/nokia-os#demo-game): built
 # files, and Doom's holds the shareware WAD
 /packages/nokia-os/demo/public/games/
+
+# Rust build output and render scratch (tools/chimera-band)
+/tools/*/target/
