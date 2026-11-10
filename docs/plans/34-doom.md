@@ -115,30 +115,107 @@ packages/nokia-doom/
 
 ### Task 1 - Docs and boundaries
 
-- [x] `docs/plans/README.md`: row 34. `AGENTS.md`: the layout entry, `nokia-doom ──▶
-  nokia-games-sdk` in the dependency directions, the GPL rule of D1, zig approved for this
+- [x] `docs/plans/README.md`: row 34. `AGENTS.md`: the layout entry, the dependency direction
+      `nokia-doom ──▶ nokia-games-sdk`, the GPL rule of D1, zig approved for this
       package. `packages/nokia-os/tests/package-boundaries.test.ts` reads the package list from
       disk, so it needs no change.
 
 ### Task 2 - The engine boots
 
-- [ ] Scaffold the package (AGENTS.md "Creating a new package"); `.gitignore` for `.cache/` and
+- [x] Scaffold the package (AGENTS.md "Creating a new package"); `.gitignore` for `.cache/` and
       `dist/`; zig pinned in `.config/mise.toml`.
-- [ ] `scripts/build.ts`: fetch doomgeneric at the pinned commit and the WAD (D2, D3), verify,
+- [x] `scripts/build.ts`: fetch doomgeneric at the pinned commit and the WAD (D2, D3), verify,
       compile with `zig cc -target wasm32-freestanding`, link, write `dist/doom.wasm` and
       `dist/doom.nokia-game.json`. Idempotent; a second run with the cache makes the same bytes.
-- [ ] `platform/libc/**` and `platform/abi.c`: the module exports `memory`, `update`, `key_down`,
+- [x] `platform/libc/**` and `platform/abi.c`: the module exports `memory`, `update`, `key_down`,
       `key_up` and `draw` and imports only `nokia.*` functions (`wasmGame` accepts it).
-- [ ] `update(0)` starts E1M1 at the chosen skill (D6); the tic clock follows session time.
-- [ ] A first `draw`: a plain threshold of the downsampled frame is enough here (Task 3 replaces
-      it). The seam is `void lcd_convert(const uint8_t *screen, const uint8_t *palette, uint8_t
-  *packed)` in `platform/lcd.c`.
-- [ ] `tests/boot.test.ts` (skipped without `dist/`): `wasmGame` accepts the module; under
+- [x] `update(0)` starts E1M1 at the chosen skill (D6); the tic clock follows session time.
+- [x] A first `draw`: a plain threshold of the downsampled frame is enough here (Task 3 replaces
+      it). The seam is `lcd_convert(screen, palette, packed)` in `platform/lcd.c`, declared in
+      `platform/lcd.h`.
+- [x] `tests/boot.test.ts` (skipped without `dist/`): `wasmGame` accepts the module; under
       `localGame`, a session runs 10 s of session time with no failure, frames change, and two runs
       with the same keys give identical frames.
-- [ ] A script that writes a session's frames as PNGs (`scripts/frames.ts`), for Tasks 3 and 4.
-- [ ] Record under this task: the WAD's SHA-256, the zig version, the module's size, and the D11
+- [x] A script that writes a session's frames as PNGs (`scripts/frames.ts`), for Tasks 3 and 4.
+- [x] Record under this task: the WAD's SHA-256, the zig version, the module's size, and the D11
       measurements.
+
+**Recorded (2026-11-10).**
+
+- **WAD.** `doom1.wad` 1.9: 4,196,020 bytes, SHA-256
+  `1d7d43be501e67d927e415e0b8f3e29c3bf33075e859721816f652a526cac771` (SHA-1
+  `5b2e249b9c5133ec987b3ea77596381dc0d6bc1d`, MD5 `f0cefca49926d00903cf57551d901abe`). The
+  SHA-256 is the one Wad Archive, the Dwasm README and SourceForge's x68000-doom page list for
+  the 1.9 shareware IWAD; the Doom Wiki lists the same SHA-1 and MD5. The length alone proves
+  nothing: shareware 1.8 has the same 4,196,020 bytes (SHA-1
+  `c6612ac5a8ac2e2a1d707f9b2869af820efb7c50`), and one mirror serves it under this name. The
+  build tries `github.com/Akbar30Bill/DOOM_wads` and then SourceForge `x68000-doom`; both gave
+  the pinned file.
+- **Toolchain.** zig 0.15.2 (clang 20), pinned in `.config/mise.toml` and checked by the build.
+  Flags: `-O2 -std=gnu23 -mbulk-memory`, the engine with `-DCMAP256` at 320×200.
+- **Module.** `dist/doom.wasm` is 5,755,662 bytes (the WAD is 4,196,020 of them), SHA-256
+  `97731be65042ee40ffdaa96ac0ff125c129110f938413b09a3fdac304062155a`: the same from an empty
+  cache and from a warm one. `dist/doom.nokia-game.json` is 7,675,169 bytes, not the 5.6 MB
+  Task 6 expects. The instance's memory is 12,255,232 bytes after `update(0)` and the same after
+  ten minutes of play: the engine's 6 MiB zone is allocated once.
+- **D11** (Node 22.22.3, Apple M1, through `wasmGame` and `localGame`;
+  `vp run @hellotimber/nokia-doom#measure`): `update(0)` takes a median of 2.7 ms and at most
+  13 ms (the first start, when V8 compiles the functions) over 20 starts. A tic with its frame
+  takes a median of 0.16 ms, a 99th percentile of 0.4 ms and at most 1.6 ms over 60 s of play.
+  Both are far inside the targets, so initialisation is not split across wakes.
+- **A clean build** fetches both inputs and compiles 87 units in about 7 s; a warm one links in
+  about 1 s.
+
+**How it is built.** No patch was needed (`patches/` is empty).
+
+- The clock: the engine runs in its own `singletics` mode, one tic per `TryRunTics`, and
+  `abi.c` runs the tics that are due at the session ms it is given. `DG_GetTicksMs` returns that
+  ms. Starting the engine counts as tic 0, so `update(0)` returns 29.
+- The frame: `-DCMAP256` makes doomgeneric hand over the 320×200 palette-indexed frame as it is.
+  `abi.c` keeps the palette as 256 r, g, b triples (gamma applied) and calls `lcd_convert` in
+  `draw`, once per frame the engine drew.
+- The start: `-iwad doom1.wad -warp 1 <map> -skill <n> -nomusic`, with `screenblocks` 11 (full
+  view, no status bar). The skill is `nokia.level`, the map `nokia.choice(0) + 1` (map 1 while
+  the manifest has no choice).
+- The WAD is a C23 `#embed` in `platform/libc/wad.c`; `fopen` answers that one path.
+
+**Deviations.**
+
+- **No screen wipes.** The engine's melt loops on its clock inside one call, and the clock
+  cannot move during a call. `abi.c` sets `wipegamestate = gamestate` before each draw, so a
+  screen replaces the last at once. For the same reason the draw doomgeneric makes while it
+  starts is suppressed (`nodrawers`) and `abi.c` draws the first frame.
+- **Sound is compiled out for now**: upstream leaves `FEATURE_SOUND` undefined, so `i_sound.c`
+  has no sound module. Task 4 decides how the `DP*` lumps reach `nokia.notes` (D10).
+- **Tasks, not scripts.** `build`, `frames` and `measure` are tasks in the package's
+  `vite.config.ts` with `cache: false`, as nokia-os does for `regenerate`: the root config caches
+  `vp run`, and a replayed build writes nothing. `package.json` keeps `test`.
+- **More files than the Files section lists:** `platform/nokia.h` (the ABI's imports),
+  `platform/{lcd,keys}.h`, `scripts/session.ts` (plays a session and collects its frames; the
+  tests and `frames.ts` share it), `scripts/png.ts` (a PNG encoder over `node:zlib`, no new
+  dependency), `scripts/sdk.ts` (the SDK for a Node script) and `scripts/measure.ts` (D11).
+- **Beyond the task, kept small:** `platform/keys.c` already maps the keys the engine binds by
+  default (`2` `8` `4` `6` `1` `3` `5` `0` `*`), so the boot tests can move the player; Task 4
+  owns the table and adds `#`, ▲ and ▼. The module exports `debug_log`, the text the engine
+  last printed, which the skill test reads.
+- The manifest is the least that is valid: New game and Level, a blank splash. Task 4 owns it.
+- `-mbulk-memory`: the module uses `memory.copy` and `memory.fill` (every current browser, and
+  Node 22).
+
+**For Tasks 3 and 4.**
+
+- Rebuild after a change in `platform/`: `vp run @hellotimber/nokia-doom#build` (about 1 s; a
+  changed header recompiles everything, about 7 s). Platform files compile with
+  `-Wall -Wextra -Werror`, the engine with `-w`.
+- Frames: `vp run @hellotimber/nokia-doom#frames --until 5000 --keys "1000:2+ 3000:2-"` writes
+  PNGs to `.cache/frames/` (`--every 0` for every distinct frame, `--scale`, `--level`, `--out`).
+  Pass the options without a `--` before them.
+- In tests, `playSession(game, start, parseKeys(keys), until, fonts)` from `scripts/session.ts`
+  returns each distinct frame with its ms.
+- A new export is `NOKIA_EXPORT(name)` on a function in `abi.c`; name the C function `abi_…`,
+  because the engine has globals called `key_up` and `key_down`. Task 3's tests on fixed frames
+  need an export that runs `lcd_convert` on memory the test fills.
+- The heads-up messages (`showMessages`) are still drawn over the view; Task 3 decides.
 
 ### Task 3 - The LCD (after Task 2)
 
