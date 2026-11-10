@@ -115,7 +115,9 @@ class WebAudioSound implements StockSoundPort {
     }
     const audio = this.#audio;
     if (audio === undefined) return;
-    const at = audio.ctx.currentTime + delayS;
+    // An event stamped before a late frame is already past, and WebAudio throws on a negative
+    // time (a context that has just started, or is still suspended, reads 0): play it now.
+    const at = Math.max(audio.ctx.currentTime, audio.ctx.currentTime + delayS);
     const voice = audio[event.output];
     if (event.hz === null) {
       voice.gain.gain.setValueAtTime(0, at);
