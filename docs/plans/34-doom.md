@@ -467,8 +467,11 @@ touch `platform/{lcd,hud}.c`.
   where a source pixel's tone is 48 or more (`LINE_FROM`). The damage palette tints the
   automap's black ground red, the colour lift raises its tone past 48, and the whole map is ink
   until the flash fades: 3276 of 3444 pixels from 26 943 ms to 27 372 ms of the replay. A pickup's
-  flash probably does the same. The golden holds these frames in its hash, so the fix changes
-  it: run `replay` after it.
+  flash probably does the same.
+  **Fixed (2026-11-10):** the threshold is now measured above the ground's tone (palette entry 0)
+  and scaled to the palette's span, so a tinted palette draws the same lines. `tests/lcd.test.ts`
+  has the case, and the golden was regenerated (only its frame hash changed). The flash itself no
+  longer shows on the automap.
 - **The review scenes are out of date.** `vp run @hellotimber/nokia-doom#review` now writes
   other pictures than the committed ones for every scene but `first-room`: `fight` is a blank
   wall. The committed PNGs match the keys at walking speed, so they were most likely rendered

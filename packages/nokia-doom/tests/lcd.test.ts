@@ -211,6 +211,14 @@ describe.skipIf(!built)(suite("the LCD conversion on fixed frames"), () => {
       const { lines } = lcd();
       expect(ink(lines(() => 20))).toBe(0);
     });
+
+    it("draws the same lines through a palette a hit has reddened", () => {
+      const { lines } = lcd();
+      // Doom's damage palettes blend every colour towards red; here by a half.
+      const hurt = GREYS.map(([r, g, b]): Colour => [(r + 255) >> 1, g >> 1, b >> 1]);
+      const diagonal = (x: number, y: number) => (y < LINES_HEIGHT && x === y * 2 ? 176 : 0);
+      expect([...lines(diagonal, hurt)]).toEqual([...lines(diagonal)]);
+    });
   });
 
   describe("the HUD", () => {

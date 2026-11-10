@@ -38,7 +38,9 @@
 #define WIDE_PUSH 16
 #define NARROW_RADIUS 1
 #define NARROW_PUSH 24
-// Line drawings: the tone, of 255, from which a source pixel is part of a line.
+// Line drawings: how far above the ground's tone (palette entry 0, the automap's black) a source
+// pixel must be to be part of a line, of 255, in a palette whose tones span 0 to 255. A damage or
+// pickup palette lifts the ground and narrows the span, and the threshold follows both.
 #define LINE_FROM 48
 
 // Values between the steps carry four more bits than a luminance: 0..VALUE_MAX.
@@ -221,6 +223,11 @@ void lcd_convert(const uint8_t *screen, const uint8_t *palette, uint8_t *packed)
 void lcd_convert_lines(const uint8_t *screen, const uint8_t *palette, uint8_t *packed) {
   uint8_t tone[256];
   tones(palette, tone);
+  int ground = tone[0];
+  int span = 0;
+  for (int i = 0; i < 256; i++) {
+    if (tone[i] - ground > span) span = tone[i] - ground;
+  }
   for (int i = 0; i < LCD_PACKED_BYTES; i++) packed[i] = 0;
   for (int y = 0; y < LCD_HEIGHT; y++) {
     int top = y * LCD_SOURCE_HEIGHT / LCD_HEIGHT;
@@ -233,7 +240,8 @@ void lcd_convert_lines(const uint8_t *screen, const uint8_t *palette, uint8_t *p
       for (int row = top; row < bottom && !lit; row++) {
         const uint8_t *line = screen + row * LCD_SOURCE_WIDTH;
         for (int column = left; column < right; column++) {
-          if (tone[line[column]] >= LINE_FROM) lit = 1;
+          int above = tone[line[column]] - ground;
+          if (above > 0 && above * 255 >= LINE_FROM * span) lit = 1;
         }
       }
       int i = y * LCD_WIDTH + x;
