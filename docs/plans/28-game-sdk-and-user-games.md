@@ -1465,14 +1465,14 @@ listed there as non-stock (Task 12 or 13).
 **Files:** `packages/nokia-games/{scripts/export-packages.ts,examples/**,src/index.ts,package.json}`
 (`watr` devDependency, `export-packages` script), `tests/{packages,dot}.test.ts`.
 
-- [ ] `scripts/export-packages.ts`:
+- [x] `scripts/export-packages.ts`:
   - bundles `src/2048/user.ts` (exports `factory2048`) to an IIFE with `build()` from
     `vite-plus` (`lib` iife, `write: false`, no minify, SDK external), wrapped so the script's
     completion value is the factory;
   - writes `examples/2048.nokia-game.json` with the manifest from `factory2048(sdk)`;
   - compiles `examples/dot/dot.wat` with `watr` and writes `examples/dot.nokia-game.json` (splash
     frames from `examples/dot/splash.txt`) and `src/generated/dot.ts` (`dotWasm`).
-- [ ] TDD:
+- [x] TDD:
   - both packages pass `parseGamePackage`;
   - the 2048 bundle contains no `import`, `require` or SDK path;
   - evaluating its `js` with `new Function` in Node and calling it with `sdk` passes every 2048
@@ -1480,8 +1480,36 @@ listed there as non-stock (Task 12 or 13).
   - Dot follows the ABI (keys returning −2, wrap, target, the 500 ms blink wakes, `over` at
     30 000 ms), and its replay golden `goldens/dot/bot.replay.txt` passes through `wasmGame`;
   - freshness: in-process export equals the committed files.
-- [ ] Run the export twice; no diff.
-- [ ] Commit: `feat(nokia-games): 2048 and Dot as user game packages`.
+- [x] Run the export twice; no diff.
+- [x] Commit: `feat(nokia-games): 2048 and Dot as user game packages`.
+
+Completion note (2026-11-10): the export ran twice with no diff, and `vp check` leaves its files
+as written. The 2048 script is 12 KB and passes the four 2048 goldens, also with `advanceMs: 17`.
+Dot's golden is seed 3310 with a key every 200 ms: 8 targets reached, an edge crossed, keys on the
+blink's own ms, `over 8` at 30 000 ms.
+
+Deviation (files): `src/index.ts` imports the two package files as JSON for `EXAMPLE_PACKAGES`, so
+the package loads only while the generated files exist, as the SDK does with its conformance
+module. The export script therefore imports nothing from `src/index.ts`. `scripts/bot-dot.ts` is
+a second script: Dot's bot, which follows the game on a TypeScript model of `dot.wat`, so the
+tests have the target positions and the score from code that is not the module.
+`export-packages` also writes `goldens/dot/bot.replay.txt`, so one command makes every file of
+this task and one freshness test covers them. The package JSON is written in the formatter's
+form (a short list of plain values on one line), because `vp fmt` formats `examples/**` and the
+root ignore list is not this lane's to change. Dot's manifest (id, name, menu, instructions) is
+in the export script; `examples/dot/splash.txt` is `game-splash 1` text, the form of
+`goldens/2048/splash.txt`, with four steps over its two frames.
+
+Deviation (the script's form): the bundle is wrapped in an arrow function that returns
+`factory2048`, so evaluating it leaves no global. The tests evaluate it with indirect `eval`, not
+`new Function`, as Task 4 does: the completion value is the factory. They also refuse text that a
+SES compartment rejects wherever it stands (an HTML comment, a direct `eval(`), besides
+`import`, `require` and SDK paths.
+
+Deviation (Dot): the module imports only `nokia.random`, `nokia.sound` and `nokia.over`, and
+defines and exports its memory (one page). The dot starts at (42, 24). A new target is drawn
+again while it lands on the dot. A target counts while it is blinked off. `update(0)` places the
+target and asks for the first wake; the wake at 30 000 ms calls `over` and does not blink.
 
 ### Task 10 - Sandbox I: the SES worker runtime (TDD, Node)
 

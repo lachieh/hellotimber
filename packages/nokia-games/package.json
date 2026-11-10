@@ -9,7 +9,8 @@
   },
   "scripts": {
     "test": "vp test run",
-    "replays": "node --import ./scripts/resolve-sources.ts scripts/record-replays.ts"
+    "replays": "node --import ./scripts/resolve-sources.ts scripts/record-replays.ts",
+    "export-packages": "node --import ./scripts/resolve-sources.ts scripts/export-packages.ts"
   },
   "dependencies": {
     "@hellotimber/nokia-games-sdk": "workspace:*"

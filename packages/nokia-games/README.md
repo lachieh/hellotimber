@@ -1,8 +1,7 @@
 # @hellotimber/nokia-games
 
-First-party games on `@hellotimber/nokia-games-sdk`, with their replay goldens. Plan 28
-(`docs/plans/28-game-sdk-and-user-games.md`) is the design; the example user packages are still
-to come (its Task 9).
+First-party games on `@hellotimber/nokia-games-sdk`, with their replay goldens, and two example
+user packages. Plan 28 (`docs/plans/28-game-sdk-and-user-games.md`) is the design.
 
 ## 2048
 
@@ -53,3 +52,40 @@ mise exec -- vp run @hellotimber/nokia-games#test
 ```
 
 The tests fail while a file in `goldens/2048/` differs from what the recorder writes.
+
+## Example user packages
+
+`examples/` holds two `nokia-game 1` packages, the files a user installs:
+
+- `2048.nokia-game.json`: 2048 as a script. `src/2048/user.ts` and the files it imports are
+  bundled into one script with no import, whose value is `factory2048`. It is the same code as
+  `game2048`, so it passes every replay in `goldens/2048/`.
+- `dot.nokia-game.json`: Dot, a small game written in WebAssembly text (`examples/dot/dot.wat`)
+  for the SDK's Wasm ABI v1. Keys 2, 4, 6 and 8 move a dot to a blinking target, and the game
+  lasts 30 seconds. Its menu animation is the art of `examples/dot/splash.txt`.
+
+```ts
+import { localGame, parseGamePackage, wasmGame } from "@hellotimber/nokia-games-sdk";
+import { EXAMPLE_PACKAGES, dotWasm } from "@hellotimber/nokia-games";
+
+EXAMPLE_PACKAGES["2048"]; // the data of examples/2048.nokia-game.json
+EXAMPLE_PACKAGES.dot; // the data of examples/dot.nokia-game.json
+
+const dot = parseGamePackage(EXAMPLE_PACKAGES.dot); // { format, manifest, wasm: Uint8Array }
+localGame(wasmGame(dot.manifest, dotWasm)); // Dot in process; dotWasm is the same bytes
+```
+
+A host runs a user package in a sandbox (`@hellotimber/nokia-games-sandbox`). In a test, a script
+package is evaluated directly: `(0, eval)(pkg.js)` is the factory, and `factory(sdk)` the
+definition.
+
+```sh
+mise exec -- vp run @hellotimber/nokia-games#export-packages
+```
+
+That one command writes both packages, `src/generated/dot.ts` (`dotWasm`) and Dot's replay
+`goldens/dot/bot.replay.txt`, which is recorded from a bot (`scripts/bot-dot.ts`). Run it after
+changing `src/2048/**` or `examples/dot/**`; after a change to 2048, run `replays` too. The tests
+fail while a generated file differs from what the script writes. `src/index.ts` reads the
+generated files, so the package loads only while they exist: restore them from git if they are
+lost.
