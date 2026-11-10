@@ -45,7 +45,6 @@ export default function ScatmanChimera() {
     () => ({
       time: () => transport.current?.time ?? 0,
       playing: () => transport.current?.playing ?? false,
-      epoch: () => transport.current?.epoch ?? 0,
       tracks: undefined,
       tele: undefined,
     }),

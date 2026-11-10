@@ -12,7 +12,7 @@ import type { ViewFlags } from "./chimera/ui/render/anatomy.ts";
 import { Anatomy3D } from "./chimera/ui/render/anatomy3d.ts";
 import { Beams, Poly } from "./chimera/ui/render/beams3d.ts";
 import { Glow } from "./chimera/ui/render/vector.ts";
-import { CAST, cueAt, layout, shownAt } from "./cast";
+import { bopping, CAST, cueAt, layout, shownAt } from "./cast";
 import type { Performer } from "./cast";
 import { BEAT_S, LEAD_IN_S } from "./score";
 import type { Song } from "./song";
@@ -30,6 +30,9 @@ const BODY_MIX = {
 
 /** Most pixels per CSS pixel a head draws at: eight heads are eight WebGL canvases. */
 const MAX_DPR = 1.5;
+/** The song moving back, or on by more than this between two frames (s), is a jump: a head drops
+ *  its motion's history. */
+const JUMP_S = 0.25;
 /** With more heads than this on the display, each draws every other frame. */
 const FULL_RATE_HEADS = 4;
 
@@ -212,24 +215,29 @@ function Head({
     let frame = 0;
     let count = 0;
     let last = performance.now();
-    let epoch = -1;
+    let heard = -1;
     const loop = (now: number) => {
       frame = requestAnimationFrame(loop);
       // A hidden pane has no size; a crowded display draws each head on alternate frames.
       if (width === 0 || height === 0 || ++count % strideRef.current !== 0) return;
       const dt = Math.min(0.05, (now - last) / 1000);
-      const elapsed = Math.min(0.5, (now - last) / 1000);
+      const wall = Math.min(0.5, (now - last) / 1000);
       last = now;
       if (looking !== facingRef.current) pose();
-      if (song.epoch() !== epoch) {
-        epoch = song.epoch();
-        head.resetMotion();
-      }
       const t = song.time();
-      // The heads nod on the sixteenth the band is on. Paused, a head holds the moment it was
-      // paused in, word and lit airway and all (CHIMERA's own pages bring it to rest instead).
+      const moved = heard < 0 ? 0 : t - heard;
+      heard = t;
+      const jumped = moved < 0 || moved > JUMP_S;
+      if (jumped) head.resetMotion();
+      // The face keeps the song's time while the song moves (so its nods fall on the beat however
+      // the frames come), and the wall's while it stands still.
+      const elapsed = moved > 0 && !jumped ? moved : wall;
+      // A head bops on the beat only when that is polite (cast.ts `bopping`): CHIMERA's face nods
+      // as the sixteenth it is told moves on, harder into each bar. Paused, a head holds the
+      // moment it was paused in, word and lit airway and all (CHIMERA's own pages bring it to
+      // rest instead).
       const sixteenth = Math.floor(((t - LEAD_IN_S) / BEAT_S) * 4);
-      const tele = track.message(t, song.playing() && sixteenth >= 0 ? sixteenth % 16 : -1);
+      const tele = track.message(t, bopping(t) ? sixteenth % 16 : -1);
       const artic = VoiceModel.articFromArray(tele.t.artic);
       head.face.update(tele, elapsed);
       const shape = model.frame(artic);

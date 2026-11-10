@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vite-plus/test";
-import { CAST, cueAt, layout, SHOTS, shownAt } from "../src/exp/scatman-chimera/cast";
+import { bopping, CAST, cueAt, layout, SHOTS, shownAt } from "../src/exp/scatman-chimera/cast";
 import { Tracks } from "../src/exp/scatman-chimera/data";
 import { planHash } from "../src/exp/scatman-chimera/plan";
 import {
@@ -223,6 +223,20 @@ describe("the display", () => {
     expect(cueAt("drums", at(1) + 0.01)?.text).toBe("B");
     expect(cueAt("bass", at(1) + 0.05)?.text).toBe("mm");
     expect(cueAt("lead", 0)).toBeUndefined();
+  });
+
+  it("lets a head bop only while the band keeps a beat for it", () => {
+    // The riff, the hooks and the trade.
+    for (const bar of [1, 8, 9, 16, 25, 31, 33, 40])
+      expect(bopping(at(bar, 2)), `bar ${bar}`).toBe(true);
+    // Before the song, the a cappella call, the roll call while the lead speaks, the break, the
+    // tag and after it.
+    expect(bopping(0)).toBe(false);
+    for (const bar of [0, 17, 20, 24, 32, 41, 42]) {
+      expect(bopping(at(bar, 2)), `bar ${bar}`).toBe(false);
+    }
+    expect(bopping(at(32) - 0.01)).toBe(true);
+    expect(bopping(DURATION_S)).toBe(false);
   });
 
   it("shows performers that exist, from the first bar to the last", () => {

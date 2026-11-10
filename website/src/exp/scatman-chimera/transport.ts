@@ -13,7 +13,6 @@ export class Transport {
   #startedAt = 0;
   /** Song time playback started from, or rests at. */
   #from = 0;
-  #epoch = 0;
   #listeners = new Set<() => void>();
 
   private constructor(ctx: AudioContext, mix: AudioBuffer) {
@@ -40,11 +39,6 @@ export class Transport {
     return Math.min(this.duration, Math.max(0, this.#from + heard - this.#startedAt));
   }
 
-  /** Counts the jumps in time (a seek, a restart from the top). */
-  get epoch(): number {
-    return this.#epoch;
-  }
-
   /** Called when playback starts, stops or jumps. */
   subscribe(listener: () => void): () => void {
     this.#listeners.add(listener);
@@ -54,10 +48,7 @@ export class Transport {
   play(): void {
     if (this.#source !== undefined) return;
     void this.#ctx.resume();
-    if (this.#from >= this.duration - 0.05) {
-      this.#from = 0;
-      this.#epoch += 1;
-    }
+    if (this.#from >= this.duration - 0.05) this.#from = 0;
     const when = this.#ctx.currentTime + START_AHEAD_S;
     const source = this.#ctx.createBufferSource();
     source.buffer = this.#mix;
@@ -82,7 +73,6 @@ export class Transport {
 
   seek(t: number): void {
     const playing = this.playing;
-    this.#epoch += 1;
     this.#rest(Math.min(this.duration, Math.max(0, t)));
     if (playing) this.play();
   }

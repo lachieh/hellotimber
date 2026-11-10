@@ -1,7 +1,7 @@
 // The band: eight simulated voices, who each one is, what it is singing at a time, and which of
 // them the display shows. Pure.
 import type { BeatboxPart, VoicePart } from "./plan";
-import { BAR_S, LEAD_IN_S, PARTS } from "./score";
+import { BAR_S, LEAD_IN_S, PARTS, SECTIONS } from "./score";
 
 export interface Performer {
   /** The part it sings (score.ts). */
@@ -73,6 +73,24 @@ export function cueAt(id: string, t: number): Cue | undefined {
   }
   const cue = cues[high];
   return cue !== undefined && t < cue.t + cue.dur ? cue : undefined;
+}
+
+// ---------------------------------------------------------------- manners
+
+/** The sections the whole band keeps a beat through. */
+const GROOVES: ReadonlySet<string> = new Set(["riff", "hook1", "trade", "hook2"]);
+
+/**
+ * Whether a head may bop at `t`. Only while the band is keeping a beat for it: not through the
+ * opening call (nobody is playing), not through the roll call (the lead is speaking), not in the
+ * break that ends the trade (everyone has stopped), and not once the last chord has landed.
+ */
+export function bopping(t: number): boolean {
+  const bar = (t - LEAD_IN_S) / BAR_S;
+  const section = SECTIONS.find((s) => bar >= s.bar && bar < s.bar + s.bars);
+  if (section === undefined || !GROOVES.has(section.id)) return false;
+  // The trade's last bar is the break: the band stops on its first beat.
+  return !(section.id === "trade" && bar >= section.bar + section.bars - 1);
 }
 
 // ---------------------------------------------------------------- shots
