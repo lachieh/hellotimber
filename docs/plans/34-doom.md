@@ -219,12 +219,95 @@ packages/nokia-doom/
 
 ### Task 3 - The LCD (after Task 2)
 
-- [ ] `platform/lcd.c` (D9): palette luminance, tone curve, area average, ordered dither. Tests on
+- [x] `platform/lcd.c` (D9): palette luminance, tone curve, area average, ordered dither. Tests on
       fixed frames: flat black, flat white, a gradient (monotonic ink density), and a palette
       change.
-- [ ] `platform/hud.c`: health and ammunition on a cleared strip.
-- [ ] Render E1M1's first room, a corridor, a fight and the automap to PNG at 84×48 and at 4×
+- [x] `platform/hud.c`: health and ammunition on a cleared strip.
+- [x] Render E1M1's first room, a corridor, a fight and the automap to PNG at 84×48 and at 4×
       scale; tune the constants; commit the PNGs under `docs/plans/assets/34/` for review.
+
+**Recorded (2026-11-10).**
+
+- **The view** was already at full size with no status bar (`screenblocks` 11 from Task 2): the
+  weapon reaches the bottom row. Nothing is cropped.
+- **The conversion** (`lcd_convert`, all integer, a pure function of the frame and the palette):
+  1. Tone per palette colour: luminance `(77 r + 150 g + 29 b) >> 8`, plus 6/16 of the distance
+     between the colour's strongest and weakest channels (`COLOUR_LIFT`: monsters, blood and
+     barrels are coloured, most walls are grey), through a curve that is half the value and half
+     its square root (`TONE_ROOT` 8).
+  2. An exact area average of 320×200 to 84×48, kept to 12 bits.
+  3. A limited equalisation of the frame's histogram: no level counts more than 2× its even
+     share (`EQUAL_LIMIT`), and the result is half the equalised value, half the original
+     (`EQUAL_SHARE` 8). Black stays black and white stays white.
+  4. Smoothing: each pixel is the mean of its 3×3 neighbours within 300/4080 of it
+     (`SMOOTH_RANGE`), which removes a texture's grain and keeps edges.
+  5. Local contrast: each pixel is pushed from the mean of its 11×11 surroundings by 1× the
+     difference (`WIDE_RADIUS` 5, `WIDE_PUSH` 16) and from its 3×3 by 1.5× (`NARROW_RADIUS` 1,
+     `NARROW_PUSH` 24).
+  6. Three tones: ink below 4/16 of the range, clear from 10/16, a checkerboard between
+     (`INK_BELOW`, `CLEAR_FROM`).
+- **The automap** has its own conversion, `lcd_convert_lines`: an LCD pixel is ink where any
+  source pixel under it has a tone of 48 or more (`LINE_FROM`), so the engine's one-pixel lines
+  stay whole, as ink on a clear ground. `hud_frame` in `hud.c` picks the conversion from the
+  engine's state and draws the HUD; `abi.c` calls it in place of `lcd_convert`.
+- **The HUD**: 3×5 digits, health behind a cross at the bottom left and the ready weapon's
+  ammunition at the bottom right (none for the fist and the chainsaw), each on a cleared patch
+  seven rows high. Nothing outside a level.
+- **The engine's text messages are off** (`showMessages = 0` in `abi.c`): at this scale they
+  are a smudge over the top of the view.
+- **A tic with its frame** now takes a median of 0.37 ms, a 99th percentile of 0.42 ms and at
+  most 1.2 ms over 60 s (`measure`, Node 22, Apple M1); it was 0.16 ms with the threshold.
+  `dist/doom.wasm` is 5,788,143 bytes.
+- **Review PNGs** in `docs/plans/assets/34/`, written by
+  `vp run @hellotimber/nokia-doom#review` (`scripts/review.ts` holds the keys of each scene):
+  `first-room`, `corridor`, `doorway`, `fight-far`, `fight`, `hurt` (the damage flash) and
+  `automap`, each as `<name>.png` (84×48), `<name>-6x.png` and `<name>-sheet.png` (the engine's
+  frame in grey, Task 2's threshold of it, the LCD). `first-room-threshold*.png` is the before
+  of `first-room*.png`.
+
+**Tried and rejected.**
+
+- The 4×4 Bayer matrix with its seventeen levels, and the same matrix cut to five levels: at
+  84×48 the patterns are as large as a monster, and wall and floor textures came out as noise.
+  Three tones lose shading and keep shapes.
+- Stretching the levels between the frame's 3 % and 97 % points: dark rooms stayed mostly ink.
+  Equalising without a limit, or with a limit of 4: dark rooms turned to grey mush and a close
+  monster to a white blob.
+- A 3×3 median before the smoothing, and two smoothing passes at a range of 500: flat and
+  clean, but a zombieman lost his head and his gun.
+- A colour lift of 12/16 and more: the computer room's brown and green panels became noise.
+- Local contrast from the wide surroundings alone (radius 4 to 7): shapes without outlines.
+
+**Deviations.**
+
+- **Three tones, not a 4×4 dither** (D9): step 6 is an ordered dither with a 2×2 matrix. It is
+  as steady between frames as D9 asks.
+- **Steps D9 does not list:** the colour lift, the equalisation, the smoothing and the local
+  contrast. The equalisation depends on the whole frame, so a view's tones shift a little as the
+  view changes; a view that stands still gives the same frame (tested in a session).
+- **The HUD is two patches, not a strip** (D9): a strip seven rows high would cover most of the weapon.
+  Over the automap it is the whole strip, in place of the engine's status bar.
+- **The automap's bottom rows are not shown:** the engine draws the automap in the top 168
+  rows with the level's name over rows 160 to 167 and its status bar under them. The LCD shows
+  rows 0 to 159; the name would be two rows of smudge. This is the one place the frame is cut.
+- **`abi.c`** (Task 4's file) changed in three places: `#include "hud.h"`, the declaration and
+  setting of `showMessages`, and `hud_frame(…)` in place of `lcd_convert(…)` in `abi_draw`.
+- **More files:** `platform/hud.h`; `platform/lcd_test.c`, the exports the tests and the review
+  script use (`lcd_test_screen`, `lcd_test_palette`, `lcd_test_convert`,
+  `lcd_test_convert_lines`, `lcd_test_hud`, `lcd_test_grab`); `scripts/review.ts` and its
+  `review` task in `vite.config.ts`.
+
+**What still reads badly** (for Lachlan's review).
+
+- A monster more than about 250 map units away is five to eight LCD pixels tall and reads as a
+  mark, not a figure (`fight-far`). Close up it is a figure with a gun (`fight`).
+- The weapon is a light blob at the bottom centre; a floor's highlights can merge with it.
+- Ceilings with lamp grids and floors with strong tiles are busy.
+- The automap's player arrow is a few pixels and looks like the walls. The map's scale is the
+  engine's default; the zoom keys are not bound (Task 4's table).
+- For Task 4: a key tapped inside one tic (`9200:0`, down and up at the same ms) reaches the
+  engine as down then up before `G_BuildTiccmd` reads it, and does nothing. The review scenes
+  hold keys for 200 ms.
 
 ### Task 4 - Keys, the menu, sound (after Task 2; parallel with Task 3)
 
