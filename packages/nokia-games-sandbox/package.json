@@ -9,7 +9,7 @@
   },
   "scripts": {
     "test": "vp test run",
-    "generate": "node scripts/ses-source.ts"
+    "generate": "node scripts/ses-source.ts && node scripts/bundle-worker.ts"
   },
   "dependencies": {
     "@hellotimber/nokia-games-sdk": "workspace:*",

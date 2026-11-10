@@ -1385,18 +1385,18 @@ other than Snake II's), `src/index.ts`, `tests/sdk-session.test.ts` (new), `test
 `scripts/bundle-worker.ts` (new), `pnpm-workspace.yaml` (catalog `ses`),
 `tests/{worker,escape,watchdog}.test.ts`, `tests/support/node-worker.ts` (new).
 
-- [ ] Scaffold per AGENTS; dependencies `@hellotimber/nokia-games-sdk`, `ses` (D17).
-- [ ] `src/worker/main.ts`:
+- [x] Scaffold per AGENTS; dependencies `@hellotimber/nokia-games-sdk`, `ses` (D17).
+- [x] `src/worker/main.ts`:
   - `startGameWorker(port)` calls `lockdown()` and then `serveGame(port, load)`;
   - `load` evaluates a JS package in `new Compartment({ globals: {}, __options__: true })`,
     requires a function result, calls it with `harden(sdk)` and compares manifests (D14);
   - a Wasm package goes to `wasmGame` with the ABI import object only.
-- [ ] `scripts/bundle-worker.ts` bundles `main.ts` (SDK inlined, `ses` external) to an IIFE
+- [x] `scripts/bundle-worker.ts` bundles `main.ts` (SDK inlined, `ses` external) to an IIFE
       string in `src/generated/worker-runtime.ts`. The blob source at runtime is
       `ses/dist/ses.umd.min.js` text + the runtime + a two-line bootstrap. The task checks how
       that file can be imported (`?raw`, or a `createRequire` path read by the generator if
       `ses`'s `exports` hide it), records the outcome, and adds a freshness test.
-- [ ] TDD in `node:worker_threads` (a small adapter maps `parentPort` to the port shape) with the
+- [x] TDD in `node:worker_threads` (a small adapter maps `parentPort` to the port shape) with the
       same blob source:
   - `CONFORMANCE_JS` and `CONFORMANCE_WASM` pass `CONFORMANCE_REPLAY` through
     `remoteGameModule` (parity);
@@ -1410,8 +1410,8 @@ other than Snake II's), `src/index.ts`, `tests/sdk-session.test.ts` (new), `test
     time, and the worker stays responsive;
   - the watchdog: a game looping forever in `update` (and one in `keyDown`) is terminated within
     `watchdogMs` + 100 ms, and the phone-side session reports `failure: "watchdog"`.
-- [ ] Generator twice, no diff. `mise exec -- vp run @hellotimber/nokia-games-sandbox#test`.
-- [ ] Commit: `feat(nokia-games-sandbox): SES worker runtime for user games`.
+- [x] Generator twice, no diff. `mise exec -- vp run @hellotimber/nokia-games-sandbox#test`.
+- [x] Commit: `feat(nokia-games-sandbox): SES worker runtime for user games`.
 
 Note (lane D, 2026-11-10), how `ses`'s UMD text is read: `ses` 2.3.0's `exports` map does not
 list `dist/ses.umd.min.js`. Node refuses the path (`ERR_PACKAGE_PATH_NOT_EXPORTED`, `require` and
@@ -1427,6 +1427,48 @@ worker, where `lockdown()` and `new Compartment({ globals: {}, __options__: true
 open point, for Node). The module bundles in a Vite browser build. `scripts/bundle-worker.ts`
 imports `SES_SOURCE` for the blob source; whether it inlines it into `worker-runtime.ts` or the
 host concatenates the two at runtime is lane J's choice.
+
+Note (lane J, 2026-11-10): done, 49 tests in `tests/{worker,escape,watchdog}.test.ts` (85 in the
+package). The scaffold, the dependencies and the catalog entry came from the foundation.
+
+Deviation (the worker's script): `src/worker-source.ts` (new) concatenates the script at runtime:
+`GAME_WORKER_SOURCE` is `SES_SOURCE`, then `WORKER_RUNTIME`, then a three-line bootstrap that
+waits for the sandbox document's `{ port }` and calls `NokiaGameWorker.startGameWorker(port)`.
+The shim is therefore stored once (`src/generated/ses-source.ts`), and
+`src/generated/worker-runtime.ts` holds only the bundle: 54 KB, not minified, with no import
+left (the generator and a test both check). `scripts/bundle-worker.ts` bundles with `build()` from
+`vite-plus` (`lib`, `iife`, `write: false`); `ses` is not external but absent, since the runtime
+uses only its globals and imports its types. `generate` runs both generators. The bundle carries
+the SDK's conformance fixtures (about 20 KB of strings the SDK's index keeps alive); nothing
+runs them.
+
+Deviation (the loader, `src/worker/load.ts`): besides a `nokia-game 1` package as data or JSON
+text, the worker reads `{ format, manifest, wasm: Uint8Array }`, the package with its module
+already decoded. The host parses a package once and sends that form, so a large module crosses as
+bytes (one structured clone per session) and is not base64-decoded in every worker. The
+definition served keeps the package's manifest, not the object the game returned.
+
+Deviation (hardening): `startGameWorker` also calls `harden(GameScreen)`. The screen class is the
+one object of the worker's realm, besides the SDK object, that a game reaches and lockdown does
+not freeze; before, a game could replace `GameScreen.prototype` methods that `localGame` calls. It
+gained nothing by it, but the suite now asserts it cannot.
+
+What the escape suite found in `ses` 2.3.0 (each asserted): `fetch`, `self`, `process`,
+`require`, `postMessage`, `setTimeout`, `performance`, `WebAssembly`, `console` and the runtime's
+own global are `undefined` in the compartment; calling one is a `TypeError`. The four function
+constructors, reached from a game function or from a host function or object, throw `TypeError`.
+`Math.random()`, `Date.now()` and `new Date()` throw `TypeError` (`new Date(0)` works);
+`new Error().stack` is empty. `import(` and an HTML comment anywhere in the script are refused at
+load (`game: … SES_IMPORT_REJECTED`). The compartment does have `lockdown`, `harden`,
+`Compartment`, `TextEncoder` and `TextDecoder`, which carry no authority.
+
+Node stands in for the browser's worker through `tests/support/node-worker.ts`: a
+`node:worker_threads` worker runs `GAME_WORKER_SOURCE` unchanged behind a five-line shim for the
+scope's `addEventListener`, and gets its port transferred as `{ port }`, as the sandbox document
+does it. The watchdog tests use a 300 ms watchdog and hold the plan's bound (the thread has
+exited within 400 ms of the message) for loops in `update`, `keyDown`, `draw` and the script's
+own load. A hostile Wasm module is not in the suite: `watr` is approved for the SDK and
+nokia-games only, and the SDK's own tests cover `wasmGame`'s refusals.
 
 ### Task 11 - Sandbox II: the browser host
 
