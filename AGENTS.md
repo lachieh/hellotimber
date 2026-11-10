@@ -74,6 +74,7 @@ packages/
   nokia-games-sdk/  @hellotimber/nokia-games-sdk — what games and hosts share: contract, screen, sessions, replays (plan 28)
   nokia-games/      @hellotimber/nokia-games  — first-party games (2048) and example user packages (plan 28)
   nokia-games-sandbox/ @hellotimber/nokia-games-sandbox — browser sandbox for user games: iframe, CSP, SES worker, watchdog (plan 28)
+  nokia-doom/       @hellotimber/nokia-doom   — the Doom engine as a Wasm game package; GPL, built with zig, WAD and engine fetched (plan 34)
   nokia-os/         @hellotimber/nokia-os     — stock v6.39 firmware engine and snapshot (menu, features, tree, goldens, demo)
   dev-feedback/     @hellotimber/dev-feedback — dev-server feedback picker and editorial review (React, StyleX, a Vite plugin)
 docs/plans/         numbered implementation plans (the source of truth for tasks)
@@ -105,6 +106,7 @@ use `"catalog:"` specifiers where a catalog entry exists.
    phone-screen ──▶ phone-core (type-only imports of ScreenModel — no runtime dep)
    nokia-games ──▶ nokia-games-sdk
    nokia-games-sandbox ──▶ nokia-games-sdk, ses
+   nokia-doom ──▶ nokia-games-sdk (devDependency: build script and tests)
    nokia-games-sdk ──▶ (no runtime deps)
    snake, phone-3d, dev-feedback ──▶ (no internal deps)
    ```
@@ -130,6 +132,11 @@ use `"catalog:"` specifiers where a catalog entry exists.
 
 Plan 28 approves `ses` for nokia-games-sandbox and `watr` as a devDependency of the SDK
 and nokia-games; use their catalog entries.
+
+nokia-doom is GPL-2.0-or-later and will be released on its own (plan 34). No other package's
+`src/` or `tests/` imports it; a host receives Doom as package data at run time. Its engine
+source and the shareware WAD are fetched by its build script and never committed. Plan 34
+approves zig (through mise) as its compiler.
 
 ## Creating a new package
 
