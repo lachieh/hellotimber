@@ -161,9 +161,12 @@ function probeIn(behaviours: Record<SandboxProbe, Behaviour>): Promise<unknown> 
   }
   const present = <T>(probe: SandboxProbe, api: T) =>
     behaviours[probe] === "absent" ? undefined : api;
-  /** The probe gives up on an attempt after seconds; the fake clock makes that 5 ms. */
+  /**
+   * The probe gives up on an attempt after seconds; the fake clock makes that 250 ms. An attempt
+   * that settles does so in a 0 ms timer, which must win even while other test files load the CPU.
+   */
   const fastTimeout = (callback: (...args: unknown[]) => void, ms: number, ...args: unknown[]) =>
-    setTimeout(callback, ms > 0 ? 5 : 0, ...args);
+    setTimeout(callback, ms > 0 ? 250 : 0, ...args);
 
   // oxlint-disable-next-line typescript/no-implied-eval -- the script under test is a string
   new Function(

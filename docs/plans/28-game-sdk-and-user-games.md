@@ -1477,22 +1477,22 @@ nokia-games only, and the SDK's own tests cover `wasmGame`'s refusals.
 - [x] `SANDBOX_HTML`/`SANDBOX_CSP`: a bootstrap script that takes one message from the parent
       (`{ source, port }`), makes a `Blob` and a `Worker`, and transfers the port to the worker.
       The CSP is D7's L4, with `'sha256-…'` of the bootstrap; a test recomputes the hash.
-- [ ] `createGameSandbox`:
+- [x] `createGameSandbox`:
   - one hidden `<iframe sandbox="allow-scripts">` (srcdoc, or `src`);
   - `install(pkg)`: `parseGamePackage`, a worker per load (watchdog `WATCHDOG_MS.load`),
     manifest comparison, and then a `remoteGameModule` whose `connect()` asks the iframe for a
     fresh worker per session and whose `terminate` ends it;
   - `dispose` removes the iframe and terminates every worker.
-- [ ] `selfTest()` starts a probe worker without SES that tries `fetch`, `WebSocket`,
+- [x] `selfTest()` starts a probe worker without SES that tries `fetch`, `WebSocket`,
       `importScripts` (a `data:` script), `new Worker` and `XMLHttpRequest` to a public URL and
       reports each as `blocked` or `allowed`. Every one must be `blocked`; `install` refuses
       while any is `allowed` (D7 (5)).
-- [ ] Unit tests cover the parts that need no DOM (the HTML, CSP and hash; the host's message
+- [x] Unit tests cover the parts that need no DOM (the HTML, CSP and hash; the host's message
       plumbing with a fake iframe/port); the browser behaviour is Task 12's.
-- [ ] Measure in Task 12's browser run and record: session start (worker + lockdown + first
+- [x] Measure in Task 12's browser run and record: session start (worker + lockdown + first
       frame; above 300 ms → pre-warm, D8, Deviation), and key-to-frame latency (within one display
       frame is the fidelity target; sub-frame differences are not chased).
-- [ ] Commit: `feat(nokia-games-sandbox): sandboxed iframe host with network denial`.
+- [x] Commit: `feat(nokia-games-sandbox): sandboxed iframe host with network denial`.
 
 Note (lane D, 2026-11-10): `src/sandbox-html.ts` and `src/self-test.ts` are done with their Node
 tests (the bootstrap and the probe worker's source both run there against fake scopes). Left for
@@ -1516,6 +1516,85 @@ reported `allowed`, as is an attempt still pending after 2 s, so the report neve
 policy with a failure it did not cause. Unverified until Task 12's browser run: that each engine
 fires `securitypolicyviolation` in a worker scope for `connect-src`, `script-src` and
 `worker-src` blocks. Where one does not, the self-test fails closed and user games are refused.
+
+Note (lane J, 2026-11-10): done. `src/host.ts` is `createGameSandbox`; `tests/host.test.ts` (19
+tests) drives it through `tests/support/fake-frame.ts`, a container whose document makes one fake
+iframe that does the bootstrap's job on worker threads, so `install`, sessions, the watchdog and
+`dispose` run end to end in Node with the worker's real script. The package has 104 tests.
+
+Deviation (the API): `install` resolves to the SDK's `RemoteGameModule` (a `GameModule` whose
+sessions add `settled()` and `violation`), so a host can run `checkRemoteReplay` on what it
+installed. `GameSandboxOptions` gains `loadWatchdogMs` (default `WATCHDOG_MS.load`), used for the
+install's load and each session's. `selfTest()` runs the probe once per sandbox and keeps the
+report; a probe worker that never replies rejects it, and `install` with it. `install` does not
+start a game worker before the report is `ok`. After `dispose`, `install` rejects and
+`module.start` throws `The game sandbox is disposed`; sessions still open are not told (their
+workers end), so a host disposes its sessions first. The index also exports `GAME_WORKER_SOURCE`.
+
+Deviation (the package on the wire): `install` parses the package once and every worker gets the
+parsed form, a Wasm module as a `Uint8Array` (Task 10's loader). It is structured-cloned once per
+worker, the install's and each session's; it is not transferred, because the host needs its copy
+for the next session. No size or memory figure appears in this package.
+
+Verified in a real browser (agent-browser 0.34, headless Chromium 152, Apple M1), with a scratch
+page served by `vp dev` that imports the package from source; the page is not committed, and the
+demo (Task 12) repeats these checks. Both as `srcdoc` and as `src` to a served copy of
+`SANDBOX_HTML`:
+
+- the self-test reports all five probes `blocked` (so Chromium fires `securitypolicyviolation` in
+  a worker for `connect-src`, `script-src` and `worker-src`, lane D's open point), in 70-120 ms;
+- the host cannot reach the frame's document (opaque origin);
+- both conformance packages install and pass `CONFORMANCE_REPLAY` through `checkRemoteReplay`;
+- inside the compartment `fetch`, `self`, `postMessage`, `importScripts`, `indexedDB`,
+  `WebSocket`, `XMLHttpRequest`, `Worker`, `WebAssembly`, `setTimeout`, `performance`,
+  `navigator`, `location` and `caches` are `undefined`; the function constructors,
+  `Math.random()`, `Date.now()`, `new Date()` and a write to `sdk` throw `TypeError`; a script
+  with `import(` is refused at install;
+- a game looping forever in `update`, and one in `keyDown`, fail `watchdog` 1002-1003 ms after
+  the message, while a 4 ms interval on the page keeps firing (worst gap 5 ms); the next install
+  and replay pass.
+
+Finding (Chromium ends a spinning worker 2 s late): watched over CDP, the worker of a game stuck
+in a loop is detached 2.0 s after `terminate()`, where idle workers detach within 10-30 ms. This
+is Chromium's grace period before it forces a busy worker's script to stop. The session has
+failed and the phone has moved on at 1000 ms, so only D7's residual risk (2) changes: a stuck
+game burns a core for `WATCHDOG_MS` plus about 2 s in Chromium. The README says so. F7's
+"immediately" holds for the worker's messages, not for its CPU.
+
+Measurements (same browser; ms):
+
+| What                                                       | n   | min  | median | max  |
+| ---------------------------------------------------------- | --- | ---- | ------ | ---- |
+| session start, script (`start()` to first frame)           | 20  | 27.1 | 31.7   | 54.3 |
+| session start, Wasm                                        | 20  | 26.2 | 29.7   | 54.9 |
+| session start, 6.2 MB Wasm with 12 MB of memory (below)    | 10  | 31.4 | 39.0   | 60.1 |
+| key to frame (key-down sent to its frame arrived)          | 200 | 0.0  | 0.2    | 0.7  |
+| install (parse, one load in a worker), conformance package | 4   | 25   | 28     | 41   |
+
+Session start is a tenth of D8's 300 ms target, so no worker is pre-warmed. A key's frame is
+back well inside one display frame, the fidelity target. On `node:worker_threads` a session
+starts in 51-54 ms (median), which is the thread's start-up and not the sandbox's.
+
+A large package (for Doom, plan 34, which this lane does not depend on): a synthetic ABI v1
+module of 6,475,897 B, nearly all code, with a 185-page (12 MB) memory, as an 8.6 MB JSON
+package. `install` took 131-147 ms, about 100 ms of it `parseGamePackage` decoding the base64
+on the main thread; a session started in 39 ms (median), 9 ms more than the 1.5 KB conformance
+module, against the 5000 ms load watchdog. V8 compiles a module's functions lazily, so
+`new WebAssembly.Module` took 5 ms (Node) and the real cost of a function arrives with its first
+call, inside the 1000 ms play watchdog; the synthetic module calls one function, so it does not
+show that cost. Engines that compile eagerly (Firefox, Safari) are not measured. Sent as JSON
+text and decoded in each worker instead, the same session started in 163 ms (Node), which is
+why the host sends bytes.
+
+Fix (lane D's test harness): `tests/self-test.test.ts` stood a 5 ms timer in for the probe's 2 s
+give-up, and an attempt that settles in a 0 ms timer lost that race about once in five runs of
+the package, now that the worker tests load the CPU beside it. The stand-in is 250 ms; 15 runs in
+a row pass. The probe itself is unchanged.
+
+Not verified: Firefox and Safari (F11 stays open for Safari; the self-test fails closed there);
+a host page whose own CSP forbids `'unsafe-eval'` (the `src` option was only checked on a page
+with no policy); process isolation of the frame (F12), though CDP showed the frame as a target
+of its own.
 
 ### Task 12 - Demo, READMEs and browser verification
 
