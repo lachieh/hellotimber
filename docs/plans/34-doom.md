@@ -245,12 +245,15 @@ touch `platform/{lcd,hud}.c`.
       review as text, else commit its inputs and a hash of its frames. `checkReplay` passes;
       through `serveGame`/`remoteGameModule` over a Node `MessageChannel` it passes too.
 - [ ] Re-measure D11 with the final conversion; record it.
+- [ ] Make the build independent of the checkout's path: the same sources built in two worktrees
+      gave modules of 5,755,662 and 5,755,645 bytes (2026-11-10), most likely from `__FILE__`
+      paths. Two checkouts at different paths must give the same bytes.
 - [ ] `README.md`: build, keys, licences (engine GPL, shareware WAD terms, ours GPL), patches.
 
 ### Task 6 - On the phone (after plan 28 Tasks 7-12)
 
 - [ ] The nokia-os demo installs `dist/doom.nokia-game.json` by URL. It is too large for
-      localStorage (about 5.6 MB as JSON): the demo fetches it again on each load, or keeps it in
+      localStorage (7.7 MB as JSON): the demo fetches it again on each load, or keeps it in
       IndexedDB. Decide when plan 28 Task 12 exists.
 - [ ] In the sandbox worker: load inside the 5000 ms load watchdog, play inside the 1000 ms one.
       Measure both in a browser and record them.
