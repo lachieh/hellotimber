@@ -6,6 +6,9 @@ export {
   paintStockScreen,
 } from "./firmware/display";
 export { createFirmwarePhone, createStockPhone } from "./firmware/phone";
+// Plan 27: a Composer tone outside the phone: its notation, and the buzzer program it plays as.
+export { COMPOSER_LIMIT, parseTokens } from "./composer/notation";
+export { toneMs, toneProgram } from "./composer/program";
 // Plan 32: a firmware is a value: a handset, a tree and the features bound to it
 // (`createFirmwarePhone`).
 export { composeFirmware } from "./firmware/firmware";
