@@ -120,6 +120,22 @@ far, and `debug_title`, the title picture as an LCD frame. The build makes the m
 of that frame and writes it to `src/splash.generated.ts`, which is committed so the manifest
 needs no build: after a change to the LCD conversion, build and commit the file.
 
+## The LCD
+
+`lcd_convert` turns the engine's 320×200 frame and its palette into three tones (ink, a
+checkerboard, clear) in integer arithmetic: the same frame gives the same bytes everywhere.
+`lcd_convert_lines` draws the automap as ink lines. `hud.c` draws health and ammunition over the
+bottom corners. `lcd_test.c` exports both conversions and the HUD on memory a test fills. The
+constants are at the top of `lcd.c`; to judge a change by eye:
+
+```sh
+mise exec -- vp run @hellotimber/nokia-doom#review --keys "100:2+ 2300:2-" --at 500,2000
+mise exec -- vp run @hellotimber/nokia-doom#review    # the scenes of docs/plans/assets/34/
+```
+
+Each moment gives the LCD at 84×48 and at 6×, and a sheet with the engine's frame in grey beside
+it.
+
 ## Patches
 
 None. The engine is compiled as fetched: everything goes through doomgeneric's platform functions,

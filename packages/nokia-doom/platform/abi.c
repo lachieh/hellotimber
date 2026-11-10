@@ -8,6 +8,7 @@
 #include "d_loop.h"
 #include "doomgeneric.h"
 #include "doomstat.h"
+#include "hud.h"
 #include "i_video.h"
 #include "keys.h"
 #include "lcd.h"
@@ -24,6 +25,8 @@
 void D_Display(void);
 // f_finale.c: the tics of the finale's stage so far.
 extern unsigned int finalecount;
+// m_menu.c declares it in no header.
+extern int showMessages;
 
 #define TICS_PER_SECOND 35
 #define DOOM_SKILLS 5
@@ -95,6 +98,8 @@ static void start_engine(void) {
   // The view at full size with no status bar (D9), and one tic per TryRunTics from the session
   // clock in place of the engine's own timing.
   screenblocks = 11;
+  // The engine's own messages are unreadable on the LCD (plan 34 Task 3).
+  showMessages = 0;
   singletics = true;
   keys_bind();
   // doomgeneric draws once while it starts, and that draw would wait on a clock that cannot
@@ -201,7 +206,7 @@ NOKIA_EXPORT(key_up) int32_t abi_key_up(int32_t key, int32_t ms) {
 NOKIA_EXPORT(draw) int32_t abi_draw(void) {
   if (!drawn) return NOKIA_UNCHANGED;
   drawn = 0;
-  lcd_convert((const uint8_t *)DG_ScreenBuffer, palette, packed);
+  hud_frame((const uint8_t *)DG_ScreenBuffer, palette, packed);
   return (int32_t)(intptr_t)packed;
 }
 
