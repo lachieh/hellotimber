@@ -1,0 +1,117 @@
+{
+  "plan": "061995792634f8b6",
+  "seconds": 77.48235294117646,
+  "parts": [
+    {
+      "id": "lead",
+      "notes": 159,
+      "read": 149,
+      "meanCents": 0,
+      "worstCents": 48,
+      "inTune": 149,
+      "onsets": {}
+    },
+    {
+      "id": "riff",
+      "notes": 224,
+      "read": 224,
+      "meanCents": -3,
+      "worstCents": 43,
+      "inTune": 224,
+      "onsets": {}
+    },
+    {
+      "id": "choir1",
+      "notes": 74,
+      "read": 74,
+      "meanCents": 0,
+      "worstCents": 41,
+      "inTune": 74,
+      "onsets": {}
+    },
+    {
+      "id": "choir2",
+      "notes": 74,
+      "read": 74,
+      "meanCents": -1,
+      "worstCents": 45,
+      "inTune": 74,
+      "onsets": {}
+    },
+    {
+      "id": "choir3",
+      "notes": 22,
+      "read": 22,
+      "meanCents": 2,
+      "worstCents": 53,
+      "inTune": 21,
+      "onsets": {}
+    },
+    {
+      "id": "drums",
+      "notes": 0,
+      "read": 0,
+      "meanCents": null,
+      "worstCents": null,
+      "inTune": 0,
+      "onsets": {
+        "B": [
+          -10.8,
+          3.2
+        ],
+        "Pf": [
+          -6.8,
+          1.8
+        ]
+      }
+    },
+    {
+      "id": "hats",
+      "notes": 0,
+      "read": 0,
+      "meanCents": null,
+      "worstCents": null,
+      "inTune": 0,
+      "onsets": {
+        "t": [
+          -8.8,
+          0.1
+        ],
+        "tss": [
+          -6.5,
+          0.1
+        ],
+        "kch": [
+          -39.6,
+          -1.8
+        ],
+        "!": [
+          -2.6,
+          2
+        ],
+        "P!": [
+          -4,
+          -0.3
+        ],
+        "^K": [
+          -7.4,
+          -7.2
+        ]
+      }
+    },
+    {
+      "id": "bass",
+      "notes": 191,
+      "read": 191,
+      "meanCents": 5,
+      "worstCents": 23,
+      "inTune": 191,
+      "onsets": {
+        "m": [
+          1.5,
+          12.1
+        ]
+      }
+    }
+  ]
+}

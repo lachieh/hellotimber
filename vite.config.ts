@@ -21,14 +21,16 @@ export default defineConfig({
       // oxfmt formats MDX as plain Markdown: it escapes `{/* … */}` comments (and JSX) into text
       // MDX can no longer parse.
       "**/*.mdx",
+      // CHIMERA's own sources, carried as they are (see the folder's README).
+      "website/src/exp/scatman-chimera/chimera/**",
     ],
   },
   lint: {
     jsPlugins: [{ name: "vite-plus", specifier: "vite-plus/oxlint-plugin" }],
     rules: { "vite-plus/prefer-vite-plus-imports": "error" },
     options: { typeAware: true, typeCheck: true },
-    // Static assets are not lintable source.
-    ignorePatterns: ["**/public/**"],
+    // Static assets are not lintable source; CHIMERA's carried sources keep their own style.
+    ignorePatterns: ["**/public/**", "website/src/exp/scatman-chimera/chimera/**"],
     overrides: [
       {
         files: ["packages/phone-3d/**"],

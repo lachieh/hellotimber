@@ -80,7 +80,7 @@ packages/
   nokia-os/         @hellotimber/nokia-os     — stock v6.39 firmware engine and snapshot (menu, features, tree, goldens, demo)
   dev-feedback/     @hellotimber/dev-feedback — dev-server feedback picker and editorial review (React, StyleX, a Vite plugin)
 tools/
-  chimera-band/     Rust: renders a plan of timed events on CHIMERA voices (the Scatman experiment's stems)
+  chimera-band/     Rust: renders a plan of timed events on CHIMERA voices (the Scatman experiments' stems)
 docs/plans/         numbered implementation plans (the source of truth for tasks)
 ```
 
@@ -192,14 +192,21 @@ plan 13) is gitignored and **never committed**; nothing from `$REF/extracted` is
 - Never hand-edit `goldens/**` or `packages/nokia-kit/src/**/generated/**`: change the importer, its
   capture-set table or the extractor inputs and regenerate. Tests never read `$REF`.
 
-## Rendered audio (the Scatman experiment)
+## Rendered audio (the Scatman experiments)
 
-`/exp/scatman` plays audio rendered from its score (`website/src/exp/scatman/score/`). The score
-is the source: after changing it, rerun `mise exec -- vp run website#scatman-render` (needs `cargo`
-and `ffmpeg` on PATH; about 90 s) and commit what it writes to `website/public/exp/scatman/`.
-`website/tests/scatman.test.ts` fails while that audio is older than the score, or out of tune or
-out of time against it. The phone's riff is not in the audio: the page plays it live from
-`score/riff.ts`, which the same test holds to the firmware's Composer program.
+`/exp/scatman` (twelve 3310s) and `/exp/scatman-chimera` (eight of CHIMERA's own 3D heads) play
+audio rendered from their scores (`website/src/exp/scatman/score/`,
+`website/src/exp/scatman-chimera/score.ts`). The score is the source: after changing one, rerun
+`mise exec -- vp run website#scatman-render` or `website#scatman-chimera-render` (needs `cargo`
+and `ffmpeg` on PATH; a minute or two) and commit what it writes under
+`website/public/exp/<experiment>/`. `website/tests/scatman.test.ts` and
+`scatman-chimera.test.ts` fail while that audio is older than its score, or out of tune or out of
+time against it. In `/exp/scatman` the phone's riff is not in the audio: the page plays it live
+from `score/riff.ts`, which the test holds to the firmware's Composer program.
+
+`website/src/exp/scatman-chimera/chimera/` is CHIMERA's own head renderer and engine facade,
+copied at a pinned commit (its README lists the commit, how its `chimera.wasm` is built, and the
+two changed lines). It is not ours to restyle: the formatter and linter skip it.
 
 ## Fidelity standard
 

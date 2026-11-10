@@ -1,0 +1,149 @@
+// The band: eight simulated voices, who each one is, what it is singing at a time, and which of
+// them the display shows. Pure.
+import type { BeatboxPart, VoicePart } from "./plan";
+import { BAR_S, LEAD_IN_S, PARTS } from "./score";
+
+export interface Performer {
+  /** The part it sings (score.ts). */
+  readonly id: string;
+  readonly name: string;
+  readonly plays: string;
+  /** The body CHIMERA gives it, which sets its head's size and its voice. */
+  readonly body: "male" | "female" | "child";
+}
+
+export const CAST: readonly Performer[] = [
+  { id: "riff", name: "Riff", plays: "the arpeggio", body: "child" },
+  { id: "lead", name: "Lead", plays: "scat", body: "male" },
+  { id: "drums", name: "Beatboxer", plays: "kick, snare", body: "male" },
+  { id: "hats", name: "Beatboxer", plays: "hats, clicks, pops", body: "female" },
+  { id: "choir1", name: "Choir", plays: "top", body: "female" },
+  { id: "choir2", name: "Choir", plays: "middle", body: "child" },
+  { id: "choir3", name: "Choir", plays: "bottom", body: "female" },
+  { id: "bass", name: "Hummer", plays: "bass", body: "male" },
+];
+
+const ALL = CAST.map((p) => p.id);
+const CHOIR = ["choir1", "choir2", "choir3"];
+const RHYTHM = ["drums", "hats", "bass"];
+
+// ---------------------------------------------------------------- cues
+
+/** Something a performer sings or strikes at a time. */
+export interface Cue {
+  readonly t: number;
+  readonly dur: number;
+  /** What is written at its mouth while it lasts: the syllable, or the beatbox symbol. */
+  readonly text: string;
+}
+
+function cuesOf(id: string): Cue[] {
+  const part = PARTS.find((p) => p.id === id);
+  if (part?.kind === "voice") {
+    return (part as VoicePart).phrases
+      .flat()
+      .map((n) => ({ t: n.t, dur: n.dur, text: n.text }))
+      .sort((a, b) => a.t - b.t);
+  }
+  if (part?.kind === "beatbox") {
+    return (part as BeatboxPart).hits.map((h) => ({
+      t: h.t,
+      dur: Math.max(0.1, h.len ?? 0),
+      text: h.sound === "m" ? "mm" : h.sound,
+    }));
+  }
+  return [];
+}
+
+/** Every performer's cues, in time order. */
+export const CUES: ReadonlyMap<string, readonly Cue[]> = new Map(
+  CAST.map((performer) => [performer.id, cuesOf(performer.id)]),
+);
+
+/** The cue of `id` sounding at `t`, if any. */
+export function cueAt(id: string, t: number): Cue | undefined {
+  const cues = CUES.get(id);
+  if (cues === undefined) return undefined;
+  let low = 0;
+  let high = cues.length - 1;
+  while (low <= high) {
+    const mid = (low + high) >> 1;
+    if (cues[mid]!.t <= t) low = mid + 1;
+    else high = mid - 1;
+  }
+  const cue = cues[high];
+  return cue !== undefined && t < cue.t + cue.dur ? cue : undefined;
+}
+
+// ---------------------------------------------------------------- shots
+
+/** The shot list: from its bar on, the display shows these performers. */
+export const SHOTS: readonly (readonly [bar: number, ids: readonly string[]])[] = [
+  [0, ["lead"]],
+  [1, ALL],
+  [3, ["riff"]],
+  [4.6, ["lead"]],
+  [6, RHYTHM],
+  [8.6, ["lead"]],
+  [11, CHOIR],
+  [13, ALL],
+  [15, ["riff", "lead"]],
+  // The roll call: the lead, and whoever answers for the part it names.
+  [17, ["lead", "hats"]],
+  [18, ["lead", ...CHOIR]],
+  [19, ["lead", "hats"]],
+  [21, ["lead", "bass"]],
+  [22, ["lead", "hats"]],
+  [24, ALL],
+  // The trade: the lead, then its answer.
+  [25, ["lead"]],
+  [26, ["riff"]],
+  [27, ["lead"]],
+  [28, CHOIR],
+  [29, ["lead"]],
+  [30, ["drums", "hats"]],
+  [31, ["lead", ...CHOIR]],
+  [32, ["lead"]],
+  [33, ALL],
+  [35, ["lead", "riff"]],
+  [37, RHYTHM],
+  [39, ALL],
+  [40.6, ["lead", ...CHOIR]],
+  [42, ALL],
+];
+
+/** The performers on the display at `t`: everyone before the song starts. */
+export function shownAt(t: number): readonly string[] {
+  if (t <= 0) return ALL;
+  const bar = (t - LEAD_IN_S) / BAR_S;
+  let shot = SHOTS[0]!;
+  for (const next of SHOTS) if (bar >= next[0]) shot = next;
+  return shot[1];
+}
+
+export interface Cell {
+  readonly id: string;
+  /** Its box on the display, as fractions of the display's width and height. */
+  readonly x: number;
+  readonly y: number;
+  readonly width: number;
+  readonly height: number;
+}
+
+/**
+ * Boxes for `ids` on a display `aspect` wide per high: one row for up to four, two rows beyond,
+ * each box no wider than a head needs so a lone singer is not lost in a wide screen.
+ */
+export function layout(ids: readonly string[], aspect: number): Cell[] {
+  const rows = ids.length > 4 ? 2 : 1;
+  const perRow = Math.ceil(ids.length / rows);
+  const height = 1 / rows;
+  // A head and the words in front of its mouth sit well in a box about as wide as it is tall.
+  const width = Math.min(1 / perRow, (height * 1.15) / aspect);
+  return ids.map((id, i) => {
+    const row = Math.floor(i / perRow);
+    const inRow = Math.min(perRow, ids.length - row * perRow);
+    const left = (1 - width * inRow) / 2;
+    return { id, x: left + (i - row * perRow) * width, y: row * height, width, height };
+  });
+}
