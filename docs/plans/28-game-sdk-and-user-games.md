@@ -1240,10 +1240,10 @@ game's `move(spawn(state, ctx.random), direction)` covers a key that arrives bef
 `scripts/{bot-2048,record-replays}.ts` (new), `package.json` (`replays` script),
 `tests/{2048-view,2048-game,2048-replays}.test.ts`.
 
-- [ ] TDD the view against hand-drawn art grids in the test file, at each geometry row of "2048
+- [x] TDD the view against hand-drawn art grids in the test file, at each geometry row of "2048
       on the 84×48 LCD": empty dots; tiles 2, 64, 128, 2048, 16384 and 131072; HUD score and
       top score; 3×3 placement; the win blink's two states.
-- [ ] TDD the game (`factory2048(sdk)`) through `localGame`:
+- [x] TDD the game (`factory2048(sdk)`) through `localGame`:
   - `update(0)` spawns twice and returns `null`; an idle board is never called;
   - keys (2/▲, 8/▼, 4, 6; others ignored and keep the wake);
   - a changing move asks for a wake 100 ms later and the spawn happens there; a key before it
@@ -1251,9 +1251,9 @@ game's `move(spawn(state, ctx.random), direction)` covers a key that arrives bef
   - `eat` per merging move; the win notes and the 200 ms blink (10 toggles, ended by a move);
   - the lose sequence (crash, vibrate 480, a 2000 ms wake, `over(score)`);
   - the `board` choice, and `topScore` raised live in the HUD.
-- [ ] Splash frames built at module load; `goldens/2048/splash.txt` pins them;
+- [x] Splash frames built at module load; `goldens/2048/splash.txt` pins them;
       `validateManifest(game2048.manifest)` passes.
-- [ ] `scripts/bot-2048.ts` is a deterministic greedy corner bot (down, left, right, up: the
+- [x] `scripts/bot-2048.ts` is a deterministic greedy corner bot (down, left, right, up: the
       first move that changes the board), pressing a key every 500 ms of session time.
       `scripts/record-replays.ts` writes five goldens:
   - `bot-4x4-<seed>` to game over;
@@ -1264,11 +1264,47 @@ game's `move(spawn(state, ctx.random), direction)` covers a key that arrives bef
   - `fireworks-ready`: a game whose score beats `top-score: 0`.
     Input files `goldens/2048/<name>.input.txt` (start + `input` + `until`) drive the recorder,
     so a replay copied from the demo (Task 12) becomes a golden by saving its input there.
-- [ ] `tests/2048-replays.test.ts`: every golden passes `checkReplay(localGame(game2048))`, also
+- [x] `tests/2048-replays.test.ts`: every golden passes `checkReplay(localGame(game2048))`, also
       with `advanceMs: 17`. Review the recorded frames (`t0`, a merge, the end) by eye and say so
       in the completion note.
-- [ ] Run the recorder twice; no diff. `mise exec -- vp run @hellotimber/nokia-games#test`.
-- [ ] Commit: `feat(nokia-games): 2048 on the 84x48 LCD with replay goldens`.
+- [x] Run the recorder twice; no diff. `mise exec -- vp run @hellotimber/nokia-games#test`.
+- [x] Commit: `feat(nokia-games): 2048 on the 84x48 LCD with replay goldens`.
+
+Completion note (2026-11-10): the recorder ran twice with no diff. Frames reviewed by eye as a
+PNG contact sheet: `t0` of `bot-4x4-44530` (two `2` tiles, the dots, score 0 and top score 1000),
+`t80000` (after many merges: a filled 256 beside outline tiles, the top score raised to the
+score), its end, the ends of `fast-keys` and `bot-3x3-3310` (the 3×3 placement), and splash
+frames 2 and 4. The board reads on 84×48. The manifest also passes nokia-os's
+`validateStockGame` (checked with a throwaway test, not committed: nokia-games may not import
+nokia-os).
+
+Deviation: there is no `win` golden. No seed in 1..10000 makes 2048 with the greedy bot on 4×4:
+the largest tile any of the 10 000 games makes is 512 (428 games; none reaches 1024), and the best
+score is 7884 (seed 1755). As the task allows, the win (notes, the ten blink toggles, a move ending it, a second
+2048 not celebrated) is covered by unit tests only, and the recorder does not repeat the 12 s
+search. A win played in the demo (Task 12) becomes a golden by saving its replay as
+`goldens/2048/win.input.txt`. The four bot goldens are `bot-4x4-44530` (top score 1000, passed on
+the way, so the HUD's live raise is pinned), `bot-3x3-3310` (top score 9999, never reached),
+`fast-keys` (seed 5, every 60 ms, ▲/▼ for up and down, so the scroll keys are in a golden) and
+`fireworks-ready` (3×3, seed 7, top score 0).
+
+Deviation: `scripts/resolve-sources.ts` is a third script. The `replays` script preloads it
+(`node --import`), because the sources import each other without extensions and Node does not
+resolve those alone; the SDK's conformance script does the same with a dynamic import. Goldens are
+named `<name>.replay.txt` beside `<name>.input.txt`, as Task 9's `goldens/dot/bot.replay.txt` is.
+The input files of the bot's goldens are generated too; any other `*.input.txt` in the directory
+is recorded as it stands. `tests/2048-replays.test.ts` also checks freshness (every file of
+`goldens/2048/` equals what the recorder writes) and `advanceMs: 1`. The splash golden's format is
+`game-splash 1`: the steps, then each frame as 48 rows.
+
+Deviation: the game's pieces are `manifest2048(splash)` and `create2048(sdk, ctx, board?)` in
+`game.ts`, and `user.ts` composes them into `factory2048`. `board` starts a game from a given
+position, which is how the tests reach a win and a loss through `localGame` with scripted spawns.
+A key that arrives before the spawn's wake always spawns first, so if its move then changes
+nothing the spawn has still happened and no wake is left; "a no-op move keeps the schedule" holds
+when no spawn is pending (the win blink goes on). The winning move sounds `eat` and then the win
+notes in the same call, and the notes replace it (D10). The splash's `2048` is drawn with its ink
+at x 20..64, y 16..30, and the last frame adds a 2-px box with open corners at x 14..70, y 10..36.
 
 ### Task 7 - Shell I: extra games in the Games menu (TDD)
 

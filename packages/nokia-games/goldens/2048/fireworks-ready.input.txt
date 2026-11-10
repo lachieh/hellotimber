@@ -1,0 +1,11 @@
+game-replay 1
+game: 2048
+seed: 7
+level: 1
+mode:
+choices: board=1
+top-score: 0
+storage:
+input: 500:4 1000:4 1500:8 2000:8 2500:8 3000:8 3500:4 4000:8 4500:8 5000:8 5500:6 6000:8 6500:8 7000:8 7500:8 8000:8 8500:4 9000:8 9500:8 10000:4 10500:6 11000:4 11500:8 12000:8 12500:8 13000:8 13500:6 14000:8
+until: 16100
+note: greedy corner bot every 500 ms, seed 7, to game over: a score that beats the top score of 0.

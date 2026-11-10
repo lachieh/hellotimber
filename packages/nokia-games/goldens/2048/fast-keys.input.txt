@@ -1,0 +1,11 @@
+game-replay 1
+game: 2048
+seed: 5
+level: 1
+mode:
+choices: board=0
+top-score: 0
+storage:
+input: 60:down 120:down 180:4 240:down 300:down 360:down 420:down 480:down 540:down 600:down 660:down 720:down 780:4 840:down 900:4 960:down 1020:6 1080:down 1140:down 1200:down 1260:4 1320:down 1380:down 1440:down 1500:down 1560:4 1620:down 1680:6 1740:4 1800:down 1860:down 1920:4 1980:down 2040:down 2100:down 2160:down 2220:down 2280:down 2340:down 2400:down 2460:down 2520:down 2580:down 2640:down 2700:down 2760:down 2820:down 2880:down 2940:4 3000:down 3060:4 3120:down 3180:down 3240:4 3300:6 3360:down 3420:down 3480:down 3540:4 3600:down 3660:4 3720:down 3780:4 3840:down 3900:down 3960:down 4020:down 4080:6 4140:down 4200:down 4260:down 4320:down 4380:down 4440:down 4500:down 4560:down 4620:down 4680:4 4740:down 4800:4 4860:4 4920:down 4980:6 5040:down 5100:down 5160:down 5220:down 5280:4 5340:down 5400:down 5460:down 5520:4 5580:down 5640:4 5700:down 5760:down 5820:4 5880:down 5940:down 6000:6 6060:up 6120:down 6180:4 6240:4 6300:down 6360:down 6420:4 6480:down 6540:4 6600:down 6660:down 6720:down 6780:down 6840:down 6900:4 6960:down 7020:down 7080:4 7140:down 7200:6 7260:down 7320:down 7380:down 7440:down 7500:4 7560:4 7620:4 7680:4 7740:6
+until: 9840
+note: greedy corner bot every 60 ms, seed 5, to game over: keys land before pending spawns; up and down are the scroll keys.
