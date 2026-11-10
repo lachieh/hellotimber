@@ -23,13 +23,17 @@ export type Nokia3310Key =
 export interface Nokia3310Props {
   /** 84×48 canvas used as the screen texture source. */
   screenCanvas: HTMLCanvasElement;
-  /** Bump to trigger texture.needsUpdate (re-upload) on the next frame. */
-  screenVersion: number;
+  /** Bump to trigger texture.needsUpdate (re-upload) on the next frame. A function is read every
+   *  frame instead, so a screen that animates needs no React render per frame. */
+  screenVersion: number | (() => number);
   onKey?: (key: Nokia3310Key, action: "down" | "up") => void;
   /** The display LEDs: LCD backlight and its glow. Default true. */
   backlightOn?: boolean;
   /** Plan 25: the keypad LEDs (legend and NaviKey glow). Default: `backlightOn`. */
   keypadLightOn?: boolean;
+  /** The display LEDs' spill onto the bezel: three point lights while the display is lit. Default
+   *  true; a scene of many phones turns it off (every light costs every lit material). */
+  bezelGlow?: boolean;
   /** Visually depress keys driven externally (e.g. keyboard input). */
   pressedKeys?: ReadonlySet<Nokia3310Key>;
   /** Colour of the LCD surround fill around the pixel plane. Pass the same

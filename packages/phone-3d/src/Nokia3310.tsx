@@ -324,6 +324,7 @@ export function Nokia3310({
   onKey,
   backlightOn,
   keypadLightOn,
+  bezelGlow = true,
   pressedKeys,
   screenBgColor = DEFAULT_SCREEN_BG,
   modelUrl = DEFAULT_MODEL_URL,
@@ -560,13 +561,16 @@ export function Nokia3310({
   const versionRef = useRef(screenVersion);
   versionRef.current = screenVersion;
   const uploadedRef = useRef(-1);
+  const currentVersion = () =>
+    typeof versionRef.current === "function" ? versionRef.current() : versionRef.current;
   useEffect(() => {
     uploadedRef.current = -1;
   }, [lcd, screenBgColor]);
   const scratch = useMemo(() => document.createElement("canvas"), []);
   useFrame(() => {
-    if (uploadedRef.current === versionRef.current) return;
-    uploadedRef.current = versionRef.current;
+    const version = currentVersion();
+    if (uploadedRef.current === version) return;
+    uploadedRef.current = version;
     texture.needsUpdate = true;
     if (lcd === null) return;
     // Read through a 2D scratch canvas: the host's canvas may hold any context.
@@ -581,7 +585,7 @@ export function Nokia3310({
   });
 
   // The LEDs' green spill onto the bezel when lit: one weak light per LED.
-  const glow = displayOn ? LCD_GLOW_INTENSITY / LED_X.length : 0;
+  const glow = displayOn && bezelGlow ? LCD_GLOW_INTENSITY / LED_X.length : 0;
 
   // ── central pointer routing: one raycast surface, name → key ──────────────
   const keyFromEvent = (obj: THREE.Object3D | null): THREE.Mesh | null => {

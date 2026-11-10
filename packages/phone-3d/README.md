@@ -79,15 +79,16 @@ sketch so they point at the formed 3D phone. `HANDSET` gives the real handset's 
 
 ## Props (`Nokia3310Props`)
 
-| Prop            | Type                                                  | Required | Notes                                                               |
-| --------------- | ----------------------------------------------------- | -------- | ------------------------------------------------------------------- |
-| `screenCanvas`  | `HTMLCanvasElement`                                   | yes      | Texture source; native 84×48 recommended (NearestFilter upscales)   |
-| `screenVersion` | `number`                                              | yes      | Bump after drawing — triggers a texture re-upload on the next frame |
-| `onKey`         | `(key: Nokia3310Key, action: "down" \| "up") => void` | no       | Fired by pointer interaction with the key meshes (see below)        |
-| `backlightOn`   | `boolean`                                             | no       | The display LEDs. Default `true`; off = dim LCD, no green glow      |
-| `keypadLightOn` | `boolean`                                             | no       | The keypad LEDs (legend + NaviKey glow). Default: `backlightOn`     |
-| `pressedKeys`   | `ReadonlySet<Nokia3310Key>`                           | no       | Visually depress keys from outside (e.g. keyboard input)            |
-| `screenBgColor` | `string`                                              | no       | The LCD's background; pass your screen renderer's background color  |
+| Prop            | Type                                                  | Required | Notes                                                                                                           |
+| --------------- | ----------------------------------------------------- | -------- | --------------------------------------------------------------------------------------------------------------- |
+| `screenCanvas`  | `HTMLCanvasElement`                                   | yes      | Texture source; native 84×48 recommended (NearestFilter upscales)                                               |
+| `screenVersion` | `number \| (() => number)`                            | yes      | Bump after drawing — triggers a texture re-upload on the next frame; a function is read every frame             |
+| `onKey`         | `(key: Nokia3310Key, action: "down" \| "up") => void` | no       | Fired by pointer interaction with the key meshes (see below)                                                    |
+| `backlightOn`   | `boolean`                                             | no       | The display LEDs. Default `true`; off = dim LCD, no green glow                                                  |
+| `keypadLightOn` | `boolean`                                             | no       | The keypad LEDs (legend + NaviKey glow). Default: `backlightOn`                                                 |
+| `bezelGlow`     | `boolean`                                             | no       | The display LEDs' spill onto the bezel (three point lights). Default `true`; turn off in a scene of many phones |
+| `pressedKeys`   | `ReadonlySet<Nokia3310Key>`                           | no       | Visually depress keys from outside (e.g. keyboard input)                                                        |
+| `screenBgColor` | `string`                                              | no       | The LCD's background; pass your screen renderer's background color                                              |
 
 Mouse and pen presses fire `"down"` at once. A touch may be the start of a page scroll
 (hosts can set `touch-action: pan-y` on the canvas), so its `"down"` waits until the
