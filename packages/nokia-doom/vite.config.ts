@@ -12,6 +12,7 @@ export default defineConfig({
       build: { command: "node scripts/build.ts", cache: false },
       frames: { command: "node scripts/frames.ts", cache: false },
       measure: { command: "node scripts/measure.ts", cache: false },
+      replay: { command: "node scripts/replay.ts", cache: false },
       review: { command: "node scripts/review.ts", cache: false },
     },
   },
