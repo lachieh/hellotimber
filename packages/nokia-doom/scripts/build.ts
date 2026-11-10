@@ -80,6 +80,10 @@ const COMPILE = [
   "-std=gnu23",
   "-ffunction-sections",
   "-fdata-sections",
+  // No debug information: zig cc writes DWARF by default, whose DW_AT_comp_dir is the absolute
+  // path of this directory, so two checkouts gave two modules (and 1.2 MB each of sections no
+  // host reads). The linker still writes the `name` section, so a trap's stack has names.
+  "-g0",
   "-isystem",
   "platform/libc/include",
   "-Iplatform",

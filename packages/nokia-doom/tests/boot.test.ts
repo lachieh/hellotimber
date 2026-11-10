@@ -1,4 +1,5 @@
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, readFileSync, realpathSync } from "node:fs";
+import { fileURLToPath } from "node:url";
 import {
   GAME_DIGITS,
   WATCHDOG_MS,
@@ -57,6 +58,17 @@ describe.skipIf(!built)(suite, () => {
     expect(exported).toEqual(
       expect.arrayContaining(["memory", "update", "key_down", "key_up", "draw"]),
     );
+  });
+
+  it("holds no debug sections and no path of this checkout: another checkout builds the same bytes", () => {
+    const module = new WebAssembly.Module(wasm);
+    for (const section of ["info", "line", "str", "abbrev", "loc", "ranges"]) {
+      expect(WebAssembly.Module.customSections(module, `.debug_${section}`)).toEqual([]);
+    }
+    // The package's directory, and so every directory above it.
+    const root = fileURLToPath(new URL("..", import.meta.url)).replace(/[\\/]$/, "");
+    expect(Buffer.from(wasm).includes(root)).toBe(false);
+    expect(Buffer.from(wasm).includes(realpathSync(root))).toBe(false);
   });
 
   it("is the module of the built package", () => {
