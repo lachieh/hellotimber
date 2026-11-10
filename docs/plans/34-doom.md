@@ -384,14 +384,99 @@ touch `platform/{lcd,hud}.c`.
 
 ### Task 5 - Replay golden, budgets, README (after Tasks 3 and 4)
 
-- [ ] Record a replay of about 30 s of E1M1 with `recording()`; commit it if it is small enough to
+- [x] Record a replay of about 30 s of E1M1 with `recording()`; commit it if it is small enough to
       review as text, else commit its inputs and a hash of its frames. `checkReplay` passes;
       through `serveGame`/`remoteGameModule` over a Node `MessageChannel` it passes too.
-- [ ] Re-measure D11 with the final conversion; record it.
-- [ ] Make the build independent of the checkout's path: the same sources built in two worktrees
+- [x] Re-measure D11 with the final conversion; record it.
+- [x] Make the build independent of the checkout's path: the same sources built in two worktrees
       gave modules of 5,755,662 and 5,755,645 bytes (2026-11-10), most likely from `__FILE__`
       paths. Two checkouts at different paths must give the same bytes.
-- [ ] `README.md`: build, keys, licences (engine GPL, shareware WAD terms, ours GPL), patches.
+- [x] `README.md`: build, keys, licences (engine GPL, shareware WAD terms, ours GPL), patches.
+
+**Recorded (2026-11-10).**
+
+- **The golden** is `packages/nokia-doom/replays/e1m1.replay`, the whole `game-replay 1` text:
+  23,767 bytes. A replay holds only its checkpoint frames (0, 10, 20 and 30 s here) and a hash
+  over every frame drawn, so it is small enough to read and to diff; nothing else is committed.
+  It has 52 key events, 37 sounds and no `over`.
+  - _The session_ is `E1M1_REPLAY` in `scripts/replay.ts`, E1M1 at skill 3 for 30 000 ms: out of
+    the first room into the corridor, a right turn, the computer room's door opened with use,
+    three seconds of fire at the two zombiemen on the platform (one dies), a look around while
+    the other shoots (health 100 to 97, later 88 and 73: the damage flash), a walk, a sidestep
+    and a step back, the fist and a punch, the pistol again and two taps of fire, a turn, two
+    seconds of fire into a wall, the automap with a turn under it, and use on nothing. Holds,
+    taps (`17200:5`), `#`, `up`, `down` and `*` are all in it.
+  - _One command_ records it again: `mise exec -- vp run @hellotimber/nokia-doom#replay`. It
+    plays the session through `recording(localGame(wasmGame(…)))`, takes `lastReplay()`, adds
+    the note and writes the file, or says the file is already what the module does.
+  - _The test_, `tests/replay.test.ts`: `checkReplay`; `checkReplay` with `advanceMs: 17`; the
+    text `recording()` gives is the committed text; a replay at another skill fails; and
+    `checkRemoteReplay` on a `remoteGameModule` whose worker side is `serveGame` over a Node
+    `MessageChannel`, loading `dist/doom.nokia-game.json` as text through `parseGamePackage` and
+    `wasmGame`, with the real watchdogs. A failure prints the SDK's report (the effect, or the
+    frame's differing rows) and then says to run the command. Two tests need no module: the
+    committed file is canonical and is the script's start, keys, end and note.
+  - A wake and a key at the same ms run wake first, as a replay plays them. Played key first, the
+    same keys kill both zombiemen and the player is never hit: 34 of the 52 key events fall on a
+    tic's ms (a tic falls on every multiple of 200 ms).
+- **The path dependence** was DWARF, not `__FILE__`. `zig cc` writes debug information unless
+  told not to, and each unit's `DW_AT_comp_dir` is the absolute path of the directory the
+  compiler ran in, so a module's length followed its checkout's path. The
+  module carried 1,188,562 bytes of `.debug_*` sections that no host reads. The fix is `-g0` in
+  the compile flags (`scripts/build.ts`). `__FILE__` was already relative, because the sources
+  are given to the compiler by relative paths (`.cache/doomgeneric/doomgeneric/w_wad.c` is in
+  the module, through `Z_ChangeTag`). The `name` section stays, so a trap's stack has names.
+  - _Proof:_ a copy of the package at `/tmp/t5-other/some/longer/path/elsewhere/doom-copy`
+    with an empty `.cache/` (it fetched the engine and the WAD again) and this worktree both
+    give `dist/doom.wasm` of 4,621,829 bytes, SHA-256
+    `41a1476d56890d78ac193addb488f007e6d3c4bd0faae067e40a7065ff7d30f8`, and
+    `dist/doom.nokia-game.json` of 6,163,832 bytes, SHA-256
+    `ed1a578e8b5adab04e8d6800e75110e26274581b49febad1d9b79b747329f165` (`cmp` on both).
+  - _Guard:_ `tests/boot.test.ts` fails if the module has a `.debug_*` section or holds the
+    package directory's path.
+  - The code and data sections are byte for byte as long as before (255,056 and 4,352,926
+    bytes): only the debug sections went, and 15 bytes of `producers`. The module is 4,621,829 bytes, down from 5,810,431,
+    and the package 6,163,832, down from 7,748,636. Task 6's "7.7 MB as JSON" is now 6.2 MB.
+- **D11, final** (Node 22.22.3, Apple M1, `vp run @hellotimber/nokia-doom#measure`, three runs):
+  - `update(0)`: median 2.7 ms, at most 9.0 ms (the first start) over 20 starts. Target 250 ms.
+  - A tic with its frame: median 0.37 ms, 99th percentile 0.42 ms, at most 1.1 ms over 60 s
+    (2100 tics). Target 10 ms.
+  - `parseGamePackage` on the 6,163,832-byte JSON text: 99 to 102 ms the first time, median 90 to
+    93 ms over 9 runs (`JSON.parse` and the base64).
+  - `wasmGame` (validating the manifest and `new WebAssembly.Module` on 4.6 MB): under 2 ms.
+    V8 compiles a function when it first runs, so compiling is paid in the first start (the
+    9 ms above) and the first tics, not here. Another engine may compile everything at once.
+  - So a load is about 100 ms in Node against the 5000 ms load watchdog. The remote test's whole
+    run (a load of the package over the channel and all 30 s of the replay, call by call) takes
+    about 0.6 s.
+
+**Deviations.**
+
+- **More files:** `scripts/replay.ts` and its `replay` task in `vite.config.ts`;
+  `replays/e1m1.replay`; `tests/replay.test.ts`. `scripts/measure.ts` now also times
+  `parseGamePackage` and `wasmGame`, and reads the module from the package.
+- `scripts/frames.ts` still has no `--map` option; the replay did not need one.
+- The README states the WAD's terms from id's "Limited Use Software License Agreement" as
+  Debian ships it with John Carmack's 1999 note. It also says that a published package would
+  hand out the WAD inside a GPL module, in a form id did not supply: that is a question for the
+  separate release (D1), not answered here.
+
+**Found, not fixed** (neither is Task 5's to change).
+
+- **A hit while the automap shows blacks out the map.** `lcd_convert_lines` inks an LCD pixel
+  where a source pixel's tone is 48 or more (`LINE_FROM`). The damage palette tints the
+  automap's black ground red, the colour lift raises its tone past 48, and the whole map is ink
+  until the flash fades: 3276 of 3444 pixels from 26 943 ms to 27 372 ms of the replay. A pickup's
+  flash probably does the same. The golden holds these frames in its hash, so the fix changes
+  it: run `replay` after it.
+- **The review scenes are out of date.** `vp run @hellotimber/nokia-doom#review` now writes
+  other pictures than the committed ones for every scene but `first-room`: `fight` is a blank
+  wall. The committed PNGs match the keys at walking speed, so they were most likely rendered
+  before Task 3 was put on top of Task 4, where run is always on. They still show what the
+  current conversion draws of those views; only the command is wrong. The scenes' keys in
+  `scripts/review.ts` need timing again (the replay's session passes the same places: the
+  corridor at 3300 ms, the open door at 5300, the zombiemen from 6300, a hit at about 11 000), then
+  the PNGs are rendered again. The README warns not to commit `review`'s output until then.
 
 ### Task 6 - On the phone (after plan 28 Tasks 7-12)
 
