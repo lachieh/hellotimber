@@ -14,6 +14,8 @@ export { validateManifest } from "./manifest";
 export { decodeBase64, encodeBase64 } from "./base64";
 export { localGame } from "./local";
 export { recording } from "./recording";
+export { wasmGame } from "./wasm";
+export { GAME_PACKAGE_FORMAT, parseGamePackage, type GamePackage } from "./package";
 export {
   ReplayFormatError,
   checkReplay,
