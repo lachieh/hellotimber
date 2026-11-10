@@ -116,7 +116,19 @@ and two service numbers) or a full one (50 names); the status line shows the SIM
 names and free locations, and ▼ at standby opens the list. The **SIM content** select restarts the
 phone with a sample SIM (plan 30: three messages, one unread from a named sender; Menu 14 with a
 text page, and a list whose `Office` asks to call; an IMEI and a preloaded Welcome note); the status
-line then reads each screen as plain text (`text: …`, `describeStockScreen`). In dev it also lays any committed golden over the LCD, as an overlay or as a pixel
+line then reads each screen as plain text (`text: …`, `describeStockScreen`). The **games** controls
+(plan 28 D15) install user games, which appear in Menu › Games after Pairs II: a `nokia-game 1`
+package from a file, or from a URL the page fetches, is loaded into the game sandbox
+(`@hellotimber/nokia-games-sandbox`, a devDependency used by the demo only) and listed with
+**Remove**; packages are kept in the page's IndexedDB (`nokia-os-demo`, store `games`), so they
+survive a reload and Erase EEPROM. `mise exec -- vp run @hellotimber/nokia-os#demo-game <file>…`
+copies built packages into the gitignored `demo/public/games/`, served as `/games/<file>`
+(Doom: `packages/nokia-doom/README.md`, "On the phone"). **Sandbox self-test** probes that the
+browser denies the sandbox the network and shows the report in the status line, which also lists
+the installed games. A line under the list times the last sandboxed session (its first frame,
+its replies against the 1000 ms watchdog, key to frame). The **Extra games** box is for
+first-party games that run in the page; none is built yet. The demo's clock moves 1 s at most per
+animation frame, so the phone stands still while its tab is hidden. In dev it also lays any committed golden over the LCD, as an overlay or as a pixel
 difference; the list groups the goldens by top-level menu (`tree/05-tones`) and kind (`menu`,
 `probe`, `game`).
 

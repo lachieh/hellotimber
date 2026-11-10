@@ -43,3 +43,7 @@ dist-ssr
 # Dev feedback from the browser picker (packages/dev-feedback)
 .feedback/
 tmp/
+
+# Game packages copied for the nokia-os demo (vp run @hellotimber/nokia-os#demo-game): built
+# files, and Doom's holds the shareware WAD
+/packages/nokia-os/demo/public/games/

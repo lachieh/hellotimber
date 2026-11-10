@@ -207,6 +207,36 @@ input {
   gap: 8px;
 }
 
+.games {
+  display: grid;
+  grid-column: 1 / -1;
+  gap: 12px;
+  justify-items: start;
+}
+
+.games form {
+  grid-template-columns: minmax(0, 36ch) auto;
+  align-items: end;
+}
+
+.games button {
+  padding: 0 16px;
+}
+
+.installed-games {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  font-size: 13px;
+  list-style: none;
+}
+
+.installed-games button {
+  min-height: 28px;
+  margin-left: 8px;
+}
+
 .check {
   display: flex;
   align-items: center;

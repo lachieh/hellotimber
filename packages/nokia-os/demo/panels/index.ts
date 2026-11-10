@@ -4,6 +4,7 @@
 export { callsPanel } from "./calls";
 export { chatAndContentPanel } from "./chat-and-content";
 export { clockPanel } from "./clock";
+export { gamesPanel } from "./games";
 export { goldensPanel } from "./goldens";
 export { lightsPanel } from "./lights";
 export { messagesPanel } from "./messages";

@@ -2,8 +2,8 @@
 // on a 2D canvas, driven by the keyboard or buttons. Arrows stay ▲/▼ (they turn the snake); the
 // digits steer it. This shell owns the LCD, the keys and the phone's lifecycle; each feature's
 // controls are a panel (demo/panels/, registered in demo/panels/index.ts): the operator and boot,
-// the EEPROM in localStorage and the SIM (plan 15), WebAudio and vibration (plan 16), and the
-// dev-only golden overlay.
+// the EEPROM in localStorage and the SIM (plan 15), WebAudio and vibration (plan 16), extra and
+// user games (plan 28), and the dev-only golden overlay.
 import type { Phone, PhoneKey, ScreenModel } from "@hellotimber/phone-core";
 import { createScreenRenderer, type ScreenRenderer } from "@hellotimber/phone-screen";
 import { createStockPhone, paintStockScreen, type StockPhoneConfig } from "../src/index";
@@ -52,6 +52,9 @@ const host: DemoHost = {
     return phone;
   },
   restart,
+  refreshStatus: () => {
+    status.textContent = statusLine(phone, phone?.screen);
+  },
 };
 
 const wide: HTMLElement[] = [];
@@ -121,9 +124,21 @@ function restart(): void {
   attach();
 }
 
-// One virtual clock for every phone: performance.now() in whole milliseconds.
+// One virtual clock for every phone, in whole milliseconds. It follows performance.now() frame
+// by frame, but a frame that comes late (a hidden tab, a sleeping laptop, a debugger) moves it
+// MAX_FRAME_MS at most: the phone stood still meanwhile. Without this a game left playing in a
+// hidden tab is played through all the time it missed in one call when the tab returns, and a
+// sandboxed game that needs longer than the play watchdog for that ends in `Game error` (Doom
+// takes about 15 ms for each second it catches up: plan 34 Task 6).
+const MAX_FRAME_MS = 1000;
+let clockMs = 0;
+let lastFrameAt = performance.now();
+
 function frame(): void {
-  const now = Math.floor(performance.now());
+  const real = performance.now();
+  clockMs += Math.min(real - lastFrameAt, MAX_FRAME_MS);
+  lastFrameAt = real;
+  const now = Math.floor(clockMs);
   for (const panel of panels) panel.frame?.(now);
   phone?.tick(now);
   requestAnimationFrame(frame);
@@ -146,6 +161,9 @@ function pressPower(): void {
   setTimeout(() => pressed?.send({ type: "up", key: "power" }), holdMs);
 }
 
+/** The phone keys the keyboard holds down. */
+const keyboardHeld = new Set<PhoneKey>();
+
 window.addEventListener("keydown", (event) => {
   if (event.target instanceof HTMLInputElement || event.target instanceof HTMLSelectElement) {
     return;
@@ -158,7 +176,9 @@ window.addEventListener("keydown", (event) => {
   const key = KEYBOARD[event.key];
   if (key === undefined) return;
   event.preventDefault();
-  if (!event.repeat) phone?.send({ type: "down", key });
+  if (event.repeat) return;
+  keyboardHeld.add(key);
+  phone?.send({ type: "down", key });
 });
 
 window.addEventListener("keyup", (event) => {
@@ -167,7 +187,16 @@ window.addEventListener("keyup", (event) => {
     return;
   }
   const key = KEYBOARD[event.key];
-  if (key !== undefined) phone?.send({ type: "up", key });
+  if (key === undefined) return;
+  keyboardHeld.delete(key);
+  phone?.send({ type: "up", key });
+});
+
+// A key held while the window loses focus never gets its keyup: release it, or a game that
+// holds keys (walking in an extra game) keeps it down.
+window.addEventListener("blur", () => {
+  for (const key of keyboardHeld) phone?.send({ type: "up", key });
+  keyboardHeld.clear();
 });
 
 for (const button of document.querySelectorAll<HTMLButtonElement>("button[data-key]")) {

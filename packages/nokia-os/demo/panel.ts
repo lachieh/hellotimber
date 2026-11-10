@@ -26,6 +26,8 @@ export interface DemoHost {
   readonly phone: Phone | undefined;
   /** Starts a new phone with every panel's config (the old one is dropped). */
   restart(): void;
+  /** Draws the status line again: a panel's part of it changed while the screen did not. */
+  refreshStatus(): void;
 }
 
 export interface DemoPanel {
