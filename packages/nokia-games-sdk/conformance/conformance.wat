@@ -3,7 +3,6 @@
 ;;
 ;; Memory: the packed frame at 0 (504 bytes), the save buffer at 512, the tune at 528.
 (module
-  (import "nokia" "memory" (memory 1))
   (import "nokia" "random" (func $random (result i32)))
   (import "nokia" "level" (func $level (result i32)))
   (import "nokia" "mode" (func $mode (result i32)))
@@ -15,6 +14,7 @@
   (import "nokia" "notes" (func $notes (param i32 i32)))
   (import "nokia" "vibrate" (func $vibrate (param i32)))
   (import "nokia" "over" (func $over (param i32)))
+  (memory (export "memory") 1)
 
   ;; Three notes as little-endian u32 pairs: 523 Hz 80 ms, 659 Hz 80 ms, 784 Hz 160 ms.
   (data (i32.const 528)

@@ -45,7 +45,7 @@ function startOf(overrides: Partial<GameStart> = {}): GameStart {
 }
 
 interface Parts {
-  /** Replaces the memory import. */
+  /** Replaces the exported memory. */
   readonly memory?: string;
   /** Imports and other module fields ahead of the functions. */
   readonly head?: string;
@@ -63,8 +63,8 @@ function wat(parts: Parts = {}): Uint8Array {
       ? ""
       : `(func (export "${name}") ${params} (result i32) ${body === undefined ? standard : body})`;
   return compile(`(module
-    ${parts.memory ?? '(import "nokia" "memory" (memory 1))'}
     ${parts.head ?? ""}
+    ${parts.memory ?? '(memory (export "memory") 1)'}
     ${fn("update", "(param $now i32)", parts.update, "(i32.const -1)")}
     ${fn("key_down", "(param $key i32) (param $now i32)", parts.keyDown, "(i32.const -2)")}
     ${fn("key_up", "(param $key i32) (param $now i32)", parts.keyUp, "(i32.const -2)")}
@@ -111,18 +111,24 @@ describe("wasmGame: the module's shape", () => {
     expect(() =>
       wasmGame(MANIFEST, wat({ head: '(import "nokia" "random" (global i32))' })),
     ).toThrow("Invalid game module: import nokia.random is a global, not a function");
-    expect(() => wasmGame(MANIFEST, wat({ memory: '(import "nokia" "memory" (func))' }))).toThrow(
-      "Invalid game module: import nokia.memory is a function, not a memory",
-    );
   });
 
-  it("requires the host's memory, and no other", () => {
+  it("requires the module to export its memory", () => {
     expect(() => wasmGame(MANIFEST, wat({ memory: "" }))).toThrow(
-      "Invalid game module: it does not import nokia.memory",
+      "Invalid game module: it does not export the memory memory",
     );
-    expect(() => wasmGame(MANIFEST, wat({ head: "(memory 1)" }))).toThrow(
-      "Invalid game module: it defines a memory of its own",
+    expect(() => wasmGame(MANIFEST, wat({ memory: "(memory 1)" }))).toThrow(
+      "Invalid game module: it does not export the memory memory",
     );
+    expect(() =>
+      wasmGame(MANIFEST, wat({ memory: '(global (export "memory") i32 (i32.const 0))' })),
+    ).toThrow("Invalid game module: it does not export the memory memory");
+  });
+
+  it("has no memory to import", () => {
+    expect(() =>
+      wasmGame(MANIFEST, wat({ memory: '(import "nokia" "memory" (memory 1))' })),
+    ).toThrow("Invalid game module: unknown import nokia.memory");
   });
 
   it.each([
@@ -142,28 +148,27 @@ describe("wasmGame: the module's shape", () => {
       "Invalid game module: it does not export the function draw",
     );
   });
-
-  it("fails the session of a module that asks for more memory than the host's first page", () => {
-    const session = play({ memory: '(import "nokia" "memory" (memory 2))' });
-    expect(session.failure).toMatch(/^game: /);
-    expect(session.frame()).toBeUndefined();
-  });
 });
 
 describe("wasmGame: memory", () => {
-  it("caps the host memory at 16 pages", () => {
+  it("is as large as the module declares, and the host follows it as it grows", () => {
     const session = play({
-      head: VIBRATE,
-      // One page at first; fifteen more are granted, a seventeenth is not.
+      head: SAVE + VIBRATE,
+      memory: '(memory (export "memory") 32)',
+      // 32 pages at first (2 MiB); 32 more are granted. The save is read from the last page.
       update: `
         (call $vibrate (memory.size))
-        (call $vibrate (i32.add (memory.grow (i32.const 15)) (i32.const 100)))
-        (call $vibrate (memory.size))
-        (call $vibrate (i32.add (memory.grow (i32.const 1)) (i32.const 100)))
+        (call $vibrate (i32.add (memory.grow (i32.const 32)) (i32.const 100)))
+        (i32.store8 (i32.const 4194303) (i32.const 7))
+        (drop (call $save (i32.const 4194303) (i32.const 1)))
         (i32.const -1)`,
     });
     expect(session.failure).toBeUndefined();
-    expect(vibrations(session.drain())).toEqual([1, 101, 16, 99]);
+    const effects = session.drain();
+    expect(vibrations(effects)).toEqual([32, 132]);
+    expect(
+      effects.flatMap((effect) => (effect.kind === "save" ? [[...effect.bytes]] : [])),
+    ).toEqual([[7]]);
   });
 
   it("gives every session a memory of its own", () => {

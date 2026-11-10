@@ -68,7 +68,6 @@ describe("the conformance fixtures", () => {
         "choice",
         "level",
         "load",
-        "memory",
         "mode",
         "notes",
         "over",

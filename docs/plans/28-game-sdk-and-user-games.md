@@ -269,20 +269,20 @@ waits for a game.
 **D7 - The sandbox is layered; each layer holds if the one above it fails (new; Lachlan item
 2).** Recommended design:
 
-| Layer                                   | Mechanism                                                                                                                                                                                                                           | Guarantee                                                                                                                                                                                      |
-| --------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| L1 Wasm (strongest)                     | ABI v1: the import object holds only `nokia.*` functions and a host `Memory` with `maximum: 16` pages (1 MiB). `Module.imports()`/`exports()` are checked first, so an unknown import or a missing export rejects the package (F13) | the module can call nothing else, and its memory cannot grow past 1 MiB                                                                                                                        |
-| L2 SES Compartment (JS)                 | the worker runs `lockdown()`, then evaluates the game source in `new Compartment({ globals: {}, __options__: true })`, calling its factory with a hardened SDK object                                                               | no host globals (`fetch`, `postMessage`, `self`, `importScripts`, `indexedDB`); `import()` rejected; inert constructors; no `Math.random`/`Date` (F3-F5)                                       |
-| L3 Dedicated worker + watchdog          | one worker per session; the host terminates it when a message goes unanswered for `WATCHDOG_MS` (1000 ms while playing; 5000 ms for load) or on any protocol violation                                                              | an infinite loop or a stuck game cannot freeze the phone, which keeps ticking on the main thread (F7)                                                                                          |
-| L4 Opaque-origin sandboxed iframe + CSP | the worker is a `blob:` created inside `<iframe sandbox="allow-scripts">`, whose CSP is `default-src 'none'; script-src 'sha256-<bootstrap>' 'unsafe-eval' 'wasm-unsafe-eval'; worker-src blob:`                                    | the browser blocks fetch, XHR, WebSocket, EventSource, beacons, `importScripts` and nested workers' network even if L2 is broken; opaque origin: no cookies, host storage or host DOM (F8-F11) |
-| L5 Host validation                      | every message from the worker is untrusted input: sequence numbers, the frame's byte length (504), the reply's `wake`, effect kinds and values, the per-reply bounds and storage quota (D19), at most one `over`                    | a hostile game can only produce 504-byte frames, bounded replies and quota'd bytes, and is messaged only when its wake falls due or a key arrives                                              |
+| Layer                                   | Mechanism                                                                                                                                                                                                        | Guarantee                                                                                                                                                                                      |
+| --------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| L1 Wasm (strongest)                     | ABI v1: the import object holds only `nokia.*` functions; the module's memory is its own. `Module.imports()`/`exports()` are checked first, so an unknown import or a missing export rejects the package (F13)   | the module can call nothing else; its memory is not capped (D19)                                                                                                                               |
+| L2 SES Compartment (JS)                 | the worker runs `lockdown()`, then evaluates the game source in `new Compartment({ globals: {}, __options__: true })`, calling its factory with a hardened SDK object                                            | no host globals (`fetch`, `postMessage`, `self`, `importScripts`, `indexedDB`); `import()` rejected; inert constructors; no `Math.random`/`Date` (F3-F5)                                       |
+| L3 Dedicated worker + watchdog          | one worker per session; the host terminates it when a message goes unanswered for `WATCHDOG_MS` (1000 ms while playing; 5000 ms for load) or on any protocol violation                                           | an infinite loop or a stuck game cannot freeze the phone, which keeps ticking on the main thread (F7)                                                                                          |
+| L4 Opaque-origin sandboxed iframe + CSP | the worker is a `blob:` created inside `<iframe sandbox="allow-scripts">`, whose CSP is `default-src 'none'; script-src 'sha256-<bootstrap>' 'unsafe-eval' 'wasm-unsafe-eval'; worker-src blob:`                 | the browser blocks fetch, XHR, WebSocket, EventSource, beacons, `importScripts` and nested workers' network even if L2 is broken; opaque origin: no cookies, host storage or host DOM (F8-F11) |
+| L5 Host validation                      | every message from the worker is untrusted input: sequence numbers, the frame's byte length (504), the reply's `wake`, effect kinds and values, the per-reply bounds and storage quota (D19), at most one `over` | a hostile game can only produce 504-byte frames, bounded replies and quota'd bytes, and is messaged only when its wake falls due or a key arrives                                              |
 
 The iframe is a hidden `srcdoc` document by default. A srcdoc frame also inherits the host page's
 CSP (F10), so a host whose own CSP forbids `'unsafe-eval'` passes `src` to a served copy of
 `SANDBOX_HTML` instead (the demo has no CSP and uses srcdoc). The worker and the parent talk over
 a `MessageChannel` port that the iframe hands to both, with no hop through the iframe after setup.
 
-Residual risks, stated in the README: (1) **memory exhaustion** by a JS game. Browsers have no
+Residual risks, stated in the README: (1) **memory exhaustion** by a JS or Wasm game. Browsers have no
 per-worker heap cap. Chromium desktop isolates the sandbox process (F12), so a crash there spares
 the phone; elsewhere the tab can die. (2) **CPU** burns for up to `WATCHDOG_MS` before
 termination. (3) **Side channels** (Spectre-class): the game gets no SharedArrayBuffer, and SES
@@ -440,7 +440,7 @@ game could otherwise hurt the phone:
 | Limit             | Value                                                                                                                 | Why                                                                                                                                                                       |
 | ----------------- | --------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Frame size        | exactly 504 bytes packed (84×48 bits)                                                                                 | it is the LCD; a frame of another length is a broken or hostile game                                                                                                      |
-| Wasm memory       | an imported host `Memory` with `maximum: 16` pages (1 MiB)                                                            | caps what a Wasm game can allocate; JS heaps cannot be capped (D7 (1))                                                                                                    |
+| Wasm memory       | none: the module exports its own `memory`, as large as it declares (Lachlan, 2026-11-10)                              | the 1 MiB cap was dropped: larger games need the room, and JS heaps were never capped (D7 (1))                                                                            |
 | Storage quota     | `storageBytes` ≤ 1024 per game                                                                                        | the record lives in the phone's EEPROM store (localStorage in browsers, shared with the phone and every installed game) and is rewritten whole on each save               |
 | Package size      | ≤ 512 KB                                                                                                              | packages persist in the host's localStorage and are parsed and compiled inside the 5000 ms load watchdog                                                                  |
 | Effects per reply | ≤ 64 effects and ≤ 8192 notes in total                                                                                | bounds the host's validation work and memory per message; 8192 notes of 100 ms is over 13 minutes of tune, so no honest sound meets it                                    |
@@ -846,22 +846,21 @@ digits fit).
 
 Imports (module `nokia`; any other import rejects the package):
 
-| Import                  | Meaning                                                                                          |
-| ----------------------- | ------------------------------------------------------------------------------------------------ |
-| `memory`                | the host's `Memory({ initial: 1, maximum: 16 })`; the module must import it (min ≤ 1 page) (D19) |
-| `random() -> i32`       | the session generator (the same mulberry32 as `ctx.random`)                                      |
-| `level() -> i32`        | `start.level`                                                                                    |
-| `mode() -> i32`         | index of the started `play` item among the manifest's `play` items                               |
-| `choice(i: i32) -> i32` | the stored option of the manifest's i-th `choice` item                                           |
-| `top_score() -> i32`    | `start.topScore`                                                                                 |
-| `load(ptr, max) -> i32` | copies the saved bytes into memory; returns their length                                         |
-| `save(ptr, len) -> i32` | 1 saved, 0 over quota                                                                            |
-| `sound(id: i32)`        | 0 `eat`, 1 `crash`                                                                               |
-| `notes(ptr, count)`     | `count` pairs of little-endian u32 (hz, ms) from memory (no cap but the per-reply bound, D19)    |
-| `vibrate(ms: i32)`      | as `ctx.vibrate`                                                                                 |
-| `over(score: i32)`      | as `ctx.over`; −1 = no score                                                                     |
+| Import                  | Meaning                                                                                       |
+| ----------------------- | --------------------------------------------------------------------------------------------- |
+| `random() -> i32`       | the session generator (the same mulberry32 as `ctx.random`)                                   |
+| `level() -> i32`        | `start.level`                                                                                 |
+| `mode() -> i32`         | index of the started `play` item among the manifest's `play` items                            |
+| `choice(i: i32) -> i32` | the stored option of the manifest's i-th `choice` item                                        |
+| `top_score() -> i32`    | `start.topScore`                                                                              |
+| `load(ptr, max) -> i32` | copies the saved bytes into memory; returns their length                                      |
+| `save(ptr, len) -> i32` | 1 saved, 0 over quota                                                                         |
+| `sound(id: i32)`        | 0 `eat`, 1 `crash`                                                                            |
+| `notes(ptr, count)`     | `count` pairs of little-endian u32 (hz, ms) from memory (no cap but the per-reply bound, D19) |
+| `vibrate(ms: i32)`      | as `ctx.vibrate`                                                                              |
+| `over(score: i32)`      | as `ctx.over`; −1 = no score                                                                  |
 
-Exports (all required): `update(now_ms: i32) -> i32`, `key_down(key: i32, now_ms: i32) -> i32`,
+Exports (all required): `memory` (the module's own memory, uncapped), `update(now_ms: i32) -> i32`, `key_down(key: i32, now_ms: i32) -> i32`,
 `key_up(key: i32, now_ms: i32) -> i32` (keys 0-9 digits, 10 `*`, 11 `#`, 12 ▲, 13 ▼), and
 `draw() -> i32` (a pointer to a 504-byte packed frame inside memory, or −1 when unchanged; out of
 bounds = failure). `update(0)` is the first call. The three timed exports return a delay in ms
@@ -1128,7 +1127,7 @@ script), `pnpm-workspace.yaml` (catalog `watr`), `tests/{protocol,wasm,package,c
 
 - [x] TDD `wasmGame` against a WAT fixture compiled in the test (`watr`): imports checked with
       `Module.imports` (unknown import → error naming it), required exports with
-      `Module.exports`, the host memory's 16-page cap (`memory.grow` beyond it returns −1), key
+      `Module.exports`, the exported memory (required; the host follows it as it grows), key
       codes, the timed exports' returns (delay, −1 sleep, −2 keep from keys, −2 from `update` and
       other negatives → `failure`), `draw` pointer bounds, `notes` decoding (u32 pairs), a trap →
       `failure`.
@@ -1186,12 +1185,12 @@ runner. It makes the calls `checkReplay` makes, waits for each reply (`settled()
 `checkReplay` what arrived, so the comparison and its reports are the same code. Task 10 uses it
 with a real worker and a real timer.
 
-Deviation (Wasm): `wasmGame` also refuses a module that defines a memory of its own, which the
-16-page cap would not cover (multi-memory). Link errors that `Module.imports` cannot show (a memory
-import asking for more than one page, an import with the wrong signature) fail the session at
-start as `game: …`. `mode()` and `choice(i)` return -1 when the start's mode or the i-th choice
-does not exist; `load` copies at most `max` bytes and returns how many are saved. Tables and
-Wasm GC objects are not bounded by the memory cap.
+Deviation (Wasm): the memory cap is gone (Lachlan, 2026-11-10). A module exports its own memory as
+`memory` and imports only functions, so `nokia.memory` is an unknown import and a module without
+the export is refused. Link errors that `Module.imports` cannot show (an import with the wrong
+signature) fail the session at start as `game: …`. `mode()` and `choice(i)` return -1 when the
+start's mode or the i-th choice does not exist; `load` copies at most `max` bytes and returns how
+many are saved.
 
 Deviation (packages and conformance): `parseGamePackage` takes the package as data or as JSON
 text, measures the text (or the data's compact JSON) in UTF-8 bytes, refuses unknown fields and

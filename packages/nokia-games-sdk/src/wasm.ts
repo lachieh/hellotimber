@@ -1,5 +1,6 @@
 // The Wasm ABI v1 (plan 28 "Wasm ABI v1", D7 L1): a Wasm module as a game definition. The module
-// reaches the host only through the `nokia.*` imports listed here, and its memory is the host's.
+// reaches the host only through the `nokia.*` imports listed here; the host reads the frame, saves
+// and notes from the memory the module exports.
 
 import type {
   GameContext,
@@ -14,8 +15,6 @@ import { validateManifest } from "./manifest";
 import { unpackFrame } from "./screen";
 
 const NAMESPACE = "nokia";
-/** D19: the host's memory, in 64 KiB pages. A Wasm game cannot allocate past 1 MiB. */
-const MEMORY_PAGES = { initial: 1, maximum: 16 } as const;
 const FUNCTION_IMPORTS: readonly string[] = [
   "random",
   "level",
@@ -29,6 +28,7 @@ const FUNCTION_IMPORTS: readonly string[] = [
   "vibrate",
   "over",
 ];
+const MEMORY = "memory";
 const EXPORTS = ["update", "key_down", "key_up", "draw"] as const;
 const KEY_CODES: Readonly<Record<GameKey, number>> = {
   "0": 0,
@@ -49,27 +49,9 @@ const KEY_CODES: Readonly<Record<GameKey, number>> = {
 /** What the timed exports return besides a delay. */
 const SLEEP = -1;
 const KEEP = -2;
-const MEMORY_SECTION = 5;
 
 function refuse(reason: string): never {
   throw new Error(`Invalid game module: ${reason}`);
-}
-
-/** Whether the binary has a memory section: a memory the host's cap would not cover. */
-function definesMemory(bytes: Uint8Array): boolean {
-  let at = 8; // past the magic and the version
-  while (at < bytes.length) {
-    const id = bytes[at++]!;
-    let size = 0;
-    for (let shift = 0; ; shift += 7) {
-      const byte = bytes[at++]!;
-      size += (byte & 0x7f) * 2 ** shift;
-      if (byte < 0x80) break;
-    }
-    if (id === MEMORY_SECTION) return true;
-    at += size;
-  }
-  return false;
 }
 
 function compile(bytes: Uint8Array): WebAssembly.Module {
@@ -79,26 +61,17 @@ function compile(bytes: Uint8Array): WebAssembly.Module {
   } catch (error) {
     refuse(error instanceof Error ? error.message : String(error));
   }
-  let importsMemory = false;
   for (const entry of WebAssembly.Module.imports(module)) {
     const name = `${entry.module}.${entry.name}`;
-    const kind =
-      entry.module !== NAMESPACE
-        ? undefined
-        : entry.name === "memory"
-          ? "memory"
-          : FUNCTION_IMPORTS.includes(entry.name)
-            ? "function"
-            : undefined;
-    if (kind === undefined) refuse(`unknown import ${name}`);
-    if (entry.kind !== kind) refuse(`import ${name} is a ${entry.kind}, not a ${kind}`);
-    importsMemory ||= kind === "memory";
-  }
-  if (!importsMemory) refuse(`it does not import ${NAMESPACE}.memory`);
-  if (definesMemory(bytes)) {
-    refuse(`it defines a memory of its own; ${NAMESPACE}.memory is the only one a game has`);
+    if (entry.module !== NAMESPACE || !FUNCTION_IMPORTS.includes(entry.name)) {
+      refuse(`unknown import ${name}`);
+    }
+    if (entry.kind !== "function") refuse(`import ${name} is a ${entry.kind}, not a function`);
   }
   const exported = WebAssembly.Module.exports(module);
+  if (!exported.some((entry) => entry.name === MEMORY && entry.kind === "memory")) {
+    refuse(`it does not export the memory ${MEMORY}`);
+  }
   for (const name of EXPORTS) {
     if (!exported.some((entry) => entry.name === name && entry.kind === "function")) {
       refuse(`it does not export the function ${name}`);
@@ -112,7 +85,9 @@ function instantiate(
   manifest: GameManifest,
   ctx: GameContext,
 ): GameInstance {
-  const memory = new WebAssembly.Memory(MEMORY_PAGES);
+  // Assigned once the module is instantiated. A start function that passes a pointer before
+  // that fails the session.
+  let memory!: WebAssembly.Memory;
   const plays = manifest.menu.filter((item) => item.kind === "play");
   const choices = manifest.menu.filter((item) => item.kind === "choice");
 
@@ -130,7 +105,6 @@ function instantiate(
   };
 
   const imports = {
-    memory,
     random: () => ctx.random(),
     level: () => ctx.start.level,
     mode: () => plays.findIndex((item) => (item.mode ?? "") === ctx.start.mode),
@@ -165,7 +139,8 @@ function instantiate(
   };
 
   const instance = new WebAssembly.Instance(module, { [NAMESPACE]: imports });
-  const exports = instance.exports as Record<
+  memory = instance.exports[MEMORY] as WebAssembly.Memory;
+  const exports = instance.exports as unknown as Record<
     (typeof EXPORTS)[number],
     (...args: number[]) => unknown
   >;
@@ -199,11 +174,11 @@ function instantiate(
 
 /**
  * A Wasm module (ABI v1) as a game definition. Throws `Invalid game module: …` unless the bytes
- * compile, every import is one of the ABI's `nokia.*` (the host memory among them), the module
- * has no memory of its own, and it exports `update`, `key_down`, `key_up` and `draw`. Each
- * session is a new instance with a new memory of 1 page that can grow to 16. A trap, a pointer
- * outside memory or a value the ABI does not define fails the session. Compiles synchronously:
- * browsers run Wasm games only in the sandbox worker.
+ * compile, every import is one of the ABI's `nokia.*` functions, and the module exports its
+ * memory as `memory` and the functions `update`, `key_down`, `key_up` and `draw`. Each session is
+ * a new instance with a new memory, as large as the module declares. A trap, a pointer outside
+ * memory or a value the ABI does not define fails the session. Compiles synchronously: browsers
+ * run Wasm games only in the sandbox worker.
  */
 export function wasmGame(manifest: GameManifest, bytes: Uint8Array): GameDefinition {
   const checked = validateManifest(manifest);
