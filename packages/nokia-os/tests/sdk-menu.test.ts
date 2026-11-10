@@ -13,11 +13,15 @@ import {
 import {
   encodeBase64,
   GAME_DIGITS,
+  PACKED_FRAME_BYTES,
+  SCREEN_HEIGHT,
+  SCREEN_WIDTH,
   unpackFrame,
   type GameManifest,
   type GameModule,
 } from "@hellotimber/nokia-games-sdk";
 import { VISIBLE_ROWS } from "@hellotimber/nokia-kit/ui/display/list-rows";
+import { GAME_FRAME_BYTES } from "@hellotimber/nokia-kit/ui/display/widgets/game-frame";
 import { SNAKE_SPRITES, STOCK_FONT_DATA } from "@hellotimber/nokia-kit/ui/resources";
 import type { Widget } from "@hellotimber/nokia-kit/ui/widgets/flow";
 import { describe, expect, it } from "vite-plus/test";
@@ -122,6 +126,13 @@ function itemRig(rig: MenuRig, id: string, slug: string, indicator?: MenuIndicat
   if (!(entry instanceof ApplicationEntry)) throw new Error(`No item ${id}/${slug}.`);
   return applicationRig(entry.application, indicator);
 }
+
+describe("the frame size (D19)", () => {
+  it("is one number in the SDK and in the kit's game-frame widget, which may not import it", () => {
+    expect(GAME_FRAME_BYTES).toBe(PACKED_FRAME_BYTES);
+    expect(PACKED_FRAME_BYTES).toBe((SCREEN_WIDTH * SCREEN_HEIGHT) / 8);
+  });
+});
 
 describe("GAME_DIGITS (D12)", () => {
   it("equals Snake II's HUD digits, the goldens' numerals", () => {

@@ -17,8 +17,10 @@ pixel-exact, timings match within one display frame (≈17 ms), or ≈50 ms for 
 and longer, and sub-frame partial redraws are ignored. SDK replays are exact, because both sides
 are our code on the kernel clock (D11).
 "Sandbox investigation" cites the sandbox facts; read it before Tasks 9-12.
-**Status:** in progress (2026-11-10). Read "Execution (2026-11-10)" first: it remaps the paths this
-plan wrote before plan 32 split nokia-kit out of nokia-os, and replaces the parallelism rule.
+**Status:** done (2026-11-10). Task 13's completion note lists what is unverified (the sandbox in
+Firefox and Safari) and what is open for Lachlan. Read "Execution (2026-11-10)" first: it remaps
+the paths this plan wrote before plan 32 split nokia-kit out of nokia-os, and replaces the
+parallelism rule.
 
 ## Execution (2026-11-10)
 
@@ -1907,15 +1909,102 @@ alone.
 **Files:** this plan, `docs/plans/README.md`, `docs/specs/nokia-3310.md`, `VISION.md` (if a
 Deviation changed a contract detail).
 
-- [ ] `mise exec -- vp check --fix`, `mise exec -- vp run -r test`,
+- [x] `mise exec -- vp check --fix`, `mise exec -- vp run -r test`,
       `mise exec -- vp run website#build`. The diff of `website/`, `packages/phone-core/`, `packages/phone-screen/` and
       `packages/snake/` since the commit before Task 1 is empty.
-- [ ] Every nokia-os golden asserted before this plan is still asserted and passing; no new
+- [x] Every nokia-os golden asserted before this plan is still asserted and passing; no new
       known gaps.
-- [ ] `grep` the SDK and shell for bounds: every one is a D19 constant from `src/limits.ts`.
-- [ ] Spec §7: final facts and what stays UNVERIFIED (Safari, loudness of custom notes).
-- [ ] Plans README row 28 `done`. Completion notes; status `done`.
-- [ ] Commit: `docs: complete the game SDK (plan 28)`.
+- [x] `grep` the SDK and shell for bounds: every one is a D19 constant from `src/limits.ts`.
+- [x] Spec §7: final facts and what stays UNVERIFIED (Safari, loudness of custom notes).
+- [x] Plans README row 28 `done`. Completion notes; status `done`.
+- [x] Commit: `docs: complete the game SDK (plan 28)`.
+
+Completion note (2026-11-10).
+
+**The gate.**
+
+| Command                                                                                       | Result                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
+| --------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `mise exec -- vp check --fix`, then `mise exec -- vp check`                                   | pass: 1017 files formatted, no lint or type errors in 917 files                                                                                                                                                                                                                                                                                                                                                                                                                         |
+| `mise exec -- vp run -r test`                                                                 | 11 packages. Ten pass: phone-services 11, phone-core 423, phone-screen 24, phone-3d 87, snake 62, nokia-kit 304, nokia-games-sdk 441, nokia-games 135, nokia-games-sandbox 104, nokia-doom 23 (85 skipped: its build is not in this checkout). nokia-os: 11 051 passed, 138 expected failures, 158 todo and **1 timeout**, `composer/persist-slots` of `tests/acceptance/27-composer.test.ts` (plan 27's golden; 125.9 s against the 120 s limit, with every suite sharing the machine) |
+| `vp test run tests/acceptance/27-composer.test.ts` alone (nokia-os)                           | pass: 283 passed, 20 expected failures. The timeout was load, not a failure                                                                                                                                                                                                                                                                                                                                                                                                             |
+| `mise exec -- vp run website#test`                                                            | pass: 128 tests. Run on its own because `vp run -r test` did not include the website in this run                                                                                                                                                                                                                                                                                                                                                                                        |
+| `mise exec -- vp run website#build`                                                           | pass                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
+| `git diff 03b23f56^ HEAD -- website packages/phone-core packages/phone-screen packages/snake` | empty (`03b23f56` is the foundation commit, the first of this plan's code)                                                                                                                                                                                                                                                                                                                                                                                                              |
+
+After the run, two small changes were tested on their own (`tests/sdk-menu.test.ts`, 40 passed;
+the SDK's suite, 441 passed): see "Bounds" below.
+
+**Goldens.** `goldens/index/*.json` at `03b23f56^` lists 3201 asserted goldens, and every one is
+still `asserted` at the end; `tests/acceptance/` has no diff since then, so no known gap was
+added. A phone without `games` is the stock phone.
+
+**Bounds.** Outside `src/limits.ts` the SDK and the shell hold three numbers, none a cap of
+their own: the Wasm ABI's key codes; `NOTE_WIDTH = 84` in `validate.ts`, the LCD's width for
+D19's label rule; and nokia-kit's `GAME_FRAME_BYTES = 504`, a second copy of the frame size
+because the kit may not import the SDK. A nokia-os test now pins that copy to
+`PACKED_FRAME_BYTES`. One violation message in `remote.ts` spelled `64`; it reads the constant now.
+
+**Docs.** `docs/specs/stock/extra-games.md` is the spec page (the plan's "§7" predates the
+per-area pages): the menu numbering, which screens are stock and which are not (`Game` / `error`
+with its timeline; the game's own frames), the two behaviours checked against Snake II, and
+what is UNVERIFIED. VISION's section is "Game contracts (plan 28)", no longer "Planned", with
+the details the deviations changed (`install` resolves to `RemoteGameModule`, `loadWatchdogMs`,
+five probes, `checkRemoteReplay`, `CONFORMANCE_PACKAGES`, the base64 codec, and that packages and
+Wasm memory have no limit). AGENTS.md already had the packages, the boundary rules and the demo
+rule, and did not change.
+
+**The two SDK limits removed on 2026-11-10** (the Wasm memory cap and the package size limit):
+D19's table, VISION, the SDK's README (its Limits table and the paragraph under it) and the
+sandbox's README say that neither exists. No constant, validator or test of either is left.
+
+**Settled.**
+
+- **Keypad tones in a game: SDK games already match the firmware.** On the real phone every key
+  during Snake II's play beeps (`sound/game/snake-keys`, asserted: 2, 4 and 8 in play and 6, 5
+  and 1 during the death blink beep at 900 Hz on the tone generator; only the key on the
+  game-over note is silent). The beep is on another output than the buzzer of the game's sounds.
+  SDK games get the same beeps from the same sounder, as D4 says, so nothing was changed.
+- **The key that resumes after Continue is delivered: SDK games already match.** Snake II's
+  first key after Continue also steers the snake (`snakeKey` runs before the phase leaves
+  `waiting`; `game/snake/pause-continue*`), and Open question 4 chose that rule for every game.
+  Nothing was changed.
+- **`Game error` is listed as non-stock** in `docs/specs/stock/extra-games.md`.
+
+**UNVERIFIED.**
+
+- The sandbox in **Firefox and Safari** (Task 12): agent-browser 0.34 offers neither. Verified
+  in headless Chromium 152 only. Where the self-test fails, user games are refused.
+- A host page whose own CSP forbids `'unsafe-eval'` (the `src` option), and the process
+  isolation of the sandboxed frame (F12): as Task 11 left them.
+- The loudness of a game's own notes (`GAME_NOTE_VOLUME` 6) is a choice, not a capture.
+- Dot's game-over note and a visibly standing board after Continue were not watched in the
+  browser (Task 12); the shell's tests cover both.
+
+**Open for Lachlan** (nothing here blocks the plan):
+
+1. **Should the shell bound how much session time one tick may bring?** Today
+   `SdkSessionWidget.tick(dtMs)` adds the whole `dtMs` and calls `advance` once. A `localGame`
+   session then runs every due wake in that call, and a sandboxed one gets one `advance` to
+   answer within `WATCHDOG_MS.play`. A host that stops ticking for a minute (a hidden tab)
+   therefore fails a heavy game: Doom needs about 15 ms per second it catches up (plan 34 Task
+   6), so a gap of about 67 s trips the 1000 ms watchdog and ends in `Game error`. Only the demo
+   protects itself (its clock moves 1 s at most per animation frame); the README tells hosts to
+   do the same. Bounding it in the shell would let the session time stand while the host's clock
+   skips, which changes D4's "session time is whole kernel milliseconds since New game", so the
+   shell was left alone. Recommendation: bound it in the shell (the phone was not being played
+   during the gap, as when it is suspended), before the website hosts user games.
+2. **Silent keys for a game.** The firmware beeps on game keys and so do SDK games (above), but
+   a game like Doom, where `2` is held to walk and `5` fires, would rather not (plan 34). A
+   manifest flag would be an SDK contract change with no stock precedent. Recommendation: leave
+   it; the user's Keypad tones setting is the stock answer.
+3. **Copy replay for sandboxed games.** `recording` needs a session that answers at once, so the
+   demo copies replays of extra games only. A replay of a sandboxed session would have to be
+   recorded where its `localGame` session lives (the worker). Not needed by anything yet.
+4. **An installed package takes an extra game's place** when both have one id (Task 12's
+   deviation), instead of being refused. Reverse by refusing the install while the box is
+   ticked and unticking the box when a stored package has the id.
+5. Open questions 4 to 9, 11 and 15 to 17 below stay provisional as written.
 
 ## Follow-ups
 

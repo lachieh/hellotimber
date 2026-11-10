@@ -114,7 +114,7 @@ nokia-kit ──▶ phone-services, phone-core, phone-screen
 nokia-games ──▶ nokia-games-sdk
 nokia-games-sandbox ──▶ nokia-games-sdk, ses
 nokia-games-sdk ──▶ (none at runtime)
-nokia-os/demo ──▶ nokia-games, nokia-games-sandbox (planned devDependencies)
+nokia-os/demo ──▶ nokia-games, nokia-games-sandbox (devDependencies)
 phone-screen ──▶ phone-core (type-only)
 snake (standalone package; unused by the website after cutover)
 ```
@@ -1394,11 +1394,12 @@ Decisions made without blocking on input — flag if any is wrong:
   bar count, Snake scoring formula, font metrics). Where the spec is unverified, plans
   pick the documented best guess.
 
-## Planned game contracts (plan 28)
+## Game contracts (plan 28)
 
-These contracts describe behaviour being built by plan 28; they are not shipped guarantees.
+Plan 28 shipped these contracts (2026-11-10). The sandbox is verified in Chromium only; Firefox
+and Safari fail closed if their self-test does not pass.
 
-Extra games are opt-in through `games`, after Pairs II: stock games keep 8-1…8-4, extras take 8-5 onward, and Settings stays 8-6 with zero or one extra, then becomes 8-(5+n). Their gameplay and composed error note are non-stock screens. Games request wakes on the kernel session clock, which stops during suspension. D19 limits only protect the host: 504-byte frames, 1024-byte storage, 64 effects and 8192 notes per reply, 1000/5000 ms play/load watchdogs, 10 ms minimum wakes, i32 time and scores, and labels that fit stock glyphs and widgets; other counts and durations belong to the game.
+Extra games are opt-in through `games`, after Pairs II: stock games keep 8-1…8-4, extras take 8-5 onward, and Settings stays 8-6 with zero or one extra, then becomes 8-(5+n). Their gameplay and composed error note are non-stock screens. Games request wakes on the kernel session clock, which stops during suspension. D19 limits only protect the host: 504-byte frames, 1024-byte storage, 64 effects and 8192 notes per reply, 1000/5000 ms play/load watchdogs, 10 ms minimum wakes, i32 time and scores, and labels that fit stock glyphs and widgets; other counts and durations belong to the game. A package has no size limit and a Wasm module exports its own memory with no cap (2026-11-10).
 
 ### `@hellotimber/nokia-games-sdk` (new)
 
@@ -1621,11 +1622,12 @@ export interface GameModule {
 }
 export function localGame(definition: GameDefinition): GameModule;
 export function wasmGame(manifest: GameManifest, bytes: Uint8Array): GameDefinition; // ABI v1
-export function parseGamePackage(value: unknown): GamePackage; // `nokia-game 1`
+export function parseGamePackage(value: unknown): GamePackage; // `nokia-game 1`, data or JSON text, any size
 export function recording(module: GameModule): GameModule & { lastReplay(): string | undefined };
 // replays: parseReplay, serializeReplay, recordReplay, checkReplay (see "Replay goldens")
-// protocol: HostMessage, WorkerMessage, serveGame, remoteGameModule (see "Message protocol")
-// conformance: CONFORMANCE_JS, CONFORMANCE_WASM, CONFORMANCE_MANIFEST, CONFORMANCE_REPLAY
+// protocol: HostMessage, WorkerMessage, serveGame, remoteGameModule, checkRemoteReplay (see "Message protocol")
+// conformance: CONFORMANCE_JS, CONFORMANCE_WASM, CONFORMANCE_MANIFEST, CONFORMANCE_REPLAY, CONFORMANCE_PACKAGES
+// base64 (an SES compartment has no btoa/atob): encodeBase64, decodeBase64
 ```
 
 ### `@hellotimber/nokia-games` (new)
@@ -1646,11 +1648,12 @@ export interface GameSandboxOptions {
   /** A served copy of SANDBOX_HTML, for host pages whose CSP forbids 'unsafe-eval' (F10). */
   readonly src?: string;
   readonly watchdogMs?: number; // default WATCHDOG_MS.play
+  readonly loadWatchdogMs?: number; // default WATCHDOG_MS.load: an install's load and each session's
 }
 export interface GameSandbox {
   /** Validates, loads once in a worker (manifest equality, D14) and returns a module whose sessions are remote. */
-  install(pkg: unknown): Promise<GameModule>;
-  /** Probes the browser's enforcement outside SES (D7 (5)): fetch, WebSocket, importScripts, nested worker. */
+  install(pkg: unknown): Promise<RemoteGameModule>; // a GameModule whose sessions add settled() and violation
+  /** Probes the browser's enforcement outside SES (D7 (5)): fetch, WebSocket, XMLHttpRequest, importScripts, nested worker. */
   selfTest(): Promise<SandboxSelfTest>;
   dispose(): void;
 }

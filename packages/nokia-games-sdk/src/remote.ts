@@ -217,7 +217,9 @@ function startSession(
   function checkedEffects(list: unknown, sent: Sent): GameEffect[] {
     if (!Array.isArray(list)) violation("effects is not a list");
     if (list.length > MAX_EFFECTS_PER_REPLY * sent.calls) {
-      violation(`${list.length} effects; the reply's calls can make ${sent.calls} times 64`);
+      violation(
+        `${list.length} effects; the reply's calls can make ${sent.calls} times ${MAX_EFFECTS_PER_REPLY}`,
+      );
     }
     const notes = { left: MAX_NOTES_PER_REPLY * sent.calls };
     let at = sent.from;

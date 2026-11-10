@@ -390,6 +390,11 @@ const phone = createStockPhone({ games: [game] });
 - **Timing.** A game is called at session time 0, at the times it asked for and on game keys,
   always with the exact session time; a sleeping game costs one comparison per tick. The session
   time stands while the game is suspended.
+- **A host that stops ticking.** The shell gives a session all the time a tick brings. After a
+  long gap (a hidden tab, a sleeping laptop) a game plays the whole gap in one call, and a
+  sandboxed game that needs more than the 1000 ms watchdog for it ends in `Game error`. Until the
+  shell bounds this itself (open in plan 28), the host does: the demo's clock moves 1 s at most
+  per animation frame.
 - **Sound.** `eat`, `crash`, a game's notes and its vibration go through the sounder with Snake
   II's gating (Warning tones and Games › Settings › Sounds; Shakes and Vibrating alert). Keypad
   tones beep on game keys, as they do in Snake II (`sound/game/snake-keys`).
