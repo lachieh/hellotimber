@@ -7,8 +7,9 @@
 //!  - `creature`: a creature's gate, parameters and calls over time.
 //!
 //! Writes `<id>.wav` per part (mono 32-bit float, 48 kHz, all the same length), `tracks.json`
-//! (what each performer's body did, to animate it in sync) and `report.json` (levels, and the
-//! pitch each sung note came out at). See the README for the formats.
+//! (what each performer's body did, to animate it in sync), `tele.json` (each human voice's
+//! telemetry over time, enough to replay it on CHIMERA's own 3D head) and `report.json` (levels,
+//! and the pitch each sung note came out at). See the README for the formats.
 
 use chimera::analysis::pitch::{YinOpts, yin_pitch};
 use chimera::anatomy::human::{ArticKey, BODY_CHILD, BODY_FEMALE, BODY_MALE, BodyMix, HumanBody};
@@ -34,6 +35,12 @@ const HOP: usize = FS as usize / TRACK_RATE;
 /// Gestures join a voice's score this long before they start: its score has a fixed capacity,
 /// so a whole song cannot be scheduled at once.
 const SCHEDULE_AHEAD: f64 = 0.5;
+/// A voice's telemetry is kept every this many track frames: 30 a second.
+const TELE_EVERY: usize = 2;
+/// The telemetry's scalars, in the order a frame stores them after the articulators.
+const TELE_SCALARS: [&str; 10] = ["f0", "voicing", "pLung", "outRms", "noiseLog", "noiseNode", "gate", "velumPort", "phLen", "orLen"];
+/// Points kept of the glottal area's 256-point scope (every 8th).
+const TELE_SCOPE: usize = 32;
 /// A melisma note's syllable: it holds the previous note's vowel at a new pitch.
 const MELISMA: &str = "~";
 
@@ -89,6 +96,10 @@ struct Note {
     midi: f64,
     /// one syllable in IPA, or "~" to hold the previous vowel
     ipa: String,
+    /// Sing this many semitones off `midi`: a voice glides into a short note and stops short of
+    /// it, so the score can aim past. The report still measures against `midi`.
+    #[serde(default)]
+    bend: f64,
 }
 
 #[derive(Deserialize)]
@@ -172,9 +183,22 @@ struct HitReport {
     peak: f64,
 }
 
+/// A human voice's telemetry over time: what CHIMERA's head needs to move and light as the
+/// voice did.
+struct Tele {
+    n_ph: usize,
+    n_or: usize,
+    /// Per kept frame: the 17 articulators, `TELE_SCALARS`, the pharynx's and the mouth's areas,
+    /// the square root of the pressure RMS and the flow at each of their sections, and the
+    /// glottal area's scope.
+    frames: Vec<Vec<f32>>,
+}
+
 struct Rendered {
     id: String,
     audio: Vec<f32>,
+    /// a human part's telemetry
+    tele: Option<Tele>,
     /// named tracks, one value per frame
     channels: Vec<(String, Vec<f32>)>,
     notes: Vec<NoteReport>,
@@ -228,19 +252,41 @@ const TRACKED: [(ArticKey, &str); 8] = [
     (ArticKey::Velum, "velum"),
 ];
 
+/// One frame of telemetry, as `Tele::frames` holds it.
+fn tele_frame(t: &VoiceTelemetry) -> Vec<f32> {
+    let mut out = t.artic.clone();
+    // The noise level spans orders of magnitude and is read by its logarithm; pressure by its
+    // level: both are stored compressed, so a byte keeps their quiet end.
+    out.extend([t.f0, t.voicing, t.p_lung, t.out_rms, (1.0 + t.noise_level.max(0.0)).log10(), t.noise_node as f64, t.gate, t.velum_port, t.ph_len, t.or_len].map(|x| x as f32));
+    out.extend_from_slice(&t.ph_areas);
+    out.extend_from_slice(&t.or_areas);
+    out.extend(t.pressure_rms.iter().map(|p| p.max(0.0).sqrt()));
+    out.extend_from_slice(&t.flow);
+    let step = t.glottal_area.len() / TELE_SCOPE;
+    out.extend((0..TELE_SCOPE).map(|i| t.glottal_area[i * step]));
+    out
+}
+
 /// Render a human voice hop by hop, scheduling `pending` (sorted by first motion) as its time
-/// comes, and recording the articulators, pitch, voicing and level per frame.
-fn render_human(v: &mut HumanVoice, mut pending: VecDeque<Vec<Gesture>>, n: usize) -> Result<(Vec<f32>, Vec<(String, Vec<f32>)>), String> {
+/// comes, and recording the articulators, pitch, voicing and level per frame, and the whole
+/// telemetry every `TELE_EVERY`th.
+fn render_human(v: &mut HumanVoice, mut pending: VecDeque<Vec<Gesture>>, n: usize) -> Result<(Vec<f32>, Vec<(String, Vec<f32>)>, Tele), String> {
+    let mut kept = Tele { n_ph: 0, n_or: 0, frames: Vec::new() };
     let mut audio = vec![0f32; n];
     let mut artic: Vec<Vec<f32>> = TRACKED.iter().map(|_| Vec::new()).collect();
     let (mut level, mut f0, mut voicing) = (Vec::new(), Vec::new(), Vec::new());
     let mut tele = VoiceTelemetry::default();
-    for chunk in audio.chunks_mut(HOP) {
+    for (hop, chunk) in audio.chunks_mut(HOP).enumerate() {
         // the state at the frame's time, before its hop sounds
         for (track, (key, _)) in artic.iter_mut().zip(TRACKED) {
             track.push(v.artic.x.get(key) as f32);
         }
+
         v.telemetry(&mut tele);
+        if hop % TELE_EVERY == 0 {
+            (kept.n_ph, kept.n_or) = (tele.ph_areas.len(), tele.or_areas.len());
+            kept.frames.push(tele_frame(&tele));
+        }
         f0.push(tele.f0 as f32);
         voicing.push(tele.voicing as f32);
         while pending.front().is_some_and(|g| first_motion(g) <= v.clock + SCHEDULE_AHEAD) {
@@ -256,7 +302,7 @@ fn render_human(v: &mut HumanVoice, mut pending: VecDeque<Vec<Gesture>>, n: usiz
     channels.push(("f0".into(), f0));
     channels.push(("voicing".into(), voicing));
     channels.push(("level".into(), level));
-    Ok((audio, channels))
+    Ok((audio, channels, kept))
 }
 
 fn by_first_motion(mut sets: Vec<Vec<Gesture>>) -> VecDeque<Vec<Gesture>> {
@@ -283,7 +329,7 @@ fn render_voice(p: &VoicePart, n: usize) -> Result<Rendered, String> {
                 return Err(format!("the note at {} s has no length", note.t));
             }
             let syl = syllable(&note.ipa, notes.last().map(|n| &n.syl)).map_err(|e| format!("note at {} s: {e}", note.t))?;
-            notes.push(SungNote { midi: note.midi, beats: len, syl });
+            notes.push(SungNote { midi: note.midi + note.bend, beats: len, syl });
         }
         let Some(start) = phrase.first() else { continue };
         // at 60 bpm a beat is a second, so the notes' lengths are their beats
@@ -302,9 +348,9 @@ fn render_voice(p: &VoicePart, n: usize) -> Result<Rendered, String> {
         }
         plans.push(plan.gestures);
     }
-    let (audio, channels) = render_human(&mut v, by_first_motion(plans), n)?;
+    let (audio, channels, tele) = render_human(&mut v, by_first_motion(plans), n)?;
     let notes = sung.iter().map(|&(t, len, midi)| measure(&audio, t, len, midi_to_hz(midi)).unwrap_or(NoteReport { t, len, target: midi_to_hz(midi), hz: f64::NAN, aperiodicity: f64::NAN })).collect();
-    Ok(Rendered { id: p.id.clone(), audio, channels, notes, hits: Vec::new() })
+    Ok(Rendered { id: p.id.clone(), audio, tele: Some(tele), channels, notes, hits: Vec::new() })
 }
 
 /// The pitch a note came out at: YIN over the middle of it. Notes too short for a frame are
@@ -344,11 +390,11 @@ fn render_beatbox(p: &BeatboxPart, n: usize) -> Result<Rendered, String> {
         }
         sets.push(gestures);
     }
-    let (audio, channels) = render_human(&mut v, by_first_motion(sets), n)?;
+    let (audio, channels, tele) = render_human(&mut v, by_first_motion(sets), n)?;
     let hums = p.hits.iter().filter(|h| h.sound == "m");
     let notes = hums.filter_map(|h| measure(&audio, h.t, h.len.unwrap_or(0.11), midi_to_hz(h.note.unwrap_or(BASS_NOTE)))).collect();
     let hits = p.hits.iter().filter_map(|h| onset(&audio, h)).collect();
-    Ok(Rendered { id: p.id.clone(), audio, channels, notes, hits })
+    Ok(Rendered { id: p.id.clone(), audio, tele: Some(tele), channels, notes, hits })
 }
 
 /// Where a hit sounded: its peak within [t - 30 ms, t + 80 ms], and the first sample from
@@ -415,7 +461,7 @@ fn render_creature(p: &CreaturePart, n: usize) -> Result<Rendered, String> {
     channels.push(("gate".into(), gate));
     channels.push(("level".into(), level));
     let notes = p.probes.iter().filter_map(|probe| measure(&audio, probe.t, probe.dur, probe.hz)).collect();
-    Ok(Rendered { id: p.id.clone(), audio, channels, notes, hits: Vec::new() })
+    Ok(Rendered { id: p.id.clone(), audio, tele: None, channels, notes, hits: Vec::new() })
 }
 
 fn render(part: &Part, n: usize) -> Result<Rendered, String> {
@@ -474,6 +520,28 @@ fn track_json(values: &[f32]) -> Value {
     json!({ "min": min, "max": max, "data": base64(&bytes) })
 }
 
+/// A voice's telemetry as bytes: each value between its own lowest and highest over the song,
+/// 0..255, frame after frame.
+fn tele_json(tele: &Tele) -> Value {
+    let values = tele.frames.first().map_or(0, Vec::len);
+    let mut min = vec![f32::INFINITY; values];
+    let mut max = vec![f32::NEG_INFINITY; values];
+    for frame in &tele.frames {
+        for (k, x) in frame.iter().enumerate() {
+            min[k] = min[k].min(*x);
+            max[k] = max[k].max(*x);
+        }
+    }
+    let mut bytes = Vec::with_capacity(values * tele.frames.len());
+    for frame in &tele.frames {
+        for (k, x) in frame.iter().enumerate() {
+            let span = max[k] - min[k];
+            bytes.push(if span > 0.0 { ((x - min[k]) / span * 255.0).round() as u8 } else { 0 });
+        }
+    }
+    json!({ "nPh": tele.n_ph, "nOr": tele.n_or, "min": min, "max": max, "data": base64(&bytes) })
+}
+
 fn run(args: &[String]) -> Result<(), String> {
     let [plan_path, out_dir] = args else {
         return Err("usage: chimera-band <plan.json> <outdir>".into());
@@ -492,6 +560,7 @@ fn run(args: &[String]) -> Result<(), String> {
     });
 
     let mut tracks = Map::new();
+    let mut teles = Map::new();
     let mut report = Vec::new();
     for r in rendered {
         let r = r?;
@@ -511,6 +580,9 @@ fn run(args: &[String]) -> Result<(), String> {
         let hits: Vec<Value> = r.hits.iter().map(|h| json!({ "t": h.t, "sound": h.sound, "lateMs": (h.late_ms * 10.0).round() / 10.0, "peak": (h.peak * 1000.0).round() / 1000.0 })).collect();
         println!("{}: peak {peak:.3}, rms {:.4}, {} notes measured", r.id, rms(&r.audio), notes.len());
         report.push(json!({ "id": r.id, "peak": peak, "rms": rms(&r.audio), "notes": notes, "hits": hits }));
+        if let Some(tele) = &r.tele {
+            teles.insert(r.id.clone(), tele_json(tele));
+        }
         let channels: Map<String, Value> = r.channels.iter().map(|(name, values)| (name.clone(), track_json(values))).collect();
         tracks.insert(r.id, Value::Object(channels));
     }
@@ -519,6 +591,7 @@ fn run(args: &[String]) -> Result<(), String> {
         std::fs::write(&path, value.to_string()).map_err(|e| format!("{path}: {e}"))
     };
     write("tracks.json", json!({ "rate": TRACK_RATE, "frames": frames, "parts": tracks }))?;
+    write("tele.json", json!({ "rate": TRACK_RATE / TELE_EVERY, "frames": frames.div_ceil(TELE_EVERY), "scalars": TELE_SCALARS, "scope": TELE_SCOPE, "parts": teles }))?;
     write("report.json", json!({ "sampleRate": FS, "duration": n as f64 / FS, "parts": report }))?;
     Ok(())
 }
