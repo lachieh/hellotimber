@@ -37,9 +37,31 @@
   font-display: swap;
 }
 
+/* What a video of the display would hold: the whole stage, or as a reel a 9:16 box in its middle. */
+.chim-frame {
+  position: absolute;
+  inset: 0;
+}
+
+.chim-stage[data-format="reel"] .chim-frame {
+  inset: 0 auto;
+  left: 50%;
+  height: 100%;
+  max-width: 100%;
+  aspect-ratio: 9 / 16;
+  outline: 1px solid var(--exp-line);
+  transform: translateX(-50%);
+}
+
 .chim-heads {
   position: absolute;
   inset: 0;
+  container-type: inline-size;
+}
+
+/* A reel's own interface sits over its top and its bottom fifth: the heads keep clear of both. */
+.chim-stage[data-format="reel"] .chim-heads {
+  inset: 6.25% 0 16.75%;
 }
 
 .chim-head {
@@ -66,8 +88,28 @@
   text-transform: uppercase;
 }
 
-.chim-head__label span {
+.chim-head__label span:first-child {
   color: #eef6f8;
+}
+
+/* A narrow display has room for a name, not for what it sings as well. */
+@container (max-width: 640px) {
+  .chim-head__label {
+    font-size: 12px;
+  }
+
+  .chim-head__label span + span {
+    display: none;
+  }
+}
+
+/* A reel is watched on a phone whatever size it was made at: names alone, sized to its frame. */
+.chim-stage[data-format="reel"] .chim-head__label {
+  font-size: max(11px, 2.6cqw);
+}
+
+.chim-stage[data-format="reel"] .chim-head__label span + span {
+  display: none;
 }
 
 .chim-head__failed {
@@ -151,6 +193,24 @@
 .chim-bar__scrub {
   flex: 1;
   min-width: 0;
+}
+
+.chim-bar__format {
+  flex: none;
+  height: 28px;
+  padding: 0 8px;
+  border: 1px solid var(--exp-line-strong);
+  border-radius: 4px;
+  background: var(--exp-surface-2);
+  color: var(--exp-text-2);
+  font: 500 11px/1 var(--exp-mono);
+  cursor: pointer;
+}
+
+.chim-bar__format[aria-pressed="true"] {
+  border-color: var(--chim-blue);
+  background: var(--chim-blue-dim);
+  color: var(--chim-blue);
 }
 
 .chim-bar__readout {

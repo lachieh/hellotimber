@@ -33,6 +33,10 @@ const MAX_DPR = 1.5;
 /** The song moving back, or on by more than this between two frames (s), is a jump: a head drops
  *  its motion's history. */
 const JUMP_S = 0.25;
+/** A pane narrower than this for its height is filled from side to side by its head; there the
+ *  lead's camera stands this much further back, to keep its hat in the picture. */
+const NARROW_PANE = 0.8;
+const HAT_ROOM = 1.14;
 /** With more heads than this on the display, each draws every other frame. */
 const FULL_RATE_HEADS = 4;
 
@@ -193,7 +197,10 @@ function Head({
       head.facing = looking;
       words = mouthWords(word, V.green, looking);
       const { home, target } = head.poses(model);
-      head.camera.position.copy(home);
+      // The renderer frames a head, and the fedora's brim is wider than one: in a pane the head
+      // fills from side to side, the lead stands a little further off.
+      const back = costume !== undefined && width / height < NARROW_PANE ? HAT_ROOM : 1;
+      head.camera.position.copy(home).sub(target).multiplyScalar(back).add(target);
       head.camera.lookAt(target);
     };
     const fit = () => {
@@ -324,7 +331,7 @@ export default function Heads({ song }: { song: Song }) {
           <div key={performer.id} className="chim-head" style={style} data-head={performer.id}>
             <Head performer={performer} song={song} facing={facing} stride={stride} />
             <p className="chim-head__label">
-              <span>{performer.name}</span> {performer.plays}
+              <span>{performer.name}</span> <span>{performer.plays}</span>
             </p>
           </div>
         );

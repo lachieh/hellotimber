@@ -56,6 +56,8 @@ export default function ScatmanChimera() {
   const [playing, setPlaying] = useState(false);
   const [time, setTime] = useState(0);
   const [sounding, setSounding] = useState("");
+  /** The display as a reel: nine wide by sixteen high. */
+  const [reel, setReel] = useState(false);
 
   // CHIMERA's engine (it shapes every head) and what the performers did load with the page, so
   // the band is on the display before Play. The heads' code reaches the engine as it loads, so
@@ -124,8 +126,8 @@ export default function ScatmanChimera() {
 
   return (
     <div className="chim">
-      <div className="chim-stage">
-        {Heads !== undefined && <Heads song={song} />}
+      <div className="chim-stage" data-format={reel ? "reel" : "wide"}>
+        <div className="chim-frame">{Heads !== undefined && <Heads song={song} />}</div>
         {!playing && time === 0 && (
           <div className="chim-start">
             <button
@@ -173,6 +175,15 @@ export default function ScatmanChimera() {
             setTime(Number(event.target.value));
           }}
         />
+        <button
+          type="button"
+          className="chim-bar__format"
+          aria-pressed={reel}
+          aria-label="Vertical layout, for reels"
+          onClick={() => setReel(!reel)}
+        >
+          9:16
+        </button>
         <p className="chim-bar__readout" aria-live="off">
           <span className="chim-bar__bars">bar {bar}</span>
           <span>{SECTION_NAMES[sectionAt(time).id]}</span>

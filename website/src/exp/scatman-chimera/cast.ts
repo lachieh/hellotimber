@@ -148,12 +148,29 @@ export interface Cell {
   readonly height: number;
 }
 
+/** A head needs a box at least this wide for its height, or it is drawn smaller to fit across. */
+const HEAD_ASPECT = 0.72;
+
+/** How many heads across a tall display shows `count` at their largest, preferring fewer across
+ *  unless more makes them a tenth bigger. */
+function acrossTall(count: number, aspect: number): number {
+  const size = (across: number) =>
+    Math.min(1 / Math.ceil(count / across), aspect / across / HEAD_ASPECT);
+  const choices = [1, 2, 3].filter((across) => across <= count);
+  const best = Math.max(...choices.map(size));
+  return choices.find((across) => size(across) >= 0.9 * best)!;
+}
+
 /**
- * Boxes for `ids` on a display `aspect` wide per high: one row for up to four, two rows beyond,
- * each box no wider than a head needs so a lone singer is not lost in a wide screen.
+ * Boxes for `ids` on a display `aspect` wide per high. A wide display: one row for up to four,
+ * two rows beyond. A tall one (a phone held upright, a reel): the heads stack, as many across
+ * (three at most) as shows them largest. Each box is no wider than a head needs, so a lone
+ * singer is not lost in a wide screen.
  */
 export function layout(ids: readonly string[], aspect: number): Cell[] {
-  const rows = ids.length > 4 ? 2 : 1;
+  const across =
+    aspect < 1 ? acrossTall(ids.length, aspect) : ids.length > 4 ? Math.ceil(ids.length / 2) : 4;
+  const rows = Math.max(1, Math.ceil(ids.length / across));
   const perRow = Math.ceil(ids.length / rows);
   const height = 1 / rows;
   // A head and the words in front of its mouth sit well in a box about as wide as it is tall.

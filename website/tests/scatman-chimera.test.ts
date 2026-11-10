@@ -275,6 +275,30 @@ describe("the display", () => {
     }
     expect(layout(ids.slice(0, 4), 16 / 9).every((cell) => cell.y === 0)).toBe(true);
     expect(new Set(layout(ids, 16 / 9).map((cell) => cell.y)).size).toBe(2);
+    expect(layout(ids, 16 / 9).filter((cell) => cell.y === 0)).toHaveLength(4);
+  });
+
+  it("stacks the heads on a tall display, two across at most", () => {
+    const ids = CAST.map((p) => p.id);
+    const reel = 9 / 16;
+    const rows = (count: number) => {
+      const cells = layout(ids.slice(0, count), reel);
+      return [...new Set(cells.map((cell) => cell.y))].map(
+        (y) => cells.filter((cell) => cell.y === y).length,
+      );
+    };
+    expect(rows(1)).toEqual([1]);
+    expect(rows(2)).toEqual([1, 1]);
+    expect(rows(3)).toEqual([2, 1]);
+    expect(rows(4)).toEqual([2, 2]);
+    expect(rows(8)).toEqual([2, 2, 2, 2]);
+    // In a reel's frame, less the bands its own interface covers, eight are larger three across.
+    const cells = layout(ids, 1080 / 1480);
+    expect([...new Set(cells.map((cell) => cell.y))]).toHaveLength(3);
+    expect(cells.filter((cell) => cell.y === 0)).toHaveLength(3);
+    // A row with one head in it stands in the middle.
+    const [, , third] = layout(ids.slice(0, 3), reel);
+    expect(third!.x + third!.width / 2).toBeCloseTo(0.5);
   });
 
   it("reads how loud a singer is", () => {
