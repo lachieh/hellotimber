@@ -50,6 +50,8 @@ catalog:
   dialkit: ^2.1.0
   "@stylexjs/stylex": ^0.19.2
   "@stylexjs/unplugin": ^0.19.2
+  ses: ^2.3.0
+  watr: ^5.11.0
 overrides:
   vite: "catalog:"
   vitest: "catalog:"
