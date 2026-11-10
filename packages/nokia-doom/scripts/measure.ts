@@ -4,10 +4,11 @@
 //
 //   mise exec -- vp run @hellotimber/nokia-doom#measure
 import { readFileSync } from "node:fs";
-import { DOOM_MANIFEST, DOOM_WASM_URL } from "../src/index.ts";
+import { DOOM_PACKAGE_URL } from "../src/index.ts";
 import { loadSdk } from "./sdk.ts";
 import { DEFAULT_START, parseKeys } from "./session.ts";
 
+const LOADS = 9;
 const STARTS = 20;
 const PLAY_MS = 60_000;
 /** Walking, turning and firing for the whole minute, so most tics draw a new view. */
@@ -23,16 +24,36 @@ function summary(samples: number[]): string {
   return `median ${at(0.5)} ms, 99th percentile ${at(0.99)} ms, max ${sorted.at(-1)!.toFixed(2)} ms (${sorted.length} samples)`;
 }
 
-const wasm = new Uint8Array(readFileSync(DOOM_WASM_URL));
 const sdk = await loadSdk();
 const fonts = { game: sdk.GAME_DIGITS };
 
-const compileStarted = performance.now();
-const game = sdk.localGame(sdk.wasmGame(DOOM_MANIFEST, wasm));
+/** How long `work` takes: the first run, then the median of `runs` in all. */
+function timed<T>(runs: number, work: () => T): { result: T; text: string } {
+  const samples: number[] = [];
+  let result!: T;
+  for (let i = 0; i < runs; i++) {
+    const started = performance.now();
+    result = work();
+    samples.push(performance.now() - started);
+  }
+  const sorted = [...samples].sort((a, b) => a - b);
+  const median = sorted[Math.floor(sorted.length / 2)]!;
+  return {
+    result,
+    text: `first ${samples[0]!.toFixed(1)} ms, median ${median.toFixed(1)} ms, max ${sorted.at(-1)!.toFixed(1)} ms (${runs} runs)`,
+  };
+}
+
+// What a load is in the sandbox worker, inside the 5000 ms load watchdog: the package's text to
+// a checked package (JSON and base64), then the module compiled.
+const packageText = readFileSync(DOOM_PACKAGE_URL, "utf8");
+const parsed = timed(LOADS, () => sdk.parseGamePackage(packageText));
+console.log(`package: ${Buffer.byteLength(packageText)} bytes; parseGamePackage: ${parsed.text}`);
+const wasm = parsed.result.wasm!;
+const compiled = timed(LOADS, () => sdk.wasmGame(parsed.result.manifest, wasm));
+console.log(`module: ${wasm.length} bytes; wasmGame: ${compiled.text}`);
 // V8 compiles a function when it first runs, so the first start below pays for most of it.
-console.log(
-  `module: ${wasm.length} bytes; wasmGame took ${(performance.now() - compileStarted).toFixed(0)} ms`,
-);
+const game = sdk.localGame(compiled.result);
 
 const starts: number[] = [];
 for (let i = 0; i < STARTS; i++) {
