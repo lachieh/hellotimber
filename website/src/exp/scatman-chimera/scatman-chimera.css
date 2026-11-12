@@ -37,21 +37,11 @@
   font-display: swap;
 }
 
-/* What a video of the display would hold: the whole stage, or as a reel a 9:16 box in its middle. */
+/* What a video of the display would hold: the whole stage. */
 .chim-frame {
   position: absolute;
   inset: 0;
   container-type: size;
-}
-
-.chim-stage[data-format="reel"] .chim-frame {
-  inset: 0 auto;
-  left: 50%;
-  height: 100%;
-  max-width: 100%;
-  aspect-ratio: 9 / 16;
-  outline: 1px solid var(--exp-line);
-  transform: translateX(-50%);
 }
 
 /* The wall is a 16:9 picture, as large as the frame lets it be. */
@@ -65,21 +55,10 @@
   transform: translate(-50%, -50%);
 }
 
-/* As a reel it is the same wall turned on its side. */
-.chim-stage[data-format="reel"] .chim-wall {
-  width: min(100cqw, 100cqh * 9 / 16);
-  aspect-ratio: 9 / 16;
-}
-
 .chim-heads {
   position: absolute;
   inset: 0;
   container-type: inline-size;
-}
-
-/* A reel's own interface sits over its top and its bottom fifth: the heads keep clear of both. */
-.chim-stage[data-format="reel"] .chim-heads {
-  inset: 6.25% 0 16.75%;
 }
 
 .chim-head {
@@ -119,15 +98,6 @@
   .chim-head__label span + span {
     display: none;
   }
-}
-
-/* A reel is watched on a phone whatever size it was made at: names alone, sized to its frame. */
-.chim-stage[data-format="reel"] .chim-head__label {
-  font-size: max(11px, 2.6cqw);
-}
-
-.chim-stage[data-format="reel"] .chim-head__label span + span {
-  display: none;
 }
 
 .chim-wall__failed,
@@ -238,21 +208,6 @@
   color: var(--chim-blue);
 }
 
-.chim-bar__readout {
-  display: flex;
-  flex: none;
-  gap: 10px;
-  margin: 0;
-  color: var(--exp-text-2);
-  font-family: var(--exp-mono);
-  font-variant-numeric: tabular-nums;
-}
-
-.chim-bar__bars {
-  min-width: 6ch;
-  color: var(--exp-text);
-}
-
 .chim-cast {
   display: flex;
   flex-wrap: wrap;
@@ -303,10 +258,4 @@
 
 .chim-cast__performer[data-sounding] .chim-cast__plays {
   color: var(--chim-amber);
-}
-
-@media (max-width: 640px) {
-  .chim-bar__readout span:last-child {
-    display: none;
-  }
 }

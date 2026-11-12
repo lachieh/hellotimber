@@ -17,8 +17,6 @@ import {
   SOLOS,
 } from "../src/exp/scatman-chimera/score";
 import {
-  panelsOf,
-  placeOf,
   shotAt as wallShotAt,
   SHOTS as WALL_SHOTS,
   singersIn,
@@ -443,25 +441,6 @@ describe("the wall", () => {
       expect(shot.insets.centre?.id, `bar ${roll + i}`).toBe("lead");
       expect(singersIn(shot).length).toBeGreaterThan(1);
     }
-  });
-
-  it("turns on its side for a reel: the same panels, and heads one above the other", () => {
-    for (const wall of ["collage", "big", "grid"] as const) {
-      const [wide, tall] = [panelsOf(wall, false), panelsOf(wall, true)];
-      expect(tall.map((panel) => panel.id)).toEqual(wide.map((panel) => panel.id));
-      tall.forEach((panel, i) => {
-        expect([panel.x, panel.y, panel.w, panel.h]).toEqual([
-          wide[i]!.y,
-          wide[i]!.x,
-          wide[i]!.h,
-          wide[i]!.w,
-        ]);
-      });
-    }
-    const placed = WALL_SHOTS.find((shot) => shot.plate.length === 3)!.plate;
-    expect(new Set(placed.map((head) => placeOf(head, false).y)).size).toBe(1);
-    expect(new Set(placed.map((head) => placeOf(head, true).x)).size).toBe(1);
-    expect(placed.map((head) => placeOf(head, true).y)).toEqual(placed.map((head) => head.x));
   });
 
   it("has the whole band on it when the band comes in, and at the end", () => {

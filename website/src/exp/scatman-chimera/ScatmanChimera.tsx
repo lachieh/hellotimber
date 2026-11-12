@@ -5,26 +5,13 @@ import { CAST } from "./cast";
 import { initChimera } from "./chimera/wasm/chimera.ts";
 import { Tracks } from "./data";
 import type { TracksFile } from "./data";
-import { BAR_S, DURATION_S, LEAD_IN_S, sectionAt } from "./score";
-import type { SectionId } from "./score";
+import { DURATION_S } from "./score";
 import type { Song } from "./song";
 import type { TeleFile } from "./tele";
 import { Transport } from "./transport";
 import "./scatman-chimera.css";
 
 const FILES = "/exp/scatman-chimera";
-
-/** What each section of the song is called on the readout. */
-const SECTION_NAMES: Readonly<Record<SectionId, string>> = {
-  intro: "The opening scat",
-  call: "The call",
-  riff: "The riff, sung",
-  hook1: "Hook",
-  anatomy: "Roll call",
-  trade: "Trading bars",
-  hook2: "Hook, everyone",
-  tag: "Tag",
-};
 
 /** The band's two looks: the record's video restaged as a wall of silver panels, and CHIMERA's
  *  own, a head to a pane on a dark screen. */
@@ -78,8 +65,6 @@ export default function ScatmanChimera() {
     transport.current?.voice(id, on);
     setOff(next.join(" "));
   }, []);
-  /** The display as a reel: nine wide by sixteen high. */
-  const [reel, setReel] = useState(false);
 
   // CHIMERA's engine (it shapes every head) and what the performers did load with the page, so
   // the band is on the display before Play. The display's code reaches the engine as it loads,
@@ -106,7 +91,8 @@ export default function ScatmanChimera() {
     };
   }, [song]);
 
-  // The readout follows the song a few times a second; the stage follows it every frame itself.
+  // The scrubber and the band's chips follow the song a few times a second; the stage follows
+  // it every frame itself.
   useEffect(() => {
     const tick = setInterval(() => {
       const t = transport.current?.time ?? 0;
@@ -145,7 +131,6 @@ export default function ScatmanChimera() {
     return () => window.removeEventListener("keydown", onKey);
   }, [toggle]);
 
-  const bar = Math.max(1, Math.floor((time - LEAD_IN_S) / BAR_S) + 1);
   const label = playing ? "Pause" : loading === "loading" ? "Loading the band…" : "Play";
   const lit = sounding.split(" ");
   const waiting = displays === undefined || loading === "loading";
@@ -153,7 +138,7 @@ export default function ScatmanChimera() {
 
   return (
     <div className="chim">
-      <div className="chim-stage" data-format={reel ? "reel" : "wide"}>
+      <div className="chim-stage">
         <div className="chim-frame">{Display !== undefined && <Display song={song} />}</div>
         {!playing && time === 0 && (
           <div className="chim-start">
@@ -215,19 +200,6 @@ export default function ScatmanChimera() {
             </button>
           ))}
         </div>
-        <button
-          type="button"
-          className="chim-bar__format"
-          aria-pressed={reel}
-          aria-label="Vertical layout, for reels"
-          onClick={() => setReel(!reel)}
-        >
-          9:16
-        </button>
-        <p className="chim-bar__readout" aria-live="off">
-          <span className="chim-bar__bars">bar {bar}</span>
-          <span>{SECTION_NAMES[sectionAt(time).id]}</span>
-        </p>
       </div>
       <ul className="chim-cast" aria-label="The band: turn a voice off or on">
         {CAST.map((performer) => {

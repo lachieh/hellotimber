@@ -80,19 +80,6 @@ export const WALLS: Readonly<Record<WallId, readonly Panel[]>> = {
   ],
 };
 
-/** A wall's panels on a display: as drawn on a wide one; turned on its side on a tall one (a
- *  reel), so the column down the middle becomes a row across it. */
-export function panelsOf(wall: WallId, tall: boolean): readonly Panel[] {
-  if (!tall) return WALLS[wall];
-  return WALLS[wall].map(({ id, x, y, w, h }) => ({ id, x: y, y: x, w: h, h: w }));
-}
-
-/** Where a head placed on the wall sits on a display: on a tall one, heads side by side are one
- *  above the other. */
-export function placeOf(placed: Placed, tall: boolean): { readonly x: number; readonly y: number } {
-  return tall ? { x: placed.y, y: placed.x } : { x: placed.x, y: placed.y };
-}
-
 // ---------------------------------------------------------------- views
 
 /** The part of a head a view centres on. */
@@ -113,7 +100,7 @@ export interface View {
 }
 
 /** A head on the wall itself, behind the panels: every panel without a picture of its own is a
- *  window on it. Its focus sits at (`x`, `y`), in fractions of a wide display (`placeOf`), whose
+ *  window on it. Its focus sits at (`x`, `y`), in fractions of the display, whose
  *  height its span is measured against. */
 export interface Placed extends View {
   readonly x: number;

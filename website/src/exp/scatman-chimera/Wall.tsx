@@ -16,7 +16,7 @@ import { CAST, cueAt } from "./cast";
 import { pointerOver } from "./pointer";
 import { Singer } from "./singer";
 import type { Song } from "./song";
-import { panelsOf, placeOf, shotAt, singersIn } from "./storyboard";
+import { shotAt, singersIn, WALLS } from "./storyboard";
 import type { Focus, Panel, Shot, View } from "./storyboard";
 
 /** The wall draws at most this many pixels across: it is a soft, grainy print, and every one
@@ -70,11 +70,9 @@ const frameHeight = (width: number, height: number) => Math.min(height, 1.12 * w
 /** The pictures a shot needs on a wall `width` by `height`. */
 function picturesOf(shot: Shot, index: number, width: number, height: number): Picture[] {
   const pictures: Picture[] = [];
-  const tall = height > width;
   shot.plate.forEach((placed, i) => {
     const scale = (frameHeight(width, height) * CAMERA_SPAN_CM) / placed.span;
-    const place = placeOf(placed, tall);
-    const [ax, ay] = [place.x * width, place.y * height];
+    const [ax, ay] = [placed.x * width, placed.y * height];
     // The head and the words beside its mouth lie within three quarters of the camera's view.
     const [x0, y0] = [Math.max(0, ax - 0.8 * scale), Math.max(0, ay - 0.75 * scale)];
     const [x1, y1] = [Math.min(width, ax + 0.8 * scale), Math.min(height, ay + 0.75 * scale)];
@@ -87,7 +85,7 @@ function picturesOf(shot: Shot, index: number, width: number, height: number): P
       only: undefined,
     });
   });
-  for (const panel of panelsOf(shot.wall, tall)) {
+  for (const panel of WALLS[shot.wall]) {
     const view = shot.insets[panel.id];
     if (view == null) continue;
     const box = {
@@ -535,7 +533,7 @@ export default function Wall({ song }: { song: Song }) {
     const tile = (shot: Shot, index: number, pictures: readonly Picture[]) => {
       const unit = height / 720;
       const margin = 24 * unit;
-      tiles = panelsOf(shot.wall, height > width).map((panel: Panel, at) => {
+      tiles = WALLS[shot.wall].map((panel: Panel, at) => {
         const box = {
           x: panel.x * width,
           y: panel.y * height,
@@ -679,7 +677,7 @@ export default function Wall({ song }: { song: Song }) {
       ctx.globalCompositeOperation = "source-over";
       ctx.fillStyle = "#0a0a0a";
       ctx.fillRect(0, 0, width, height);
-      panelsOf(shot.wall, height > width).forEach((panel: Panel, at) => {
+      WALLS[shot.wall].forEach((panel: Panel, at) => {
         const { box, margin, base, edge, slip, window } = tiles[at]!;
         ctx.drawImage(base, box.x - margin, box.y - margin, box.w + 2 * margin, box.h + 2 * margin);
         const printed = window
