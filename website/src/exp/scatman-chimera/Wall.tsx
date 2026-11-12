@@ -197,6 +197,19 @@ class Subject {
   }
 }
 
+/**
+ * Whether to draw the wall plain: no soft focus, no grain, no smoothing of the lines' edges, and
+ * coarser. Firefox gets it plain, as its canvas is the slow one; `?wall=plain` and `?wall=full`
+ * in the address ask for either anywhere, to compare.
+ */
+function plainWall(): boolean {
+  const asked = new URLSearchParams(window.location.search).get("wall");
+  if (asked === "plain" || asked === "full") return asked === "plain";
+  return /firefox/i.test(navigator.userAgent);
+}
+/** A plain wall draws at most this many pixels across. */
+const PLAIN_WIDTH_PX = 1440;
+
 /** The band on the wall. */
 export default function Wall({ song }: { song: Song }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -221,7 +234,11 @@ export default function Wall({ song }: { song: Song }) {
     // into `plate`, and from it onto the canvas as black, as opaque as the light was bright (as
     // if exposed to it twice: CHIMERA's dimmer lines would print too faint once). The 2D canvas
     // could do this with its blend modes, but not every browser does those on the graphics card.
-    const plate = new THREE.WebGLRenderTarget(1, 1, { samples: 4, depthBuffer: false });
+    const plain = plainWall();
+    const plate = new THREE.WebGLRenderTarget(1, 1, {
+      samples: plain ? 0 : 4,
+      depthBuffer: false,
+    });
     const developer = new THREE.ShaderMaterial({
       uniforms: { light: { value: plate.texture }, part: { value: new THREE.Vector2(1, 1) } },
       vertexShader:
@@ -248,7 +265,7 @@ export default function Wall({ song }: { song: Song }) {
     const fit = () => {
       [width, height] = [canvas.clientWidth, canvas.clientHeight];
       if (width === 0 || height === 0) return;
-      dpr = Math.min(window.devicePixelRatio || 1, MAX_WIDTH_PX / width);
+      dpr = Math.min(window.devicePixelRatio || 1, (plain ? PLAIN_WIDTH_PX : MAX_WIDTH_PX) / width);
       canvas.width = Math.round(width * dpr);
       canvas.height = Math.round(height * dpr);
     };
@@ -401,10 +418,12 @@ export default function Wall({ song }: { song: Song }) {
         // The lens: the sheet laid back over itself out of focus, a little and a lot.
         c.setTransform(1, 0, 0, 1, 0, 0);
         c.imageSmoothingQuality = "high";
-        for (const [small, down, alpha] of [
-          [sheet.soft, 3 * density, 0.5],
-          [sheet.haze, 14 * density, 0.5],
-        ] as const) {
+        for (const [small, down, alpha] of plain
+          ? []
+          : ([
+              [sheet.soft, 3 * density, 0.5],
+              [sheet.haze, 14 * density, 0.5],
+            ] as const)) {
           const [sw, sh] = [Math.max(1, Math.round(w / down)), Math.max(1, Math.round(h / down))];
           if (small.width !== sw || small.height !== sh) {
             small.width = sw;
@@ -686,7 +705,7 @@ export default function Wall({ song }: { song: Song }) {
         ctx.drawImage(edge, box.x, box.y, box.w, box.h);
       });
       // The film: grain, and the lens.
-      if (film !== null) {
+      if (film !== null && !plain) {
         ctx.save();
         ctx.globalAlpha = 0.045;
         ctx.translate(-Math.random() * 160, -Math.random() * 160);
