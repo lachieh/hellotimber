@@ -10,9 +10,8 @@
 // `initChimera` has resolved.
 import { useEffect, useRef, useState } from "react";
 import * as THREE from "three";
-import { V } from "./chimera/ui/colors.ts";
 import { mouthWords } from "./chimera/ui/mouthWords.ts";
-import { Glow, label, labelWidth } from "./chimera/ui/render/vector.ts";
+import { label, labelWidth } from "./chimera/ui/render/vector.ts";
 import { CAST, cueAt } from "./cast";
 import { pointerOver } from "./pointer";
 import { Singer } from "./singer";
@@ -26,11 +25,16 @@ const MAX_WIDTH_PX = 1920;
 /** The wall's own picture, when it is a head much closer than the wall is high, is drawn at
  *  this much of the wall's resolution: it is background, behind the panels' own pictures. */
 const LOOMING_DETAIL = 0.6;
+/** The pictures of a frame are drawn in rows about this wide on the one WebGL canvas. */
+const ATLAS_WIDTH_PX = 2600;
 /** Frames come slower than this (ms) on a machine that cannot keep sixty a second: there the
  *  wall draws thirty, steadily, while the song plays. */
 const SLOW_FRAME_MS = 21;
 /** How much of a singer CHIMERA's camera takes in from top to bottom where it stands (cm). */
 const CAMERA_SPAN_CM = 2 * 1.1 * 15.2;
+/** The colour CHIMERA's own text is written in here. It writes by adding light: black adds only
+ *  its opacity, which on a sheet of nothing is ink. */
+const INK = "#000000";
 /** CHIMERA's lines are drawn for a dark screen; as ink they want this much more weight. */
 const INK_WEIGHT = 1.3;
 /** In a picture of a mouth (or a brow, or a throat) it sits this far across, towards the side
@@ -205,14 +209,33 @@ export default function Wall({ song }: { song: Song }) {
     const glCanvas = document.createElement("canvas");
     let gl: THREE.WebGLRenderer;
     try {
-      gl = new THREE.WebGLRenderer({ canvas: glCanvas, antialias: true, alpha: false });
+      gl = new THREE.WebGLRenderer({ canvas: glCanvas, antialias: false, alpha: true });
     } catch {
       setFailed(true);
       return;
     }
     // The palette's sRGB values go straight through, as CHIMERA's own view sets it.
     gl.outputColorSpace = THREE.LinearSRGBColorSpace;
-    gl.setClearColor(0x000000, 1);
+    gl.setClearColor(0x000000, 0);
+    // CHIMERA draws light on a dark screen; the wall wants that light as ink. A head is drawn
+    // into `plate`, and from it onto the canvas as black, as opaque as the light was bright (as
+    // if exposed to it twice: CHIMERA's dimmer lines would print too faint once). The 2D canvas
+    // could do this with its blend modes, but not every browser does those on the graphics card.
+    const plate = new THREE.WebGLRenderTarget(1, 1, { samples: 4, depthBuffer: false });
+    const developer = new THREE.ShaderMaterial({
+      uniforms: { light: { value: plate.texture }, part: { value: new THREE.Vector2(1, 1) } },
+      vertexShader:
+        "varying vec2 at; void main() { at = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }",
+      fragmentShader:
+        "uniform sampler2D light; uniform vec2 part; varying vec2 at;" +
+        "void main() { float l = dot(texture2D(light, at * part).rgb, vec3(0.299, 0.587, 0.114));" +
+        " gl_FragColor = vec4(0.0, 0.0, 0.0, 1.0 - (1.0 - l) * (1.0 - l)); }",
+      depthTest: false,
+      depthWrite: false,
+    });
+    const tray = new THREE.Scene();
+    tray.add(new THREE.Mesh(new THREE.PlaneGeometry(2, 2), developer));
+    const over = new THREE.Camera();
     gl.setPixelRatio(1);
     gl.setScissorTest(true);
     const tele = song.tele;
@@ -236,43 +259,46 @@ export default function Wall({ song }: { song: Song }) {
     const sheets: {
       canvas: HTMLCanvasElement;
       ctx: CanvasRenderingContext2D;
-      glow: Glow;
-      haze: Glow;
+      /** The sheet much smaller, to lay back over it as the soft edge a lens gives a line, and
+       *  smaller still, as the haze it gives a dense part of the picture. */
+      soft: HTMLCanvasElement;
+      haze: HTMLCanvasElement;
     }[] = [];
     let words = new Map<string, ReturnType<typeof mouthWords>>();
     let showing = -1;
 
-    /** Draw `picture` on sheet `slot`, as CHIMERA draws it, light on dark: its head, the word at
-     *  its mouth, its glow. (The wall prints it as ink when it lays it on a panel.) */
-    const draw = (picture: Picture, slot: number, dt: number) => {
+    /** How many pixels `picture` is drawn at. */
+    const sizeOf = (picture: Picture) => {
+      const looming = picture.only === undefined && picture.scale > 1.2 * height;
+      const density = dpr * (looming ? LOOMING_DETAIL : 1);
+      return {
+        density,
+        w: Math.max(1, Math.round(picture.box.w * density)),
+        h: Math.max(1, Math.round(picture.box.h * density)),
+      };
+    };
+
+    /**
+     * Draw `picture`'s head as ink at (`ox`, `oy`) on the WebGL canvas. Returns what finishes it
+     * on sheet `slot` once every picture of the frame is there: the head taken off the canvas,
+     * the word at its mouth, and the softness of a lens. (Every picture is drawn before any is
+     * taken off: some browsers copy the whole WebGL canvas each time it has changed.)
+     */
+    const expose = (picture: Picture, slot: number, ox: number, oy: number) => {
       const subject = subjects.get(picture.view.id);
       if (subject === undefined) return undefined;
       const { head, model, shape, artic } = subject.singer;
       const sheet = (sheets[slot] ??= (() => {
         const made = document.createElement("canvas");
-        // CHIMERA's glow, and a much wider one: printed, it is the soft dark a lens gives a
-        // dense part of the picture.
         return {
           canvas: made,
           ctx: made.getContext("2d")!,
-          glow: new Glow(),
-          haze: new Glow(15, 0.6, 8),
+          soft: document.createElement("canvas"),
+          haze: document.createElement("canvas"),
         };
       })());
       const { box, anchor, view } = picture;
-      const looming = picture.only === undefined && picture.scale > 1.2 * height;
-      const density = dpr * (looming ? LOOMING_DETAIL : 1);
-      const [w, h] = [
-        Math.max(1, Math.round(box.w * density)),
-        Math.max(1, Math.round(box.h * density)),
-      ];
-      if (sheet.canvas.width !== w || sheet.canvas.height !== h) {
-        sheet.canvas.width = w;
-        sheet.canvas.height = h;
-      }
-      if (glCanvas.width < w || glCanvas.height < h) {
-        gl.setSize(Math.max(glCanvas.width, w), Math.max(glCanvas.height, h), false);
-      }
+      const { density, w, h } = sizeOf(picture);
       const mirror = view.mirror === true;
       // A closer view is a bigger print: its lines are heavier.
       const weight = INK_WEIGHT * Math.min(2.4, Math.max(0.8, Math.sqrt(picture.scale / height)));
@@ -285,97 +311,118 @@ export default function Wall({ song }: { song: Song }) {
         picture.scale,
         weight,
       );
+      if (plate.width < w || plate.height < h) {
+        plate.setSize(Math.max(plate.width, w), Math.max(plate.height, h));
+      }
+      gl.setRenderTarget(plate);
       gl.setViewport(0, 0, w, h);
       gl.setScissor(0, 0, w, h);
       gl.render(head.scene, head.camera);
-      const c = sheet.ctx;
-      c.globalCompositeOperation = "source-over";
-      c.setTransform(mirror ? -1 : 1, 0, 0, 1, mirror ? w : 0, 0);
-      c.drawImage(glCanvas, 0, glCanvas.height - h, w, h, 0, 0, w, h);
-      c.setTransform(density, 0, 0, density, 0, 0);
-      if (view.caption !== undefined) {
-        const seen = head.faceView(model, shape, artic);
-        const X = (p: { x: number; y: number }) => (mirror ? 1 - seen.X(p) : seen.X(p)) * box.w;
-        const Y = (p: { x: number; y: number }) => seen.Y(p) * box.h;
-        const side = mirror ? -1 : 1;
-        if (view.caption === "word") {
-          let write = words.get(picture.key);
-          if (write === undefined) {
-            const id = view.id;
-            const word = () => {
-              const cue = cueAt(id, song.time());
-              return cue === undefined ? null : { key: cue.t, text: cue.text };
-            };
-            write = mouthWords(word, V.green, side);
-            words.set(picture.key, write);
-          }
-          write(
-            c,
-            {
-              handles: (m, f, a) => seen.handles(m, f, a),
-              X,
-              Y,
-              pxPerCm: seen.pxPerCm * box.w,
-            },
-            model,
-            shape,
-            artic,
-            { w: box.w, h: box.h, dt },
-          );
-        } else {
-          // The syllable across the picture, from the lips to its edge: it lands a little too
-          // big and settles.
-          const t = song.time();
-          const cue = cueAt(view.id, t);
-          const lips = seen.handles(model, shape, artic).find((handle) => handle.id === "lips");
-          if (cue !== undefined && lips !== undefined) {
-            const text = cue.text.toUpperCase();
-            const from = X(lips.pos) + side * 0.07 * box.h;
-            const room = (side > 0 ? box.w - from : from) - 0.05 * box.w;
-            const type = { weight: "m", ls: 0.04 } as const;
-            const size = Math.min(
-              0.5 * box.h,
-              (0.5 * box.h * room) / labelWidth(c, text, { ...type, size: 0.5 * box.h }),
+      gl.setRenderTarget(null);
+      developer.uniforms.part!.value.set(w / plate.width, h / plate.height);
+      gl.setViewport(ox, oy, w, h);
+      gl.setScissor(ox, oy, w, h);
+      gl.render(tray, over);
+      // Where the camera sees the face now: the next picture of this head moves the camera.
+      const seen = head.faceView(model, shape, artic);
+      const handles = seen.handles(model, shape, artic);
+      const places = new Map(
+        handles.map((handle) => [handle.pos, [seen.X(handle.pos), seen.Y(handle.pos)]]),
+      );
+      const pxPerCm = seen.pxPerCm * box.w;
+      return (dt: number) => {
+        const c = sheet.ctx;
+        if (sheet.canvas.width !== w || sheet.canvas.height !== h) {
+          sheet.canvas.width = w;
+          sheet.canvas.height = h;
+        }
+        c.globalCompositeOperation = "source-over";
+        c.setTransform(1, 0, 0, 1, 0, 0);
+        c.clearRect(0, 0, w, h);
+        c.setTransform(mirror ? -1 : 1, 0, 0, 1, mirror ? w : 0, 0);
+        c.drawImage(glCanvas, ox, glCanvas.height - oy - h, w, h, 0, 0, w, h);
+        c.setTransform(density, 0, 0, density, 0, 0);
+        if (view.caption !== undefined) {
+          const X = (p: { x: number; y: number }) => {
+            const x = places.get(p)?.[0] ?? 0;
+            return (mirror ? 1 - x : x) * box.w;
+          };
+          const Y = (p: { x: number; y: number }) => (places.get(p)?.[1] ?? 0) * box.h;
+          const side = mirror ? -1 : 1;
+          if (view.caption === "word") {
+            let write = words.get(picture.key);
+            if (write === undefined) {
+              const id = view.id;
+              const word = () => {
+                const cue = cueAt(id, song.time());
+                return cue === undefined ? null : { key: cue.t, text: cue.text };
+              };
+              write = mouthWords(word, INK, side);
+              words.set(picture.key, write);
+            }
+            write(
+              c,
+              {
+                handles: () => handles,
+                X,
+                Y,
+                pxPerCm,
+              },
+              model,
+              shape,
+              artic,
+              { w: box.w, h: box.h, dt },
             );
-            const landing = 1 + 0.16 * Math.max(0, 1 - (t - cue.t) / 0.07);
-            label(c, text, from, Y(lips.pos) + 0.36 * size, {
-              ...type,
-              size: size * landing,
-              color: V.white,
-              align: side > 0 ? "left" : "right",
-            });
+          } else {
+            // The syllable across the picture, from the lips to its edge: it lands a little too
+            // big and settles.
+            const t = song.time();
+            const cue = cueAt(view.id, t);
+            const lips = handles.find((handle) => handle.id === "lips");
+            if (cue !== undefined && lips !== undefined) {
+              const text = cue.text.toUpperCase();
+              const from = X(lips.pos) + side * 0.07 * box.h;
+              const room = (side > 0 ? box.w - from : from) - 0.05 * box.w;
+              const type = { weight: "m", ls: 0.04 } as const;
+              const size = Math.min(
+                0.5 * box.h,
+                (0.5 * box.h * room) / labelWidth(c, text, { ...type, size: 0.5 * box.h }),
+              );
+              const landing = 1 + 0.16 * Math.max(0, 1 - (t - cue.t) / 0.07);
+              label(c, text, from, Y(lips.pos) + 0.36 * size, {
+                ...type,
+                size: size * landing,
+                color: INK,
+                align: side > 0 ? "left" : "right",
+              });
+            }
           }
         }
-      }
-      sheet.glow.apply(sheet.canvas, c, density);
-      sheet.haze.apply(sheet.canvas, c, density);
-      return sheet.canvas;
-    };
-
-    /** Print `sheet` on the wall at `x`, `y`, `w` by `h` (inside the clip): its light is ink,
-     *  dark where it was bright. The wall is turned to a negative, exposed to the sheet twice
-     *  (CHIMERA's dimmer lines would print too faint once) and turned back; the colour goes
-     *  when the whole wall is done. */
-    const print = (
-      sheetsAt: readonly (readonly [HTMLCanvasElement, number, number, number, number])[],
-      box: Box,
-    ) => {
-      if (sheetsAt.length === 0) return;
-      ctx.globalCompositeOperation = "difference";
-      ctx.fillStyle = "#fff";
-      ctx.fillRect(box.x, box.y, box.w, box.h);
-      ctx.globalCompositeOperation = "screen";
-      for (const [sheet, x, y, w, h] of sheetsAt) {
-        ctx.drawImage(sheet, x, y, w, h);
-        ctx.drawImage(sheet, x, y, w, h);
-      }
-      ctx.globalCompositeOperation = "difference";
-      ctx.fillRect(box.x, box.y, box.w, box.h);
-      ctx.globalCompositeOperation = "source-over";
+        // The lens: the sheet laid back over itself out of focus, a little and a lot.
+        c.setTransform(1, 0, 0, 1, 0, 0);
+        c.imageSmoothingQuality = "high";
+        for (const [small, down, alpha] of [
+          [sheet.soft, 3 * density, 0.5],
+          [sheet.haze, 14 * density, 0.5],
+        ] as const) {
+          const [sw, sh] = [Math.max(1, Math.round(w / down)), Math.max(1, Math.round(h / down))];
+          if (small.width !== sw || small.height !== sh) {
+            small.width = sw;
+            small.height = sh;
+          }
+          const blur = small.getContext("2d")!;
+          blur.clearRect(0, 0, sw, sh);
+          blur.drawImage(sheet.canvas, 0, 0, sw, sh);
+          c.globalAlpha = alpha;
+          c.drawImage(small, 0, 0, w, h);
+        }
+        c.globalAlpha = 1;
+        return sheet.canvas;
+      };
     };
 
     /** A panel's silver, before any picture: lit from its middle, or (bare) across it. */
-    const silver = (box: Box, lit: boolean, turn: number) => {
+    const silver = (ctx: CanvasRenderingContext2D, box: Box, lit: boolean, turn: number) => {
       if (lit) {
         const [cx, cy] = [box.x + box.w / 2, box.y + 0.44 * box.h];
         const fill = ctx.createRadialGradient(cx, cy, 0, cx, cy, 0.62 * Math.hypot(box.w, box.h));
@@ -402,7 +449,7 @@ export default function Wall({ song }: { song: Song }) {
     };
 
     /** A panel's edge: it stands a little proud of the wall. */
-    const bevel = (box: Box, unit: number) => {
+    const bevel = (ctx: CanvasRenderingContext2D, box: Box, unit: number) => {
       const [mx, my] = [box.x + box.w / 2, box.y + box.h / 2];
       const reach = 0.5 * Math.hypot(box.w, box.h);
       const corner = ctx.createRadialGradient(mx, my, 0.55 * reach, mx, my, reach);
@@ -441,6 +488,107 @@ export default function Wall({ song }: { song: Song }) {
       ctx.lineWidth = 2.2 * unit;
       ctx.strokeStyle = "#0a0a0a";
       ctx.strokeRect(box.x, box.y, box.w, box.h);
+    };
+
+    /** A panel as it stands until the next cut: its silver and the shadow it casts (`base`, a
+     *  margin wider than the panel all round), and its edge, which lies over its picture. They
+     *  are painted once a shot: gradients and soft shadows are slow to paint every frame. */
+    interface Tile {
+      readonly box: Box;
+      readonly margin: number;
+      readonly base: HTMLCanvasElement;
+      readonly edge: HTMLCanvasElement;
+      /** How far its window on the wall's picture is out of true. */
+      readonly slip: readonly [number, number];
+      readonly window: boolean;
+    }
+    let tiles: Tile[] = [];
+    let tiled = "";
+    let lens: HTMLCanvasElement | undefined;
+    const sheetOf = (w: number, h: number) => {
+      const made = document.createElement("canvas");
+      made.width = Math.max(1, Math.round(w * dpr));
+      made.height = Math.max(1, Math.round(h * dpr));
+      const c = made.getContext("2d")!;
+      c.setTransform(dpr, 0, 0, dpr, 0, 0);
+      return [made, c] as const;
+    };
+    const tile = (shot: Shot, index: number, pictures: readonly Picture[]) => {
+      const unit = height / 720;
+      const margin = 24 * unit;
+      tiles = panelsOf(shot.wall, height > width).map((panel: Panel, at) => {
+        const box = {
+          x: panel.x * width,
+          y: panel.y * height,
+          w: panel.w * width,
+          h: panel.h * height,
+        };
+        const inset = shot.insets[panel.id];
+        const window = inset === undefined && shot.plate.length > 0;
+        const slip: [number, number] = window
+          ? [
+              scatter(at, index) * WINDOW_SLIP * width,
+              scatter(at + 40, index) * WINDOW_SLIP * width,
+            ]
+          : [0, 0];
+        const [base, b] = sheetOf(box.w + 2 * margin, box.h + 2 * margin);
+        b.translate(margin - box.x, margin - box.y);
+        if (at > 0) {
+          // It casts a shadow on the panels under it.
+          b.save();
+          b.shadowColor = "rgba(0, 0, 0, 0.6)";
+          b.shadowBlur = 14 * unit * dpr;
+          b.shadowOffsetX = 2 * unit * dpr;
+          b.shadowOffsetY = 4 * unit * dpr;
+          b.fillStyle = "#555";
+          b.fillRect(box.x, box.y, box.w, box.h);
+          b.restore();
+        }
+        b.beginPath();
+        b.rect(box.x, box.y, box.w, box.h);
+        b.clip();
+        if (window) {
+          // A window on the wall's own picture: the studio's grey, and a light behind each head.
+          b.fillStyle = "#7c7c7c";
+          b.fillRect(box.x, box.y, box.w, box.h);
+          for (const picture of pictures) {
+            if (picture.only !== undefined) continue;
+            const [cx, cy] = [
+              picture.box.x + picture.anchor.x + slip[0],
+              picture.box.y + picture.anchor.y + slip[1],
+            ];
+            const reach = Math.min(0.95 * picture.scale, 0.8 * height);
+            const halo = b.createRadialGradient(cx, cy, 0, cx, cy, reach);
+            halo.addColorStop(0, "rgba(244, 244, 244, 1)");
+            halo.addColorStop(0.4, "rgba(226, 226, 226, 0.88)");
+            halo.addColorStop(1, "rgba(190, 190, 190, 0)");
+            b.fillStyle = halo;
+            b.fillRect(box.x, box.y, box.w, box.h);
+          }
+        } else {
+          silver(b, box, inset != null, scatter(at, 7));
+        }
+        const [edge, e] = sheetOf(box.w, box.h);
+        e.translate(-box.x, -box.y);
+        bevel(e, box, unit);
+        return { box, margin, base, edge, slip, window };
+      });
+      // The lens darkens towards its corners.
+      const [made, l] = sheetOf(width, height);
+      const reach = Math.max(width, height);
+      const dark = l.createRadialGradient(
+        width / 2,
+        height / 2,
+        0.35 * reach,
+        width / 2,
+        height / 2,
+        0.62 * reach,
+      );
+      dark.addColorStop(0, "rgba(0, 0, 0, 0)");
+      dark.addColorStop(1, "rgba(0, 0, 0, 0.32)");
+      l.fillStyle = dark;
+      l.fillRect(0, 0, width, height);
+      lens = made;
     };
 
     let frame = 0;
@@ -485,111 +633,68 @@ export default function Wall({ song }: { song: Song }) {
         singer?.update(t, now);
       }
       const pictures = picturesOf(shot, index, width, height);
-      const drawn = pictures.map((picture, slot) => draw(picture, slot, dt));
+      // The pictures share the WebGL canvas, in rows.
+      let [ox, oy, row, across] = [0, 0, 0, 0];
+      const spots = pictures.map((picture) => {
+        const { w, h } = sizeOf(picture);
+        if (ox > 0 && ox + w > ATLAS_WIDTH_PX) [ox, oy, row] = [0, oy + row, 0];
+        const spot = [ox, oy] as const;
+        [ox, row, across] = [ox + w, Math.max(row, h), Math.max(across, ox + w)];
+        return spot;
+      });
+      if (glCanvas.width < across || glCanvas.height < oy + row) {
+        gl.setSize(Math.max(glCanvas.width, across), Math.max(glCanvas.height, oy + row), false);
+      }
+      gl.setScissorTest(false);
+      gl.clear();
+      gl.setScissorTest(true);
+      const exposed = pictures.map((picture, slot) => expose(picture, slot, ...spots[slot]!));
+      const drawn = exposed.map((finish) => finish?.(dt));
 
-      const unit = height / 720;
+      const key = `${index} ${width} ${height} ${dpr}`;
+      if (key !== tiled) {
+        tiled = key;
+        tile(shot, index, pictures);
+      }
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.globalCompositeOperation = "source-over";
       ctx.fillStyle = "#0a0a0a";
       ctx.fillRect(0, 0, width, height);
       panelsOf(shot.wall, height > width).forEach((panel: Panel, at) => {
-        const box = {
-          x: panel.x * width,
-          y: panel.y * height,
-          w: panel.w * width,
-          h: panel.h * height,
-        };
-        const inset = shot.insets[panel.id];
-        const window = inset === undefined && shot.plate.length > 0;
-        if (at > 0) {
-          // It casts a shadow on the panels under it.
-          ctx.save();
-          ctx.shadowColor = "rgba(0, 0, 0, 0.6)";
-          ctx.shadowBlur = 14 * unit;
-          ctx.shadowOffsetX = 2 * unit;
-          ctx.shadowOffsetY = 4 * unit;
-          ctx.fillStyle = "#555";
-          ctx.fillRect(box.x, box.y, box.w, box.h);
-          ctx.restore();
-        }
-        ctx.save();
-        ctx.beginPath();
-        ctx.rect(box.x, box.y, box.w, box.h);
-        ctx.clip();
-        if (window) {
-          // A window on the wall's own picture, a little out of true: the studio's grey, and a
-          // light behind each head.
-          const [dx, dy] = [
-            scatter(at, index) * WINDOW_SLIP * width,
-            scatter(at + 40, index) * WINDOW_SLIP * width,
-          ];
-          ctx.fillStyle = "#7c7c7c";
-          ctx.fillRect(box.x, box.y, box.w, box.h);
-          pictures.forEach((picture) => {
-            if (picture.only !== undefined) return;
-            const [cx, cy] = [
-              picture.box.x + picture.anchor.x + dx,
-              picture.box.y + picture.anchor.y + dy,
-            ];
-            const halo = ctx.createRadialGradient(
-              cx,
-              cy,
-              0,
-              cx,
-              cy,
-              Math.min(0.95 * picture.scale, 0.8 * height),
-            );
-            halo.addColorStop(0, "rgba(244, 244, 244, 1)");
-            halo.addColorStop(0.4, "rgba(226, 226, 226, 0.88)");
-            halo.addColorStop(1, "rgba(190, 190, 190, 0)");
-            ctx.fillStyle = halo;
-            ctx.fillRect(box.x, box.y, box.w, box.h);
-          });
-          print(
-            pictures.flatMap((picture, slot) => {
+        const { box, margin, base, edge, slip, window } = tiles[at]!;
+        ctx.drawImage(base, box.x - margin, box.y - margin, box.w + 2 * margin, box.h + 2 * margin);
+        const printed = window
+          ? pictures.flatMap((picture, slot) => {
               const sheet = drawn[slot];
               if (picture.only !== undefined || sheet === undefined) return [];
               const { x, y, w, h } = picture.box;
-              return [[sheet, x + dx, y + dy, w, h] as const];
-            }),
-            box,
-          );
-        } else {
-          silver(box, inset != null, scatter(at, 7));
-          const sheet = drawn[pictures.findIndex((picture) => picture.only === panel.id)];
-          if (sheet !== undefined) print([[sheet, box.x, box.y, box.w, box.h]], box);
+              return [[sheet, x + slip[0], y + slip[1], w, h] as const];
+            })
+          : pictures.flatMap((picture, slot) => {
+              const sheet = drawn[slot];
+              if (picture.only !== panel.id || sheet === undefined) return [];
+              return [[sheet, box.x, box.y, box.w, box.h] as const];
+            });
+        if (printed.length > 0) {
+          ctx.save();
+          ctx.beginPath();
+          ctx.rect(box.x, box.y, box.w, box.h);
+          ctx.clip();
+          for (const [sheet, x, y, w, h] of printed) ctx.drawImage(sheet, x, y, w, h);
+          ctx.restore();
         }
-        ctx.globalCompositeOperation = "source-over";
-        bevel(box, unit);
-        ctx.restore();
+        ctx.drawImage(edge, box.x, box.y, box.w, box.h);
       });
-      // CHIMERA's colours go: the print is black and white.
-      ctx.globalCompositeOperation = "saturation";
-      ctx.fillStyle = "#000";
-      ctx.fillRect(0, 0, width, height);
-      ctx.globalCompositeOperation = "source-over";
-      // The film: grain, and the lens darkening towards its corners.
+      // The film: grain, and the lens.
       if (film !== null) {
         ctx.save();
-        ctx.globalAlpha = 0.09;
-        ctx.globalCompositeOperation = "overlay";
+        ctx.globalAlpha = 0.045;
         ctx.translate(-Math.random() * 160, -Math.random() * 160);
         ctx.fillStyle = film;
         ctx.fillRect(0, 0, width + 160, height + 160);
         ctx.restore();
       }
-      const lens = ctx.createRadialGradient(
-        width / 2,
-        height / 2,
-        0.35 * Math.max(width, height),
-        width / 2,
-        height / 2,
-        0.62 * Math.max(width, height),
-      );
-      lens.addColorStop(0, "rgba(0, 0, 0, 0)");
-      lens.addColorStop(1, "rgba(0, 0, 0, 0.32)");
-      ctx.fillStyle = lens;
-      ctx.fillRect(0, 0, width, height);
+      if (lens !== undefined) ctx.drawImage(lens, 0, 0, width, height);
     };
     frame = requestAnimationFrame(loop);
 
@@ -597,6 +702,8 @@ export default function Wall({ song }: { song: Song }) {
       cancelAnimationFrame(frame);
       observer.disconnect();
       for (const subject of subjects.values()) subject.singer.dispose();
+      plate.dispose();
+      developer.dispose();
       gl.dispose();
       // Browsers allow few live WebGL contexts: give this one back now.
       gl.forceContextLoss();
