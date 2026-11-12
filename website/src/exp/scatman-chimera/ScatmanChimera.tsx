@@ -67,6 +67,17 @@ export default function ScatmanChimera() {
   const [playing, setPlaying] = useState(false);
   const [time, setTime] = useState(0);
   const [sounding, setSounding] = useState("");
+  /** The voices turned off, as one string of ids (and the same for the transport, which may not
+   *  have loaded yet). */
+  const [off, setOff] = useState("");
+  const silenced = useRef<readonly string[]>([]);
+  const setVoice = useCallback((id: string, on: boolean) => {
+    const next = silenced.current.filter((other) => other !== id);
+    if (!on) next.push(id);
+    silenced.current = next;
+    transport.current?.voice(id, on);
+    setOff(next.join(" "));
+  }, []);
   /** The display as a reel: nine wide by sixteen high. */
   const [reel, setReel] = useState(false);
 
@@ -110,7 +121,11 @@ export default function ScatmanChimera() {
     if (displays === undefined || loading === "loading") return;
     setLoading("loading");
     try {
-      const loaded = await Transport.load(`${FILES}/mix.mp3`);
+      const loaded = await Transport.load(
+        CAST.map((performer) => performer.id),
+        (id) => `${FILES}/stems/${id}.mp3`,
+      );
+      for (const id of silenced.current) loaded.voice(id, false);
       transport.current = loaded;
       loaded.subscribe(() => setPlaying(loaded.playing));
       setLoading("ready");
@@ -214,18 +229,25 @@ export default function ScatmanChimera() {
           <span>{SECTION_NAMES[sectionAt(time).id]}</span>
         </p>
       </div>
-      <ul className="chim-cast" aria-label="The band">
-        {CAST.map((performer) => (
-          <li
-            key={performer.id}
-            className="chim-cast__performer"
-            data-performer={performer.id}
-            data-sounding={lit.includes(performer.id) ? "" : undefined}
-          >
-            <span className="chim-cast__name">{performer.name}</span>
-            <span className="chim-cast__plays">{performer.plays}</span>
-          </li>
-        ))}
+      <ul className="chim-cast" aria-label="The band: turn a voice off or on">
+        {CAST.map((performer) => {
+          const on = !off.split(" ").includes(performer.id);
+          return (
+            <li key={performer.id}>
+              <button
+                type="button"
+                className="chim-cast__performer"
+                data-performer={performer.id}
+                data-sounding={on && lit.includes(performer.id) ? "" : undefined}
+                aria-pressed={on}
+                onClick={() => setVoice(performer.id, !on)}
+              >
+                <span className="chim-cast__name">{performer.name}</span>
+                <span className="chim-cast__plays">{performer.plays}</span>
+              </button>
+            </li>
+          );
+        })}
       </ul>
     </div>
   );

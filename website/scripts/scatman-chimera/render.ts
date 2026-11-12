@@ -5,7 +5,8 @@
 // 1. writes the score's plan and runs tools/chimera-band on it (needs `cargo`): one WAV stem per
 //    performer, their tracks, their telemetry and a report of what was sung;
 // 2. mixes the stems (score.ts `MIX`) and encodes them (needs `ffmpeg`);
-// 3. writes website/public/exp/scatman-chimera/: `mix.mp3`, `solo/<name>.mp3`, `tracks.json`,
+// 3. writes website/public/exp/scatman-chimera/: `mix.mp3`, `stems/<part>.mp3`,
+//    `solo/<name>.mp3`, `tracks.json`,
 //    `tele.json` and `render.json`.
 //
 // Runs under Node's type stripping: imports only node:* and the score, with `.ts` extensions.
@@ -24,6 +25,7 @@ const FS = 48000;
 
 mkdirSync(WORK, { recursive: true });
 mkdirSync(join(OUT, "solo"), { recursive: true });
+mkdirSync(join(OUT, "stems"), { recursive: true });
 
 // ---------------------------------------------------------------- 1. stems
 
@@ -154,6 +156,11 @@ function mp3(file: string, channels: Float32Array[], gain: number, kbps: number)
 }
 
 mp3(join(OUT, "mix.mp3"), [band.left, band.right], master, 192);
+// Each performer alone, at its level in the mix and not yet panned: the page plays these
+// together, so a listener can turn a voice off.
+for (const [id, x] of stems) {
+  mp3(join(OUT, "stems", `${id}.mp3`), [x.slice(0, samples)], (MIX[id]?.gain ?? 0) * master, 96);
+}
 
 for (const [name, solo] of Object.entries(SOLOS)) {
   const mix = mixOf(solo.parts);

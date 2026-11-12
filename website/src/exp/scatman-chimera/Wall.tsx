@@ -20,8 +20,15 @@ import type { Song } from "./song";
 import { panelsOf, placeOf, shotAt, singersIn } from "./storyboard";
 import type { Focus, Panel, Shot, View } from "./storyboard";
 
-/** Most pixels per CSS pixel the wall draws at. */
-const MAX_DPR = 1.5;
+/** The wall draws at most this many pixels across: it is a soft, grainy print, and every one
+ *  of its pixels is painted several times a frame. */
+const MAX_WIDTH_PX = 1920;
+/** The wall's own picture, when it is a head much closer than the wall is high, is drawn at
+ *  this much of the wall's resolution: it is background, behind the panels' own pictures. */
+const LOOMING_DETAIL = 0.6;
+/** Frames come slower than this (ms) on a machine that cannot keep sixty a second: there the
+ *  wall draws thirty, steadily, while the song plays. */
+const SLOW_FRAME_MS = 21;
 /** How much of a singer CHIMERA's camera takes in from top to bottom where it stands (cm). */
 const CAMERA_SPAN_CM = 2 * 1.1 * 15.2;
 /** CHIMERA's lines are drawn for a dark screen; as ink they want this much more weight. */
@@ -218,7 +225,7 @@ export default function Wall({ song }: { song: Song }) {
     const fit = () => {
       [width, height] = [canvas.clientWidth, canvas.clientHeight];
       if (width === 0 || height === 0) return;
-      dpr = Math.min(MAX_DPR, window.devicePixelRatio || 1);
+      dpr = Math.min(window.devicePixelRatio || 1, MAX_WIDTH_PX / width);
       canvas.width = Math.round(width * dpr);
       canvas.height = Math.round(height * dpr);
     };
@@ -235,8 +242,8 @@ export default function Wall({ song }: { song: Song }) {
     let words = new Map<string, ReturnType<typeof mouthWords>>();
     let showing = -1;
 
-    /** Draw `picture` on sheet `slot`: CHIMERA's head, the word at its mouth, its glow; then
-     *  turn its light into ink (grey, and dark where it was bright). */
+    /** Draw `picture` on sheet `slot`, as CHIMERA draws it, light on dark: its head, the word at
+     *  its mouth, its glow. (The wall prints it as ink when it lays it on a panel.) */
     const draw = (picture: Picture, slot: number, dt: number) => {
       const subject = subjects.get(picture.view.id);
       if (subject === undefined) return undefined;
@@ -253,7 +260,12 @@ export default function Wall({ song }: { song: Song }) {
         };
       })());
       const { box, anchor, view } = picture;
-      const [w, h] = [Math.max(1, Math.round(box.w * dpr)), Math.max(1, Math.round(box.h * dpr))];
+      const looming = picture.only === undefined && picture.scale > 1.2 * height;
+      const density = dpr * (looming ? LOOMING_DETAIL : 1);
+      const [w, h] = [
+        Math.max(1, Math.round(box.w * density)),
+        Math.max(1, Math.round(box.h * density)),
+      ];
       if (sheet.canvas.width !== w || sheet.canvas.height !== h) {
         sheet.canvas.width = w;
         sheet.canvas.height = h;
@@ -280,7 +292,7 @@ export default function Wall({ song }: { song: Song }) {
       c.globalCompositeOperation = "source-over";
       c.setTransform(mirror ? -1 : 1, 0, 0, 1, mirror ? w : 0, 0);
       c.drawImage(glCanvas, 0, glCanvas.height - h, w, h, 0, 0, w, h);
-      c.setTransform(dpr, 0, 0, dpr, 0, 0);
+      c.setTransform(density, 0, 0, density, 0, 0);
       if (view.caption !== undefined) {
         const seen = head.faceView(model, shape, artic);
         const X = (p: { x: number; y: number }) => (mirror ? 1 - seen.X(p) : seen.X(p)) * box.w;
@@ -335,20 +347,31 @@ export default function Wall({ song }: { song: Song }) {
           }
         }
       }
-      sheet.glow.apply(sheet.canvas, c, dpr);
-      sheet.haze.apply(sheet.canvas, c, dpr);
-      c.setTransform(1, 0, 0, 1, 0, 0);
-      c.globalCompositeOperation = "saturation";
-      c.fillStyle = "#000";
-      c.fillRect(0, 0, w, h);
-      // A second exposure of itself: CHIMERA's dimmer lines would print too faint.
-      c.globalCompositeOperation = "screen";
-      c.drawImage(sheet.canvas, 0, 0);
-      c.globalCompositeOperation = "difference";
-      c.fillStyle = "#fff";
-      c.fillRect(0, 0, w, h);
-      c.globalCompositeOperation = "source-over";
+      sheet.glow.apply(sheet.canvas, c, density);
+      sheet.haze.apply(sheet.canvas, c, density);
       return sheet.canvas;
+    };
+
+    /** Print `sheet` on the wall at `x`, `y`, `w` by `h` (inside the clip): its light is ink,
+     *  dark where it was bright. The wall is turned to a negative, exposed to the sheet twice
+     *  (CHIMERA's dimmer lines would print too faint once) and turned back; the colour goes
+     *  when the whole wall is done. */
+    const print = (
+      sheetsAt: readonly (readonly [HTMLCanvasElement, number, number, number, number])[],
+      box: Box,
+    ) => {
+      if (sheetsAt.length === 0) return;
+      ctx.globalCompositeOperation = "difference";
+      ctx.fillStyle = "#fff";
+      ctx.fillRect(box.x, box.y, box.w, box.h);
+      ctx.globalCompositeOperation = "screen";
+      for (const [sheet, x, y, w, h] of sheetsAt) {
+        ctx.drawImage(sheet, x, y, w, h);
+        ctx.drawImage(sheet, x, y, w, h);
+      }
+      ctx.globalCompositeOperation = "difference";
+      ctx.fillRect(box.x, box.y, box.w, box.h);
+      ctx.globalCompositeOperation = "source-over";
     };
 
     /** A panel's silver, before any picture: lit from its middle, or (bare) across it. */
@@ -423,9 +446,23 @@ export default function Wall({ song }: { song: Song }) {
     let frame = 0;
     let last = performance.now();
     let heard = 0;
+    let pace = 16;
+    let slow = false;
+    let odd = false;
     const loop = (now: number) => {
       frame = requestAnimationFrame(loop);
       if (width === 0 || height === 0) return;
+      // A machine that cannot keep sixty frames a second gets thirty even ones, not an uneven
+      // forty: once it has shown itself slow, the wall draws every other frame while the song
+      // plays.
+      if (song.playing()) {
+        if (!slow) {
+          pace += 0.05 * (Math.min(100, now - last) - pace);
+          slow = pace > SLOW_FRAME_MS;
+        }
+        odd = !odd;
+        if (slow && odd) return;
+      }
       const t = song.time();
       // The words at the mouths keep the song's time, so they fly at its pace however the frames
       // come, and hold still when it does.
@@ -508,31 +545,29 @@ export default function Wall({ song }: { song: Song }) {
             ctx.fillStyle = halo;
             ctx.fillRect(box.x, box.y, box.w, box.h);
           });
-          ctx.globalCompositeOperation = "multiply";
-          pictures.forEach((picture, slot) => {
-            const sheet = drawn[slot];
-            if (picture.only !== undefined || sheet === undefined) return;
-            ctx.drawImage(
-              sheet,
-              picture.box.x + dx,
-              picture.box.y + dy,
-              picture.box.w,
-              picture.box.h,
-            );
-          });
+          print(
+            pictures.flatMap((picture, slot) => {
+              const sheet = drawn[slot];
+              if (picture.only !== undefined || sheet === undefined) return [];
+              const { x, y, w, h } = picture.box;
+              return [[sheet, x + dx, y + dy, w, h] as const];
+            }),
+            box,
+          );
         } else {
           silver(box, inset != null, scatter(at, 7));
-          const slot = pictures.findIndex((picture) => picture.only === panel.id);
-          const sheet = drawn[slot];
-          if (sheet !== undefined) {
-            ctx.globalCompositeOperation = "multiply";
-            ctx.drawImage(sheet, box.x, box.y, box.w, box.h);
-          }
+          const sheet = drawn[pictures.findIndex((picture) => picture.only === panel.id)];
+          if (sheet !== undefined) print([[sheet, box.x, box.y, box.w, box.h]], box);
         }
         ctx.globalCompositeOperation = "source-over";
         bevel(box, unit);
         ctx.restore();
       });
+      // CHIMERA's colours go: the print is black and white.
+      ctx.globalCompositeOperation = "saturation";
+      ctx.fillStyle = "#000";
+      ctx.fillRect(0, 0, width, height);
+      ctx.globalCompositeOperation = "source-over";
       // The film: grain, and the lens darkening towards its corners.
       if (film !== null) {
         ctx.save();

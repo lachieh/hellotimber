@@ -1,4 +1,4 @@
-import { readFileSync } from "node:fs";
+import { readFileSync, statSync } from "node:fs";
 import { describe, expect, it } from "vite-plus/test";
 import { bopping, CAST, cueAt, layout, SHOTS, shownAt } from "../src/exp/scatman-chimera/cast";
 import { Tracks } from "../src/exp/scatman-chimera/data";
@@ -156,6 +156,14 @@ describe("the rendered audio", () => {
 
   it("was rendered from this score (rerun `vp run website#scatman-chimera-render` if not)", () => {
     expect(render.plan).toBe(planHash(JSON.stringify(PLAN)));
+  });
+
+  it("has a stem for every part, as long as the song, for the page to play together", () => {
+    for (const part of PARTS) {
+      const stem = new URL(`../public/exp/scatman-chimera/stems/${part.id}.mp3`, import.meta.url);
+      // 96 kbit/s, mono: 12 kB a second.
+      expect(statSync(stem).size / 12000, part.id).toBeCloseTo(DURATION_S, 0);
+    }
   });
 
   it("is in tune: nine notes in ten of every pitched part are within half a semitone", () => {

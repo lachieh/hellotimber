@@ -270,11 +270,25 @@
   padding: 3px 8px;
   border: 1px solid var(--exp-line);
   border-radius: 3px;
-  color: var(--exp-text-3);
+  background: none;
+  color: var(--exp-text-2);
+  font: inherit;
+  cursor: pointer;
   transition:
     color 120ms,
     border-color 120ms,
     background-color 120ms;
+}
+
+.chim-cast__performer:hover {
+  border-color: var(--exp-line-strong);
+}
+
+/* A voice turned off. */
+.chim-cast__performer[aria-pressed="false"] {
+  border-style: dashed;
+  color: var(--exp-text-3);
+  text-decoration: line-through;
 }
 
 .chim-cast__performer[data-sounding] {
