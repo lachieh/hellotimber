@@ -1,6 +1,16 @@
 import { readFileSync, statSync } from "node:fs";
 import { describe, expect, it } from "vite-plus/test";
-import { bopping, CAST, cueAt, layout, SHOTS, shownAt } from "../src/exp/scatman-chimera/cast";
+import {
+  BILLING,
+  bopping,
+  CAST,
+  cueAt,
+  GROUPS,
+  headsAt,
+  layout,
+  SHOTS,
+  shownAt,
+} from "../src/exp/scatman-chimera/cast";
 import { Tracks } from "../src/exp/scatman-chimera/data";
 import { planHash } from "../src/exp/scatman-chimera/plan";
 import {
@@ -17,6 +27,10 @@ import {
   SOLOS,
 } from "../src/exp/scatman-chimera/score";
 import {
+  cutAt,
+  FOLLOW,
+  LAYOUTS,
+  lookOf,
   shotAt as wallShotAt,
   SHOTS as WALL_SHOTS,
   singersIn,
@@ -381,6 +395,58 @@ describe("the display", () => {
     expect(tracks.unit("lead", "level", 0.05)).toBeCloseTo(0.5);
     expect(tracks.recentLevel("lead", 0.2, 0.15)).toBeCloseTo(1);
     expect(tracks.unit("nobody", "level", 0)).toBe(0);
+  });
+});
+
+describe("what a listener asks of the display", () => {
+  it("bills every performer once", () => {
+    expect([...BILLING].sort()).toEqual(CAST.map((p) => p.id).sort());
+  });
+
+  it("offers the heads in the numbers the shot list shows them in", () => {
+    const counts = new Set(SHOTS.map(([, ids]) => ids.length));
+    const rising = (a: number, b: number) => a - b;
+    expect(GROUPS.map((group) => group.count).sort(rising)).toEqual([...counts].sort(rising));
+  });
+
+  it("holds the heads on a layout, and leaves out whoever is switched off", () => {
+    const later = at(20, 1);
+    expect(headsAt(later, FOLLOW, BILLING)).toEqual(shownAt(later));
+    expect(headsAt(later, FOLLOW, ["hats", "bass"])).toEqual(["hats"]);
+    expect(headsAt(later, "1", BILLING)).toEqual(["lead"]);
+    expect(headsAt(later, "3", BILLING)).toEqual(["riff", "lead", "drums"]);
+    expect(headsAt(later, "3", ["riff", "bass"])).toEqual(["riff", "bass"]);
+    expect(headsAt(later, "everyone", BILLING)).toEqual(CAST.map((p) => p.id));
+  });
+
+  it("follows the wall's storyboard without the singers switched off", () => {
+    const t = at(barOf("riff"), 1);
+    const cut = cutAt(t, FOLLOW);
+    expect(cut).toBe(wallShotAt(t).index);
+    expect(lookOf(cut, BILLING)).toEqual({
+      wall: WALL_SHOTS[cut]!.wall,
+      plate: WALL_SHOTS[cut]!.plate,
+      insets: WALL_SHOTS[cut]!.insets,
+    });
+    const quiet = lookOf(cut, ["riff", "bass"]);
+    expect(singersIn(quiet).sort()).toEqual(["bass", "riff"]);
+    // Their panels are still there, bare.
+    expect(Object.keys(quiet.insets)).toEqual(Object.keys(WALL_SHOTS[cut]!.insets));
+  });
+
+  it("holds the wall on each layout, with as many singers as it seats", () => {
+    expect(new Set(LAYOUTS.map((layout) => layout.id)).size).toBe(LAYOUTS.length);
+    for (const held of LAYOUTS) {
+      const cut = cutAt(at(5), held.id);
+      expect(cut, held.id).toBeGreaterThanOrEqual(WALL_SHOTS.length);
+      const look = lookOf(cut, BILLING);
+      expect(singersIn(look).sort(), held.id).toEqual(BILLING.slice(0, held.seats).sort());
+      const panels = WALLS[look.wall].map((panel) => panel.id);
+      for (const id of Object.keys(look.insets)) expect(panels, held.id).toContain(id);
+      // With one singer on, every layout is that singer; with none, a bare wall.
+      expect(singersIn(lookOf(cut, ["bass"])), held.id).toEqual(["bass"]);
+      expect(singersIn(lookOf(cut, [])), held.id).toEqual([]);
+    }
   });
 });
 

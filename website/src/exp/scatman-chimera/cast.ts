@@ -24,6 +24,17 @@ export const CAST: readonly Performer[] = [
 ];
 
 const ALL = CAST.map((p) => p.id);
+/** The band from its most prominent singer: who a layout with fewer seats than singers shows. */
+export const BILLING: readonly string[] = [
+  "lead",
+  "riff",
+  "drums",
+  "hats",
+  "bass",
+  "choir1",
+  "choir2",
+  "choir3",
+];
 const CHOIR = ["choir1", "choir2", "choir3"];
 const RHYTHM = ["drums", "hats", "bass"];
 
@@ -146,6 +157,30 @@ export function shownAt(t: number): readonly string[] {
   let shot = SHOTS[0]!;
   for (const next of SHOTS) if (bar >= next[0]) shot = next;
   return shot[1];
+}
+
+/** How many heads the shot list ever shows at once, by name: what a listener may hold the
+ *  display on. */
+export const GROUPS: readonly {
+  readonly id: string;
+  readonly name: string;
+  readonly count: number;
+}[] = [
+  { id: "1", name: "Solo", count: 1 },
+  { id: "2", name: "2 up", count: 2 },
+  { id: "3", name: "3 up", count: 3 },
+  { id: "4", name: "4 up", count: 4 },
+  { id: "everyone", name: "Everyone", count: CAST.length },
+];
+
+/** The performers on the display at `t` of those `on` (the most prominent first): whoever the
+ *  shot list shows, or as many as `layout` (a group's id) holds it on. */
+export function headsAt(t: number, layout: string, on: readonly string[]): readonly string[] {
+  const group = GROUPS.find((other) => other.id === layout);
+  if (group === undefined) return shownAt(t).filter((id) => on.includes(id));
+  // On the display they stand in the band's own order.
+  const held = on.slice(0, group.count);
+  return ALL.filter((id) => held.includes(id));
 }
 
 export interface Cell {

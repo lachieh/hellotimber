@@ -1,12 +1,13 @@
 import { Pause, Play } from "lucide-react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { ComponentType } from "react";
-import { CAST } from "./cast";
+import { BILLING, CAST, GROUPS } from "./cast";
 import { initChimera } from "./chimera/wasm/chimera.ts";
 import { Tracks } from "./data";
 import type { TracksFile } from "./data";
 import { DURATION_S } from "./score";
-import type { Song } from "./song";
+import type { Song, Staging } from "./song";
+import { FOLLOW, LAYOUTS } from "./storyboard";
 import type { TeleFile } from "./tele";
 import { Transport } from "./transport";
 import "./scatman-chimera.css";
@@ -20,6 +21,12 @@ const VISUALS: readonly (readonly [Visual, string])[] = [
   ["wall", "Video"],
   ["heads", "Heads"],
 ];
+
+/** What each can be held on: the layouts its own arrangement of the song uses. */
+const HOLDS: Readonly<Record<Visual, readonly { readonly id: string; readonly name: string }[]>> = {
+  wall: LAYOUTS,
+  heads: GROUPS,
+};
 
 type Loading = "idle" | "loading" | "ready" | "failed";
 
@@ -47,9 +54,13 @@ export default function ScatmanChimera() {
     [],
   );
   /** The band's two displays, once CHIMERA's engine and what it recorded have loaded. */
-  const [displays, setDisplays] = useState<Record<Visual, ComponentType<{ song: Song }>>>();
+  const [displays, setDisplays] =
+    useState<Record<Visual, ComponentType<{ song: Song; staging: Staging }>>>();
   /** Which of them is showing. */
   const [visual, setVisual] = useState<Visual>("wall");
+  /** Whether the layouts are offered, and the one each visual is held on (or follows the song). */
+  const [choosing, setChoosing] = useState(false);
+  const [held, setHeld] = useState<Record<Visual, string>>({ wall: FOLLOW, heads: FOLLOW });
   const [loading, setLoading] = useState<Loading>("idle");
   const [playing, setPlaying] = useState(false);
   const [time, setTime] = useState(0);
@@ -58,6 +69,11 @@ export default function ScatmanChimera() {
    *  have loaded yet). */
   const [off, setOff] = useState("");
   const silenced = useRef<readonly string[]>([]);
+  /** A performer switched off is neither heard nor shown. */
+  const staging = useMemo<Staging>(
+    () => ({ layout: held[visual], on: BILLING.filter((id) => !off.split(" ").includes(id)) }),
+    [held, visual, off],
+  );
   const setVoice = useCallback((id: string, on: boolean) => {
     const next = silenced.current.filter((other) => other !== id);
     if (!on) next.push(id);
@@ -139,7 +155,9 @@ export default function ScatmanChimera() {
   return (
     <div className="chim">
       <div className="chim-stage">
-        <div className="chim-frame">{Display !== undefined && <Display song={song} />}</div>
+        <div className="chim-frame">
+          {Display !== undefined && <Display song={song} staging={staging} />}
+        </div>
         {!playing && time === 0 && (
           <div className="chim-start">
             <button
@@ -200,8 +218,32 @@ export default function ScatmanChimera() {
             </button>
           ))}
         </div>
+        <button
+          type="button"
+          className="chim-bar__format"
+          aria-expanded={choosing}
+          aria-controls="chim-view"
+          onClick={() => setChoosing(!choosing)}
+        >
+          View
+        </button>
       </div>
-      <ul className="chim-cast" aria-label="The band: turn a voice off or on">
+      {choosing && (
+        <div id="chim-view" className="chim-view" role="group" aria-label="Layout">
+          {[{ id: FOLLOW, name: "Song" }, ...HOLDS[visual]].map((layout) => (
+            <button
+              key={layout.id}
+              type="button"
+              className="chim-bar__format"
+              aria-pressed={held[visual] === layout.id}
+              onClick={() => setHeld({ ...held, [visual]: layout.id })}
+            >
+              {layout.name}
+            </button>
+          ))}
+        </div>
+      )}
+      <ul className="chim-cast" aria-label="The band: switch a performer off or on">
         {CAST.map((performer) => {
           const on = !off.split(" ").includes(performer.id);
           return (

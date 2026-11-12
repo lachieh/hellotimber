@@ -208,6 +208,21 @@
   color: var(--chim-blue);
 }
 
+.chim-bar__format[aria-expanded="true"] {
+  border-color: var(--exp-text-2);
+  color: var(--exp-text);
+}
+
+/* The layouts a listener may hold the display on. */
+.chim-view {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 8px 14px;
+  border-top: 1px solid var(--exp-line);
+  background: var(--exp-surface);
+}
+
 .chim-cast {
   display: flex;
   flex-wrap: wrap;

@@ -15,9 +15,9 @@ import { label, labelWidth } from "./chimera/ui/render/vector.ts";
 import { CAST, cueAt } from "./cast";
 import { pointerOver } from "./pointer";
 import { Singer } from "./singer";
-import type { Song } from "./song";
-import { shotAt, singersIn, WALLS } from "./storyboard";
-import type { Focus, Panel, Shot, View } from "./storyboard";
+import type { Song, Staging } from "./song";
+import { cutAt, lookOf, singersIn, WALLS } from "./storyboard";
+import type { Focus, Look, Panel, View } from "./storyboard";
 
 /** The wall draws at most this many pixels across: it is a soft, grainy print, and every one
  *  of its pixels is painted several times a frame. */
@@ -68,7 +68,7 @@ interface Picture {
 const frameHeight = (width: number, height: number) => Math.min(height, 1.12 * width);
 
 /** The pictures a shot needs on a wall `width` by `height`. */
-function picturesOf(shot: Shot, index: number, width: number, height: number): Picture[] {
+function picturesOf(shot: Look, index: number, width: number, height: number): Picture[] {
   const pictures: Picture[] = [];
   shot.plate.forEach((placed, i) => {
     const scale = (frameHeight(width, height) * CAMERA_SPAN_CM) / placed.span;
@@ -209,8 +209,10 @@ function plainWall(): boolean {
 const PLAIN_WIDTH_PX = 1440;
 
 /** The band on the wall. */
-export default function Wall({ song }: { song: Song }) {
+export default function Wall({ song, staging }: { song: Song; staging: Staging }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const asked = useRef(staging);
+  asked.current = staging;
   const [failed, setFailed] = useState(false);
 
   useEffect(() => {
@@ -280,7 +282,9 @@ export default function Wall({ song }: { song: Song }) {
       haze: HTMLCanvasElement;
     }[] = [];
     let words = new Map<string, ReturnType<typeof mouthWords>>();
-    let showing = -1;
+    /** The cut on the wall and who is in it, and its look. */
+    let showing = "";
+    let shot: Look = lookOf(0, []);
 
     /** How many pixels `picture` is drawn at. */
     const sizeOf = (picture: Picture) => {
@@ -530,7 +534,7 @@ export default function Wall({ song }: { song: Song }) {
       c.setTransform(dpr, 0, 0, dpr, 0, 0);
       return [made, c] as const;
     };
-    const tile = (shot: Shot, index: number, pictures: readonly Picture[]) => {
+    const tile = (shot: Look, index: number, pictures: readonly Picture[]) => {
       const unit = height / 720;
       const margin = 24 * unit;
       tiles = WALLS[shot.wall].map((panel: Panel, at) => {
@@ -636,9 +640,12 @@ export default function Wall({ song }: { song: Song }) {
       const wait = Math.min(0.05, (now - last) / 1000);
       last = now;
       const dt = moved > 0 && moved < 0.25 ? moved : song.playing() ? wait : 0;
-      const { shot, index } = shotAt(t);
-      if (index !== showing) {
-        showing = index;
+      const { layout, on } = asked.current;
+      const index = cutAt(t, layout);
+      const cut = `${index} ${on.join(" ")}`;
+      if (cut !== showing) {
+        showing = cut;
+        shot = lookOf(index, on);
         words = new Map();
       }
       // The heads turn a little towards the pointer.
@@ -668,7 +675,7 @@ export default function Wall({ song }: { song: Song }) {
       const exposed = pictures.map((picture, slot) => expose(picture, slot, ...spots[slot]!));
       const drawn = exposed.map((finish) => finish?.(dt));
 
-      const key = `${index} ${width} ${height} ${dpr}`;
+      const key = `${cut} ${width} ${height} ${dpr}`;
       if (key !== tiled) {
         tiled = key;
         tile(shot, index, pictures);

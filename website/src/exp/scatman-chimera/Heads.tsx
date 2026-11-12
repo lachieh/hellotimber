@@ -8,11 +8,11 @@ import * as THREE from "three";
 import { V } from "./chimera/ui/colors.ts";
 import { mouthWords } from "./chimera/ui/mouthWords.ts";
 import { Glow } from "./chimera/ui/render/vector.ts";
-import { CAST, cueAt, layout, shownAt } from "./cast";
+import { CAST, cueAt, headsAt, layout } from "./cast";
 import type { Performer } from "./cast";
 import { pointerOver } from "./pointer";
 import { Singer } from "./singer";
-import type { Song } from "./song";
+import type { Song, Staging } from "./song";
 
 /** Most pixels per CSS pixel a head draws at: eight heads are eight WebGL canvases. */
 const MAX_DPR = 1.5;
@@ -148,9 +148,11 @@ function Head({
 }
 
 /** The band on the display: the heads of whoever the shot list shows, laid out to fill it. */
-export default function Heads({ song }: { song: Song }) {
+export default function Heads({ song, staging }: { song: Song; staging: Staging }) {
   const stage = useRef<HTMLDivElement>(null);
-  const [shown, setShown] = useState(() => shownAt(song.time()).join(" "));
+  // What the listener asks for shows at once; the song's own cuts when `cut` next looks.
+  const shown = headsAt(song.time(), staging.layout, staging.on).join(" ");
+  const [, cut] = useState(shown);
   const [aspect, setAspect] = useState(16 / 9);
 
   useEffect(() => {
@@ -161,14 +163,19 @@ export default function Heads({ song }: { song: Song }) {
     });
     observer.observe(el);
     // The shot list is in bars: looking a few times a beat is in time.
-    const tick = setInterval(() => setShown(shownAt(song.time()).join(" ")), 40);
+    const tick = setInterval(
+      () => cut(headsAt(song.time(), staging.layout, staging.on).join(" ")),
+      40,
+    );
     return () => {
       observer.disconnect();
       clearInterval(tick);
     };
-  }, [song]);
+  }, [song, staging]);
 
-  const cells = new Map(layout(shown.split(" "), aspect).map((cell) => [cell.id, cell]));
+  const cells = new Map(
+    layout(shown === "" ? [] : shown.split(" "), aspect).map((cell) => [cell.id, cell]),
+  );
   const stride = cells.size > FULL_RATE_HEADS ? 2 : 1;
   return (
     <div ref={stage} className="chim-heads">

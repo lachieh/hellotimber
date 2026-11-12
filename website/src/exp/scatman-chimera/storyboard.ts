@@ -253,30 +253,40 @@ function duet(a: string, b: string): Look {
   };
 }
 
-/** The lead in the centre panel, the choir round it. */
-function withChoir(): Look {
+/** `a` in the centre panel, three more round it: one either side, one above. */
+function fronting(a: string, left: string, above: string, right: string): Look {
   return {
     wall: "collage",
-    plate: [at(head("choir1", 31), 0.2), at(head("choir3", 31, true), 0.8)],
-    insets: { centre: head("lead", 22), top: head("choir2", 22), bottom: null },
+    plate: [at(head(left, 31), 0.2), at(head(right, 31, true), 0.8)],
+    insets: { centre: head(a, 22), top: head(above, 22), bottom: null },
   };
+}
+
+/** The lead in the centre panel, the choir round it. */
+const withChoir = () => fronting("lead", "choir1", "choir2", "choir3");
+
+/** A panel each: the first of `ids` in the centre, the rest round it (seven at most; a panel
+ *  nobody is left for stays bare). */
+function gathered(ids: readonly string[]): Look {
+  const [middle, ...round] = ids;
+  const panels = ["tl", "top", "tr", "ml", "mr", "bl", "br"];
+  const insets: Record<string, View | null> = {};
+  if (middle !== undefined) {
+    insets.centre = head(middle, 22);
+    insets.bottom = mouth(middle, 11);
+  }
+  panels.forEach((id, i) => {
+    const singer = round[i];
+    // Those right of the middle look back into the wall.
+    insets[id] = singer === undefined ? null : head(singer, 23, id.endsWith("r"));
+  });
+  return { wall: "collage", plate: [], insets };
 }
 
 /** Everyone, a panel each: `middle` in the centre, the rest round it. */
 function everyone(middle: string): Look {
-  const round = ["choir1", "choir2", "choir3", "riff", "hats", "drums", "bass", "lead"].filter(
-    (id) => id !== middle,
-  );
-  const panels = ["tl", "top", "tr", "ml", "mr", "bl", "br"];
-  const insets: Record<string, View | null> = {
-    centre: head(middle, 22),
-    bottom: mouth(middle, 11),
-  };
-  panels.forEach((id, i) => {
-    // Those right of the middle look back into the wall.
-    insets[id] = head(round[i]!, 23, id.endsWith("r"));
-  });
-  return { wall: "collage", plate: [], insets };
+  const band = ["choir1", "choir2", "choir3", "riff", "hats", "drums", "bass", "lead"];
+  return gathered([middle, ...band.filter((id) => id !== middle)]);
 }
 
 // ---------------------------------------------------------------- the storyboard
@@ -360,8 +370,76 @@ export function shotAt(t: number): { readonly shot: Shot; readonly index: number
   return { shot: SHOTS[index]!, index };
 }
 
-/** The singers a shot shows. */
-export function singersIn(shot: Shot): string[] {
-  const views = [...shot.plate, ...Object.values(shot.insets)];
+/** The singers a look shows. */
+export function singersIn(look: Look): string[] {
+  const views = [...look.plate, ...Object.values(look.insets)];
   return [...new Set(views.flatMap((view) => (view === null ? [] : [view.id])))];
+}
+
+// ---------------------------------------------------------------- layouts
+
+/** One of the storyboard's looks, to hold the wall on whatever the song is doing. */
+export interface Layout {
+  readonly id: string;
+  readonly name: string;
+  /** How many singers it shows. */
+  readonly seats: number;
+  /** The look with these singers in its seats, the most prominent first. */
+  readonly look: (ids: readonly string[]) => Look;
+}
+
+/** The storyboard's looks by name, in the order a listener is offered them. */
+export const LAYOUTS: readonly Layout[] = [
+  { id: "face", name: "Solo", seats: 1, look: ([a]) => face(a!) },
+  { id: "corners", name: "Corners", seats: 1, look: ([a]) => corners(a!) },
+  { id: "closeUp", name: "Close-up", seats: 1, look: ([a]) => closeUp(a!) },
+  { id: "bigMouth", name: "Big mouth", seats: 1, look: ([a]) => bigMouth(a!) },
+  { id: "mouths", name: "Mouths", seats: 1, look: ([a]) => mouths(a!) },
+  { id: "three", name: "Triple", seats: 1, look: ([a]) => three(a!) },
+  { id: "duet", name: "Duet", seats: 2, look: ([a, b]) => duet(a!, b!) },
+  { id: "between", name: "Between", seats: 2, look: ([a, b]) => between(a!, b!) },
+  { id: "answered", name: "Answered", seats: 2, look: ([a, b]) => answered(a!, b!) },
+  { id: "trio", name: "3 up", seats: 3, look: ([a, b, c]) => trio(a!, b!, c!) },
+  { id: "fronting", name: "4 up", seats: 4, look: ([a, b, c, d]) => fronting(a!, b!, c!, d!) },
+  { id: "everyone", name: "Everyone", seats: 8, look: gathered },
+];
+
+/** A layout's id for "follow the storyboard". */
+export const FOLLOW = "song";
+
+/** Which picture the wall shows at `t`: a number for the storyboard's shot (as `shotAt`), or
+ *  past its last for the layout a listener holds it on. */
+export function cutAt(t: number, layout: string): number {
+  const held = LAYOUTS.findIndex((other) => other.id === layout);
+  return held < 0 ? shotAt(t).index : SHOTS.length + held;
+}
+
+/**
+ * The look of cut `cut` with only the singers `on` (the most prominent first). A shot of the
+ * storyboard loses the singers who are off: their panels go bare. A layout seats those who are
+ * on, round again if it has seats to spare, except that everyone is each singer once.
+ */
+export function lookOf(cut: number, on: readonly string[]): Look {
+  const shot = SHOTS[cut];
+  if (shot !== undefined) {
+    const shown = (view: View) => on.includes(view.id);
+    return {
+      wall: shot.wall,
+      plate: shot.plate.filter(shown),
+      insets: Object.fromEntries(
+        Object.entries(shot.insets).map(([id, view]) => [
+          id,
+          view === null || shown(view) ? view : null,
+        ]),
+      ),
+    };
+  }
+  const layout = LAYOUTS[cut - SHOTS.length];
+  if (layout === undefined || on.length === 0) return { wall: "collage", plate: [], insets: {} };
+  if (layout.seats >= on.length) {
+    return layout.look(
+      layout.seats > 4 ? on : Array.from({ length: layout.seats }, (_, i) => on[i % on.length]!),
+    );
+  }
+  return layout.look(on.slice(0, layout.seats));
 }
