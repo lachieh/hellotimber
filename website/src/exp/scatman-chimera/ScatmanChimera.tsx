@@ -26,6 +26,14 @@ const SECTION_NAMES: Readonly<Record<SectionId, string>> = {
   tag: "Tag",
 };
 
+/** The band's two looks: the record's video restaged as a wall of silver panels, and CHIMERA's
+ *  own, a head to a pane on a dark screen. */
+type Visual = "wall" | "heads";
+const VISUALS: readonly (readonly [Visual, string])[] = [
+  ["wall", "Video"],
+  ["heads", "Heads"],
+];
+
 type Loading = "idle" | "loading" | "ready" | "failed";
 
 /** The performers sounding at `t`, as one string of ids (to compare). */
@@ -51,8 +59,10 @@ export default function ScatmanChimera() {
     }),
     [],
   );
-  /** The band's display, once CHIMERA's engine and what it recorded have loaded. */
-  const [Display, setDisplay] = useState<ComponentType<{ song: Song }>>();
+  /** The band's two displays, once CHIMERA's engine and what it recorded have loaded. */
+  const [displays, setDisplays] = useState<Record<Visual, ComponentType<{ song: Song }>>>();
+  /** Which of them is showing. */
+  const [visual, setVisual] = useState<Visual>("wall");
   const [loading, setLoading] = useState<Loading>("idle");
   const [playing, setPlaying] = useState(false);
   const [time, setTime] = useState(0);
@@ -71,11 +81,11 @@ export default function ScatmanChimera() {
       initChimera(`${FILES}/chimera.wasm`),
     ])
       .then(async ([tracks, tele]) => {
-        const wall = await import("./Wall");
+        const [wall, heads] = await Promise.all([import("./Wall"), import("./Heads")]);
         if (!live) return;
         song.tracks = new Tracks(tracks);
         song.tele = tele;
-        setDisplay(() => wall.default);
+        setDisplays({ wall: wall.default, heads: heads.default });
       })
       .catch(() => live && setLoading("failed"));
     return () => {
@@ -97,7 +107,7 @@ export default function ScatmanChimera() {
 
   const toggle = useCallback(async () => {
     if (transport.current !== undefined) return transport.current.toggle();
-    if (Display === undefined || loading === "loading") return;
+    if (displays === undefined || loading === "loading") return;
     setLoading("loading");
     try {
       const loaded = await Transport.load(`${FILES}/mix.mp3`);
@@ -108,7 +118,7 @@ export default function ScatmanChimera() {
     } catch {
       setLoading("failed");
     }
-  }, [Display, loading]);
+  }, [displays, loading]);
 
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
@@ -123,7 +133,8 @@ export default function ScatmanChimera() {
   const bar = Math.max(1, Math.floor((time - LEAD_IN_S) / BAR_S) + 1);
   const label = playing ? "Pause" : loading === "loading" ? "Loading the band…" : "Play";
   const lit = sounding.split(" ");
-  const waiting = Display === undefined || loading === "loading";
+  const waiting = displays === undefined || loading === "loading";
+  const Display = displays?.[visual];
 
   return (
     <div className="chim">
@@ -176,6 +187,19 @@ export default function ScatmanChimera() {
             setTime(Number(event.target.value));
           }}
         />
+        <div className="chim-bar__visual" role="group" aria-label="Visual">
+          {VISUALS.map(([id, name]) => (
+            <button
+              key={id}
+              type="button"
+              className="chim-bar__format"
+              aria-pressed={visual === id}
+              onClick={() => setVisual(id)}
+            >
+              {name}
+            </button>
+          ))}
+        </div>
         <button
           type="button"
           className="chim-bar__format"

@@ -71,7 +71,67 @@
   aspect-ratio: 9 / 16;
 }
 
-.chim-wall__failed {
+.chim-heads {
+  position: absolute;
+  inset: 0;
+  container-type: inline-size;
+}
+
+/* A reel's own interface sits over its top and its bottom fifth: the heads keep clear of both. */
+.chim-stage[data-format="reel"] .chim-heads {
+  inset: 6.25% 0 16.75%;
+}
+
+.chim-head {
+  position: absolute;
+}
+
+.chim-head__view,
+.chim-head__view canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.chim-head__label {
+  position: absolute;
+  top: 10px;
+  left: 12px;
+  margin: 0;
+  color: #4fb6f2;
+  font:
+    500 15px/1 "Hershey",
+    var(--exp-mono);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.chim-head__label span:first-child {
+  color: #eef6f8;
+}
+
+/* A narrow display has room for a name, not for what it sings as well. */
+@container (max-width: 640px) {
+  .chim-head__label {
+    font-size: 12px;
+  }
+
+  .chim-head__label span + span {
+    display: none;
+  }
+}
+
+/* A reel is watched on a phone whatever size it was made at: names alone, sized to its frame. */
+.chim-stage[data-format="reel"] .chim-head__label {
+  font-size: max(11px, 2.6cqw);
+}
+
+.chim-stage[data-format="reel"] .chim-head__label span + span {
+  display: none;
+}
+
+.chim-wall__failed,
+.chim-head__failed {
   display: grid;
   place-items: center;
   height: 100%;
@@ -152,6 +212,12 @@
 .chim-bar__scrub {
   flex: 1;
   min-width: 0;
+}
+
+.chim-bar__visual {
+  display: flex;
+  flex: none;
+  gap: 4px;
 }
 
 .chim-bar__format {

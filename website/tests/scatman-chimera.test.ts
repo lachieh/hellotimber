@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vite-plus/test";
-import { bopping, CAST, cueAt } from "../src/exp/scatman-chimera/cast";
+import { bopping, CAST, cueAt, layout, SHOTS, shownAt } from "../src/exp/scatman-chimera/cast";
 import { Tracks } from "../src/exp/scatman-chimera/data";
 import { planHash } from "../src/exp/scatman-chimera/plan";
 import {
@@ -300,6 +300,70 @@ describe("the display", () => {
     for (const at_ of still) expect(bopping(at(at_, 2)), `bar ${at_}`).toBe(false);
     expect(bopping(at(riff + 31) - 0.01)).toBe(true);
     expect(bopping(DURATION_S)).toBe(false);
+  });
+
+  it("shows performers that exist, from the first bar to the last", () => {
+    const ids = CAST.map((p) => p.id);
+    expect(SHOTS[0]![0]).toBe(0);
+    expect(SHOTS.map(([bar]) => bar)).toEqual(SHOTS.map(([bar]) => bar).sort((a, b) => a - b));
+    expect(SHOTS.at(-1)![0] * BAR_S).toBeLessThan(DURATION_S);
+    for (const [bar, shot] of SHOTS) {
+      expect(shot.length, `bar ${bar}`).toBeGreaterThan(0);
+      for (const id of shot) expect(ids, `bar ${bar}`).toContain(id);
+    }
+    expect(shownAt(0)).toEqual(ids);
+    expect(shownAt(at(0, 1))).toEqual(["lead"]);
+    expect(shownAt(at(barOf("call"), 1))).toEqual(["lead"]);
+    expect(shownAt(at(barOf("riff"), 1))).toEqual(ids);
+    expect(shownAt(DURATION_S)).toEqual(ids);
+  });
+
+  it("lays the heads out inside the display without overlap", () => {
+    const ids = CAST.map((p) => p.id);
+    for (const aspect of [16 / 9, 4 / 3, 9 / 16]) {
+      for (let count = 1; count <= ids.length; count++) {
+        const cells = layout(ids.slice(0, count), aspect);
+        expect(cells).toHaveLength(count);
+        cells.forEach((cell, i) => {
+          expect(cell.x).toBeGreaterThanOrEqual(-1e-9);
+          expect(cell.x + cell.width).toBeLessThanOrEqual(1 + 1e-9);
+          expect(cell.y + cell.height).toBeLessThanOrEqual(1 + 1e-9);
+          for (const other of cells.slice(i + 1)) {
+            const apart =
+              other.x >= cell.x + cell.width - 1e-9 ||
+              cell.x >= other.x + other.width - 1e-9 ||
+              other.y >= cell.y + cell.height - 1e-9;
+            expect(apart, `${count} heads at ${aspect}`).toBe(true);
+          }
+        });
+      }
+    }
+    expect(layout(ids.slice(0, 4), 16 / 9).every((cell) => cell.y === 0)).toBe(true);
+    expect(new Set(layout(ids, 16 / 9).map((cell) => cell.y)).size).toBe(2);
+    expect(layout(ids, 16 / 9).filter((cell) => cell.y === 0)).toHaveLength(4);
+  });
+
+  it("stacks the heads on a tall display, two across at most", () => {
+    const ids = CAST.map((p) => p.id);
+    const reel = 9 / 16;
+    const rows = (count: number) => {
+      const cells = layout(ids.slice(0, count), reel);
+      return [...new Set(cells.map((cell) => cell.y))].map(
+        (y) => cells.filter((cell) => cell.y === y).length,
+      );
+    };
+    expect(rows(1)).toEqual([1]);
+    expect(rows(2)).toEqual([1, 1]);
+    expect(rows(3)).toEqual([2, 1]);
+    expect(rows(4)).toEqual([2, 2]);
+    expect(rows(8)).toEqual([2, 2, 2, 2]);
+    // In a reel's frame, less the bands its own interface covers, eight are larger three across.
+    const cells = layout(ids, 1080 / 1480);
+    expect([...new Set(cells.map((cell) => cell.y))]).toHaveLength(3);
+    expect(cells.filter((cell) => cell.y === 0)).toHaveLength(3);
+    // A row with one head in it stands in the middle.
+    const [, , third] = layout(ids.slice(0, 3), reel);
+    expect(third!.x + third!.width / 2).toBeCloseTo(0.5);
   });
 
   it("reads how loud a singer is", () => {

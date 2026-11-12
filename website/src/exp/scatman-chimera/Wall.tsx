@@ -14,6 +14,7 @@ import { V } from "./chimera/ui/colors.ts";
 import { mouthWords } from "./chimera/ui/mouthWords.ts";
 import { Glow, label, labelWidth } from "./chimera/ui/render/vector.ts";
 import { CAST, cueAt } from "./cast";
+import { pointerOver } from "./pointer";
 import { Singer } from "./singer";
 import type { Song } from "./song";
 import { panelsOf, placeOf, shotAt, singersIn } from "./storyboard";
@@ -438,7 +439,14 @@ export default function Wall({ song }: { song: Song }) {
         showing = index;
         words = new Map();
       }
-      for (const id of singersIn(shot)) subjects.get(id)?.singer.update(t, now);
+      // The heads turn a little towards the pointer.
+      const pointer = pointerOver(canvas);
+      for (const id of singersIn(shot)) {
+        const singer = subjects.get(id)?.singer;
+        singer?.turnTo(pointer);
+        singer?.stand();
+        singer?.update(t, now);
+      }
       const pictures = picturesOf(shot, index, width, height);
       const drawn = pictures.map((picture, slot) => draw(picture, slot, dt));
 

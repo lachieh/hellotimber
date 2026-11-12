@@ -3,7 +3,7 @@
 //
 // This module reaches CHIMERA's engine at import (its catalogue): load it only once
 // `initChimera` has resolved.
-import type * as THREE from "three";
+import * as THREE from "three";
 import { VoiceModel } from "./chimera/ui/analysis.ts";
 import { V } from "./chimera/ui/colors.ts";
 import type { ViewFlags } from "./chimera/ui/render/anatomy.ts";
@@ -24,6 +24,14 @@ const BODY_MIX = {
   female: { female: 1, child: 0 },
   child: { female: 0, child: 1 },
 } as const;
+
+/** How far a head turns to look at a pointer at the edge of its reach (radians): across, and up
+ *  or down. */
+const TURN = 0.2;
+const TILT = 0.1;
+/** A head closes this much of the way to where it is looking each frame. */
+const TURN_EASE = 0.1;
+const UP = new THREE.Vector3(0, 1, 0);
 
 /** The song moving back, or on by more than this between two frames (s), is a jump: a head drops
  *  its motion's history. */
@@ -139,6 +147,8 @@ export class Singer {
   readonly #track: TeleTrack;
   #last = performance.now();
   #heard = -1;
+  readonly #turn = { x: 0, y: 0 };
+  readonly #side = new THREE.Vector3();
 
   constructor(performer: Performer, tele: TeleFile) {
     this.model = new VoiceModel(BODY_MIX[performer.body], 48000);
@@ -154,6 +164,27 @@ export class Singer {
     // At rest, before the song: where its lips are, for a display that frames its mouth.
     this.artic = VoiceModel.articFromArray(this.#track.message(0, -1).t.artic);
     this.shape = this.model.frame(this.artic);
+  }
+
+  /** Look towards a pointer `x` across and `y` up from the head (-1..1 each; 0, 0 is straight
+   *  ahead): the head eases round to it over the next frames. */
+  turnTo(pointer: { readonly x: number; readonly y: number }): void {
+    this.#turn.x += TURN_EASE * (pointer.x - this.#turn.x);
+    this.#turn.y += TURN_EASE * (pointer.y - this.#turn.y);
+  }
+
+  /**
+   * Stand the camera at the head's three-quarter view, `back` times as far off, and round it by
+   * as much as the head is turned: the head seems to turn, and CHIMERA still draws it for where
+   * it is seen from. Call before `update`.
+   */
+  stand(back = 1): void {
+    const { home, target } = this.head.poses(this.model);
+    const offset = home.sub(target).multiplyScalar(back);
+    const across = this.#side.crossVectors(UP, offset).normalize();
+    offset.applyAxisAngle(UP, -TURN * this.#turn.x).applyAxisAngle(across, -TILT * this.#turn.y);
+    this.head.camera.position.copy(target).add(offset);
+    this.head.camera.lookAt(target);
   }
 
   /**
