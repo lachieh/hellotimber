@@ -62,7 +62,6 @@ it("creates one homepage runtime on its own EEPROM, with the personas' SIM and r
   expect(firmwares[0]).toMatchObject({ tree: expect.any(Array) });
   expect(configs[0]).toMatchObject({
     sim: HOME_SIM,
-    preload: { snakeLevel: 5 },
     boot: "skip",
     imei: expect.stringMatching(/^35\d{13}$/),
     t9: { english: expect.anything() },

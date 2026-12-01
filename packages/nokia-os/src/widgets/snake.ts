@@ -6,6 +6,7 @@ import type { PhoneKey } from "@hellotimber/phone-core";
 import type { SnakeModel } from "@hellotimber/nokia-kit/ui/display/widgets";
 import type { StockGames } from "../firmware/features/games";
 import type { StockSettings } from "../firmware/settings";
+import { SNAKE_LEVEL } from "../firmware/snake-level";
 import {
   blinkSnake,
   newSnakeGame,
@@ -27,7 +28,7 @@ import { gameOver } from "./game-over";
 
 /** The settings Snake II reads and writes. */
 export const SNAKE_SETTINGS = {
-  level: "games/snake/level",
+  level: SNAKE_LEVEL.key,
   maze: "games/snake/mazes",
   topScore: "games/snake/top-score",
 } as const;

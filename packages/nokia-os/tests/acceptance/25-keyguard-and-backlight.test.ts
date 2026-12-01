@@ -223,14 +223,12 @@ acceptancePlan({
       "the light tick's ±3 ms: this key-down lies 13631.1 ms before the fitted tick and the LEDs " +
       "stayed lit, while factory/tap-02 (13631.6 ms) and factory/fine-252 (13627.6 ms) went dark",
     ...Object.fromEntries(
-      ["off", "on"].flatMap((lights) =>
-        ["over", "top-score"].map((end) => [
-          `lights/game/${lights}/${end}`,
-          "the capture's bot steered live from its board (another seed, a game started 22 ms " +
-            "earlier): its keys do not crash nokia-os's snake, so the death's end never lights " +
-            "(tests/lights-rules.test.ts lights a crash of nokia-os's own)",
-        ]),
-      ),
+      ["off", "on"].map((lights) => [
+        `lights/game/${lights}/top-score`,
+        "the capture's bot steered live from its board (another seed, a game started 22 ms " +
+          "earlier): replaying its keys does not reproduce the recorded top score " +
+          "(tests/lights-rules.test.ts checks nokia-os's own top-score sequence)",
+      ]),
     ),
     "keyguard/lock-cancel/c":
       "C leaving the carousel draws standby without its operator for 83 ms before the full " +

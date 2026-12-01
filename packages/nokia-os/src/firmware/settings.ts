@@ -16,6 +16,7 @@ import {
 export type { SettingsOverrides, StockSettings, StockSettingsSnapshot };
 import type { Firmware } from "./firmware";
 import type { StockTreeNode } from "./generated/stock-tree";
+import { isSnakeLevel, SNAKE_LEVEL } from "./snake-level";
 import { STOCK_FIRMWARE } from "./stock";
 import { settingKey, slugOf } from "./tree";
 
@@ -405,7 +406,10 @@ function settingsRecord(
           data,
           "numbers",
           (key, value): value is number =>
-            key in v.numbers && Number.isInteger(value) && (value as number) >= 0,
+            key in v.numbers &&
+            (key === SNAKE_LEVEL.key
+              ? isSnakeLevel(value)
+              : typeof value === "number" && Number.isInteger(value) && value >= 0),
         ),
       };
     },

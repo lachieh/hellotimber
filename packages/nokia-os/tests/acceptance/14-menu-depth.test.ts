@@ -7,7 +7,7 @@ import { createStockSettings } from "../../src/firmware/settings";
 import { acceptancePlan, type Scenario } from "../support/acceptance.ts";
 import { CALLS_PLAN14_KNOWN_GAPS, CALLS_PLAN14_SCENARIOS } from "../support/calls-handover.ts";
 import { expectLcd } from "../support/golden.ts";
-import { newGameLeafScenario } from "../support/game.ts";
+import { capturedSnakeRig, newGameLeafScenario } from "../support/game.ts";
 import { goldenImage, loadGolden } from "../support/goldens.ts";
 import { after, keys, SNAKE, stills, timeline, type Later } from "../support/probes.ts";
 import { seededStorage, standbyRig, type Rig } from "../support/rig.ts";
@@ -71,9 +71,16 @@ const WRAPS: Readonly<Record<string, string>> = {
   profiles: "navi down*11 navi",
 };
 
+function atCapturedSnakeLevel() {
+  const rig = capturedSnakeRig();
+  keys(rig, `${SNAKE} down`);
+  return rig;
+}
+
 const SCENARIOS: Record<string, Scenario> = {
   // Snake II's New game: asserted early with plan 23's game comparison (ASSERTED_EARLY).
   "tree/08-games/8-1-1.leaf": newGameLeafScenario,
+  "tree/08-games/8-1-2.leaf": (id) => timeline(id, atCapturedSnakeLevel(), "navi"),
   "probe/wrap-down": (id) => stills(id, standbyRig(), wrap(`${PHONE_BOOK} down*9`, "down", 4)),
   ...Object.fromEntries(
     Object.entries(WRAPS).flatMap(([name, base]) =>
@@ -250,12 +257,12 @@ const SCENARIOS: Record<string, Scenario> = {
     ]),
   ),
   "probe/games-level-keys": (id) =>
-    timeline(id, after(`${SNAKE} down`), "navi", [
+    timeline(id, atCapturedSnakeLevel(), "navi", [
       [{ ms: 1600 }, "up"],
       [{ ms: 3200 }, "down"],
       [2, "navi"],
     ]),
-  "probe/games-level-c": (id) => timeline(id, after(`${SNAKE} down`), "navi", [[2, "c"]]),
+  "probe/games-level-c": (id) => timeline(id, atCapturedSnakeLevel(), "navi", [[2, "c"]]),
   // Top score plays tree/08-games/8-1-4.leaf's timeline (3-16 ms off these recordings').
   "probe/games-top-score-wait": (id) => timeline(id, after(`${SNAKE} down*3`), "navi", []),
   "probe/games-top-score-c-2s": (id) => timeline(id, after(`${SNAKE} down*3`), "navi", [[13, "c"]]),

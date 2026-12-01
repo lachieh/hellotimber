@@ -43,8 +43,6 @@ function createRuntime(english: Parameters<typeof startPhoneRuntime>[0]["english
     carrier: "LACHLAN",
     storage,
     sim: HOME_SIM,
-    // Snake II at level 5 (217 ms a step): the virgin EEPROM's level 175 steps every ≈7.7 ms.
-    preload: { snakeLevel: 5 },
     imei: imeiForHash(__BUILD_HASH__),
     clock: hostClock,
     date: hostDate,

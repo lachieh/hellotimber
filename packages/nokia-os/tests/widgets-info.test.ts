@@ -288,8 +288,14 @@ describe("level bars (P12)", () => {
 
 describe("Snake II's Level page (plan 23 D11, C1)", () => {
   const KEY = "games/snake/level";
-  /** The page over `settings` (virgin: 175), after `downs` ▼ presses. */
-  function page(settings: StockSettings = virgin(), downs = 0) {
+  function captureSettings() {
+    const settings = virgin();
+    settings.setNumber(KEY, 175);
+    return settings;
+  }
+
+  /** The page over `settings` (the capture starts at 175), after `downs` ▼ presses. */
+  function page(settings: StockSettings = captureSettings(), downs = 0) {
     const rig = flowRig(() =>
       levelPage({ settings, key: KEY, max: 9, bars: "level/snake", softkey: "OK" }),
     );
@@ -338,7 +344,7 @@ describe("Snake II's Level page (plan 23 D11, C1)", () => {
 
   it("game/snake/level-keys-ok: OK stores the level and goes back", () => {
     const id = "game/snake/level-keys-ok";
-    const { rig, settings } = page(virgin(), 170);
+    const { rig, settings } = page(captureSettings(), 170);
     expectLcd({ pixels: rig.frame() }, goldenImage(id, "a"), "175, ▼ ×170");
     expect(settings.number(KEY)).toBe(175);
     rig.press("navi");

@@ -17,6 +17,7 @@ import { SNAKE_SETTINGS } from "../widgets/snake";
 import { STOCK_STORAGE_PREFIX, type StockEeprom, type StockStorage } from "./eeprom";
 import type { Firmware } from "./firmware";
 import { settingsRecordKeys, settingsRecordOf, type StockSettings } from "./settings";
+import { isSnakeLevel, SNAKE_LEVEL } from "./snake-level";
 
 /** Plan 30: a reminder as the user could have typed it (D10). */
 export interface StockReminderPreload {
@@ -31,7 +32,7 @@ export interface StockPreload {
   readonly reminders?: readonly StockReminderPreload[];
   /**
    * Snake II's level as the Level page stores it (1-9), written while the level was never
-   * written. The virgin EEPROM's 175 moves the snake every timer unit (≈7.7 ms, snake-ii.md).
+   * written. It defaults to level 1.
    */
   readonly snakeLevel?: number;
 }
@@ -98,12 +99,9 @@ export function checkPreload(preload: unknown): StockPreload {
   if (typeof preload !== "object" || preload === null)
     throw new Error("preload must be an object.");
   const { welcomeNote, reminders, snakeLevel } = preload as Record<string, unknown>;
-  if (
-    snakeLevel !== undefined &&
-    !(Number.isInteger(snakeLevel) && (snakeLevel as number) >= 1 && (snakeLevel as number) <= 9)
-  ) {
+  if (snakeLevel !== undefined && !isSnakeLevel(snakeLevel)) {
     throw new Error(
-      `preload.snakeLevel must be a whole number from 1 to 9 (received ${JSON.stringify(snakeLevel)}).`,
+      `preload.snakeLevel must be a whole number from ${SNAKE_LEVEL.min} to ${SNAKE_LEVEL.max} (received ${JSON.stringify(snakeLevel)}).`,
     );
   }
   if (welcomeNote !== undefined) {

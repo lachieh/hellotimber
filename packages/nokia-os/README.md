@@ -348,11 +348,10 @@ captures pixel for pixel and tick by tick.
   tick before a crash, the death blink and the ring quirk. It is separate from
   `@hellotimber/snake`, the website's game, whose rules all differ. `src/widgets/snake.ts` runs it
   at the captured timings and ends in the shared game-over screens (`src/widgets/game-over.ts`).
-- **Speed.** The virgin EEPROM stores level 175, which the Level page draws as nine bars. At 175
-  the firmware reads its period past the end of its nine-entry table and finds 0, so the snake
-  moves one cell per ≈7.7 ms timer unit and a meal scores 175. nokia-os reproduces that, and
-  every level the Level page can store (▼ from 175 reaches 174..1) ticks at its captured period
-  (`SNAKE_PERIODS`, from the goldens).
+- **Speed.** Snake II starts at level 1, with about 635 ms between steps. The Level page
+  offers levels 1–9 and each uses its captured period. The original EEPROM's level 175
+  read past the period table and stepped about every 7.7 ms. Historical replays still use
+  that captured initial value.
 - **Random numbers.** Placements come from the firmware's 16-bit generator, reseeded at New game
   (not at Continue); one seed reproduces every placement of each recorded game. The function from
   the clock to the seed is unknown, so the stock phone seeds from the minutes of the day
@@ -895,7 +894,8 @@ digits and five; the screen is plan 22's). `preload` writes the Welcome note whi
 `settings` record and the reminders (in order, as Add would, plan 21) while it has no `reminders`
 record, so a visitor's edits and erasures survive; every string must be typeable, within its
 editor's limit and drawable. `snakeLevel` (1-9, as the Level page stores it) is written while the
-level was never stored: the virgin EEPROM's 175 moves the snake every ≈7.7 ms.
+level was never stored. Snake II starts at level 1 by default. The settings loader drops
+out-of-range levels from older saves and falls back to the default.
 
 ### Screen text
 

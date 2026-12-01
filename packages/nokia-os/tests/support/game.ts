@@ -9,6 +9,8 @@ import { join } from "node:path";
 import type { PhoneKey } from "@hellotimber/phone-core";
 import { expect } from "vite-plus/test";
 import { isBoardFrame } from "../../scripts/game-capture-set.ts";
+import { STOCK_FIRMWARE } from "../../src/firmware/stock";
+import { SNAKE_LEVEL } from "../../src/firmware/snake-level";
 import { findGoldenImage, LCD_WIDTH, parseTickGolden } from "../../scripts/golden-format.ts";
 import {
   newSnakeGame,
@@ -371,27 +373,32 @@ interface Action {
   readonly run: () => void;
 }
 
-/** ▼ presses on the Level page from 175 to `level` (one cell per press, Task 0 C1). */
-function lowerLevel(rig: Rig, level: number): void {
-  for (let i = level; i < 175; i++) {
-    rig.press("down");
-    rig.advance(2);
-  }
+const CAPTURED_SNAKE_FIRMWARE = {
+  ...STOCK_FIRMWARE,
+  settings: {
+    ...STOCK_FIRMWARE.settings,
+    virginNumbers: STOCK_FIRMWARE.settings.virginNumbers.map((entry) =>
+      entry.key === SNAKE_LEVEL.key ? { key: entry.key, value: 175 } : entry,
+    ),
+  },
+};
+
+/** A phone with the capture EEPROM's original Snake II level for historical replays. */
+export function capturedSnakeRig(seed = SEED_1010): Rig {
+  return standbyRig({}, { firmware: CAPTURED_SNAKE_FIRMWARE, seed });
 }
 
 /**
  * From standby (seeded with the trace's seed): Snake II's game menu with the trace's maze
- * chosen in Mazes and its level set on the Level page (▼ from the virgin 175, OK), New game
- * highlighted.
+ * chosen in Mazes and its level set on the Level page, New game highlighted.
  */
 function snakeMenu(trace: Pick<SnakeTrace, "level" | "maze" | "seed">): Rig {
-  const rig = standbyRig({}, { seed: trace.seed });
+  const rig =
+    trace.level === 175 ? capturedSnakeRig(trace.seed) : standbyRig({}, { seed: trace.seed });
   keys(rig, SNAKE);
   if (trace.maze !== 0) keys(rig, `down*2 navi down*${trace.maze} navi wait:4000 up*2`);
-  if (trace.level !== 175) {
-    keys(rig, "down navi");
-    lowerLevel(rig, trace.level);
-    keys(rig, "navi up");
+  if (trace.level > 1 && trace.level < 175) {
+    keys(rig, `down navi up*${trace.level - 1} navi up`);
   }
   return rig;
 }
@@ -612,7 +619,7 @@ function periodsScenario(): void {
   );
   // One phone, from the virgin level down: New game, Navi, then ▼ on the Level page (OK while
   // suspended discards the game and leaves Mazes selected).
-  const rig = standbyRig();
+  const rig = capturedSnakeRig();
   keys(rig, SNAKE);
   for (const row of [...fixture.rows].reverse()) {
     const span = row.firstMs + row.intervalsMs.reduce((sum, ms) => sum + ms, 0) + 50;
@@ -642,11 +649,11 @@ function periodsScenario(): void {
 
 const LEVEL_PAGE = "down navi";
 
-/** The Snake II Level page at `level` (▼ from the virgin 175). */
+/** The Snake II Level page at `level` (▲ from level 1). */
 export function levelPage(level: number): Rig {
   const rig = standbyRig();
   keys(rig, `${SNAKE} ${LEVEL_PAGE}`);
-  lowerLevel(rig, level);
+  if (level > 1) keys(rig, `up*${level - 1}`);
   return rig;
 }
 
@@ -656,7 +663,7 @@ export function levelPage(level: number): Rig {
  */
 export function newGameLeafScenario(id: string): void {
   const golden = loadGolden(id);
-  const rig = standbyRig();
+  const rig = capturedSnakeRig();
   goto(rig, "8-1-1");
   rig.advance(592);
   expectLcd(rig.paint(), goldenImage(id, golden.timeline![0]!.image), "New game highlighted");
@@ -678,7 +685,7 @@ export const SNAKE_SCENARIOS: Record<string, (id: string) => void> = {
     ]),
   ),
   "game/snake/level-keys-virgin-up": (id) => {
-    const rig = standbyRig();
+    const rig = capturedSnakeRig();
     keys(rig, SNAKE);
     stills(id, rig, [LEVEL_PAGE, "up", "down*167"]);
   },

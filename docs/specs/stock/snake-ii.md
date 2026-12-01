@@ -13,7 +13,11 @@ zeros (`0175`). A creature shows an 8x4 HUD icon at (66, 1) and a two-digit coun
 The snake starts as seven segments heading right from the maze's start cell + 1: (4, 4), Maze 2
 (0, 4), Maze 3 (0, 5), Maze 4 (4, 7).
 
-**Speed and the virgin level 175.** The virgin EEPROM stores level 175. The Level page draws
+**Playback default.** The shared firmware starts Snake II at level 1 and accepts saved
+levels 1–9. Out-of-range saves fall back to level 1. Historical replays explicitly use the
+EEPROM state in the capture.
+
+**Recorded firmware speed and the virgin level 175.** The virgin EEPROM stores level 175. The Level page draws
 `min(level, 9)` filled bars, so it shows nine. A meal scores the level (+175), and the snake moves
 on every timer unit (≈7.7 ms), because the period table has nine entries and 175 reads a 0 past
 them. ▼ lowers the level by one down to 1. ▲ raises it by one only below 9 (at 9 or above it does

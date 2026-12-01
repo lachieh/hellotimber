@@ -115,13 +115,12 @@ describe("preload (D10)", () => {
     const storage = createMemoryStorage();
     phone({ storage, preload: { snakeLevel: 5 } });
     expect(level(storage)).toBe(5);
-    // Without it, the virgin EEPROM's 175 (snake-ii.md: the snake moves every timer unit).
-    expect(level(createMemoryStorage())).toBe(175);
-    // A level the visitor stored stays, even 175's neighbour ▼ reaches.
+    expect(level(createMemoryStorage())).toBe(1);
+    // A playable level the visitor stored takes precedence over the preload.
     const stored = createMemoryStorage();
-    createStockSettings(new StockEeprom(stored)).setNumber(SNAKE_SETTINGS.level, 174);
+    createStockSettings(new StockEeprom(stored)).setNumber(SNAKE_SETTINGS.level, 4);
     phone({ storage: stored, preload: { snakeLevel: 5 } });
-    expect(level(stored)).toBe(174);
+    expect(level(stored)).toBe(4);
     // Other settings written first do not stop it.
     const other = createMemoryStorage();
     createStockSettings(new StockEeprom(other)).setText(WELCOME_NOTE_KEY, "Mine");

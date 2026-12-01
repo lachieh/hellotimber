@@ -1,6 +1,7 @@
 // Snake II (Games › 8-1; plan 23): New game opens the game, the Level page edits the numeric
 // level, and the scores it writes. The game is src/widgets/snake.ts over nokia-kit/src/apps/games/snake/; its
 // Continue, Top score and Level returns come from its row of GAME_LEVELS (features/games.ts).
+import { SNAKE_LEVEL } from "../snake-level";
 import { levelPage } from "../../widgets/level-bar";
 import { snakeGame } from "../../widgets/snake";
 import type { StockFeature } from "./feature";
@@ -26,8 +27,8 @@ export const snakeFeature: StockFeature = {
       return () =>
         levelPage({
           settings: services.settings,
-          key: "games/snake/level",
-          max: 9,
+          key: SNAKE_LEVEL.key,
+          max: SNAKE_LEVEL.max,
           bars: "level/snake",
           softkey,
           onStore: () => store(services),
@@ -41,11 +42,10 @@ export const snakeFeature: StockFeature = {
     noteMoves: { "8-1-4": { down: "level" } },
   },
   settings: {
-    // The level, 175 in the virgin EEPROM (D2: `game/snake/level-keys-virgin-up`, 167 ▼ from it
-    // show eight bars), and the top score, the `Top score:` note's second line
-    // (`tree/08-games/8-1-4.leaf`: 45). The game writes the top score; the Level page the level.
+    // Start at level 1 for playable speed. The original EEPROM's level 175 stepped every 8 ms.
+    // The top score still comes from the captured `Top score:` note (45).
     virginNumbers: [
-      { key: "games/snake/level", value: 175 },
+      { key: SNAKE_LEVEL.key, value: SNAKE_LEVEL.min },
       { key: "games/snake/top-score", number: "8-1-4", line: 1 },
     ],
     // Restore keeps the top score (v5.79 `5.79/plan15/before/8-1-4` and `after/`: 1297 both).

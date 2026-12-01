@@ -485,7 +485,7 @@
     "numbers": {
       "games/pairs-ii/time-trial/top-score": 0,
       "games/pairs-ii/puzzle/top-score": 0,
-      "games/snake/level": 175,
+      "games/snake/level": 1,
       "games/snake/top-score": 45,
       "games/space-impact/top-score": 45
     },

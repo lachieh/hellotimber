@@ -1,8 +1,16 @@
 import type { KeyEvent, Phone, PhoneKey } from "@hellotimber/phone-core";
 import { describe, expect, it } from "vite-plus/test";
 import type { StockCue } from "@hellotimber/nokia-kit/system/cues";
+import { StockEeprom } from "../src/firmware/eeprom";
 import { createStockPhoneWith } from "../src/firmware/phone";
-import { createStockPhone, type StockPhoneConfig, type StockSoundEvent } from "../src/index";
+import { createStockSettings } from "../src/firmware/settings";
+import { SNAKE_SETTINGS } from "../src/widgets/snake";
+import {
+  createMemoryStorage,
+  createStockPhone,
+  type StockPhoneConfig,
+  type StockSoundEvent,
+} from "../src/index";
 import { BOOT_TIMELINE, BOOT_TONE, KEYPAD_BEEP } from "@hellotimber/nokia-kit/ui/resources";
 import { LEVEL_REPEAT } from "@hellotimber/nokia-kit/ui/widgets/key-repeat";
 import { soundStorage } from "./support/sound-scenarios.ts";
@@ -289,7 +297,10 @@ describe("Snake II: New game, suspend and Continue (plan 23 D10, Task 0 C8)", ()
   function atSnake(cues: { cue: StockCue; atMs: number }[] = []) {
     const phone = createStockPhoneWith(
       { carrier: "Orange F", boot: "skip" },
-      { seed: 44530, cues: { cue: (cue, atMs) => void cues.push({ cue, atMs }) } },
+      {
+        seed: 44530,
+        cues: { cue: (cue, atMs) => void cues.push({ cue, atMs }) },
+      },
     );
     let now = 0;
     phone.tick(now);
@@ -314,6 +325,41 @@ describe("Snake II: New game, suspend and Continue (plan 23 D10, Task 0 C8)", ()
     if (screen.kind !== "list") throw new Error(`expected a list, got ${screen.kind}`);
     return screen;
   };
+
+  it.each([undefined, 0, 175])("opens Snake II at level 1 with stored level %s", (level) => {
+    const storage = createMemoryStorage();
+    if (level !== undefined) {
+      createStockSettings(new StockEeprom(storage)).setNumber(SNAKE_SETTINGS.level, level);
+    }
+    const { phone, advance, press } = clocked({ storage });
+    phone.navigate("menu/games/snake");
+    press("navi");
+    const first = phone.screen;
+    expect(first).toMatchObject({ kind: "custom", appId: "stock:games/snake/new-game" });
+    advance(500);
+    expect(phone.screen).toEqual(first);
+    advance(130);
+    expect(phone.screen).not.toEqual(first);
+  });
+
+  it("saves at most level 9 and keeps it on a restart", () => {
+    const storage = createMemoryStorage();
+    const { phone, press } = clocked({ storage });
+    phone.navigate("menu/games/snake");
+    press("down", "navi");
+    for (let i = 0; i < 12; i++) press("up");
+    press("navi");
+    expect(createStockSettings(new StockEeprom(storage)).number(SNAKE_SETTINGS.level)).toBe(9);
+
+    const resumed = clocked({ storage });
+    resumed.phone.navigate("menu/games/snake");
+    resumed.press("navi");
+    const first = resumed.phone.screen;
+    resumed.advance(40);
+    expect(resumed.phone.screen).toEqual(first);
+    resumed.advance(50);
+    expect(resumed.phone.screen).not.toEqual(first);
+  });
 
   it("lists New game first (8-1-1) and no Continue while no game is suspended", () => {
     const { phone } = atSnake();
@@ -403,18 +449,17 @@ describe("Snake II: New game, suspend and Continue (plan 23 D10, Task 0 C8)", ()
   it("stamps the game's cues with the kernel time", () => {
     const cues: { cue: StockCue; atMs: number }[] = [];
     const { phone, advance, press, now } = atSnake(cues);
-    // The virgin level 175 on Maze 1 (No maze is wall-less): set Maze 1, then New game runs
-    // straight into the right wall within a second.
+    // Maze 1 gives the level 1 snake a right wall to crash into.
     press("down", "down", "navi", "down", "navi");
     advance(3000);
     expect(list(phone).items[list(phone).selected]).toBe("Mazes");
     press("up", "up", "navi");
     expect(phone.screen).toMatchObject({ kind: "custom", appId: "stock:games/snake/new-game" });
     const start = now();
-    advance(1000);
+    advance(6500);
     expect(cues.map((c) => c.cue.kind)).toEqual(["crash", "vibrate"]);
     expect(cues[0]!.atMs).toBeGreaterThan(start);
-    expect(cues[0]!.atMs).toBeLessThan(start + 1000);
+    expect(cues[0]!.atMs).toBeLessThan(start + 6500);
   });
 });
 

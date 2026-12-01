@@ -19,7 +19,6 @@ function boot(open = vi.fn()) {
     t9: {},
     storage: createMemoryStorage(),
     sim: { id: "home-test", phoneBook: { entries: [{ name: "Lachlan", number: "0491570006" }] } },
-    preload: { snakeLevel: 5 },
   });
   let now = 0;
   const wait = (ms: number) => {

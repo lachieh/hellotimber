@@ -146,7 +146,7 @@ describe("virgin-EEPROM settings (D10)", () => {
 
   it("stores the games' levels and top scores as numbers (plan 23 D2, D9; plan 24 D12)", () => {
     expect(virgin.numbers).toEqual({
-      "games/snake/level": 175,
+      "games/snake/level": 1,
       "games/snake/top-score": 45,
       "games/space-impact/top-score": 45,
       "games/pairs-ii/time-trial/top-score": 0,
