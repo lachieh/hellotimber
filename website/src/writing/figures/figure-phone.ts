@@ -54,7 +54,7 @@ export function createFigurePhone({ firmware, start, english }: FigurePhoneOptio
   const phone =
     home === undefined
       ? createStockPhone(config)
-      : createFirmwarePhone(home, { ...config, sim: HOME_SIM, preload: { snakeLevel: 5 } });
+      : createFirmwarePhone(home, { ...config, sim: HOME_SIM });
   const clock = { now: 0 };
   const advance = (ms: number) => {
     const end = clock.now + ms;
