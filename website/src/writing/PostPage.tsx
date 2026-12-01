@@ -60,7 +60,7 @@ export function PostPage({ post }: { post: Post }) {
           </div>
           <footer className="post-foot">
             <p>
-              <Link to="/">Back to the phone</Link> · <Link to="/writing">More writing</Link> ·{" "}
+              <Link to="/">Hellotimber</Link> · <Link to="/writing">More writing</Link> ·{" "}
               <a href="/rss.xml">RSS</a>
             </p>
           </footer>
