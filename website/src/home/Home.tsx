@@ -3,7 +3,8 @@
 // the section pages and the key guides.
 import { HANDSET } from "@hellotimber/phone-3d/sketch";
 import { Link } from "@tanstack/react-router";
-import { createContext, useContext } from "react";
+import { createContext, useContext, useRef } from "react";
+import type { KeyboardEvent, MouseEvent } from "react";
 import type { PageBlock, PageSection, PhoneSection, Section, Spec } from "../content/section";
 import { SECTIONS } from "../content/sections";
 import { site } from "../content/site";
@@ -31,26 +32,79 @@ export function RunningHead() {
   );
 }
 
-/**
- * The index: every section as a plain link, with or without the phone. The section the phone is
- * on is marked with the signal colour.
- */
-export function Contents({ marked }: { marked: Section | undefined }) {
+function SectionLinks({
+  marked,
+  onSelect,
+}: {
+  marked: Section | undefined;
+  onSelect?: (event: MouseEvent<HTMLAnchorElement>) => void;
+}) {
   return (
-    <nav className="cat-index" aria-labelledby="cat-index-title">
-      <h2 id="cat-index-title" className="cat-label">
-        Contents
-      </h2>
-      <ol>
-        {SECTIONS.map((section) => (
-          <li key={section.id} data-marked={section === marked ? "" : undefined}>
-            <Link to={section.route} activeProps={{ "aria-current": "page" }}>
-              <span className="cat-num">{menuNumber(section)}</span>
-              {section.label}
-            </Link>
-          </li>
-        ))}
-      </ol>
+    <ol>
+      {SECTIONS.map((section) => (
+        <li key={section.id} data-marked={section === marked ? "" : undefined}>
+          <Link to={section.route} activeProps={{ "aria-current": "page" }} onClick={onSelect}>
+            <span className="cat-num">{menuNumber(section)}</span>
+            {section.label}
+          </Link>
+        </li>
+      ))}
+    </ol>
+  );
+}
+
+/** The index: visible on desktop and a native disclosure on narrow screens. */
+export function Contents({ marked }: { marked: Section | undefined }) {
+  const disclosure = useRef<HTMLDetailsElement>(null);
+  const summary = useRef<HTMLElement>(null);
+
+  function close() {
+    if (!disclosure.current?.open) return;
+    summary.current?.focus();
+    disclosure.current.open = false;
+  }
+
+  function handleKey(event: KeyboardEvent<HTMLDetailsElement>) {
+    // These keys belong to the disclosure while focus is inside it.
+    if (event.key === "Enter" || event.key === "Escape") event.stopPropagation();
+    if (event.type === "keydown" && event.key === "Escape" && event.currentTarget.open) {
+      event.preventDefault();
+      close();
+    }
+  }
+
+  function select(event: MouseEvent<HTMLAnchorElement>) {
+    if (
+      event.button === 0 &&
+      !event.metaKey &&
+      !event.ctrlKey &&
+      !event.shiftKey &&
+      !event.altKey
+    ) {
+      close();
+    }
+  }
+
+  return (
+    <nav className="cat-index" aria-label="Contents">
+      <div className="cat-index__desktop">
+        <h2 className="cat-label">Contents</h2>
+        <SectionLinks marked={marked} />
+      </div>
+      <details
+        className="cat-index__mobile"
+        ref={disclosure}
+        onBlur={(event) => {
+          if (!event.currentTarget.contains(event.relatedTarget)) event.currentTarget.open = false;
+        }}
+        onKeyDownCapture={handleKey}
+        onKeyUpCapture={handleKey}
+      >
+        <summary ref={summary} className="cat-label">
+          Contents
+        </summary>
+        <SectionLinks marked={marked} onSelect={select} />
+      </details>
     </nav>
   );
 }
@@ -74,9 +128,6 @@ export function Colophon() {
         </span>
       </button>
       <ul>
-        <li>
-          <a href="/exp/nokia-emulator">Nokia 3310 emulator</a>
-        </li>
         <li>
           <a href={REPOSITORIES.source.href}>Source</a>
         </li>

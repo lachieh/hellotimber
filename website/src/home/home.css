@@ -92,7 +92,7 @@
   text-decoration-color: var(--ink);
 }
 
-.cat :is(a, button):focus-visible {
+.cat :is(a, button, summary):focus-visible {
   outline: 2px solid var(--signal);
   outline-offset: 3px;
 }
@@ -171,6 +171,10 @@
   z-index: 2;
   /* Its label stands above the row, so its rule lines up with the phone's top and the heading. */
   margin-top: calc(-1.35 * var(--label) - 0.75rem);
+}
+
+.cat-index__mobile {
+  display: none;
 }
 
 .cat-index ol {
@@ -527,8 +531,9 @@
 
 @media (max-width: 899px) {
   .cat,
-  .cat[data-view="centred"] {
-    --stage: min(70svh, calc(var(--real-phone) / 0.87));
+  .cat[data-view="centred"],
+  .cat[data-view="docked"] {
+    --stage: min(70svh, calc(var(--real-phone) / 0.87), calc((100vw - 2 * var(--margin)) / 0.55));
     --margin: 1.25rem;
     grid-template-columns: minmax(0, 1fr);
     grid-template-rows: none;
@@ -542,40 +547,54 @@
     margin-bottom: 0.75rem;
   }
 
-  .cat-index .cat-label {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip: rect(0, 0, 0, 0);
+  .cat-index {
+    margin-top: 0;
+  }
+
+  .cat-index__desktop {
+    display: none;
+  }
+
+  .cat-index__mobile {
+    display: block;
+  }
+
+  .cat-index__mobile summary {
+    display: flex;
+    min-height: 2.75rem;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--hairline);
+    cursor: pointer;
+    list-style: none;
+  }
+
+  .cat-index__mobile summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .cat-index__mobile summary::after {
+    content: "";
+    width: 0.5rem;
+    height: 0.5rem;
+    margin-right: 0.25rem;
+    border: solid currentColor;
+    border-width: 0 1px 1px 0;
+    rotate: 45deg;
+  }
+
+  .cat-index__mobile[open] summary::after {
+    rotate: 225deg;
   }
 
   .cat-index ol {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0 1.25rem;
     margin: 0;
     border: 0;
   }
 
-  .cat-index li {
-    border: 0;
-  }
-
   .cat-index a {
-    display: inline-flex;
-    gap: 0.375rem;
-    padding: 0.375rem 0;
-  }
-
-  .cat-index li[data-marked]::before {
-    left: -0.75rem;
-    width: 0.375rem;
-    height: 0.375rem;
-  }
-
-  .cat-index {
-    margin-top: 0;
+    min-height: 2.75rem;
+    align-items: center;
   }
 
   .cat-exhibit {
@@ -603,32 +622,36 @@
     margin-top: 2.5rem;
   }
 
-  /* A section's page: the phone docks as a strip above it, small enough to read past, and opens
-     to full size on a tap. */
+  /* Section pages start with a playable phone and can tuck it into a strip. */
   .cat[data-view="docked"] .cat-exhibit {
     justify-self: stretch;
     display: grid;
-    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
     align-items: center;
-    column-gap: 1rem;
+    gap: 1rem;
     margin: 0.5rem 0 2rem;
     padding: 0.5rem 0;
     border-block: 1px solid var(--hairline);
   }
 
-  .cat[data-view="docked"]:not([data-phone="open"]) {
+  .cat[data-view="docked"][data-phone="collapsed"] {
     --stage: 9rem;
   }
 
-  .cat[data-view="docked"][data-phone="open"] {
-    --stage: min(70svh, calc(var(--real-phone) / 0.87));
+  .cat[data-phone="collapsed"] .cat-exhibit {
+    grid-template-columns: auto minmax(0, 1fr);
+    justify-items: start;
   }
 
-  .cat[data-view="docked"]:not([data-phone="open"]) .phone-fill {
+  .cat[data-phone="collapsed"] .phone-fill {
     pointer-events: none;
   }
 
   .cat[data-view="docked"] .cat-exhibit__caption {
+    position: relative;
+    z-index: 2;
+    width: auto;
     margin: 0;
     padding: 0;
     border: 0;
@@ -638,7 +661,7 @@
     justify-items: start;
   }
 
-  .cat[data-view="docked"]:not([data-phone="open"]) .cat-exhibit__open {
+  .cat[data-phone="collapsed"] .cat-exhibit__open {
     display: block;
     position: absolute;
     inset: 0;
@@ -650,6 +673,7 @@
 
   .cat[data-view="docked"] .cat-exhibit__toggle {
     display: inline-block;
+    min-height: 2.75rem;
     padding: 0.5rem 0.875rem;
     border: 1px solid var(--ink);
     border-radius: 2px;
@@ -664,12 +688,5 @@
   .cat[data-view="docked"] .cat-exhibit__toggle[aria-expanded="false"] {
     background: var(--ink);
     color: var(--paper);
-  }
-
-  /* Opened: the phone at full size across the strip, the caption and toggle under it. */
-  .cat[data-view="docked"][data-phone="open"] .cat-exhibit {
-    grid-template-columns: minmax(0, 1fr);
-    justify-items: center;
-    row-gap: 1rem;
   }
 }

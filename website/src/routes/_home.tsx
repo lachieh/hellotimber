@@ -51,13 +51,16 @@ function HomeLayout() {
   const highlighted = useHighlightedSection();
   const view = homeView(pathname, highlighted);
   useRouterSync();
-  // Narrow screens dock the phone as a strip above a section's page; this opens it to full size.
-  // Leaving the page (by its route) closes it again.
-  const [opened, setOpened] = useState<string | undefined>(undefined);
-  const open = view?.kind === "docked" && opened === pathname;
+  const [collapsedPath, setCollapsedPath] = useState<string>();
+  const collapsed = collapsedPath === pathname;
+  if (collapsedPath !== undefined && !collapsed) setCollapsedPath(undefined);
   const callouts = SPEC_CALLOUTS && view?.kind !== "docked" ? CALLOUTS : undefined;
   return (
-    <div className="cat" data-view={view?.kind ?? "spread"} data-phone={open ? "open" : undefined}>
+    <div
+      className="cat"
+      data-view={view?.kind ?? "spread"}
+      data-phone={collapsed ? "collapsed" : undefined}
+    >
       <RunningHead />
       <Contents marked={view?.section} />
       <section className="cat-exhibit" aria-label="The phone" aria-describedby="cat-phone-keys">
@@ -66,7 +69,7 @@ function HomeLayout() {
           C, 0 to 9, star and hash type, and P is power. What the screen shows is read out as it
           changes.
         </p>
-        <div className="cat-exhibit__stage">
+        <div className="cat-exhibit__stage" id="cat-phone-stage">
           <div className="cat-exhibit__shadow" aria-hidden="true" />
           <PhoneSlot callouts={callouts} />
           {view?.kind === "docked" && (
@@ -77,7 +80,7 @@ function HomeLayout() {
               className="cat-exhibit__open"
               tabIndex={-1}
               aria-hidden="true"
-              onClick={() => setOpened(pathname)}
+              onClick={() => setCollapsedPath(undefined)}
             />
           )}
         </div>
@@ -87,10 +90,11 @@ function HomeLayout() {
             <button
               type="button"
               className="cat-exhibit__toggle"
-              aria-expanded={open}
-              onClick={() => setOpened(open ? undefined : pathname)}
+              aria-controls="cat-phone-stage"
+              aria-expanded={!collapsed}
+              onClick={() => setCollapsedPath(collapsed ? undefined : pathname)}
             >
-              {open ? "Smaller" : "Use the phone"}
+              {collapsed ? "Use the phone" : "Smaller"}
             </button>
           )}
         </div>
