@@ -210,7 +210,6 @@ export default function Studio({
         orbit={orbit}
         drift={drift}
         deviceTilt={deviceTilt}
-        lcdShadow={stage.lcdShadow}
         lighting={<StudioLights angle={stage.lightAngle} intensity={stage.lightIntensity} />}
         scene={<FloorShadow drift={drift} />}
         screenCanvas={renderer.canvas}
