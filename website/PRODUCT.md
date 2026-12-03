@@ -40,7 +40,7 @@ against emulator captures of the real firmware.
 ## Capabilities and Constraints
 
 - Routes: `/` (the phone and the spread of the highlighted menu item), `/about`, `/work`,
-  `/writing`, `/now`, `/contact`, `/chat` and `/snake` (section pages with the phone docked
+  `/writing`, `/experiments`, `/contact`, `/chat` and `/snake` (section pages with the phone docked
   beside their content). Chat and Snake show a key guide. Entering a section on the
   phone changes the URL; Back on the phone returns to `/` with the carousel on that item; a
   deep link opens the phone at the section. Old `/menu/...` URLs return 404.

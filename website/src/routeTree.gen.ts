@@ -16,6 +16,7 @@ import { Route as HomeIndexRouteImport } from './routes/_home/index'
 import { Route as HomeAboutRouteImport } from './routes/_home/about'
 import { Route as HomeChatRouteImport } from './routes/_home/chat'
 import { Route as HomeContactRouteImport } from './routes/_home/contact'
+import { Route as HomeExperimentsRouteImport } from './routes/_home/experiments'
 import { Route as HomeNowRouteImport } from './routes/_home/now'
 import { Route as HomeSnakeRouteImport } from './routes/_home/snake'
 import { Route as HomeWorkRouteImport } from './routes/_home/work'
@@ -57,6 +58,11 @@ const HomeChatRoute = HomeChatRouteImport.update({
 const HomeContactRoute = HomeContactRouteImport.update({
   id: '/contact',
   path: '/contact',
+  getParentRoute: () => HomeRoute,
+} as any)
+const HomeExperimentsRoute = HomeExperimentsRouteImport.update({
+  id: '/experiments',
+  path: '/experiments',
   getParentRoute: () => HomeRoute,
 } as any)
 const HomeNowRoute = HomeNowRouteImport.update({
@@ -108,6 +114,7 @@ export interface FileRoutesByFullPath {
   '/about': typeof HomeAboutRoute
   '/chat': typeof HomeChatRoute
   '/contact': typeof HomeContactRoute
+  '/experiments': typeof HomeExperimentsRoute
   '/now': typeof HomeNowRoute
   '/snake': typeof HomeSnakeRoute
   '/work': typeof HomeWorkRoute
@@ -123,6 +130,7 @@ export interface FileRoutesByTo {
   '/about': typeof HomeAboutRoute
   '/chat': typeof HomeChatRoute
   '/contact': typeof HomeContactRoute
+  '/experiments': typeof HomeExperimentsRoute
   '/now': typeof HomeNowRoute
   '/snake': typeof HomeSnakeRoute
   '/work': typeof HomeWorkRoute
@@ -141,6 +149,7 @@ export interface FileRoutesById {
   '/_home/about': typeof HomeAboutRoute
   '/_home/chat': typeof HomeChatRoute
   '/_home/contact': typeof HomeContactRoute
+  '/_home/experiments': typeof HomeExperimentsRoute
   '/_home/now': typeof HomeNowRoute
   '/_home/snake': typeof HomeSnakeRoute
   '/_home/work': typeof HomeWorkRoute
@@ -160,6 +169,7 @@ export interface FileRouteTypes {
     | '/about'
     | '/chat'
     | '/contact'
+    | '/experiments'
     | '/now'
     | '/snake'
     | '/work'
@@ -175,6 +185,7 @@ export interface FileRouteTypes {
     | '/about'
     | '/chat'
     | '/contact'
+    | '/experiments'
     | '/now'
     | '/snake'
     | '/work'
@@ -192,6 +203,7 @@ export interface FileRouteTypes {
     | '/_home/about'
     | '/_home/chat'
     | '/_home/contact'
+    | '/_home/experiments'
     | '/_home/now'
     | '/_home/snake'
     | '/_home/work'
@@ -264,6 +276,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof HomeContactRouteImport
       parentRoute: typeof HomeRoute
     }
+    '/_home/experiments': {
+      id: '/_home/experiments'
+      path: '/experiments'
+      fullPath: '/experiments'
+      preLoaderRoute: typeof HomeExperimentsRouteImport
+      parentRoute: typeof HomeRoute
+    }
     '/_home/now': {
       id: '/_home/now'
       path: '/now'
@@ -327,6 +346,7 @@ interface HomeRouteChildren {
   HomeAboutRoute: typeof HomeAboutRoute
   HomeChatRoute: typeof HomeChatRoute
   HomeContactRoute: typeof HomeContactRoute
+  HomeExperimentsRoute: typeof HomeExperimentsRoute
   HomeNowRoute: typeof HomeNowRoute
   HomeSnakeRoute: typeof HomeSnakeRoute
   HomeWorkRoute: typeof HomeWorkRoute
@@ -338,6 +358,7 @@ const HomeRouteChildren: HomeRouteChildren = {
   HomeAboutRoute: HomeAboutRoute,
   HomeChatRoute: HomeChatRoute,
   HomeContactRoute: HomeContactRoute,
+  HomeExperimentsRoute: HomeExperimentsRoute,
   HomeNowRoute: HomeNowRoute,
   HomeSnakeRoute: HomeSnakeRoute,
   HomeWorkRoute: HomeWorkRoute,

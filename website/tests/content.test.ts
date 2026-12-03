@@ -1,4 +1,5 @@
 import { missingStockGlyphs } from "@hellotimber/nokia-os";
+import { CAROUSEL_TITLE_WIDTH } from "@hellotimber/nokia-kit/ui/display/carousel";
 import { ROW_TEXT_WIDTH } from "@hellotimber/nokia-kit/ui/display/list-rows";
 import { STOCK_FONTS } from "@hellotimber/nokia-kit/ui/resources";
 import { textWidth } from "@hellotimber/phone-screen";
@@ -12,7 +13,7 @@ describe("section records", () => {
       "about",
       "work",
       "writing",
-      "now",
+      "experiments",
       "contact",
       "chat",
       "snake",
@@ -28,6 +29,7 @@ describe("section records", () => {
   it("fit their LCD forms on the stock LCD", () => {
     for (const section of SECTIONS) {
       expect(missingStockGlyphs(section.label, "large")).toEqual([]);
+      expect(textWidth(STOCK_FONTS.large, section.label)).toBeLessThanOrEqual(CAROUSEL_TITLE_WIDTH);
       if (section.kind !== "page") continue;
       const { lcd } = section;
       if (lcd.kind === "reader") {

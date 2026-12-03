@@ -66,7 +66,7 @@ describe("the homepage firmware", () => {
       "1 About",
       "2 Work",
       "3 Writing",
-      "4 Now",
+      "4 Experiments",
       "5 Contact",
       "6 Chat",
       "7 Games",
@@ -120,13 +120,21 @@ describe("the homepage firmware", () => {
     expect(phone.path).toBe("menu/writing");
   });
 
-  it("reads Now", () => {
-    const { phone, press, text } = boot();
+  it("opens both experiments from the phone's menu", () => {
+    const { phone, press, text, open } = boot();
     press("navi");
     for (let i = 0; i < 3; i++) press("down");
     press("navi");
-    expect(phone.path).toBe("menu/now");
-    expect(text()).toContain("Build tambo's");
+    expect(phone.path).toBe("menu/experiments");
+    expect(text()).toContain("Nokia 3310");
+    press("navi");
+    expect(open).toHaveBeenLastCalledWith("/exp/nokia-emulator");
+    press("down");
+    expect(text()).toContain("Website 2017");
+    press("navi");
+    expect(open).toHaveBeenLastCalledWith("/exp/hellotimber-website-2017");
+    expect(open).toHaveBeenCalledTimes(2);
+    expect(phone.path).toBe("menu/experiments");
   });
 
   it("opens Contact's links", () => {

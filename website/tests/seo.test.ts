@@ -24,7 +24,7 @@ describe("seo", () => {
       "/about",
       "/work",
       "/writing",
-      "/now",
+      "/experiments",
       "/contact",
       "/chat",
       "/snake",

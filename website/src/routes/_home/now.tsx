@@ -1,9 +1,8 @@
-import { createFileRoute } from "@tanstack/react-router";
-import { NOW } from "../../content/now";
-import { SectionPage } from "../../home/Home";
-import { sectionHead } from "../../home/head";
+import { createFileRoute, redirect } from "@tanstack/react-router";
+import { EXPERIMENTS } from "../../content/experiments";
 
 export const Route = createFileRoute("/_home/now")({
-  head: () => sectionHead(NOW),
-  component: () => <SectionPage section={NOW} />,
+  beforeLoad: () => {
+    throw redirect({ to: EXPERIMENTS.route, statusCode: 308, replace: true });
+  },
 });

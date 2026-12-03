@@ -1,6 +1,6 @@
 // Carousel graphics for the homepage firmware's own items. About and Work are drawn here in the
 // stock icons' style: a 1-bit object 14 rows tall beside the stock hand and pen every carousel
-// icon carries, ending at x 63 like the stock ones. Writing, Now and Contact reuse stock icons.
+// icon carries, ending at x 63 like the stock ones. Writing, Experiments and Contact reuse stock icons.
 import type { CarouselGraphic } from "@hellotimber/nokia-os";
 import { STOCK_MENU_ICONS, stockMenuGraphic } from "@hellotimber/nokia-kit/ui/resources";
 import { bitmapFromArt, type Bitmap } from "@hellotimber/phone-screen";
@@ -79,6 +79,6 @@ export const HOME_ICONS = {
   about: ABOUT,
   work: WORK,
   writing: stock("messages"),
-  now: stock("reminders"),
+  experiments: stock("reminders"),
   contact: stock("phone-book"),
 } as const;

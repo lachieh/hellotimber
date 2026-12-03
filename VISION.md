@@ -7,7 +7,7 @@ the phone (three.js / react-three-fiber). It boots like the real thing — Nokia
 connecting-hands animation — and drops to the standby screen. Every button works.
 Navigating the phone's menus with the NaviKey, C key, and scroll keys behaves like the
 year-2000 firmware. The homepage phone runs Lachlan Heywood's own firmware: the stock look,
-keys, sounds and navigation with his sections as the menu (About, Work, Writing, Now,
+keys, sounds and navigation with his sections as the menu (About, Work, Writing, Experiments,
 Contact, Chat, Games with Snake II). The strict stock v6.39 firmware runs in the Nokia
 emulator experiment at `/exp/nokia-emulator` (plan 32).
 
@@ -46,24 +46,24 @@ The homepage firmware (`website/src/home/firmware.ts`) is a hand-written tree co
 `composeFirmware` over the stock handset; Chat and Snake II are the stock features remounted
 to their places. Each top-level item is one section and one route:
 
-| Menu | Item    | LCD                                                         | Route      | Page                                                     |
-| ---- | ------- | ----------------------------------------------------------- | ---------- | -------------------------------------------------------- |
-| —    | Standby | Operator `LACHLAN` and US Eastern time                      | `/`        | The spread of the highlighted item (an intro at standby) |
-| 1    | About   | Reader pages                                                | `/about`   | Who Lachlan is                                           |
-| 2    | Work    | A list of jobs and projects; each opens reader pages        | `/work`    | Jobs and projects with years and links                   |
-| 3    | Writing | A list of posts; Select opens `/writing/<slug>`             | `/writing` | The post index                                           |
-| 4    | Now     | Reader pages                                                | `/now`     | What he's doing now                                      |
-| 5    | Contact | GitHub, LinkedIn, Bluesky, X (Select opens the link), Hours | `/contact` | Links, the Chat number and hours                         |
-| 6    | Chat    | Stock Chat; personas answer over the SMS network port       | `/chat`    | Key guide beside the phone                               |
-| 7    | Games   | Stock Games with Snake II only                              | `/snake`   | Key guide beside the phone                               |
+| Menu | Item        | LCD                                                         | Route          | Page                                                     |
+| ---- | ----------- | ----------------------------------------------------------- | -------------- | -------------------------------------------------------- |
+| —    | Standby     | Operator `LACHLAN` and US Eastern time                      | `/`            | The spread of the highlighted item (an intro at standby) |
+| 1    | About       | Reader pages                                                | `/about`       | Who Lachlan is                                           |
+| 2    | Work        | A list of jobs and projects; each opens reader pages        | `/work`        | Jobs and projects with years and links                   |
+| 3    | Writing     | A list of posts; Select opens `/writing/<slug>`             | `/writing`     | The post index                                           |
+| 4    | Experiments | A list of experiments; Select opens the demo                | `/experiments` | The Nokia 3310 emulator and the 2017 Hellotimber website |
+| 5    | Contact     | GitHub, LinkedIn, Bluesky, X (Select opens the link), Hours | `/contact`     | Links, the Chat number and hours                         |
+| 6    | Chat        | Stock Chat; personas answer over the SMS network port       | `/chat`        | Key guide beside the phone                               |
+| 7    | Games       | Stock Games with Snake II only                              | `/snake`       | Key guide beside the phone                               |
 
 The phone anywhere inside a section is on its route; standby and the carousel are `/`
-(`website/src/home/routes.ts`). Old `/menu/...` URLs return 404 with no redirects (D15). The
-sitemap lists exactly the routes above, then each published post.
+(`website/src/home/routes.ts`). Old `/menu/...` URLs return 404 (D15).
+`/now` redirects to `/experiments`. The sitemap lists the routes above, then each published post.
 
 **Content (D14).** Each section is one typed record in `website/src/content/` (`about.ts`,
-`work.ts`, `writing.ts`, `now.ts`, `contact.ts`, `chat.ts`, `snake.ts`; types in
-`section.ts`): a name, a one-line summary, three or four spec rows for the spread, an `lcd`
+`work.ts`, `writing.ts`, `experiments.ts`, `contact.ts`, `chat.ts`, `snake.ts`; types in
+`section.ts`): a name, a one-line summary, two to four spec rows for the spread, an `lcd`
 short form (reader text or a list of readers and links, checked against the stock fonts) and a
 `page` long form (paragraphs, entries, lists, links). The phone and the page read the same
 record, so they can't drift apart. Writing's record (`content/writing.ts`) is built from the

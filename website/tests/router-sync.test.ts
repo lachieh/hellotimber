@@ -80,11 +80,11 @@ const carouselItem = (phone: Phone) =>
 
 describe("connectPhoneToRouter", () => {
   it("opens the phone at a deep link's section, even from off", () => {
-    const router = fakeRouter("/work");
+    const router = fakeRouter("/experiments");
     const { phone, wait } = homePhone(false);
     connect(router, phone);
     wait(3000);
-    expect(phone.path).toBe("menu/work");
+    expect(phone.path).toBe("menu/experiments");
     expect(router.navigations).toEqual([]);
   });
 
