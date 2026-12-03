@@ -149,7 +149,7 @@ they did and each area ports its share:
 
 Not compared, because nothing renders them or the tool can't see them: `StateMachine` (in no post),
 hover and focus states beyond the ones each area checked by script, and what the WebGL canvases
-draw. `website/DESIGN.md` still describes some elements by their old class names.
+draw.
 
 ## Decisions
 
