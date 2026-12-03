@@ -7,7 +7,7 @@
 import type { ScreenModel } from "@hellotimber/phone-core";
 import type { Section, SectionId } from "../content/section";
 import { sectionById } from "../content/sections";
-import { sectionOfMenuNumber, sectionOfPhonePath, sectionOfRoute } from "./routes";
+import { sectionOfMenuNumber, sectionOfPhonePath, sectionOfRoute } from "./phone/routes";
 
 export type HomeView =
   | { readonly kind: "spread"; readonly section: Section | undefined }

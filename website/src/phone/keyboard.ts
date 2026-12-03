@@ -69,3 +69,21 @@ export function attachKeyboard(
     doc.removeEventListener("keyup", onKeyUp);
   };
 }
+
+/** What a key is called on the phone, for keycaps and labels. */
+export function keyName(key: PhoneKey): string {
+  switch (key) {
+    case "navi":
+      return "Navi";
+    case "c":
+      return "C";
+    case "up":
+      return "▲";
+    case "down":
+      return "▼";
+    case "power":
+      return "Power";
+    default:
+      return key;
+  }
+}

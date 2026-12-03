@@ -1,0 +1,113 @@
+/* Not yet StyleX. In a layer under it, so a converted element's own styles always win. */
+@layer reset, legacy;
+
+@layer legacy {
+  .cat {
+    --margin: clamp(1.5rem, 3vw, 3rem);
+    --gutter: clamp(1.5rem, 3.5vw, 4rem);
+    --label: 0.8125rem;
+    --standfirst: 1.25rem;
+    --display: clamp(2.5rem, 1.75rem + 2vw, 3.5rem);
+
+    position: relative;
+    isolation: isolate;
+    min-height: 100svh;
+    display: grid;
+    column-gap: var(--gutter);
+    align-items: start;
+    padding: 0 var(--margin) var(--margin);
+  }
+
+  .cat :is(h1, h2, p, ul, ol, dl, dd) {
+    margin: 0;
+  }
+
+  .cat :is(ul, ol) {
+    padding: 0;
+    list-style: none;
+  }
+
+  .cat a {
+    color: inherit;
+    text-decoration-line: underline;
+    text-decoration-thickness: 1px;
+    text-decoration-color: color-mix(in oklch, var(--ink) 35%, transparent);
+    text-underline-offset: 0.22em;
+    transition: text-decoration-color 150ms var(--ease-out);
+  }
+
+  .cat a:hover {
+    text-decoration-color: var(--ink);
+  }
+
+  .cat :is(a, button, summary):focus-visible {
+    outline: 2px solid var(--signal);
+    outline-offset: 3px;
+  }
+
+  .cat kbd {
+    display: inline-block;
+    min-width: 1.6em;
+    padding: 0 0.35em;
+    border: 1px solid var(--ink);
+    border-radius: 3px;
+    font: 600 0.8125rem/1.35 var(--font);
+    font-variant-numeric: tabular-nums;
+    text-align: center;
+  }
+
+  .cat-display {
+    font-size: var(--display);
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: -0.03em;
+    text-wrap: balance;
+  }
+
+  .cat-standfirst {
+    font-size: var(--standfirst);
+    line-height: 1.4;
+    text-wrap: pretty;
+  }
+
+  .cat-main {
+    grid-area: main;
+    position: relative;
+    z-index: 2;
+    min-width: 0;
+  }
+
+  /* Align the heading's capitals, not its line box, with the top of the row. */
+  .cat-main .cat-display {
+    margin-top: -0.12em;
+  }
+
+  .cat-specs {
+    border-top: 1px solid var(--ink);
+  }
+
+  .cat-specs > div {
+    display: grid;
+    grid-template-columns: minmax(6rem, 10rem) minmax(0, 1fr);
+    gap: 1rem;
+    padding: 0.5rem 0 0.5625rem;
+    border-bottom: 1px solid var(--hairline);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .cat-specs dd {
+    text-wrap: pretty;
+  }
+
+  .cat-specs dt {
+    color: var(--ink-2);
+    font-size: var(--label);
+    line-height: 1.5rem;
+  }
+
+  @media (max-width: 899px) {
+    .cat {
+      --margin: 1.25rem;
+    }
+  }
+}

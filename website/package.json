@@ -21,7 +21,7 @@
     "@hellotimber/phone-screen": "workspace:*",
     "@react-three/drei": "catalog:",
     "@react-three/fiber": "catalog:",
-    "@tailwindcss/vite": "^4.1.18",
+    "@stylexjs/stylex": "catalog:",
     "@tanstack/react-devtools": "catalog:",
     "@tanstack/react-router": "catalog:",
     "@tanstack/react-router-devtools": "catalog:",
@@ -33,13 +33,12 @@
     "nitro": "catalog:",
     "react": "^19.2.0",
     "react-dom": "^19.2.0",
-    "tailwindcss": "^4.1.18",
     "three": "catalog:"
   },
   "devDependencies": {
     "@mdx-js/rollup": "catalog:",
     "@shikijs/rehype": "catalog:",
-    "@tailwindcss/typography": "^0.5.16",
+    "@stylexjs/unplugin": "catalog:",
     "@tanstack/devtools-vite": "catalog:",
     "@tanstack/router-cli": "catalog:",
     "@testing-library/dom": "^10.4.1",
@@ -58,5 +57,11 @@
     "vite": "catalog:",
     "vite-plus": "catalog:",
     "vitest": "catalog:"
-  }
+  },
+  "browserslist": [
+    "chrome >= 111",
+    "edge >= 111",
+    "firefox >= 114",
+    "safari >= 16.4"
+  ]
 }

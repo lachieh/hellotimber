@@ -1,5 +1,5 @@
 // A post's frontmatter (plan 32 Phase 4): the YAML block at the top of
-// `website/content/writing/<slug>.mdx`, read at build time. Pure, so the Vite plugin, the post
+// `src/writing/posts/<slug>/post.mdx`, read at build time. Pure, so the Vite plugin, the post
 // index and the tests share it.
 
 /** What a post says about itself. */

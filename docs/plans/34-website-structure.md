@@ -1,0 +1,146 @@
+# 34 — Website structure and StyleX
+
+Reorganize `website/` so its layout explains itself, and move every stylesheet to StyleX. Public
+URLs, server responses, the handset's lifetime and how each page looks all stay the same. The
+standalone phone packages under `packages/` are not touched.
+
+The structure, the dependency rules and the StyleX conventions are in
+[website/README.md](../../website/README.md#how-the-code-is-organized). Read that section before
+any task below; it is the standard the work is reviewed against.
+
+## Phase 1: structure and foundation (done)
+
+- [x] Move files to the structure in the README: `home/phone/` for the homepage's handset (it and
+      `phone/` no longer import each other), `experiments/`, `writing/build/` for the MDX
+      compiler's plugins, shared UI in `components/`, tests beside what they test.
+- [x] A post is a folder: `writing/posts/<slug>/post.mdx` with its figures, data, images and models.
+      The post imports its own figures; `writing/mdx-components.ts` holds only what every post gets.
+- [x] StyleX in the build, dev server and tests. `tokens.stylex.ts` holds the palettes and type.
+      `global.css` is fonts, the reset (Tailwind is removed) and `::selection`.
+- [x] First StyleX components: `Catalogue`, `Masthead`, `CatalogueMain`, `Display`, `Standfirst`,
+      `SpecSheet`, `Spec`, `TextLink`, `RouteLink`, `Kbd`, `VisuallyHidden`, `focus.ring`.
+
+## Phase 2: convert each area to StyleX
+
+Five areas, converted in parallel, each in its own checkout. An area is done when none of its
+elements carries an old class name, its rules are gone from the old stylesheets, and its pages
+compare clean against the baseline.
+
+### What "the same" means, and how to check it
+
+`/tmp/ht34/baseline` is a production build from before any StyleX. From the repository root of
+your checkout:
+
+```sh
+/tmp/ht34/tools/check.sh <your-port> [options] [route ...]
+```
+
+It builds the website, serves it, and compares each route with the baseline at 1440×900 and
+390×844, element by element: position in its parent, size, and every computed style, including
+`::before`, `::after` and `::marker`. Elements are matched by their place in the DOM, so class
+names don't matter, and an added, removed or reordered element is reported. It prints `same` or
+the differing properties per element and exits non-zero on any difference.
+
+- `--scope "css"` compares only subtrees rooted at matching elements; `--skip "css"` compares a
+  matching element but not what's inside it. Selectors must match in both builds, so use tags,
+  roles and attributes that exist in both, never class names.
+- `--pre "js"` runs a script in the page before measuring: open a panel, click a tab, focus a
+  control, set `document.querySelector("details").open = true`.
+- `--only desk` or `--only phone` for one viewport; `--max n` for more groups.
+
+The comparison sees only the state the page loads in. Hover, focus, pressed, checked, open,
+disabled, `:target` and reduced-motion styles need you to read the old rule and port it exactly,
+then check the important ones with `--pre`.
+
+Keep the DOM as it is: same elements, same order, same attributes other than `class` and `data-*`
+attributes that existed only for styling. Where a wrapper has to go or come, say so in your report.
+
+### Rules for the conversion
+
+1. Follow the README's StyleX conventions exactly. Start by reading
+   `src/components/Catalogue.tsx`, `Display.tsx`, `SpecSheet.tsx`, `Link.tsx` and
+   `src/tokens.stylex.ts`: they are the pattern.
+2. The old stylesheets sit in `@layer legacy`, under StyleX's layers, so an element's StyleX styles
+   always beat an old rule that still matches it. Delete each old rule as you port it. Leave rules
+   another area owns alone.
+3. An old selector that styles a descendant or a tag (`.post-body h2`, `.cat a`, `.emu-keys kbd`)
+   becomes styles on that element itself. If the element is rendered by another component, that
+   component gets the styles, or takes them through its `style` prop.
+4. Where an old rule you don't own still selects through an element you converted, keep its old
+   class on it with `withLegacyClass(stylex.props(...), "old-class")` (`src/legacy-class.ts`) and
+   list it in your report. Use this only for that.
+5. Shared UI goes in `src/components/`, one family per file, named exports. If two of your
+   components repeat the same styled element, it is a component. Don't build a generic `Box`,
+   `Stack` or `Text`.
+6. Compound components share state through context their root provides, not through props drilled
+   by the caller.
+7. Code that finds elements by class name (`querySelector(".post-side__content")`) uses a ref, or a
+   `data-*` attribute that exists for that behaviour.
+8. Don't edit `tokens.stylex.ts`, `global.css` (except where your task says), `package.json`, the
+   lockfile, `routeTree.gen.ts`, or a component in `src/components/` that another area or Phase 1
+   wrote. If one of them needs changing, say what and why in your report.
+9. Behaviour, copy, markup semantics and accessibility attributes don't change. Tests assert
+   behaviour through roles, labels and text; fix a test that asserted a class name to do that.
+10. Comments say why something is the way it is. Carry over the ones in the old CSS that still
+    apply, beside the style they explain. Don't narrate the migration in code.
+
+### Verification for every area
+
+```sh
+mise exec -- vp install
+mise exec -- vp check --fix           # repeat until it changes nothing
+mise exec -- vp run website#test
+/tmp/ht34/tools/check.sh <port> <your routes>
+```
+
+Then commit on your branch (`refactor(website): …`, no AI attribution, `git commit --no-verify`
+after the checks pass) and report: the branch and commit, what you built, each difference the
+comparison still shows and why, every `withLegacyClass` you left, and anything you had to leave
+undone.
+
+### Areas
+
+- [ ] **Home** (port 4321). `src/home/**`, `src/routes/_home.tsx`, `src/routes/_home/**`,
+      `home.css`, and the `.phone-*` rules in `global.css`. Routes `/`, `/about`, `/work`,
+      `/writing`, `/experiments`, `/contact`, `/chat`, `/snake`.
+- [ ] **Reading layout and prose** (port 4322). `src/writing/*.tsx`, `use-post-*.ts`,
+      `mdx-components.ts`, `build/remark-alerts.ts`, `components/Callout.tsx`; in `writing.css`,
+      everything before "Figures" plus the post rules under "Narrow screens". Route
+      `/writing/how-i-built-a-nokia-3310`, compared with `--skip figure`.
+- [ ] **Figures** (port 4323). `components/Figure.tsx`, `FigureBoundary.tsx`, `Choices.tsx`,
+      `Gallery.tsx`, `Screenshot.tsx`, `FullWidthViewport.tsx`, `components/phone/**`, everything
+      in `src/writing/posts/how-i-built-a-nokia-3310/`, its two stylesheets, and "Figures" onward
+      in `writing.css`. Same route, compared with `--scope figure`.
+- [ ] **Experiments** (port 4324). `src/experiments/**`, `components/ExperimentFrame.tsx`,
+      `components/controls/**`, `experiment-frame.css`, `emulator.css`, `website-2017.css`.
+      Routes `/exp/nokia-emulator`, `/exp/hellotimber-website-2017`.
+- [ ] **Dev tools** (port 4325). `src/dev/**`, `feedback.css`. These exist only on the dev server,
+      so they are checked there by hand and by screenshot.
+
+## Phase 3: integrate
+
+- [ ] Merge the five areas. Delete `catalogue.css`, the remaining old stylesheets, the legacy block
+      in `global.css`, `legacy-class.ts` and every use of it.
+- [ ] Compare every route against the baseline; fix what the areas could not see alone.
+- [ ] `mise exec -- vp check --fix`, `mise exec -- vp run website#test`,
+      `mise exec -- vp run website#build`.
+- [ ] Update `AGENTS.md`, `VISION.md` and `website/DESIGN.md` where they name a path that moved.
+
+## Decisions
+
+- **Tailwind is removed.** Only its reset was in use. `global.css` carries the same reset in
+  `@layer reset`.
+- **`@tanstack/react-start` is pinned to 1.169.5** in the catalog. 1.170.0 needs a newer Vitest
+  than the pinned vite-plus-test 0.1.24 and `vp test` fails at startup. Unpin both together.
+- **Browser targets** are declared in `website/package.json` (`browserslist`), matching Vite's
+  defaults. Without them StyleX's CSS pass rewrites `oklch()` colours as `lab()`.
+- **A post's images and models are imported from its folder,** not served from `public/`. Their
+  URLs are now hashed build assets.
+- **`<Figure>` catches its body's errors.** A figure component composes `<Figure>` around a body
+  component that owns the hooks, so no registry has to wrap figures in boundaries.
+- **The not-found page's link is underlined.** The old reset removed its underline by accident.
+
+Framework references: [Start routing](https://tanstack.com/start/latest/docs/framework/react/guide/routing),
+[Router file naming](https://tanstack.com/router/latest/docs/framework/react/routing/file-naming-conventions),
+[Thinking in StyleX](https://stylexjs.com/docs/learn/thinking-in-stylex). The project's
+pinned-version notes are [Integration Notes §3](../specs/integration-notes.md#3-tanstack-start--client-only-3d).

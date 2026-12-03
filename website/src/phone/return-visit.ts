@@ -4,7 +4,7 @@
 const KEY = "hellotimber.phone-formed";
 
 /** Runs in the head before first paint: marks `<html data-phone-formed>` on a return visit, so
- *  the server-rendered drawing hides its loading bar (styles.css). */
+ *  the server-rendered drawing hides its loading bar (global.css). */
 export const RETURN_VISIT_SCRIPT = `try{if(sessionStorage.getItem(${JSON.stringify(KEY)}))document.documentElement.dataset.phoneFormed=""}catch(e){}`;
 
 export function hasFormedThisSession(): boolean {

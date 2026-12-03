@@ -1,82 +1,24 @@
-import type { Callout } from "@hellotimber/phone-3d/sketch";
-import { ClientOnly, createFileRoute, Outlet, useRouterState } from "@tanstack/react-router";
-import { Suspense } from "react";
-import ScreenMirror from "../components/ScreenMirror";
-import { Colophon, Contents, ExhibitCaption, RunningHead } from "../home/Home";
-import { HomeViewContext } from "../home/view-context";
-import { useHighlightedSection, useRouterSync } from "../home/use-phone";
+import { createFileRoute, Outlet, useRouterState } from "@tanstack/react-router";
+import { Home } from "../home/Home";
+import { useHighlightedSection, useRouterSync } from "../home/phone/use-phone";
 import { homeView } from "../home/view";
-import PhoneSlot from "../phone/PhoneSlot";
-import "../home/home.css";
-
-/** What the 3D phone fetches once its code runs (phone-3d's defaults), started with the page so
- *  they download alongside that code. as="fetch" + crossOrigin matches three's FileLoader. */
-const PHONE_ASSETS = [
-  "/models/nokia3310-v3.glb",
-  "/draco/draco_wasm_wrapper.js",
-  "/draco/draco_decoder.wasm",
-];
-
-/**
- * Spec callouts: leader lines from the formed phone's parts to labels beside it (plan 32 D7).
- * Off: judged in the browser, they compete with the spread for the same reading path and repeat
- * the caption's dimensions; the drawing's own dimension lines carry the spec-sheet idea.
- */
-const SPEC_CALLOUTS = false;
-
-const CALLOUTS: readonly Callout[] = [
-  { target: "screen", label: "Display, 84 × 48 px" },
-  { target: "key_navi", label: "Navi key: Menu, Select" },
-  { target: "key_c", label: "C: back, clear" },
-  { target: "key_5", label: "Keypad, T9" },
-];
+import { phoneAssetLinks } from "../phone/asset-links";
 
 export const Route = createFileRoute("/_home")({
-  head: () => ({
-    links: PHONE_ASSETS.map((href) => ({
-      rel: "preload",
-      href,
-      as: "fetch",
-      crossOrigin: "anonymous",
-    })),
-  }),
+  head: () => ({ links: phoneAssetLinks }),
   component: HomeLayout,
 });
 
-/**
- * The homepage and its section routes around one phone. The phone stage persists across `/`,
- * `/about`, … and never remounts: don't key this by pathname or move the stage into a leaf route.
- */
+// The handset mounts here, once, and must never remount: `<Home>` stays the same element across
+// `/`, `/about` and every other child route, and only the `<Outlet />` inside it changes. Don't
+// key this layout by the pathname or move the phone into a child route (integration-notes §3).
 function HomeLayout() {
   const pathname = useRouterState({ select: (state) => state.location.pathname });
   const highlighted = useHighlightedSection();
-  const view = homeView(pathname, highlighted);
   useRouterSync();
-  const callouts = SPEC_CALLOUTS && view?.kind !== "docked" ? CALLOUTS : undefined;
   return (
-    <div className="cat" data-view={view?.kind ?? "spread"}>
-      <RunningHead />
-      <Contents />
-      <section className="cat-exhibit" aria-label="The phone" aria-describedby="cat-phone-keys">
-        <div className="cat-exhibit__stage">
-          <div className="cat-exhibit__shadow" aria-hidden="true" />
-          <PhoneSlot callouts={callouts} />
-        </div>
-        <div className="cat-exhibit__caption">
-          <ExhibitCaption view={view} />
-        </div>
-        <ClientOnly>
-          <Suspense>
-            <ScreenMirror />
-          </Suspense>
-        </ClientOnly>
-      </section>
-      <main className="cat-main">
-        <HomeViewContext.Provider value={view}>
-          <Outlet />
-        </HomeViewContext.Provider>
-      </main>
-      <Colophon />
-    </div>
+    <Home view={homeView(pathname, highlighted)}>
+      <Outlet />
+    </Home>
   );
 }

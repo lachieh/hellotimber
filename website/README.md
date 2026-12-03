@@ -19,6 +19,123 @@ If a host shell hook overrides Node, use the absolute `mise which node` executab
 `node_modules/vite-plus/bin/vp`, with its directory first on PATH and `SHELL=/bin/sh`.
 On a busy shared machine, `VITEST_MAX_WORKERS=2` limits test contention without changing tests.
 
+## How the code is organized
+
+```
+src/
+├── routes/              one file per URL: its loader, head() and the page, composed from the folders below
+│   ├── __root.tsx       the document: <html>, global.css, the not-found page
+│   ├── _home.tsx        the layout that keeps the handset mounted while its <Outlet /> changes
+│   ├── _home/           /, /about, /work, /writing, /experiments, /contact, /chat, /snake
+│   ├── writing/$slug.tsx
+│   ├── exp/             /exp/nokia-emulator, /exp/hellotimber-website-2017
+│   └── api/sms.ts, rss[.]xml.ts, sitemap[.]xml.ts
+├── components/          every reusable UI element, styled with StyleX
+│   ├── phone/           the LCD and keypad outside the 3D handset
+│   └── controls/        instrument controls: knob, slider, toggle, readout
+├── home/                the portfolio page around the phone: layout, contents, exhibit, section pages
+│   └── phone/           its handset: firmware, runtime, 3D slot, URL sync, SMS replies
+├── content/             the section records, read by both the LCD and the HTML page
+├── writing/             the post pipeline: index, frontmatter, feed, reading layout
+│   ├── build/           the MDX compiler's plugins, run by Vite
+│   └── posts/<slug>/    post.mdx and everything only that post uses: figures, data, images, models
+├── experiments/         nokia-emulator/, website-2017/
+├── phone/               handset plumbing with no UI: runtime, storage, keyboard, sound, reveal
+├── dev/                 tools that exist only on the dev server
+├── tokens.stylex.ts     colour, type, motion and breakpoints
+└── global.css           font files and the element reset: the only stylesheet
+```
+
+A test sits beside the file it tests (`view.ts`, `view.test.ts`).
+
+### Where to make a change
+
+- **A URL, redirect, loader or HTTP response:** `src/routes/`. The file name is the URL
+  ([Start routing](https://tanstack.com/start/latest/docs/framework/react/guide/routing),
+  [file naming](https://tanstack.com/router/latest/docs/framework/react/routing/file-naming-conventions)).
+  A route file holds no styles and no logic beyond its loader: it composes.
+- **Portfolio copy:** the section's record in `src/content/`.
+- **How a piece of UI looks:** its component. Shared ones are in `src/components/`; one a single
+  feature uses is in that feature's folder.
+- **The homepage phone's menu or behaviour:** `src/home/phone/firmware.ts`.
+- **A post:** `src/writing/posts/<slug>/post.mdx`. A figure only that post uses sits beside it and
+  the post imports it. Tags a post doesn't import (`<Gallery>`, `<Screenshot>`, `<TLDR>`, links,
+  headings) come from `src/writing/mdx-components.ts`.
+- **A new post:** a new folder under `src/writing/posts/` with a `post.mdx`. Its folder name is its slug.
+- **An experiment:** its folder in `src/experiments/`, and its route in `src/routes/exp/`.
+
+### Rules
+
+1. **Imports point one way:** `routes → home, writing, experiments → components → phone, content, tokens`.
+   Nothing imports from `routes/`. A feature doesn't import another feature's internals; the one
+   exception is the Nokia post, whose live figures run the homepage firmware.
+2. **UI that two features use lives in `components/`.** One component family per file, named
+   exports, no index files. Import from the file.
+3. **Compose, don't configure.** A component takes children rather than a list of options. Parts
+   that share state get it from a provider their root renders (`<CatalogueMain>` tells a
+   `<Display>` inside it to align with the row; `<Figure>` catches its body's errors), so callers
+   never thread handles or flags through props.
+4. **No route factory, no page builder.** Eight section routes that look alike are eight short
+   files that each compose `<SectionPage>`.
+
+### Styling: StyleX
+
+Every element is styled by its own StyleX classes, written beside its markup
+([Thinking in StyleX](https://stylexjs.com/docs/learn/thinking-in-stylex)).
+
+```tsx
+import * as stylex from "@stylexjs/stylex";
+import type { StyleXStyles } from "@stylexjs/stylex";
+import { color, media, page } from "../tokens.stylex";
+
+const styles = stylex.create({
+  label: {
+    color: { default: color.ink2, ":hover": color.ink },
+    fontSize: { default: page.label, [media.narrow]: "1rem" },
+  },
+  chosen: { fontWeight: 650 },
+});
+
+export function Label({
+  chosen,
+  style,
+  children,
+}: {
+  chosen: boolean;
+  style?: StyleXStyles;
+  children: ReactNode;
+}) {
+  return <span {...stylex.props(styles.label, chosen && styles.chosen, style)}>{children}</span>;
+}
+```
+
+- **Styles sit in the component's file**, in one `stylex.create` above the components. Names say
+  what the element is or which state it's in (`row`, `chosen`), not what it looks like.
+- **An element's styles come from its own classes.** No selector reaches a child, a sibling or a
+  tag (`.list li`, `.figure button`). To style by context, in this order: pass a prop; read a
+  context the compound root provides; or, where the state exists only in CSS (a parent's hover, an
+  open `<details>`), `stylex.when.ancestor(":hover", marker)` with a marker from
+  `stylex.defineMarker()` that the parent applies.
+- **State is a condition in JavaScript** (`checked && styles.on`), not an attribute selector.
+  Pseudo-classes and media queries are conditions inside the property's value.
+- **Values come from `tokens.stylex.ts`.** Variables a single feature needs go in a `*.stylex.ts`
+  beside it (`defineVars` and `defineConsts` must be named exports of such a file). No
+  `var(--name)` strings for tokens.
+- **A component that callers place takes `style?: StyleXStyles`,** applied last. Never `className`.
+- **Breakpoints are `media.narrow` and `media.wide`** (one column under 900px). In one value,
+  later media conditions override earlier ones, so list them in the order CSS would.
+- **Write longhands** (`paddingBlock`, `borderBottomWidth`, `backgroundImage`). A longhand always
+  beats a shorthand whatever the order. `border`, `borderTop`…, `background` and `animation`
+  compile to nothing: never use them.
+- **A value that changes every frame** is a dynamic style (`bar: (width: string) => ({ width })`)
+  or a custom property the script sets, never a rebuilt class.
+- **Markup this code doesn't write** (a canvas a renderer creates, a package's component that takes
+  `className`) gets `stylex.props(styles.x).className`.
+- **Animations** are `stylex.keyframes`, with a `media.reducedMotion` condition where they move.
+- **`global.css` stays the only stylesheet:** font files, the reset, `::selection`. The build
+  appends StyleX's CSS to it in layers above the reset.
+- **Tests find elements by role, label or text,** never by class.
+
 ## Deployment readiness
 
 No deployment is performed by the plans. After approval to merge and deploy:

@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState, type ComponentProps } from "react";
-import type { LinkPreview } from "./link-previews";
+import type { LinkPreview } from "./build/link-previews";
 
 const SHOW_AFTER_MS = 350;
 const HIDE_AFTER_MS = 150;

@@ -1,4 +1,4 @@
-// The posts in `website/content/writing/`, read from their frontmatter at build time. The Writing
+// The posts in `./posts/<slug>/post.mdx`, read from their frontmatter at build time. The Writing
 // index, the post pages, the feed, the sitemap and the homepage phone's Writing list all read
 // this one list.
 import { parseFrontmatter, readingMinutes, type PostHeading, type PostMeta } from "./frontmatter";
@@ -19,12 +19,11 @@ export interface Post extends PostMeta {
   readonly headings: readonly PostHeading[];
 }
 
-/** `../../content/writing/how-i-built.mdx` → `how-i-built`. */
+/** `./posts/how-i-built/post.mdx` → `how-i-built`: a post's folder is its slug. */
 export function slugOfFile(file: string): string {
-  const name = file.split("/").at(-1)!;
-  const slug = name.replace(/\.mdx$/, "");
-  if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(slug)) {
-    throw new Error(`${file}: a post's file name must be a lower-case slug.`);
+  const slug = file.split("/").at(-2) ?? "";
+  if (!file.endsWith("/post.mdx") || !/^[a-z0-9]+(-[a-z0-9]+)*$/.test(slug)) {
+    throw new Error(`${file}: a post is \`post.mdx\` in a folder named by its lower-case slug.`);
   }
   return slug;
 }
@@ -49,7 +48,7 @@ export function postsFrom(
     .sort((a, b) => (a.date === b.date ? a.slug.localeCompare(b.slug) : a.date < b.date ? 1 : -1));
 }
 
-const FILES = import.meta.glob<FrontmatterModule>("../../content/writing/*.mdx", {
+const FILES = import.meta.glob<FrontmatterModule>("./posts/*/post.mdx", {
   query: "?frontmatter",
   import: "default",
   eager: true,

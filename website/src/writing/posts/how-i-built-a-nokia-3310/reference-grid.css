@@ -1,0 +1,95 @@
+/* Not yet StyleX. In a layer under it, so a converted element's own styles always win. */
+@layer reset, legacy;
+
+@layer legacy {
+  .fig-reference-grid {
+    display: grid;
+    grid-template-rows: repeat(2, auto);
+    grid-auto-flow: column;
+    grid-auto-columns: 7rem;
+    gap: 0.375rem;
+    padding-bottom: 0.25rem;
+    scroll-snap-type: x proximity;
+  }
+
+  .fig-reference-grid__link {
+    display: block;
+    min-width: 0;
+    aspect-ratio: 4 / 3;
+    scroll-snap-align: start;
+  }
+
+  .fig-reference-grid__link img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .fig-reference-grid__link:focus-visible {
+    outline: 2px solid var(--signal);
+    outline-offset: -2px;
+  }
+
+  .fig-reference-lightbox {
+    position: fixed;
+    inset: 0;
+    width: fit-content;
+    height: fit-content;
+    max-width: calc(100% - 1rem);
+    max-height: calc(100dvh - 1rem);
+    margin: auto;
+    padding: 0.5rem;
+    border: 1px solid var(--hairline);
+    background: var(--paper);
+    color: var(--ink);
+  }
+
+  .fig-reference-lightbox::backdrop {
+    background: rgb(255 255 255 / 55%);
+    backdrop-filter: blur(8px);
+  }
+
+  .fig-reference-lightbox form {
+    display: flex;
+    justify-content: flex-end;
+    margin: 0 0 0.5rem;
+  }
+
+  .fig-reference-lightbox__stage {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: clamp(0.25rem, 1vw, 0.75rem);
+  }
+
+  .fig-reference-lightbox button {
+    display: grid;
+    place-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    padding: 0;
+    border: 1px solid var(--hairline);
+    border-radius: 0.25rem;
+    background: var(--paper);
+    color: var(--ink);
+    cursor: pointer;
+  }
+
+  .fig-reference-lightbox button:hover {
+    border-color: var(--ink);
+  }
+
+  .fig-reference-lightbox button:focus-visible {
+    outline: 2px solid var(--signal);
+    outline-offset: 2px;
+  }
+
+  .fig-reference-lightbox img {
+    display: block;
+    max-width: 100%;
+    max-height: calc(100dvh - 6rem);
+    margin-inline: auto;
+    object-fit: contain;
+  }
+}

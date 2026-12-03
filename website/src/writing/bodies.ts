@@ -2,7 +2,7 @@
 import type { MDXContent } from "mdx/types";
 import { slugOfFile } from "./posts";
 
-const MODULES = import.meta.glob<MDXContent>("../../content/writing/*.mdx", {
+const MODULES = import.meta.glob<MDXContent>("./posts/*/post.mdx", {
   import: "default",
   eager: true,
 });

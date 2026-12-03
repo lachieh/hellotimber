@@ -4,14 +4,15 @@
 import { Link } from "@tanstack/react-router";
 import type { MDXComponents } from "mdx/types";
 import { useRef, type ComponentProps } from "react";
-import { RunningHead } from "../home/Home";
+import { Masthead } from "../components/Catalogue";
+import { ContentsMenu } from "../home/Contents";
 import { POST_BODIES } from "./bodies";
 import { PostContents } from "./PostContents";
-import { FIGURES } from "./figures";
+import { POST_COMPONENTS } from "./mdx-components";
 import { formatDate, type Post } from "./posts";
 import { usePostFootnotes } from "./use-post-footnotes";
 import { usePostSideOverlap } from "./use-post-side-overlap";
-import "../home/home.css";
+import "../components/catalogue.css";
 import "./writing.css";
 
 function PostSection({
@@ -24,7 +25,7 @@ function PostSection({
   );
 }
 
-const postComponents = { ...FIGURES, section: PostSection } satisfies MDXComponents;
+const postComponents = { ...POST_COMPONENTS, section: PostSection } satisfies MDXComponents;
 
 function PostDate({ date }: { date: string }) {
   return <time dateTime={date}>{formatDate(date)}</time>;
@@ -39,7 +40,9 @@ export function PostPage({ post }: { post: Post }) {
   usePostSideOverlap(sideRef, articleRef, post.slug);
   return (
     <div className="cat post" data-view="post">
-      <RunningHead />
+      <Masthead>
+        <ContentsMenu />
+      </Masthead>
       <aside className="post-side" ref={sideRef} aria-label="About this post">
         <div className="post-side__content">
           <p className="post-back">

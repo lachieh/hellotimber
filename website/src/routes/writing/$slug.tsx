@@ -1,6 +1,6 @@
 import { createFileRoute, notFound } from "@tanstack/react-router";
-import { ContributionHistoryContext } from "../../writing/contributions/context";
-import { getContributions } from "../../writing/contributions/functions";
+import { ContributionHistoryContext } from "../../writing/posts/how-i-built-a-nokia-3310/contributions/context";
+import { getContributions } from "../../writing/posts/how-i-built-a-nokia-3310/contributions/functions";
 import { PostPage } from "../../writing/PostPage";
 import { postBySlug } from "../../writing/posts";
 import { postHead } from "../../seo";
