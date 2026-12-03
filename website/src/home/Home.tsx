@@ -198,9 +198,11 @@ export function Spread() {
       <Heading section={section} />
       <p className="cat-standfirst">{section.summary}</p>
       <SpecSheet specs={section.specs} label={section.label} />
-      <p className="cat-more">
-        <Link to={section.route}>Open {section.label}</Link>, or Select (Enter) on the phone.
-      </p>
+      <div className="cat-more">
+        <Link to={section.route}>
+          {section.label} <span aria-hidden="true">→</span>
+        </Link>
+      </div>
     </article>
   );
 }
