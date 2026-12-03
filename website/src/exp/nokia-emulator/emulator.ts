@@ -86,7 +86,6 @@ export class Emulator {
   #heldSince = new Map<PhoneKey, number>();
   #sent = 0;
   #dialled = 0;
-  #poweredAt: number | undefined;
 
   subscribe = (listener: () => void): (() => void) => {
     this.#listeners.add(listener);
@@ -94,11 +93,6 @@ export class Emulator {
   };
 
   getState = (): EmulatorState => this.#state;
-
-  /** Milliseconds since the running phone was switched on (0 while it isn't). */
-  uptime(): number {
-    return this.#poweredAt === undefined ? 0 : performance.now() - this.#poweredAt;
-  }
 
   /** Milliseconds since the emulator started (the log's clock). */
   elapsed(): number {
@@ -130,7 +124,6 @@ export class Emulator {
     const generation = ++this.#generation;
     this.#state.runtime?.stop();
     this.#ring = undefined;
-    this.#poweredAt = undefined;
     this.#set({ status: "starting", runtime: undefined, machine: OFF, call: undefined });
     const network = createSyntheticNetwork();
     this.#network = network;
@@ -168,7 +161,6 @@ export class Emulator {
         this.log("screen", `${machine.path} · ${machine.kind}`);
       }
       if (machine.poweredOn !== last.poweredOn) {
-        this.#poweredAt = machine.poweredOn ? performance.now() : undefined;
         this.log("system", machine.poweredOn ? "Powered on" : "Powered off");
       }
       const changed =

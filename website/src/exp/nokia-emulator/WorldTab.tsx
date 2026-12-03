@@ -36,7 +36,7 @@ export function WorldTab({ emulator, state }: { emulator: Emulator; state: Emula
     setOpen((prev) => ({ ...prev, [key]: !prev[key] }));
   const { world } = state;
   const settings = useSettings();
-  const live = useLive(emulator, state.runtime);
+  const live = useLive(state.runtime);
   const running = state.status === "running";
   return (
     <>

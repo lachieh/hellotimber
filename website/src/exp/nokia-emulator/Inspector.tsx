@@ -16,7 +16,7 @@ export function Inspector({ emulator, state }: { emulator: Emulator; state: Emul
   return (
     <>
       <Section title="Machine" open={open.machine} onToggle={toggle("machine")}>
-        <Machine emulator={emulator} state={state} />
+        <Machine state={state} />
       </Section>
       <Section title="Menu tree" open={open.tree} onToggle={toggle("tree")}>
         <MenuTree
@@ -58,8 +58,8 @@ export function Inspector({ emulator, state }: { emulator: Emulator; state: Emul
   );
 }
 
-function Machine({ emulator, state }: { emulator: Emulator; state: EmulatorState }) {
-  const live = useLive(emulator, state.runtime);
+function Machine({ state }: { state: EmulatorState }) {
+  const live = useLive(state.runtime);
   const { machine, world } = state;
   return (
     <>
@@ -90,7 +90,6 @@ function Machine({ emulator, state }: { emulator: Emulator; state: EmulatorState
           unit="bars"
           warn={batteryBars(world.batteryPercent) === 0}
         />
-        <Readout label="Uptime" value={(live.uptime / 1000).toFixed(1)} unit="s" />
         <Readout label="LCD frames" value={live.frames.toLocaleString("en-US")} />
       </dl>
       <figure className="emu-lcd-text">
