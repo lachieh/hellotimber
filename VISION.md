@@ -70,12 +70,13 @@ record, so they can't drift apart. Writing's record (`content/writing.ts`) is bu
 posts. The homepage SIM carries only the three personas in its phone book, so Chat's Search finds them.
 
 **Around the phone (D8, D9, D11, D12).** `website/src/home/view.ts` derives what the page shows
-from the route and the phone: on `/` the spread of the carousel's highlighted item; on a page
-section the page, the phone docked smaller beside it; on `/chat` and `/snake` the phone
-centred at real size with a key guide. A contents column of plain links to every section is
+from the route and the phone. The homepage shows the highlighted menu item's spread, with an
+intro at standby. Section pages show the phone beside the content. On `/chat` and `/snake` the
+phone sits in the centre with a key guide. A contents column of plain links to every section is
 always present and works without JavaScript. The page is set as a Braun product catalogue
-(`website/DESIGN.md`): the phone is the exhibit, the menu numbers number the index, and on
-narrow screens a section page docks the phone as a strip that opens to full size on a tap.
+(`website/DESIGN.md`). The phone is the exhibit, and the index uses the phone's menu numbers.
+The phone keeps the homepage size as visitors move between the menu and section pages. On
+narrow screens it fits the viewport and sits above the page.
 
 **Writing (plan 32 Phase 4).** Posts are MDX files in `website/content/writing/<slug>.mdx` with
 typed frontmatter (`title`, `date`, `summary`, optional `lcd` for the LCD row, `updated`,

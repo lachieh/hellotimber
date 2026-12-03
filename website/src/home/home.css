@@ -51,11 +51,6 @@
   }
 }
 
-/* Entered a section: the phone docks smaller beside its page. */
-.cat[data-view="docked"] {
-  --stage: min(calc(62svh - 4rem), calc(var(--real-phone) / 0.87 * 0.62));
-}
-
 /* Chat and Snake: the phone in the middle at real size, the key guide beside it (on screens wide
    enough to centre it; narrower ones keep the spread's columns). */
 @media (min-width: 1280px) {
@@ -292,9 +287,6 @@
   position: relative;
   height: var(--stage);
   width: calc(var(--stage) * 0.55);
-  transition:
-    height 320ms var(--ease-out),
-    width 320ms var(--ease-out);
 }
 
 /* A vertical swipe that starts on the phone scrolls the page; taps still reach the keys. */
@@ -515,18 +507,12 @@
     animation-name: cat-fade;
     animation-duration: 150ms;
   }
-
-  .cat-exhibit__stage {
-    transition: none;
-  }
 }
 
 /* --- Narrow screens: one column; the index first, then the phone and its spread or page --- */
 
 @media (max-width: 899px) {
-  .cat,
-  .cat[data-view="centred"],
-  .cat[data-view="docked"] {
+  .cat {
     --stage: min(70svh, calc(var(--real-phone) / 0.87), calc((100vw - 2 * var(--margin)) / 0.55));
     --margin: 1.25rem;
     grid-template-columns: minmax(0, 1fr);
