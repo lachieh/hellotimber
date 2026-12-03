@@ -1,3 +1,4 @@
+import * as stylex from "@stylexjs/stylex";
 import { useLocation } from "@tanstack/react-router";
 import { useCallback, useEffect, useRef, useState, type KeyboardEvent } from "react";
 import {
@@ -9,7 +10,99 @@ import {
 } from "./feedback";
 import { EDITORIAL_POST } from "./editorial";
 import { EditorialReview } from "./EditorialReview";
-import "./feedback.css";
+import {
+  DevActions,
+  DevButton,
+  DevDockButton,
+  DevError,
+  DevInput,
+  DevPanel,
+  DevSpacer,
+} from "./DevControls";
+import { devColor, devFont } from "./dev.stylex";
+
+const styles = stylex.create({
+  root: {
+    font: `12px/1.4 ${devFont.sans}`,
+    color: devColor.text,
+  },
+  outline: {
+    position: "fixed",
+    zIndex: 2147483600,
+    borderWidth: 2,
+    borderStyle: "solid",
+    borderColor: devColor.accent,
+    borderRadius: 2,
+    backgroundColor: "rgba(79, 140, 255, 0.08)",
+    pointerEvents: "none",
+  },
+  rectangle: (left: number, top: number, width: number, height: number) => ({
+    left,
+    top,
+    width,
+    height,
+  }),
+  outlineLabel: {
+    position: "absolute",
+    bottom: "100%",
+    left: -2,
+    marginBottom: 2,
+    paddingBlock: 2,
+    paddingInline: 6,
+    borderRadius: 3,
+    backgroundColor: devColor.accent,
+    color: "#fff",
+    font: `11px/1.4 ${devFont.mono}`,
+    whiteSpace: "nowrap",
+  },
+  insideLabel: {
+    top: 0,
+    bottom: "auto",
+    margin: 2,
+  },
+  status: {
+    position: "fixed",
+    zIndex: 2147483601,
+    top: 12,
+    left: "50%",
+    translate: "-50% 0",
+    paddingBlock: 6,
+    paddingInline: 12,
+    borderWidth: 1,
+    borderStyle: "solid",
+    borderColor: devColor.line,
+    borderRadius: 6,
+    backgroundColor: devColor.bg,
+    boxShadow: "0 6px 24px rgba(0, 0, 0, 0.3)",
+  },
+  pageNote: {
+    padding: 0,
+    borderWidth: 0,
+    borderStyle: "none",
+    backgroundColor: "transparent",
+    color: devColor.accent,
+    font: "inherit",
+    textDecorationLine: "underline",
+    cursor: "pointer",
+  },
+  composer: (left: number, top: number, width: number) => ({ left, top, width }),
+  about: {
+    margin: 0,
+    overflow: "hidden",
+    color: devColor.dim,
+    font: `11px/1.4 ${devFont.mono}`,
+    textOverflow: "ellipsis",
+    whiteSpace: "nowrap",
+  },
+  dock: {
+    position: "fixed",
+    zIndex: 2147483601,
+    bottom: 12,
+    left: 12,
+    display: "flex",
+    gap: 6,
+  },
+});
 
 type Mode =
   | { kind: "idle" }
@@ -18,10 +111,8 @@ type Mode =
   | { kind: "composing"; element: Element | null; picked: PickedElement | null }
   | { kind: "sent" };
 
-const ROOT = "fbk-root";
-
 function inPicker(target: EventTarget | null): boolean {
-  return target instanceof Element && target.closest(`.${ROOT}`) !== null;
+  return target instanceof Element && target.closest("[data-feedback-picker]") !== null;
 }
 
 /** Where the element is now (it may have scrolled since it was picked). */
@@ -49,15 +140,10 @@ function Outline({ element, label }: { element: Element | null; label?: string }
   if (rect === null) return null;
   return (
     <div
-      className="fbk-outline"
-      style={{ left: rect.x, top: rect.y, width: rect.width, height: rect.height }}
+      {...stylex.props(styles.outline, styles.rectangle(rect.x, rect.y, rect.width, rect.height))}
     >
       {label !== undefined && (
-        <span
-          className={
-            rect.y < 24 ? "fbk-outline__label fbk-outline__label--inside" : "fbk-outline__label"
-          }
-        >
+        <span {...stylex.props(styles.outlineLabel, rect.y < 24 && styles.insideLabel)}>
           {label}
         </span>
       )}
@@ -137,14 +223,13 @@ function Composer({
           : innerHeight - height - 8;
 
   return (
-    <div className="fbk-composer" style={{ left, top, width }} role="dialog" aria-label="Feedback">
-      <p className="fbk-composer__about">
+    <DevPanel role="dialog" aria-label="Feedback" style={styles.composer(left, top, width)}>
+      <p {...stylex.props(styles.about)}>
         {mode.picked === null
           ? "On this page"
           : `${mode.picked.tag} · ${mode.picked.source === null ? "no source" : shortSource(mode.picked.source)}`}
       </p>
-      <textarea
-        className="fbk-composer__input"
+      <DevInput
         autoFocus
         rows={4}
         placeholder="What should change?"
@@ -152,25 +237,16 @@ function Composer({
         onChange={(event) => setComment(event.target.value)}
         onKeyDown={onKey}
       />
-      {error !== null && <p className="fbk-composer__error">{error}</p>}
-      <div className="fbk-composer__actions">
-        <button type="button" className="fbk-button" onClick={onPickAgain}>
-          Pick again
-        </button>
-        <span className="fbk-spacer" />
-        <button type="button" className="fbk-button" onClick={onCancel}>
-          Cancel
-        </button>
-        <button
-          type="button"
-          className="fbk-button fbk-button--primary"
-          disabled={comment.trim() === "" || sending}
-          onClick={() => void send()}
-        >
+      {error !== null && <DevError>{error}</DevError>}
+      <DevActions>
+        <DevButton onClick={onPickAgain}>Pick again</DevButton>
+        <DevSpacer />
+        <DevButton onClick={onCancel}>Cancel</DevButton>
+        <DevButton primary disabled={comment.trim() === "" || sending} onClick={() => void send()}>
           {sending ? "Sending…" : "Send ⌘↵"}
-        </button>
-      </div>
-    </div>
+        </DevButton>
+      </DevActions>
+    </DevPanel>
   );
 }
 
@@ -244,12 +320,10 @@ export default function FeedbackPicker() {
     document.addEventListener("pointermove", onMove, true);
     for (const type of pressEvents) document.addEventListener(type, swallow, true);
     document.addEventListener("click", onClick, true);
-    document.documentElement.classList.add("fbk-picking");
     return () => {
       document.removeEventListener("pointermove", onMove, true);
       for (const type of pressEvents) document.removeEventListener(type, swallow, true);
       document.removeEventListener("click", onClick, true);
-      document.documentElement.classList.remove("fbk-picking");
     };
   }, [mode.kind]);
 
@@ -260,16 +334,17 @@ export default function FeedbackPicker() {
   }, [mode.kind, stop]);
 
   return (
-    <div className={ROOT}>
+    <div data-feedback-picker {...stylex.props(styles.root)}>
       {mode.kind === "picking" && (
         <>
+          <style>{"html, html * { cursor: crosshair !important; }"}</style>
           <Outline element={hovered} label={hovered === null ? undefined : labelOf(hovered)} />
-          <div className="fbk-bar" role="status">
+          <div role="status" {...stylex.props(styles.status)}>
             Click an element to leave a note · Esc to stop ·{" "}
             <button
               type="button"
-              className="fbk-link"
               onClick={() => setMode({ kind: "composing", element: null, picked: null })}
+              {...stylex.props(styles.pageNote)}
             >
               note on the page
             </button>
@@ -288,21 +363,20 @@ export default function FeedbackPicker() {
         </>
       )}
       {mode.kind === "sent" && (
-        <div className="fbk-toast" role="status">
+        <div role="status" {...stylex.props(styles.status)}>
           Sent
         </div>
       )}
       {canReview && mode.kind === "reviewing" && <Outline element={reviewTarget} />}
-      <div className="fbk-dock">
-        <button
-          type="button"
-          className="fbk-fab"
+      <div {...stylex.props(styles.dock)}>
+        <DevDockButton
+          active={mode.kind === "picking"}
           aria-pressed={mode.kind === "picking"}
           title="Leave a note on an element (Alt+Shift+C)"
           onClick={mode.kind === "picking" ? stop : startPicking}
         >
           Note
-        </button>
+        </DevDockButton>
         {canReview && (
           <EditorialReview
             open={mode.kind === "reviewing"}

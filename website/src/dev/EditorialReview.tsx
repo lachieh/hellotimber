@@ -1,3 +1,4 @@
+import * as stylex from "@stylexjs/stylex";
 import { useEffect, useRef, useState } from "react";
 import { InlineEditorialPreview, findPassage } from "./InlineEditorialPreview";
 import {
@@ -8,6 +9,58 @@ import {
   type EditorialAction,
   type EditorialSuggestion,
 } from "./editorial";
+
+import {
+  DevActions,
+  DevButton,
+  DevDockButton,
+  DevError,
+  DevInput,
+  DevPanel,
+  DevSpacer,
+} from "./DevControls";
+import { devColor } from "./dev.stylex";
+
+const styles = stylex.create({
+  review: {
+    boxSizing: "border-box",
+    right: 12,
+    bottom: 48,
+    width: "min(34rem, calc(100vw - 24px))",
+    maxHeight: { default: "min(76dvh, 50rem)", "@media (max-width: 42rem)": "48dvh" },
+    overflowY: "auto",
+    overscrollBehavior: "contain",
+  },
+  header: {
+    display: "flex",
+    alignItems: "center",
+    justifyContent: "space-between",
+    gap: 8,
+  },
+  title: { margin: 0, fontSize: 14 },
+  suggestionTitle: { margin: 0, fontSize: 13 },
+  paragraph: { margin: 0 },
+  suggestion: {
+    display: "grid",
+    gap: 6,
+    paddingTop: 8,
+    borderTopWidth: 1,
+    borderTopStyle: "solid",
+    borderTopColor: devColor.line,
+  },
+  label: { margin: 0, color: devColor.dim },
+  snippet: {
+    margin: 0,
+    padding: 6,
+    borderRadius: 4,
+    backgroundColor: devColor.input,
+    overflowWrap: "anywhere",
+    whiteSpace: "pre-wrap",
+  },
+  removed: { color: devColor.removed },
+  added: { color: devColor.added },
+  actions: { flexWrap: "wrap" },
+});
 
 async function requestReview(action?: EditorialAction): Promise<EditorialSuggestion[]> {
   const headers = new Headers({ [EDITORIAL_HEADER]: "1" });
@@ -119,7 +172,7 @@ export function EditorialReview({
     onOutline(target);
     const preview = target.nextElementSibling;
     scrollToPassage(
-      preview instanceof HTMLElement && preview.classList.contains("fbk-inline-review")
+      preview instanceof HTMLElement && preview.hasAttribute("data-editorial-preview")
         ? preview
         : target,
       panel.current,
@@ -131,16 +184,15 @@ export function EditorialReview({
 
   return (
     <>
-      <button
-        className="fbk-fab"
-        type="button"
+      <DevDockButton
+        active={open}
         aria-expanded={open}
         aria-controls={open ? "fbk-editorial-review" : undefined}
         ref={button}
         onClick={open ? close : onOpen}
       >
         Review
-      </button>
+      </DevDockButton>
       {open &&
         suggestions.map((suggestion) => (
           <InlineEditorialPreview
@@ -150,8 +202,9 @@ export function EditorialReview({
           />
         ))}
       {open && (
-        <section
-          className="fbk-composer fbk-review"
+        <DevPanel
+          as="section"
+          style={styles.review}
           id="fbk-editorial-review"
           role="dialog"
           aria-labelledby="fbk-editorial-title"
@@ -162,37 +215,40 @@ export function EditorialReview({
             close();
           }}
         >
-          <div className="fbk-review__header">
-            <h2 id="fbk-editorial-title">Editorial review</h2>
-            <button className="fbk-button" type="button" disabled={busy} onClick={close}>
+          <div {...stylex.props(styles.header)}>
+            <h2 id="fbk-editorial-title" {...stylex.props(styles.title)}>
+              Editorial review
+            </h2>
+            <DevButton disabled={busy} onClick={close}>
               Close
-            </button>
+            </DevButton>
           </div>
-          {loadError !== null && (
-            <p className="fbk-composer__error" role="alert">
-              {loadError}
+          {loadError !== null && <DevError role="alert">{loadError}</DevError>}
+          {loading && (
+            <p role="status" {...stylex.props(styles.paragraph)}>
+              Loading suggestions…
             </p>
           )}
-          {loading && <p role="status">Loading suggestions…</p>}
           {!loading && suggestions.length === 0 && loadError === null && (
-            <p role="status">No pending suggestions.</p>
+            <p role="status" {...stylex.props(styles.paragraph)}>
+              No pending suggestions.
+            </p>
           )}
           {suggestions.map(({ id, revision, title, reason, before, after, anchor }) => {
             const editing = editor?.id === id;
             const target = { id, revision };
             return (
-              <section className="fbk-review__suggestion" key={id}>
-                <h3>{title}</h3>
-                <p>{reason}</p>
-                <p className="fbk-review__label">Original</p>
-                <pre className="fbk-review__snippet">
-                  <del>{before}</del>
+              <section key={id} {...stylex.props(styles.suggestion)}>
+                <h3 {...stylex.props(styles.suggestionTitle)}>{title}</h3>
+                <p {...stylex.props(styles.paragraph)}>{reason}</p>
+                <p {...stylex.props(styles.label)}>Original</p>
+                <pre {...stylex.props(styles.snippet)}>
+                  <del {...stylex.props(styles.removed)}>{before}</del>
                 </pre>
                 {editing ? (
-                  <label className="fbk-review__label">
+                  <label {...stylex.props(styles.label)}>
                     Proposed MDX
-                    <textarea
-                      className="fbk-composer__input"
+                    <DevInput
                       autoFocus
                       rows={6}
                       value={editor.replacement}
@@ -204,60 +260,40 @@ export function EditorialReview({
                   </label>
                 ) : (
                   <>
-                    <p className="fbk-review__label">Proposed</p>
+                    <p {...stylex.props(styles.label)}>Proposed</p>
                     {after === "" ? (
-                      <p>Delete this passage</p>
+                      <p {...stylex.props(styles.paragraph)}>Delete this passage</p>
                     ) : (
-                      <pre className="fbk-review__snippet">
-                        <ins>{after}</ins>
+                      <pre {...stylex.props(styles.snippet)}>
+                        <ins {...stylex.props(styles.added)}>{after}</ins>
                       </pre>
                     )}
                   </>
                 )}
-                {feedback?.id === id && (
-                  <p className="fbk-composer__error" role="alert">
-                    {feedback.message}
-                  </p>
-                )}
-                <div className="fbk-composer__actions">
+                {feedback?.id === id && <DevError role="alert">{feedback.message}</DevError>}
+                <DevActions style={styles.actions}>
                   {anchor !== undefined && (
-                    <button className="fbk-button" type="button" onClick={() => jump(id, anchor)}>
-                      Jump to passage
-                    </button>
+                    <DevButton onClick={() => jump(id, anchor)}>Jump to passage</DevButton>
                   )}
-                  <span className="fbk-spacer" />
-                  <button
-                    className="fbk-button"
-                    type="button"
+                  <DevSpacer />
+                  <DevButton
                     disabled={unavailable || (editor !== null && !editing)}
                     onClick={() => void submit({ ...target, action: "reject" })}
                   >
                     Reject
-                  </button>
+                  </DevButton>
                   {editing ? (
                     <>
-                      <button
-                        className="fbk-button"
-                        type="button"
-                        disabled={busy}
-                        onClick={() => setEditor(null)}
-                      >
+                      <DevButton disabled={busy} onClick={() => setEditor(null)}>
                         Cancel
-                      </button>
-                      <button
-                        className="fbk-button fbk-button--primary"
-                        type="button"
-                        disabled={unavailable}
-                        onClick={() => void submit(editor)}
-                      >
+                      </DevButton>
+                      <DevButton primary disabled={unavailable} onClick={() => void submit(editor)}>
                         Save proposal
-                      </button>
+                      </DevButton>
                     </>
                   ) : (
                     <>
-                      <button
-                        className="fbk-button"
-                        type="button"
+                      <DevButton
                         disabled={unavailable || editor !== null}
                         onClick={() => {
                           setFeedback(null);
@@ -266,10 +302,9 @@ export function EditorialReview({
                         }}
                       >
                         Edit
-                      </button>
-                      <button
-                        className="fbk-button fbk-button--primary"
-                        type="button"
+                      </DevButton>
+                      <DevButton
+                        primary
                         disabled={unavailable || editor !== null}
                         onClick={() => {
                           if (anchor !== undefined && passage(id, anchor) === undefined) return;
@@ -277,14 +312,14 @@ export function EditorialReview({
                         }}
                       >
                         Approve
-                      </button>
+                      </DevButton>
                     </>
                   )}
-                </div>
+                </DevActions>
               </section>
             );
           })}
-        </section>
+        </DevPanel>
       )}
     </>
   );
