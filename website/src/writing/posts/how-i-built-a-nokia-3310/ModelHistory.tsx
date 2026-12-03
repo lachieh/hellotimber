@@ -168,7 +168,7 @@ const still = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
  */
 export function ModelHistory({ caption }: { caption: ReactNode }) {
   return (
-    <Figure kind="models" caption={caption}>
+    <Figure caption={caption}>
       <ModelHistoryBody />
     </Figure>
   );

@@ -75,7 +75,7 @@ const styles = stylex.create({
 
 export function ReferenceGrid({ caption }: { caption: ReactNode }) {
   return (
-    <Figure kind="reference-grid" caption={caption}>
+    <Figure caption={caption}>
       <ReferenceGridBody />
     </Figure>
   );

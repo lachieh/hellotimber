@@ -59,7 +59,7 @@ const percent = (share: number) => `${Math.round(share * 100)}%`;
  */
 export function RevealScrubber({ caption }: { caption: ReactNode }) {
   return (
-    <Figure kind="reveal" caption={caption} bodyStyle={styles.body}>
+    <Figure caption={caption} bodyStyle={styles.body}>
       <RevealScrubberBody />
     </Figure>
   );

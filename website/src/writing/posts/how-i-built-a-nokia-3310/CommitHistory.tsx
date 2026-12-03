@@ -52,7 +52,7 @@ const styles = stylex.create({
 
 export function CommitHistory({ caption }: { caption: ReactNode }) {
   return (
-    <Figure kind="commit-history" caption={caption} label="GitHub contribution history">
+    <Figure caption={caption} label="GitHub contribution history">
       <CommitHistoryBody />
     </Figure>
   );

@@ -32,13 +32,7 @@ export function Screenshot({
   caption?: ReactNode;
 }) {
   const shot = <ScreenshotBody src={src} alt={alt} width={width} height={height} href={href} />;
-  return caption === undefined ? (
-    <div>{shot}</div>
-  ) : (
-    <Figure kind="screenshot" caption={caption}>
-      {shot}
-    </Figure>
-  );
+  return caption === undefined ? <div>{shot}</div> : <Figure caption={caption}>{shot}</Figure>;
 }
 
 function ScreenshotBody({

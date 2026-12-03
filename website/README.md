@@ -67,8 +67,9 @@ A test sits beside the file it tests (`view.ts`, `view.test.ts`).
 ### Rules
 
 1. **Imports point one way:** `routes → home, writing, experiments → components → phone, content, tokens`.
-   Nothing imports from `routes/`. A feature doesn't import another feature's internals; the one
-   exception is the Nokia post, whose live figures run the homepage firmware.
+   Nothing imports from `routes/`. A feature doesn't import another feature's internals, with two
+   exceptions: the Nokia post's live figures run the homepage firmware, and `content/writing.ts`
+   builds the Writing section's record from the post index.
 2. **UI that two features use lives in `components/`.** One component family per file, named
    exports, no index files. Import from the file.
 3. **Compose, don't configure.** A component takes children rather than a list of options. Parts

@@ -131,7 +131,7 @@ export function Gallery({
   return figureCaption === undefined ? (
     body
   ) : (
-    <Figure kind="gallery" caption={figureCaption} bodyStyle={flushFigureBody}>
+    <Figure caption={figureCaption} bodyStyle={flushFigureBody}>
       {body}
     </Figure>
   );

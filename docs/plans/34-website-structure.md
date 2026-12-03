@@ -112,37 +112,44 @@ they did and each area ports its share:
 - The prose rules in `writing.css` (`.post-body strong`, `pre`, `code`, `table`, `blockquote`,
   `li::marker`, `h2`, `h3`) no longer reach inside a `<figure>`. A figure styles its own.
 
-- [ ] **Home** (port 4321). `src/home/**`, `src/routes/_home.tsx`, `src/routes/_home/**`,
+- [x] **Home** (port 4321). `src/home/**`, `src/routes/_home.tsx`, `src/routes/_home/**`,
       `home.css`, and the `.phone-*` rules in `global.css`. Routes `/`, `/about`, `/work`,
       `/writing`, `/experiments`, `/contact`, `/chat`, `/snake`.
-- [ ] **Reading layout and prose** (port 4322). `src/writing/*.tsx`, `use-post-*.ts`,
+- [x] **Reading layout and prose** (port 4322). `src/writing/*.tsx`, `use-post-*.ts`,
       `mdx-components.ts`, `build/remark-alerts.ts`, `build/mdx-plugins.ts`,
       `components/Callout.tsx`; in `writing.css`, everything before "Figures" except the
       full-width viewport rules, plus the post rules under "Narrow screens". Route
       `/writing/how-i-built-a-nokia-3310`, compared with `--skip figure`.
-- [ ] **Figure kit and the LCD figures** (port 4323). `components/Figure.tsx`,
+- [x] **Figure kit and the LCD figures** (port 4323). `components/Figure.tsx`,
       `FigureBoundary.tsx`, `Choices.tsx`, `components/phone/**`; in the post's folder `LiveLcd`,
       `KeyReplay`, `StateMachine`, `GoldenViewer`, `ManualVsGolden` and their modules; their rules
       in `writing.css`. Same route, compared with `--scope` on those figures.
-- [ ] **Galleries and the post's other figures** (port 4324). `components/Gallery.tsx`,
+- [x] **Galleries and the post's other figures** (port 4324). `components/Gallery.tsx`,
       `Screenshot.tsx`, `FullWidthViewport.tsx`; in the post's folder `CommitHistory`,
       `ReferenceGrid`, `ModelHistory`, `ModelStage`, `RevealScrubber`, `RevealStage`,
       `contributions/` and their modules; `commit-history.css`, `reference-grid.css` and their
       rules in `writing.css`; `src/routes/writing/$slug.tsx`. Same route, `--scope` on those figures.
-- [ ] **Experiments** (port 4325). `src/experiments/**`, `components/ExperimentFrame.tsx`,
+- [x] **Experiments** (port 4325). `src/experiments/**`, `components/ExperimentFrame.tsx`,
       `components/controls/**`, `experiment-frame.css`, `emulator.css`, `website-2017.css`,
       `src/routes/exp/**`. Routes `/exp/nokia-emulator`, `/exp/hellotimber-website-2017`.
-- [ ] **Dev tools** (port 4326). `src/dev/**`, `feedback.css`. These exist only on the dev server,
+- [x] **Dev tools** (port 4326). `src/dev/**`, `feedback.css`. These exist only on the dev server,
       so they are checked there by hand and by screenshot.
 
-## Phase 3: integrate
+## Phase 3: integrate (done)
 
-- [ ] Merge the six areas. Delete `catalogue.css`, the remaining old stylesheets, the legacy block
-      in `global.css`, `legacy-class.ts` and every use of it.
-- [ ] Compare every route against the baseline; fix what the areas could not see alone.
-- [ ] `mise exec -- vp check --fix`, `mise exec -- vp run website#test`,
+- [x] Merge the six areas. Delete `catalogue.css`, `writing.css`, the legacy block in `global.css`,
+      `legacy-class.ts` and `Figure`'s `kind` prop. `global.css` is the only stylesheet.
+- [x] Compare every route against the baseline at both widths. Nine catalogue routes and the post
+      compare `same`. Three differ, all understood: - `/exp/nokia-emulator` and `/exp/hellotimber-website-2017`: `scrollbar-width` and a
+      zero-duration `transition-property` on icon paths and the 3D stage's internals. The old
+      `.exp *` and `.emu *` rules reached them; they can neither scroll nor animate. - the not-found page: its link is underlined now (see Decisions).
+- [x] `mise exec -- vp check --fix`, `mise exec -- vp run website#test` (204 tests),
       `mise exec -- vp run website#build`.
-- [ ] Update `AGENTS.md`, `VISION.md` and `website/DESIGN.md` where they name a path that moved.
+- [x] `AGENTS.md`, `VISION.md`, `website/PRODUCT.md` and `website/DESIGN.md` name the new paths.
+
+Not compared, because nothing renders them or the tool can't see them: `StateMachine` (in no post),
+hover and focus states beyond the ones each area checked by script, and what the WebGL canvases
+draw. `website/DESIGN.md` still describes some elements by their old class names.
 
 ## Decisions
 
@@ -154,6 +161,9 @@ they did and each area ports its share:
   defaults. Without them StyleX's CSS pass rewrites `oklch()` colours as `lab()`.
 - **A post's images and models are imported from its folder,** not served from `public/`. Their
   URLs are now hashed build assets.
+- **A post owns its data.** The post route no longer loads GitHub contributions for every post.
+  `CommitHistory` renders from the build-time snapshot and refreshes in the browser, so the HTML
+  a crawler gets carries the snapshot's numbers, not ones up to an hour old.
 - **`<Figure>` catches its body's errors.** A figure component composes `<Figure>` around a body
   component that owns the hooks, so no registry has to wrap figures in boundaries.
 - **The not-found page's link is underlined.** The old reset removed its underline by accident.

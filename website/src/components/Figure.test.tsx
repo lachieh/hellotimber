@@ -31,7 +31,7 @@ describe("Figure", () => {
     const page = render(
       <>
         <p>Before</p>
-        <Figure kind="test" caption="A caption">
+        <Figure caption="A caption">
           <Body />
         </Figure>
         <p>After</p>
@@ -47,7 +47,7 @@ describe("Figure", () => {
     vi.spyOn(console, "error").mockImplementation(() => {});
     healthy = false;
     const page = render(
-      <Figure kind="test" caption="A caption">
+      <Figure caption="A caption">
         <Body />
       </Figure>,
     );

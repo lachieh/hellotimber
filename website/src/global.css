@@ -1,7 +1,8 @@
 /* The only stylesheet. Components are styled with StyleX beside their markup, and the build
    appends that CSS here, in its own layers after `reset`. So this holds only what no element can
-   own: the font files, the element reset, and the page's text selection. */
-@layer reset, legacy;
+   own: the font files, the element reset, the page's text selection, and the return visit's mark
+   on <html>. */
+@layer reset;
 
 /* Archivo (Omnibus-Type, SIL Open Font License 1.1: public/fonts/Archivo-OFL.txt), variable
    weight 400–700, self-hosted in two subsets. */
@@ -194,61 +195,9 @@
   }
 }
 
-/* --- Until every stylesheet has moved to StyleX ------------------------------------------- */
-
-@layer legacy {
-  :root {
-    --paper: oklch(96.4% 0.004 95);
-    --ink: oklch(21% 0.004 95);
-    --ink-2: oklch(45% 0.005 95);
-    --hairline: oklch(84% 0.005 95);
-    --signal: oklch(87.5% 0.218 155);
-    --font: "Archivo", "Helvetica Neue", Arial, sans-serif;
-    --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
-  }
-
-  .phone-fill {
-    position: absolute;
-    inset: -30%;
-  }
-
-  .phone-sketch {
-    z-index: 1;
-  }
-
-  /* Back in a tab where the phone already formed (phone/return-visit.ts): the drawing waits on a
-     blank LCD, then gives way to the phone at rest. */
-  :root[data-phone-formed] .phone-sketch [role="progressbar"] {
-    display: none;
-  }
-
-  @media (max-width: 899px) {
-    .phone-sketch--wide {
-      display: none;
-    }
-  }
-
-  @media (min-width: 900px) {
-    .phone-sketch--narrow {
-      display: none;
-    }
-  }
-
-  .phone-stage {
-    width: 100%;
-    height: 100%;
-  }
-
-  .sr-only {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    padding: 0;
-    margin: 0;
-    overflow: hidden;
-    clip: rect(0, 0, 0, 0);
-    clip-path: inset(50%);
-    white-space: nowrap;
-    border: 0;
-  }
+/* Back in a tab where the phone already formed (phone/return-visit.ts marks <html> before first
+   paint): the drawing waits on a blank LCD, then gives way to the phone at rest. The loading bar
+   is inside the drawing's SVG, out of reach of PhoneSlot's styles. */
+:root[data-phone-formed] [data-phone] [role="progressbar"] {
+  display: none;
 }

@@ -45,7 +45,7 @@ export function LiveLcd({
   t9?: boolean;
 }) {
   return (
-    <Figure kind="lcd" caption={caption} style={style}>
+    <Figure caption={caption} style={style}>
       <FigurePhoneProvider firmware={firmware} start={start} t9={t9}>
         <LiveLcdBody firmware={firmware} {...props} />
       </FigurePhoneProvider>

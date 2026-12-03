@@ -89,7 +89,7 @@ function ManualVsGoldenBody() {
 
 export function ManualVsGolden({ caption, style }: { caption: ReactNode; style?: StyleXStyles }) {
   return (
-    <Figure kind="manual-vs-golden" caption={caption} style={style} bodyStyle={flushFigureBody}>
+    <Figure caption={caption} style={style} bodyStyle={flushFigureBody}>
       <ManualVsGoldenBody />
     </Figure>
   );

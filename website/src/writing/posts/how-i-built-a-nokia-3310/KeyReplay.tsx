@@ -168,7 +168,7 @@ export function KeyReplay({
   t9?: boolean;
 }) {
   return (
-    <Figure kind="replay" caption={caption} style={style}>
+    <Figure caption={caption} style={style}>
       <FigurePhoneProvider firmware={firmware} start={start} t9={t9}>
         <KeyReplayBody {...props} />
       </FigurePhoneProvider>

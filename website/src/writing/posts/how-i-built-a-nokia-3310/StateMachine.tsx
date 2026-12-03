@@ -141,7 +141,7 @@ export function StateMachine({
   start?: string;
 }) {
   return (
-    <Figure kind="machine" caption={caption} style={style}>
+    <Figure caption={caption} style={style}>
       <FigurePhoneProvider firmware={firmware} start={start}>
         <StateMachineBody {...props} />
       </FigurePhoneProvider>

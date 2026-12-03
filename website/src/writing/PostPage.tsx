@@ -10,7 +10,6 @@ import { RouteLink, TextLink } from "../components/Link";
 import { SpecSheet, Spec } from "../components/SpecSheet";
 import { ProseBody } from "../components/Prose";
 import { sideMarker } from "../components/Reading.stylex";
-import { withLegacyClass } from "../legacy-class";
 import { color, ease, media, page } from "../tokens.stylex";
 import { POST_BODIES } from "./bodies";
 import { PostContents } from "./PostContents";
@@ -18,14 +17,9 @@ import { POST_COMPONENTS } from "./mdx-components";
 import { formatDate, type Post } from "./posts";
 import { usePostFootnotes } from "./use-post-footnotes";
 import { usePostSideOverlap } from "./use-post-side-overlap";
-import "./writing.css";
 
 const styles = stylex.create({
   page: {
-    // The figure styles still read the catalogue's old variables until their conversion lands.
-    "--label": page.label,
-    "--margin": page.margin,
-    "--gutter": page.gutter,
     gridTemplateColumns: { default: "11rem minmax(0, 1fr)", [media.narrow]: "minmax(0, 1fr)" },
     gridTemplateRows: "auto 1fr",
     gridTemplateAreas: {
@@ -178,7 +172,7 @@ export function PostPage({ post }: { post: Post }) {
   usePostFootnotes(bodyRef, post.slug);
   usePostSideOverlap(sideRef, sideContentRef, articleRef, post.slug);
   return (
-    <Catalogue style={styles.page} data-view="post">
+    <Catalogue style={styles.page}>
       <Masthead>
         <ContentsMenu />
       </Masthead>
@@ -211,11 +205,7 @@ export function PostPage({ post }: { post: Post }) {
             <Display>{post.title}</Display>
             <Standfirst style={styles.standfirst}>{post.summary}</Standfirst>
           </header>
-          <div
-            data-post-body=""
-            {...withLegacyClass(stylex.props(styles.body), "post-body")}
-            ref={bodyRef}
-          >
+          <div data-post-body="" {...stylex.props(styles.body)} ref={bodyRef}>
             <ProseBody>
               <Body components={POST_COMPONENTS} />
             </ProseBody>

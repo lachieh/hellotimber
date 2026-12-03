@@ -3,7 +3,6 @@
 import * as stylex from "@stylexjs/stylex";
 import type { StyleXStyles } from "@stylexjs/stylex";
 import { Component, type ComponentProps, type ErrorInfo, type ReactNode } from "react";
-import { withLegacyClass } from "../legacy-class";
 import { color, ease, font, media, page } from "../tokens.stylex";
 import { focus } from "./focus";
 
@@ -113,15 +112,12 @@ const styles = stylex.create({
  * component only composes `<Figure>` around a body component that owns the hooks.
  */
 export function Figure({
-  kind,
   caption,
   children,
   label,
   style,
   bodyStyle,
 }: {
-  /** Only while a figure's old rules select `[data-kind]`: goes with them. */
-  kind?: string;
   caption: ReactNode;
   children: ReactNode;
   /** What the figure is, for assistive technology: its caption's first words otherwise. */
@@ -131,17 +127,11 @@ export function Figure({
   bodyStyle?: StyleXStyles;
 }) {
   return (
-    <figure
-      {...withLegacyClass(stylex.props(styles.figure, style), "fig")}
-      data-kind={kind}
-      aria-label={label}
-    >
-      <div {...withLegacyClass(stylex.props(styles.body, bodyStyle), "fig-body")}>
+    <figure aria-label={label} {...stylex.props(styles.figure, style)}>
+      <div {...stylex.props(styles.body, bodyStyle)}>
         <FigureBoundary>{children}</FigureBoundary>
       </div>
-      <figcaption {...withLegacyClass(stylex.props(styles.caption), "fig-caption")}>
-        {caption}
-      </figcaption>
+      <figcaption {...stylex.props(styles.caption)}>{caption}</figcaption>
     </figure>
   );
 }

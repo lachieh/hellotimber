@@ -440,7 +440,7 @@ function GoldenViewerBody() {
 
 export function GoldenViewer({ caption, style }: { caption: ReactNode; style?: StyleXStyles }) {
   return (
-    <Figure kind="golden" caption={caption} style={style}>
+    <Figure caption={caption} style={style}>
       <GoldenViewerBody />
     </Figure>
   );
