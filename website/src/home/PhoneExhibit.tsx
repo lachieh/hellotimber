@@ -1,3 +1,6 @@
+import * as stylex from "@stylexjs/stylex";
+import { Kbd } from "../components/Kbd";
+import { color, media, page } from "../tokens.stylex";
 import { HANDSET } from "@hellotimber/phone-3d/sketch";
 import { ClientOnly } from "@tanstack/react-router";
 import { Suspense, useEffect, useState } from "react";
@@ -5,6 +8,93 @@ import { ScreenMirror } from "../components/phone/ScreenMirror";
 import PhoneSlot from "./phone/PhoneSlot";
 import { getHomeRuntime } from "./phone/runtime";
 import type { HomeView } from "./view";
+
+const styles = stylex.create({
+  exhibit: {
+    gridArea: "exhibit",
+    position: { default: "sticky", [media.narrow]: "relative" },
+    top: { default: "1.5rem", [media.narrow]: 0 },
+    zIndex: 1,
+    // The handset spans 0.87 of its stage, centred: lift it to the row's top.
+    marginTop: { default: "calc(var(--stage) * -0.065)", [media.narrow]: "1rem" },
+    marginInline: { default: 0, [media.narrow]: 0 },
+    marginBottom: { default: 0, [media.narrow]: "2.5rem" },
+    justifySelf: { default: null, [media.narrow]: "center" },
+  },
+  docked: {
+    justifySelf: { default: null, [media.narrow]: "stretch" },
+    display: { default: null, [media.narrow]: "grid" },
+    gridTemplateColumns: { default: null, [media.narrow]: "minmax(0, 1fr)" },
+    justifyItems: { default: null, [media.narrow]: "center" },
+    alignItems: { default: null, [media.narrow]: "center" },
+    gap: { default: null, [media.narrow]: "1rem" },
+    marginTop: { default: "calc(var(--stage) * -0.065)", [media.narrow]: "0.5rem" },
+    marginBottom: { default: null, [media.narrow]: "2rem" },
+    paddingBlock: { default: null, [media.narrow]: "0.5rem" },
+    paddingInline: { default: null, [media.narrow]: 0 },
+    borderBottomWidth: { default: null, [media.narrow]: 1 },
+    borderBottomStyle: { default: null, [media.narrow]: "solid" },
+    borderBottomColor: { default: null, [media.narrow]: color.hairline },
+  },
+  // A vertical swipe scrolls the page; taps still reach the keys.
+  stage: {
+    position: "relative",
+    height: "var(--stage)",
+    width: {
+      default: "calc(var(--stage) * 0.55)",
+      [media.narrow]: `min(100vw - 2 * ${page.margin}, calc(var(--stage) * 0.55))`,
+    },
+    marginInline: { default: null, [media.narrow]: "auto" },
+    touchAction: "pan-y",
+  },
+  // PhoneSlot writes the rest and leap variables as the phone lifts off the paper.
+  shadow: {
+    "--rest": "var(--phone-rest, 0)",
+    "--leap": "var(--phone-leap, 0)",
+    position: "absolute",
+    zIndex: 0,
+    left: "50%",
+    top: "50%",
+    width: "calc(var(--stage) * 0.36)",
+    height: "calc(var(--stage) * 0.8)",
+    translate:
+      "calc(-50% + var(--rest) * 18px + var(--leap) * 26px) calc(-50% + var(--rest) * 24px + var(--leap) * 32px)",
+    borderRadius: "46% 46% 40% 40% / 22% 22% 18% 18%",
+    backgroundColor: "oklch(21% 0.004 95 / 0.28)",
+    filter: "blur(calc(2px + var(--rest) * 16px + var(--leap) * 12px))",
+    opacity: "var(--rest)",
+    pointerEvents: "none",
+  },
+  caption: {
+    // The caption must never widen the phone's column; clear the drawing's width dimension.
+    contain: "inline-size",
+    width: "100%",
+    marginTop: { default: "1.5rem", [media.narrow]: "2.25rem" },
+    paddingTop: "0.5rem",
+    borderTopWidth: 1,
+    borderTopStyle: "solid",
+    borderTopColor: color.hairline,
+  },
+  dockedCaption: {
+    position: { default: null, [media.narrow]: "relative" },
+    zIndex: { default: null, [media.narrow]: 2 },
+    width: { default: "100%", [media.narrow]: "auto" },
+    margin: { default: null, [media.narrow]: 0 },
+    marginTop: { default: "1.5rem", [media.narrow]: 0 },
+    padding: { default: null, [media.narrow]: 0 },
+    paddingTop: { default: "0.5rem", [media.narrow]: 0 },
+    borderWidth: { default: null, [media.narrow]: 0 },
+    borderTopWidth: { default: 1, [media.narrow]: 0 },
+    borderStyle: { default: null, [media.narrow]: "none" },
+    borderTopStyle: { default: "solid", [media.narrow]: "none" },
+    borderColor: { default: null, [media.narrow]: "currentColor" },
+    borderTopColor: { default: color.hairline, [media.narrow]: "currentColor" },
+    contain: { default: "inline-size", [media.narrow]: "none" },
+  },
+  captionText: { fontSize: page.label, lineHeight: 1.4, color: color.ink2, textWrap: "pretty" },
+  figure: { marginRight: "0.35em", color: color.ink, fontWeight: 600 },
+  key: { color: color.ink, fontKerning: "auto" },
+});
 
 const HANDSET_SIZE = `${HANDSET.heightMm} × ${HANDSET.widthMm} × ${HANDSET.depthMm} mm, ${HANDSET.weightG} g`;
 
@@ -20,19 +110,27 @@ function LiveScreen() {
 
 export function PhoneExhibit({ view }: { view: HomeView | undefined }) {
   return (
-    <section className="cat-exhibit" aria-label="The phone" aria-describedby="cat-phone-caption">
-      <div className="cat-exhibit__stage">
-        <div className="cat-exhibit__shadow" aria-hidden="true" />
+    <section
+      aria-label="The phone"
+      aria-describedby="cat-phone-caption"
+      {...stylex.props(styles.exhibit, view?.kind === "docked" && styles.docked)}
+    >
+      <div {...stylex.props(styles.stage)}>
+        <div aria-hidden="true" {...stylex.props(styles.shadow)} />
         <PhoneSlot />
       </div>
-      <div className="cat-exhibit__caption" id="cat-phone-caption">
+      <div
+        id="cat-phone-caption"
+        {...stylex.props(styles.caption, view?.kind === "docked" && styles.dockedCaption)}
+      >
         {view?.kind === "docked" ? (
-          <p className="cat-caption">
-            The phone at {view.section.label}. <kbd>C</kbd> goes back to the menu.
+          <p {...stylex.props(styles.captionText)}>
+            The phone at {view.section.label}. <Kbd style={styles.key}>C</Kbd> goes back to the
+            menu.
           </p>
         ) : (
-          <p className="cat-caption">
-            <span className="cat-caption__fig">Fig. 1</span> Nokia 3310, front. {HANDSET_SIZE}.
+          <p {...stylex.props(styles.captionText)}>
+            <span {...stylex.props(styles.figure)}>Fig. 1</span> Nokia 3310, front. {HANDSET_SIZE}.
             Shown at about actual size.
           </p>
         )}

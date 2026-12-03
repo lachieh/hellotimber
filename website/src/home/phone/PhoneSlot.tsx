@@ -1,3 +1,5 @@
+import * as stylex from "@stylexjs/stylex";
+import { media } from "../../tokens.stylex";
 import { Nokia3310Sketch } from "@hellotimber/phone-3d/sketch";
 import { ClientOnly } from "@tanstack/react-router";
 import {
@@ -17,6 +19,14 @@ import { DRAWN } from "../../phone/reveal";
 import { getRevealFrame, playReveal, subscribeReveal } from "./reveal-player";
 import { DESK_FIT, MOBILE_FIT } from "../../phone/stage-frame";
 import { loadHomeRuntime } from "./runtime";
+
+const styles = stylex.create({
+  canvas: { touchAction: "pan-y" },
+  fill: { position: "absolute", inset: "-30%" },
+  sketch: { zIndex: 1 },
+  wide: { display: { default: null, [media.narrow]: "none" } },
+  narrow: { display: { default: null, [media.wide]: "none" } },
+});
 
 let stageModule: Promise<typeof import("./PhoneStageHost")> | undefined;
 const loadStage = () => (stageModule ??= import("./PhoneStageHost"));
@@ -78,10 +88,26 @@ export default function PhoneSlot() {
 
   const frame = useSyncExternalStore(subscribeReveal, getRevealFrame, () => DRAWN);
 
-  // The shadow under the phone (home.css) follows it as it lifts.
+  // The shadow under the phone follows it as it lifts.
   const fill = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const root = fill.current;
+    if (!root) return;
+    // R3F creates its canvas after the stage's suspense resolves.
+    const applyCanvasStyle = () => {
+      const canvas = root.querySelector("canvas");
+      if (!canvas) return;
+      const { className } = stylex.props(styles.canvas);
+      if (className) canvas.classList.add(className);
+      observer.disconnect();
+    };
+    const observer = new MutationObserver(applyCanvasStyle);
+    observer.observe(root, { childList: true, subtree: true });
+    applyCanvasStyle();
+    return () => observer.disconnect();
+  }, []);
   useLayoutEffect(() => {
-    const phone = fill.current?.closest<HTMLElement>(".cat-exhibit");
+    const phone = fill.current?.closest<HTMLElement>('[aria-describedby="cat-phone-caption"]');
     if (!phone) return;
     phone.style.setProperty("--phone-rest", String(Math.min(1, Math.max(0, frame.pose.depth))));
     phone.style.setProperty(
@@ -91,7 +117,7 @@ export default function PhoneSlot() {
   }, [frame]);
 
   return (
-    <div ref={fill} className="phone-fill" data-phone={formed ? "3d" : "sketch"}>
+    <div ref={fill} {...stylex.props(styles.fill)} data-phone={formed ? "3d" : "sketch"}>
       <ClientOnly>
         {!failed && (
           <StageBoundary onError={onStageError}>
@@ -104,14 +130,14 @@ export default function PhoneSlot() {
       {/* One sketch per breakpoint, each framed like the stage there (PhoneStageHost's fit). If
           the 3D phone can't load, the drawing stays whole and says so on its LCD. */}
       <Nokia3310Sketch
-        className="phone-sketch phone-sketch--wide"
+        className={stylex.props(styles.sketch, styles.wide).className}
         fit={DESK_FIT}
         progress={progress}
         lcdText={failed ? CANT_SWITCH_ON : undefined}
         wipe={failed ? 0 : frame.wipe}
       />
       <Nokia3310Sketch
-        className="phone-sketch phone-sketch--narrow"
+        className={stylex.props(styles.sketch, styles.narrow).className}
         fit={MOBILE_FIT}
         progress={progress}
         lcdText={failed ? CANT_SWITCH_ON : undefined}

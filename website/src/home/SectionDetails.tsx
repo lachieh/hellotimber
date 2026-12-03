@@ -1,26 +1,28 @@
-import type { Section, Spec } from "../content/section";
+import * as stylex from "@stylexjs/stylex";
+import type { StyleXStyles } from "@stylexjs/stylex";
+import { Display, Standfirst } from "../components/Display";
+import type { Section } from "../content/section";
 import { SECTIONS } from "../content/sections";
+import { color } from "../tokens.stylex";
 
-export function SectionHeading({ section }: { section: Section }) {
+const styles = stylex.create({
+  number: { fontWeight: 400, color: color.ink2, fontVariantNumeric: "tabular-nums" },
+});
+
+export function SectionHeading({
+  section,
+  standfirstStyle,
+}: {
+  section: Section;
+  standfirstStyle?: StyleXStyles;
+}) {
   return (
     <>
-      <h1 className="cat-display">
-        <span className="cat-display__num">{SECTIONS.indexOf(section) + 1}</span> {section.label}
-      </h1>
-      <p className="cat-standfirst">{section.summary}</p>
+      <Display>
+        <span {...stylex.props(styles.number)}>{SECTIONS.indexOf(section) + 1}</span>{" "}
+        {section.label}
+      </Display>
+      <Standfirst style={standfirstStyle}>{section.summary}</Standfirst>
     </>
-  );
-}
-
-export function SpecSheet({ specs, label }: { specs: readonly Spec[]; label: string }) {
-  return (
-    <dl className="cat-specs" aria-label={label}>
-      {specs.map((spec) => (
-        <div key={spec.label}>
-          <dt>{spec.label}</dt>
-          <dd>{spec.value}</dd>
-        </div>
-      ))}
-    </dl>
   );
 }

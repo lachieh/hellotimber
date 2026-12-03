@@ -1,5 +1,40 @@
 import type { PageBlock, Section } from "../content/section";
-import { SectionHeading, SpecSheet } from "./SectionDetails";
+import * as stylex from "@stylexjs/stylex";
+import {
+  DatedEntries,
+  DatedEntry,
+  EntryTitle,
+  EntryWhen,
+  EntryBody,
+} from "../components/DatedEntries";
+import { Kbd } from "../components/Kbd";
+import { TextLink } from "../components/Link";
+import { RuledList, RuledItem } from "../components/RuledList";
+import { SpecSheet, Spec } from "../components/SpecSheet";
+import { color, media } from "../tokens.stylex";
+import { SectionHeading } from "./SectionDetails";
+
+const styles = stylex.create({
+  page: {
+    display: "grid",
+    gap: "1rem",
+    maxWidth: { default: "42rem", [media.narrow]: "none" },
+    paddingBottom: "4rem",
+  },
+  body: {
+    display: "grid",
+    gap: "1rem",
+    marginTop: "1.5rem",
+    maxWidth: "68ch",
+    fontSize: "1.0625rem",
+    lineHeight: 1.6,
+    textWrap: "pretty",
+  },
+  table: { marginBottom: "1rem" },
+  key: { fontKerning: "auto" },
+  keyRow: { gridTemplateColumns: "5rem minmax(0, 1fr)" },
+  keyTerm: { color: color.ink },
+});
 
 function Block({ block }: { block: PageBlock }) {
   switch (block.kind) {
@@ -7,78 +42,83 @@ function Block({ block }: { block: PageBlock }) {
       return <p>{block.text}</p>;
     case "list":
       return (
-        <ul className="cat-list">
+        <RuledList style={styles.table}>
           {block.items.map((item) => (
-            <li key={item}>{item}</li>
+            <RuledItem key={item}>{item}</RuledItem>
           ))}
-        </ul>
+        </RuledList>
       );
     case "links":
       return (
-        <dl className="cat-specs">
+        <SpecSheet style={styles.table}>
           {block.links.map((link) => (
-            <div key={link.href}>
-              <dt>{link.name}</dt>
-              <dd>
-                <a href={link.href} rel={link.rel}>
-                  {link.label}
-                </a>
-              </dd>
-            </div>
+            <Spec key={link.href} term={link.name}>
+              <TextLink href={link.href} rel={link.rel}>
+                {link.label}
+              </TextLink>
+            </Spec>
           ))}
-        </dl>
+        </SpecSheet>
       );
     case "entries":
       return (
-        <ul className="cat-entries">
+        <DatedEntries style={styles.table}>
           {block.entries.map((entry) => (
-            <li key={entry.title}>
-              <h2>{entry.title}</h2>
-              <p className="cat-entries__when">
+            <DatedEntry key={entry.title}>
+              <EntryTitle>{entry.title}</EntryTitle>
+              <EntryWhen>
                 {entry.datetime === undefined ? (
                   entry.when
                 ) : (
                   <time dateTime={entry.datetime}>{entry.when}</time>
                 )}
-              </p>
-              <p className="cat-entries__body">
+              </EntryWhen>
+              <EntryBody>
                 {entry.body}
                 {entry.link !== undefined && (
                   <>
                     {" "}
-                    <a href={entry.link.href} rel={entry.link.rel}>
+                    <TextLink href={entry.link.href} rel={entry.link.rel}>
                       {entry.link.label}
-                    </a>
+                    </TextLink>
                   </>
                 )}
-              </p>
-            </li>
+              </EntryBody>
+            </DatedEntry>
           ))}
-        </ul>
+        </DatedEntries>
       );
   }
 }
 
 export function SectionPage({ section }: { section: Section }) {
   return (
-    <article className="cat-page">
+    <article {...stylex.props(styles.page)}>
       <SectionHeading section={section} />
-      <div className="cat-page__body">
+      <div {...stylex.props(styles.body)}>
         {section.kind === "page" ? (
           section.page.map((block, i) => <Block key={i} block={block} />)
         ) : (
           <>
-            <dl className="cat-specs cat-keys" aria-label="Keys">
+            <SpecSheet label="Keys" style={styles.table}>
               {section.guide.map((key) => (
-                <div key={key.label}>
-                  <dt>
-                    <kbd>{key.label}</kbd>
-                  </dt>
-                  <dd>{key.value}</dd>
-                </div>
+                <Spec
+                  key={key.label}
+                  term={<Kbd style={styles.key}>{key.label}</Kbd>}
+                  style={styles.keyRow}
+                  termStyle={styles.keyTerm}
+                >
+                  {key.value}
+                </Spec>
               ))}
-            </dl>
-            <SpecSheet specs={section.specs} label={`${section.label} details`} />
+            </SpecSheet>
+            <SpecSheet label={`${section.label} details`} style={styles.table}>
+              {section.specs.map((spec) => (
+                <Spec key={spec.label} term={spec.label}>
+                  {spec.value}
+                </Spec>
+              ))}
+            </SpecSheet>
           </>
         )}
       </div>

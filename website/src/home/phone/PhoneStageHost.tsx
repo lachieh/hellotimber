@@ -1,9 +1,14 @@
+import * as stylex from "@stylexjs/stylex";
 import { PhoneStage } from "@hellotimber/phone-3d";
 import type { FormPose, Nokia3310Key } from "@hellotimber/phone-3d";
 import { useEffect, useState } from "react";
 import { attachKeyboard } from "../../phone/keyboard";
 import { DESK_FIT, MOBILE, MOBILE_FIT } from "../../phone/stage-frame";
 import { getHomeRuntime } from "./runtime";
+
+const styles = stylex.create({
+  stage: { width: "100%", height: "100%" },
+});
 
 /**
  * Bridges the phone runtime to the 3D stage. Client-only (lives under
@@ -41,7 +46,7 @@ export default function PhoneStageHost({
     };
   }, [renderer, lights]);
 
-  // Mobile: the phone spans 95% of the screen's limiting side (home.css's mobile breakpoint).
+  // Mobile: the phone spans 95% of the screen's limiting side (the home's mobile breakpoint).
   const [mobile, setMobile] = useState(() => window.matchMedia(MOBILE).matches);
   useEffect(() => {
     const media = window.matchMedia(MOBILE);
@@ -70,7 +75,7 @@ export default function PhoneStageHost({
 
   return (
     <PhoneStage
-      className="phone-stage"
+      className={stylex.props(styles.stage).className}
       fit={mobile ? MOBILE_FIT : DESK_FIT}
       form
       onFormStart={onFormStart}
