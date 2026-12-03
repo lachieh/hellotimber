@@ -4,7 +4,7 @@ export type PanelTab = (typeof PANEL_TABS)[number];
 
 export const TAB_LABELS: Record<PanelTab, string> = {
   inspector: "Inspector",
-  world: "World",
+  world: "System",
   stage: "Stage",
 };
 
