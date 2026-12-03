@@ -5,7 +5,7 @@ import { HANDSET } from "@hellotimber/phone-3d/sketch";
 import { Link } from "@tanstack/react-router";
 import { useContext, useRef } from "react";
 import type { KeyboardEvent, MouseEvent } from "react";
-import type { PageBlock, PageSection, PhoneSection, Section, Spec } from "../content/section";
+import type { PageBlock, Section, Spec } from "../content/section";
 import { SECTIONS } from "../content/sections";
 import { site } from "../content/site";
 import { REPOSITORIES } from "../content/links";
@@ -264,38 +264,30 @@ function Block({ block }: { block: PageBlock }) {
   }
 }
 
-/** A section's page, beside the docked phone. */
-export function SectionPage({ section }: { section: PageSection }) {
+export function SectionPage({ section }: { section: Section }) {
   return (
     <article className="cat-page">
       <Heading section={section} />
       <p className="cat-standfirst">{section.summary}</p>
       <div className="cat-page__body">
-        {section.page.map((block, i) => (
-          <Block key={i} block={block} />
-        ))}
+        {section.kind === "page" ? (
+          section.page.map((block, i) => <Block key={i} block={block} />)
+        ) : (
+          <>
+            <dl className="cat-specs cat-keys" aria-label="Keys">
+              {section.guide.map((key) => (
+                <div key={key.label}>
+                  <dt>
+                    <kbd>{key.label}</kbd>
+                  </dt>
+                  <dd>{key.value}</dd>
+                </div>
+              ))}
+            </dl>
+            <SpecSheet specs={section.specs} label={`${section.label} details`} />
+          </>
+        )}
       </div>
-    </article>
-  );
-}
-
-/** Chat and Snake: the keys beside the centred phone. */
-export function KeyGuide({ section }: { section: PhoneSection }) {
-  return (
-    <article className="cat-spread cat-guide">
-      <Heading section={section} />
-      <p className="cat-standfirst">{section.summary}</p>
-      <dl className="cat-specs cat-keys" aria-label="Keys">
-        {section.guide.map((key) => (
-          <div key={key.label}>
-            <dt>
-              <kbd>{key.label}</kbd>
-            </dt>
-            <dd>{key.value}</dd>
-          </div>
-        ))}
-      </dl>
-      <SpecSheet specs={section.specs} label={`${section.label} details`} />
     </article>
   );
 }

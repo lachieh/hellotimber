@@ -51,18 +51,6 @@
   }
 }
 
-/* Chat and Snake: the phone in the middle at real size, the key guide beside it (on screens wide
-   enough to centre it; narrower ones keep the spread's columns). */
-@media (min-width: 1280px) {
-  .cat[data-view="centred"] {
-    grid-template-columns: 11rem minmax(0, 1fr) auto minmax(0, 1fr);
-    grid-template-areas:
-      "head head head head"
-      "index . exhibit main"
-      "colophon . exhibit main";
-  }
-}
-
 /* --- Type and the browser's own surfaces ------------------------------ */
 
 .cat :is(h1, h2, p, ul, ol, dl, dd) {
@@ -409,20 +397,12 @@
   font-weight: 600;
 }
 
-.cat-guide .cat-specs + .cat-specs {
-  margin-top: 1.5rem;
-}
-
 .cat-keys > div {
   grid-template-columns: 5rem minmax(0, 1fr);
 }
 
 .cat-keys dt {
   color: var(--ink);
-}
-
-.cat-guide {
-  max-width: 26rem;
 }
 
 /* A section's page: the standfirst, then a reading column of about 68 characters. */

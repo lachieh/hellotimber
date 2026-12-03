@@ -2,18 +2,16 @@
 // phone: there's no state of its own to drift from either.
 //
 //   route `/`         → spread: the highlighted carousel item's section (none at standby: intro)
-//   a page section    → docked: the section's page, the phone smaller to one side
-//   Chat, Snake       → centred: the phone at real size, a key guide beside it
+//   a section route  → docked: the section's page beside the phone
 //   any other route   → none (the phone isn't on it)
 import type { ScreenModel } from "@hellotimber/phone-core";
-import type { PageSection, PhoneSection, Section, SectionId } from "../content/section";
+import type { Section, SectionId } from "../content/section";
 import { sectionById } from "../content/sections";
 import { sectionOfMenuNumber, sectionOfPhonePath, sectionOfRoute } from "./routes";
 
 export type HomeView =
   | { readonly kind: "spread"; readonly section: Section | undefined }
-  | { readonly kind: "docked"; readonly section: PageSection }
-  | { readonly kind: "centred"; readonly section: PhoneSection };
+  | { readonly kind: "docked"; readonly section: Section };
 
 /** What the phone is showing, as far as the homepage cares. */
 export interface PhoneState {
@@ -44,6 +42,5 @@ export function homeView(
       section: highlighted === undefined ? undefined : sectionById(highlighted),
     };
   }
-  const section = sectionById(route);
-  return section.kind === "page" ? { kind: "docked", section } : { kind: "centred", section };
+  return { kind: "docked", section: sectionById(route) };
 }

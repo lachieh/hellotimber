@@ -59,14 +59,14 @@ interface SectionBase {
   readonly specs: readonly Spec[];
 }
 
-/** A section with its own page: the phone docks beside it. */
+/** A section with portfolio content and a short form for the LCD. */
 export interface PageSection extends SectionBase {
   readonly kind: "page";
   readonly lcd: Lcd;
   readonly page: readonly PageBlock[];
 }
 
-/** A section that is the phone itself (Chat, Snake): the phone centres, with a key guide. */
+/** A section with a built-in phone app and a key guide on its page. */
 export interface PhoneSection extends SectionBase {
   readonly kind: "phone";
   readonly guide: readonly Spec[];

@@ -76,17 +76,10 @@ describe("the homepage view", () => {
     expect(view?.kind === "spread" && view.section?.id).toBe("contact");
   });
 
-  it("docks the phone beside a page section, whatever the phone highlights", () => {
-    for (const id of ["about", "work", "writing", "now", "contact"] as const) {
-      const view = homeView(`/${id}`, "chat");
-      expect(view?.kind).toBe("docked");
-      expect(view?.section?.id).toBe(id);
+  it("docks the phone beside every section, whatever the phone highlights", () => {
+    for (const section of SECTIONS) {
+      expect(homeView(section.route, "about")).toEqual({ kind: "docked", section });
     }
-  });
-
-  it("centres the phone for Chat and Snake", () => {
-    expect(homeView("/chat", "chat")?.kind).toBe("centred");
-    expect(homeView("/snake", undefined)?.kind).toBe("centred");
   });
 
   it("has no view off the phone's routes", () => {

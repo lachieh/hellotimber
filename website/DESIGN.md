@@ -168,10 +168,9 @@ A three-column grid under a running head: **index** (11rem) | **exhibit** (the p
 **Views** (`.cat[data-view]`, derived from the route and the phone, `home/view.ts`):
 
 - **spread** (`/`): index | phone at real size | the spread (max 32rem).
-- **docked** (`/about`, `/work`, `/writing`, `/now`, `/contact`): the stage at 0.62, sticky, with the page beside it (max 42rem; body 68ch).
-- **centred** (`/chat`, `/snake`): from 1280px wide, index | space | phone | key guide, so the phone sits in the middle at real size; narrower, the spread's columns.
+- **docked** (all seven section routes): index | phone at the same size, sticky | section page (max 42rem; body 68ch). Chat and Snake show their key guides and details in the page body.
 
-**Narrow screens (899px and below):** one column: the running head, the index as two wrapped lines of numbered links, the phone, the spread or page, the colophon. On a section page the phone docks as a **strip**: a 9rem-tall phone beside its caption and a "Use the phone" button, between hairlines. A tap on the phone or the button opens it to full size (`data-phone="open"`, keyed to the route, so leaving the page closes it); "Smaller" docks it again. The strip's phone is too small to press, so it takes taps only to open.
+**Narrow screens (899px and below):** one column in this order: running head, Contents disclosure, phone, spread or section page, colophon. Section pages put a hairline below the full-size phone and its caption.
 
 Spacing steps: 4, 8, 12, 16, 24, 48px, with the page margin and gutter fluid. More space above a group than inside it.
 

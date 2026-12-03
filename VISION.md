@@ -54,8 +54,8 @@ to their places. Each top-level item is one section and one route:
 | 3    | Writing | A list of posts; Select opens `/writing/<slug>`             | `/writing` | The post index                                           |
 | 4    | Now     | Reader pages                                                | `/now`     | What he's doing now                                      |
 | 5    | Contact | GitHub, LinkedIn, Bluesky, X (Select opens the link), Hours | `/contact` | Links, the Chat number and hours                         |
-| 6    | Chat    | Stock Chat; personas answer over the SMS network port       | `/chat`    | Phone centred at real size with a key guide              |
-| 7    | Games   | Stock Games with Snake II only                              | `/snake`   | Phone centred at real size with a key guide              |
+| 6    | Chat    | Stock Chat; personas answer over the SMS network port       | `/chat`    | Key guide beside the phone                               |
+| 7    | Games   | Stock Games with Snake II only                              | `/snake`   | Key guide beside the phone                               |
 
 The phone anywhere inside a section is on its route; standby and the carousel are `/`
 (`website/src/home/routes.ts`). Old `/menu/...` URLs return 404 with no redirects (D15). The
@@ -72,7 +72,7 @@ posts. The homepage SIM carries only the three personas in its phone book, so Ch
 **Around the phone (D8, D9, D11, D12).** `website/src/home/view.ts` derives what the page shows
 from the route and the phone. The homepage shows the highlighted menu item's spread, with an
 intro at standby. Section pages show the phone beside the content. On `/chat` and `/snake` the
-phone sits in the centre with a key guide. A contents column of plain links to every section is
+content is a key guide. A contents column of plain links to every section is
 always present and works without JavaScript. The page is set as a Braun product catalogue
 (`website/DESIGN.md`). The phone is the exhibit, and the index uses the phone's menu numbers.
 The phone keeps the homepage size as visitors move between the menu and section pages. On
