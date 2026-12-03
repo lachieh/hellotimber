@@ -1,10 +1,26 @@
+import * as stylex from "@stylexjs/stylex";
+import { instrumentStyles } from "../../components/controls/instrument";
+import {
+  Field,
+  FieldCount,
+  FieldForm,
+  FieldInput,
+  FieldTextarea,
+} from "../../components/controls/Field";
+import { Button, ButtonRow } from "../../components/controls/Button";
+import { Hint } from "../../components/controls/Hint";
+import { Led, Readout, Readouts } from "../../components/controls/Readout";
 import { HardDrive, MessageSquare, Phone, PhoneOff, RotateCcw } from "lucide-react";
 import { useEffect, useId, useState } from "react";
 import { hostClock } from "../../phone/host-clock";
 import { updateSettings, useSettings } from "../../settings";
-import { Icon, Led, Readout, Section, Segmented, Slider, Toggle } from "../../components/controls";
-import type { Emulator, EmulatorState } from "./emulator";
+import { Icon } from "../../components/controls/Icon";
+import { Section } from "../../components/controls/Section";
+import { Segmented } from "../../components/controls/Segmented";
+import { Slider } from "../../components/controls/Slider";
+import { Toggle } from "../../components/controls/Toggle";
 import { useLive } from "./live";
+import type { Emulator, EmulatorState } from "./emulator";
 import {
   batteryBars,
   formatOffset,
@@ -55,14 +71,14 @@ export function WorldTab({ emulator, state }: { emulator: Emulator; state: Emula
           value={world.backlight}
           onChange={(backlight) => emulator.setWorld({ backlight })}
         />
-        <dl className="emu-readouts">
+        <Readouts>
           <Readout label="Firmware display LED" value={live.display ? "lit" : "dark"}>
             <Led on={live.display} label="Firmware display LED" />
           </Readout>
           <Readout label="Firmware keypad LED" value={live.keypad ? "lit" : "dark"}>
             <Led on={live.keypad} label="Firmware keypad LED" />
           </Readout>
-        </dl>
+        </Readouts>
       </Section>
 
       <Section title="Battery and signal" open={open.radio} onToggle={toggle("radio")}>
@@ -84,17 +100,15 @@ export function WorldTab({ emulator, state }: { emulator: Emulator; state: Emula
           warn={signalBars(world.signalDbm) === 0}
           onChange={(signalDbm) => emulator.setWorld({ signalDbm })}
         />
-        <dl className="emu-readouts">
+        <Readouts>
           <Readout
             label="Battery ladder"
             value={`${batteryBars(world.batteryPercent)}/4`}
             unit="bars"
           />
           <Readout label="Signal ladder" value={`${signalBars(world.signalDbm)}/4`} unit="bars" />
-        </dl>
-        <p className="emu-hint">
-          Standby draws the ladders; other screens keep the captured full bars.
-        </p>
+        </Readouts>
+        <Hint>Standby draws the ladders; other screens keep the captured full bars.</Hint>
       </Section>
 
       <Section title="Clock" open={open.clock} onToggle={toggle("clock")}>
@@ -109,12 +123,11 @@ export function WorldTab({ emulator, state }: { emulator: Emulator; state: Emula
           onChange={(offsetMinutes) => emulator.setWorld({ offsetMinutes })}
           onCommit={() => emulator.commitOffset()}
         />
-        <dl className="emu-readouts">
+        <Readouts>
           <PhoneTime offsetMinutes={world.offsetMinutes} />
-        </dl>
-        <button
+        </Readouts>
+        <Button
           type="button"
-          className="emu-button"
           disabled={world.offsetMinutes === 0}
           onClick={() => {
             emulator.setWorld({ offsetMinutes: 0 });
@@ -123,7 +136,7 @@ export function WorldTab({ emulator, state }: { emulator: Emulator; state: Emula
         >
           <Icon icon={RotateCcw} />
           Match host time
-        </button>
+        </Button>
       </Section>
 
       <Section title="Network" open={open.network} onToggle={toggle("network")}>
@@ -170,8 +183,7 @@ function Network({
   const ringing = call !== undefined && call.state !== "ended";
   return (
     <>
-      <form
-        className="emu-form"
+      <FieldForm
         onSubmit={(event) => {
           event.preventDefault();
           const error = emulator.setNetworkName(name);
@@ -179,9 +191,11 @@ function Network({
           if (error === undefined) setName(name.trim());
         }}
       >
-        <label className="emu-field">
-          <span>Network Name</span>
-          <input
+        <Field>
+          <span {...stylex.props(instrumentStyles.element, instrumentStyles.motion)}>
+            Network Name
+          </span>
+          <FieldInput
             autoComplete="off"
             spellCheck={false}
             value={name}
@@ -192,93 +206,84 @@ function Network({
               setNameError(undefined);
             }}
           />
-        </label>
+        </Field>
         {nameError !== undefined && (
-          <p id={nameErrorId} className="emu-hint" role="alert">
+          <Hint id={nameErrorId} role="alert">
             {nameError}
-          </p>
+          </Hint>
         )}
-        <button
-          type="submit"
-          className="emu-button"
-          disabled={name.trim() === state.world.networkName}
-        >
+        <Button type="submit" disabled={name.trim() === state.world.networkName}>
           Apply network name
-        </button>
-      </form>
-      <form
-        className="emu-form"
+        </Button>
+      </FieldForm>
+      <FieldForm
         onSubmit={(event) => {
           event.preventDefault();
           emulator.incomingSms(from.trim(), text);
         }}
       >
-        <label className="emu-field">
-          <span>SMS from</span>
-          <input
+        <Field>
+          <span {...stylex.props(instrumentStyles.element, instrumentStyles.motion)}>SMS from</span>
+          <FieldInput
             inputMode="tel"
             autoComplete="off"
             spellCheck={false}
             value={from}
             onChange={(event) => setFrom(event.currentTarget.value)}
           />
-        </label>
-        <label className="emu-field">
-          <span>Text</span>
-          <textarea
+        </Field>
+        <Field>
+          <span {...stylex.props(instrumentStyles.element, instrumentStyles.motion)}>Text</span>
+          <FieldTextarea
             rows={2}
             maxLength={160}
             value={text}
             onChange={(event) => setText(event.currentTarget.value)}
           />
-          <span className="emu-num emu-field__count">{text.length}/160</span>
-        </label>
-        <button type="submit" className="emu-button" disabled={disabled || from.trim() === ""}>
+          <FieldCount>{text.length}/160</FieldCount>
+        </Field>
+        <Button type="submit" disabled={disabled || from.trim() === ""}>
           <Icon icon={MessageSquare} />
           Deliver SMS
-        </button>
-      </form>
-      <form
-        className="emu-form"
+        </Button>
+      </FieldForm>
+      <FieldForm
         onSubmit={(event) => {
           event.preventDefault();
           emulator.incomingCall(caller.trim());
         }}
       >
-        <label className="emu-field">
-          <span>Call from</span>
-          <input
+        <Field>
+          <span {...stylex.props(instrumentStyles.element, instrumentStyles.motion)}>
+            Call from
+          </span>
+          <FieldInput
             inputMode="tel"
             autoComplete="off"
             spellCheck={false}
             value={caller}
             onChange={(event) => setCaller(event.currentTarget.value)}
           />
-        </label>
-        <div className="emu-row">
-          <button type="submit" className="emu-button" disabled={disabled || caller.trim() === ""}>
+        </Field>
+        <ButtonRow>
+          <Button type="submit" disabled={disabled || caller.trim() === ""}>
             <Icon icon={Phone} />
             Ring
-          </button>
-          <button
-            type="button"
-            className="emu-button"
-            disabled={!ringing}
-            onClick={() => emulator.hangUp()}
-          >
+          </Button>
+          <Button type="button" disabled={!ringing} onClick={() => emulator.hangUp()}>
             <Icon icon={PhoneOff} />
             Hang up
-          </button>
-        </div>
-        <dl className="emu-readouts">
+          </Button>
+        </ButtonRow>
+        <Readouts>
           <Readout
             label="Call"
             value={call === undefined ? "idle" : `${call.state} · ${call.number}`}
           >
             <Led on={ringing} label="Call" />
           </Readout>
-        </dl>
-      </form>
+        </Readouts>
+      </FieldForm>
     </>
   );
 }
@@ -292,17 +297,16 @@ function ResetEeprom({ emulator, disabled }: { emulator: Emulator; disabled: boo
   }, [armed]);
   return (
     <>
-      <p className="emu-hint">
+      <Hint>
         Settings, messages, contacts and scores live in this browser, apart from the home page
         phone. A reset switches the phone on virgin.
-      </p>
-      <div className="emu-row">
+      </Hint>
+      <ButtonRow>
         {armed ? (
           <>
-            <button
+            <Button
               type="button"
-              className="emu-button"
-              data-warn=""
+              warn
               autoFocus
               onClick={() => {
                 setArmed(false);
@@ -318,27 +322,22 @@ function ResetEeprom({ emulator, disabled }: { emulator: Emulator; disabled: boo
             >
               <Icon icon={HardDrive} />
               Erase and restart
-            </button>
-            <button type="button" className="emu-button" onClick={() => setArmed(false)}>
+            </Button>
+            <Button type="button" onClick={() => setArmed(false)}>
               Keep
-            </button>
+            </Button>
           </>
         ) : (
-          <button
-            type="button"
-            className="emu-button"
-            disabled={disabled}
-            onClick={() => setArmed(true)}
-          >
+          <Button type="button" disabled={disabled} onClick={() => setArmed(true)}>
             <Icon icon={HardDrive} />
             Reset EEPROM
-          </button>
+          </Button>
         )}
-      </div>
+      </ButtonRow>
       {armed && (
-        <p className="emu-hint" data-warn="" role="alert">
+        <Hint warn role="alert">
           Erase everything the phone stored? This can't be undone.
-        </p>
+        </Hint>
       )}
     </>
   );

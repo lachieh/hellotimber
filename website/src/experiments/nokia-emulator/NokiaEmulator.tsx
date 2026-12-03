@@ -1,3 +1,14 @@
+import * as stylex from "@stylexjs/stylex";
+import { instrument, instrumentFont } from "../../tokens.stylex";
+import { instrumentStyles } from "../../components/controls/instrument";
+import {
+  Dock,
+  Panel as DockPanel,
+  PanelBar,
+  panelToggleStyle,
+} from "../../components/controls/Dock";
+import { IconButton } from "../../components/controls/Button";
+import { Tabs, TabList, Tab, TabLabel, TabPanel, TabContent } from "../../components/controls/Tabs";
 import { Nokia3310Sketch } from "@hellotimber/phone-3d/sketch";
 import { Globe, PanelRightClose, PanelRightOpen, ScanSearch, SunMedium } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
@@ -15,7 +26,7 @@ import type { KeyboardEvent, ReactNode } from "react";
 import { StageBoundary } from "../../components/phone/StageBoundary";
 import { REVEAL_MS } from "../../phone/reveal";
 import type { PhoneRuntime } from "../../phone/runtime";
-import { Icon } from "../../components/controls";
+import { Icon } from "../../components/controls/Icon";
 import { Emulator } from "./emulator";
 import { Inspector } from "./Inspector";
 import {
@@ -29,7 +40,82 @@ import {
 import { DEFAULT_STAGE, DRAWING, fitForScale, type StageSettings } from "./stage-settings";
 import { StageTab } from "./StageTab";
 import { WorldTab } from "./WorldTab";
-import "./emulator.css";
+
+const styles = stylex.create({
+  stage: {
+    position: "relative",
+    minWidth: "0",
+    minHeight: "0",
+    overflow: "hidden",
+    // Paint the floor line with the backdrop so the opaque handset occludes it.
+    backgroundImage:
+      "linear-gradient(180deg, rgba(255, 255, 255, 0.025), transparent 40%), radial-gradient(ellipse 46% 36% at 50% 42%, rgba(126, 134, 144, 0.2), transparent 70%), radial-gradient(ellipse 80% 26% at 50% 88%, rgba(90, 86, 80, 0.16), transparent 75%), linear-gradient(180deg, #1a1c1f 0%, #131416 52%, #0f1011 68%, #17181a 100%)",
+    backgroundPositionX: "50%, 0%, 0%, 0%",
+    backgroundPositionY: "100%, 0%, 0%, 0%",
+    backgroundSize: "100% 32%, auto, auto, auto",
+    backgroundRepeat: "no-repeat, repeat, repeat, repeat",
+  },
+  sketch: {
+    zIndex: 1,
+  },
+  error: {
+    position: "absolute",
+    inset: "0",
+    display: "grid",
+    placeItems: "center",
+    marginTop: "0",
+    marginRight: "0",
+    marginBottom: "0",
+    marginLeft: "0",
+    paddingTop: "24px",
+    paddingRight: "24px",
+    paddingBottom: "24px",
+    paddingLeft: "24px",
+    textAlign: "center",
+    color: instrument.amber,
+    maxWidth: "48ch",
+    marginInline: "auto",
+  },
+  keys: {
+    position: "absolute",
+    left: "14px",
+    bottom: "12px",
+    zIndex: 2,
+    display: {
+      default: "flex",
+      "@media (pointer: coarse)": "none",
+      "@media (max-width: 759px)": "none",
+    },
+    flexWrap: "wrap",
+    gap: "4px 14px",
+    marginTop: "0",
+    marginRight: "0",
+    marginBottom: "0",
+    marginLeft: "0",
+    maxWidth: "calc(100% - 28px)",
+    color: instrument.text3,
+    fontSize: "11px",
+    pointerEvents: "none",
+  },
+  key: {
+    display: "inline-block",
+    minWidth: "18px",
+    paddingTop: "0",
+    paddingRight: "4px",
+    paddingBottom: "0",
+    paddingLeft: "4px",
+    borderWidth: "1px",
+    borderStyle: "solid",
+    borderColor: instrument.lineStrong,
+    borderBottomWidth: "2px",
+    borderRadius: "3px",
+    fontFamily: instrumentFont.mono,
+    fontSize: "10px",
+    lineHeight: "15px",
+    textAlign: "center",
+    color: instrument.text2,
+  },
+});
 
 const Studio = lazy(() => import("./Studio"));
 
@@ -93,11 +179,15 @@ export default function NokiaEmulator() {
   );
 
   return (
-    <div className="emu" data-panel={panel.open ? "open" : "closed"}>
-      <section className="emu-stage" aria-label="The phone" aria-describedby="emu-keys">
+    <Dock open={panel.open}>
+      <section
+        aria-label="The phone"
+        aria-describedby="emu-keys"
+        {...stylex.props(instrumentStyles.element, styles.stage, instrumentStyles.motion)}
+      >
         {runtime === undefined ? (
           <Nokia3310Sketch
-            className="emu-sketch"
+            className={stylex.props(styles.sketch).className}
             fit={fitForScale(stage.scale)}
             progress={0.6}
             {...DRAWING}
@@ -105,7 +195,7 @@ export default function NokiaEmulator() {
         ) : (
           <StageBoundary
             fallback={
-              <p className="emu-stage-error">
+              <p {...stylex.props(instrumentStyles.element, styles.error, instrumentStyles.motion)}>
                 The 3D phone can't run in this browser (it needs WebGL). The panel still drives the
                 firmware: its LCD text shows in the Inspector.
               </p>
@@ -114,7 +204,7 @@ export default function NokiaEmulator() {
             <Suspense
               fallback={
                 <Nokia3310Sketch
-                  className="emu-sketch"
+                  className={stylex.props(styles.sketch).className}
                   fit={fitForScale(stage.scale)}
                   progress={0.8}
                   {...DRAWING}
@@ -131,21 +221,48 @@ export default function NokiaEmulator() {
             </Suspense>
           </StageBoundary>
         )}
-        <p id="emu-keys" className="emu-keys">
-          <span>
-            <kbd>Up</kbd> <kbd>Down</kbd> scroll
+        <p
+          id="emu-keys"
+          {...stylex.props(instrumentStyles.element, styles.keys, instrumentStyles.motion)}
+        >
+          <span {...stylex.props(instrumentStyles.element, instrumentStyles.motion)}>
+            <kbd {...stylex.props(instrumentStyles.element, styles.key, instrumentStyles.motion)}>
+              Up
+            </kbd>{" "}
+            <kbd {...stylex.props(instrumentStyles.element, styles.key, instrumentStyles.motion)}>
+              Down
+            </kbd>{" "}
+            scroll
           </span>
-          <span>
-            <kbd>Enter</kbd> select
+          <span {...stylex.props(instrumentStyles.element, instrumentStyles.motion)}>
+            <kbd {...stylex.props(instrumentStyles.element, styles.key, instrumentStyles.motion)}>
+              Enter
+            </kbd>{" "}
+            select
           </span>
-          <span>
-            <kbd>Esc</kbd> C
+          <span {...stylex.props(instrumentStyles.element, instrumentStyles.motion)}>
+            <kbd {...stylex.props(instrumentStyles.element, styles.key, instrumentStyles.motion)}>
+              Esc
+            </kbd>{" "}
+            C
           </span>
-          <span>
-            <kbd>0–9</kbd> <kbd>*</kbd> <kbd>#</kbd> keypad
+          <span {...stylex.props(instrumentStyles.element, instrumentStyles.motion)}>
+            <kbd {...stylex.props(instrumentStyles.element, styles.key, instrumentStyles.motion)}>
+              0–9
+            </kbd>{" "}
+            <kbd {...stylex.props(instrumentStyles.element, styles.key, instrumentStyles.motion)}>
+              *
+            </kbd>{" "}
+            <kbd {...stylex.props(instrumentStyles.element, styles.key, instrumentStyles.motion)}>
+              #
+            </kbd>{" "}
+            keypad
           </span>
-          <span>
-            <kbd>P</kbd> power
+          <span {...stylex.props(instrumentStyles.element, instrumentStyles.motion)}>
+            <kbd {...stylex.props(instrumentStyles.element, styles.key, instrumentStyles.motion)}>
+              P
+            </kbd>{" "}
+            power
           </span>
         </p>
       </section>
@@ -156,13 +273,17 @@ export default function NokiaEmulator() {
         onTab={(tab) => dispatch({ type: "tab", tab })}
         onStep={(by) => dispatch({ type: "step", by })}
       >
-        {panel.tab === "inspector" && <Inspector emulator={emulator} state={state} />}
-        {panel.tab === "world" && <WorldTab emulator={emulator} state={state} />}
-        {panel.tab === "stage" && (
+        <TabContent value="inspector">
+          <Inspector emulator={emulator} state={state} />
+        </TabContent>
+        <TabContent value="world">
+          <WorldTab emulator={emulator} state={state} />
+        </TabContent>
+        <TabContent value="stage">
           <StageTab stage={stage} onChange={changeStage} onReplay={playReveal} motion={motion} />
-        )}
+        </TabContent>
       </Panel>
-    </div>
+    </Dock>
   );
 }
 
@@ -201,56 +322,48 @@ function Panel({
     onStep(by);
   };
   return (
-    <aside className="emu-panel" aria-label="Emulator controls">
-      <div className="emu-panel__bar">
-        <div
-          role="tablist"
-          aria-label="Control panel"
-          aria-orientation="horizontal"
-          className="emu-tabs"
-          onKeyDown={onKeyDown}
-        >
-          {PANEL_TABS.map((id) => (
-            <button
-              key={id}
-              ref={(node) => {
-                tabs.current[id] = node;
-              }}
-              type="button"
-              role="tab"
-              id={`emu-tab-${id}`}
-              aria-selected={open && id === tab}
-              aria-controls="emu-tabpanel"
-              tabIndex={id === tab ? 0 : -1}
-              title={TAB_LABELS[id]}
-              onClick={() => onTab(id)}
-            >
-              <Icon icon={TAB_ICONS[id]} />
-              <span>{TAB_LABELS[id]}</span>
-            </button>
-          ))}
-        </div>
-        <button
-          type="button"
-          className="emu-icon-button emu-panel__toggle"
-          aria-expanded={open}
-          aria-controls="emu-tabpanel"
-          aria-label={open ? "Collapse the panel" : "Expand the panel"}
-          title={open ? "Collapse" : "Expand"}
-          onClick={onToggle}
-        >
-          <Icon icon={open ? PanelRightClose : PanelRightOpen} />
-        </button>
-      </div>
-      <div
-        id="emu-tabpanel"
-        role="tabpanel"
-        aria-labelledby={`emu-tab-${tab}`}
-        className="emu-panel__body"
-        hidden={!open}
-      >
-        {children}
-      </div>
-    </aside>
+    <Tabs selected={tab}>
+      <DockPanel aria-label="Emulator controls">
+        <PanelBar>
+          <TabList
+            role="tablist"
+            aria-label="Control panel"
+            aria-orientation="horizontal"
+            onKeyDown={onKeyDown}
+          >
+            {PANEL_TABS.map((id) => (
+              <Tab
+                value={id}
+                key={id}
+                ref={(node) => {
+                  tabs.current[id] = node;
+                }}
+                type="button"
+                role="tab"
+                id={`emu-tab-${id}`}
+                aria-controls="emu-tabpanel"
+                title={TAB_LABELS[id]}
+                onClick={() => onTab(id)}
+              >
+                <Icon icon={TAB_ICONS[id]} />
+                <TabLabel>{TAB_LABELS[id]}</TabLabel>
+              </Tab>
+            ))}
+          </TabList>
+          <IconButton
+            type="button"
+            style={panelToggleStyle}
+            aria-expanded={open}
+            aria-controls="emu-tabpanel"
+            aria-label={open ? "Collapse the panel" : "Expand the panel"}
+            title={open ? "Collapse" : "Expand"}
+            onClick={onToggle}
+          >
+            <Icon icon={open ? PanelRightClose : PanelRightOpen} />
+          </IconButton>
+        </PanelBar>
+        <TabPanel>{children}</TabPanel>
+      </DockPanel>
+    </Tabs>
   );
 }

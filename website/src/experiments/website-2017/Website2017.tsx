@@ -1,10 +1,65 @@
+import * as stylex from "@stylexjs/stylex";
+import { instrument } from "../../tokens.stylex";
+import { instrumentStyles } from "../../components/controls/instrument";
+import { NumberText } from "../../components/controls/Readout";
+import { Dock, Panel, PanelBar, PanelBody } from "../../components/controls/Dock";
+import { Field, FieldInput } from "../../components/controls/Field";
+import { Hint } from "../../components/controls/Hint";
+import { IconButton } from "../../components/controls/Button";
 import { PanelRightClose, PanelRightOpen, RotateCcw, SlidersHorizontal } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
-import { Icon, Section, Slider } from "../../components/controls";
+import { Icon } from "../../components/controls/Icon";
+import { Section } from "../../components/controls/Section";
+import { Slider } from "../../components/controls/Slider";
 import { createCanvas2017 } from "./canvas";
 import { DEFAULT_2017, type Settings2017 } from "./model";
-import "../nokia-emulator/emulator.css";
-import "./website-2017.css";
+
+const styles = stylex.create({
+  stage: {
+    position: "relative",
+    minWidth: "0",
+    minHeight: "0",
+    overflow: "hidden",
+    backgroundColor: "#0000ff",
+  },
+  canvas: {
+    display: "block",
+    width: "100%",
+    height: "100%",
+    touchAction: "none",
+  },
+  title: {
+    display: "flex",
+    flex: "1",
+    alignItems: "center",
+    gap: "7px",
+    paddingLeft: "4px",
+    fontWeight: 500,
+  },
+  color: {
+    display: "flex",
+    alignItems: "center",
+    gap: "8px",
+    color: instrument.text2,
+  },
+  colorLabel: {
+    flex: "1",
+  },
+  colorInput: {
+    width: "28px",
+    height: "24px",
+    paddingTop: "2px",
+    paddingRight: "2px",
+    paddingBottom: "2px",
+    paddingLeft: "2px",
+    borderWidth: "1px",
+    borderStyle: "solid",
+    borderColor: instrument.lineStrong,
+    borderRadius: "3px",
+    backgroundColor: instrument.bg,
+    cursor: "pointer",
+  },
+});
 
 export function Website2017() {
   const [settings, setSettings] = useState<Settings2017>({ ...DEFAULT_2017 });
@@ -28,48 +83,48 @@ export function Website2017() {
     setOpen((current) => ({ ...current, [key]: !current[key] }));
 
   return (
-    <div className="emu website-2017" data-panel={panel ? "open" : "closed"}>
-      <div className="website-2017__stage">
+    <Dock open={panel}>
+      <div {...stylex.props(instrumentStyles.element, styles.stage, instrumentStyles.motion)}>
         <canvas
           ref={canvas}
-          className="website-2017__canvas"
           role="img"
           aria-label={`${settings.text}. Move your pointer or drag to swell the circles.`}
+          {...stylex.props(instrumentStyles.element, styles.canvas, instrumentStyles.motion)}
         >
           {settings.text} — white circles on a blue canvas that swell towards your pointer.
         </canvas>
       </div>
-      <aside className="emu-panel" aria-label="2017 canvas controls">
-        <div className="emu-panel__bar">
-          <button
+      <Panel aria-label="2017 canvas controls">
+        <PanelBar>
+          <IconButton
             type="button"
-            className="emu-icon-button"
             aria-label={panel ? "Hide controls" : "Show controls"}
             aria-expanded={panel}
             aria-controls="website-2017-controls"
             onClick={() => setPanel(!panel)}
           >
             <Icon icon={panel ? PanelRightClose : PanelRightOpen} />
-          </button>
+          </IconButton>
           {panel && (
             <>
-              <span className="website-2017__title">
+              <span
+                {...stylex.props(instrumentStyles.element, styles.title, instrumentStyles.motion)}
+              >
                 <Icon icon={SlidersHorizontal} />
                 Canvas
               </span>
-              <button
+              <IconButton
                 type="button"
-                className="emu-icon-button"
                 aria-label="Reset to 2017"
                 title="Reset to 2017"
                 onClick={() => setSettings({ ...DEFAULT_2017 })}
               >
                 <Icon icon={RotateCcw} />
-              </button>
+              </IconButton>
             </>
           )}
-        </div>
-        <div id="website-2017-controls" className="emu-panel__body" hidden={!panel}>
+        </PanelBar>
+        <PanelBody id="website-2017-controls">
           <Section title="Circles" open={open.circles} onToggle={toggle("circles")}>
             <Slider
               label="Density"
@@ -109,10 +164,10 @@ export function Website2017() {
               format={(v) => v.toFixed(1)}
               onChange={(speed) => change({ speed })}
             />
-            <p className="emu-hint">
+            <Hint>
               The 2017 density scales with the square root of the canvas area. Drift pauses when
               reduced motion is enabled.
-            </p>
+            </Hint>
           </Section>
           <Section title="Pointer response" open={open.pointer} onToggle={toggle("pointer")}>
             <Slider
@@ -132,9 +187,9 @@ export function Website2017() {
               format={(v) => v.toFixed(1)}
               onChange={(easing) => change({ easing })}
             />
-            <p className="emu-hint">
+            <Hint>
               Circles swell as the pointer approaches. The original uses a quadratic curve (2.0).
-            </p>
+            </Hint>
           </Section>
           <Section title="Palette" open={open.palette} onToggle={toggle("palette")}>
             <Color
@@ -154,13 +209,15 @@ export function Website2017() {
             />
           </Section>
           <Section title="Text" open={open.text} onToggle={toggle("text")}>
-            <label className="emu-field">
-              <span>Lettering</span>
-              <input
+            <Field>
+              <span {...stylex.props(instrumentStyles.element, instrumentStyles.motion)}>
+                Lettering
+              </span>
+              <FieldInput
                 value={settings.text}
                 onChange={(event) => change({ text: event.currentTarget.value })}
               />
-            </label>
+            </Field>
             <Slider
               label="Text size"
               value={settings.textSize}
@@ -170,9 +227,9 @@ export function Website2017() {
               onChange={(textSize) => change({ textSize })}
             />
           </Section>
-        </div>
-      </aside>
-    </div>
+        </PanelBody>
+      </Panel>
+    </Dock>
   );
 }
 
@@ -186,14 +243,22 @@ function Color({
   onChange: (value: string) => void;
 }) {
   return (
-    <label className="website-2017__color">
-      <span>{label}</span>
-      <span className="emu-num">{value}</span>
+    <label {...stylex.props(instrumentStyles.element, styles.color, instrumentStyles.motion)}>
+      <span {...stylex.props(instrumentStyles.element, styles.colorLabel, instrumentStyles.motion)}>
+        {label}
+      </span>
+      <NumberText>{value}</NumberText>
       <input
         type="color"
         aria-label={`${label} color`}
         value={value}
         onChange={(event) => onChange(event.currentTarget.value)}
+        {...stylex.props(
+          instrumentStyles.element,
+          instrumentStyles.focus,
+          styles.colorInput,
+          instrumentStyles.motion,
+        )}
       />
     </label>
   );

@@ -1,3 +1,5 @@
+import * as stylex from "@stylexjs/stylex";
+import { instrumentStyles } from "../../components/controls/instrument";
 import { useFrame } from "@react-three/fiber";
 import { PhoneStage, type Nokia3310Key } from "@hellotimber/phone-3d";
 import { Nokia3310Sketch } from "@hellotimber/phone-3d/sketch";
@@ -21,6 +23,20 @@ import {
   type StageSettings,
 } from "./stage-settings";
 import type { BacklightMode } from "./world";
+
+const styles = stylex.create({
+  studio: {
+    position: "absolute",
+    inset: "0",
+  },
+  canvas: {
+    position: "absolute",
+    inset: "0",
+  },
+  sketch: {
+    zIndex: 1,
+  },
+});
 
 const reducedMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -200,9 +216,9 @@ export default function Studio({
   const wipe = revealAt(stage.reveal).wipe;
 
   return (
-    <div className="emu-studio">
+    <div {...stylex.props(instrumentStyles.element, styles.studio, instrumentStyles.motion)}>
       <PhoneStage
-        className="emu-canvas"
+        className={stylex.props(styles.canvas).className}
         fit={fit}
         form
         onFormStart={onFormStart}
@@ -220,7 +236,13 @@ export default function Studio({
         onKey={(key, action) => emulator.input(key, action)}
       />
       {wipe < 1 && (
-        <Nokia3310Sketch className="emu-sketch" fit={fit} progress={1} wipe={wipe} {...DRAWING} />
+        <Nokia3310Sketch
+          className={stylex.props(styles.sketch).className}
+          fit={fit}
+          progress={1}
+          wipe={wipe}
+          {...DRAWING}
+        />
       )}
     </div>
   );

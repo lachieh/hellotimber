@@ -1,7 +1,120 @@
+import * as stylex from "@stylexjs/stylex";
+import { instrument, instrumentFont } from "../tokens.stylex";
+import { instrumentStyles } from "./controls/instrument";
 import { useRouter } from "@tanstack/react-router";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import { useEffect, useState, type MouseEvent, type ReactNode } from "react";
-import "./experiment-frame.css";
+
+const styles = stylex.create({
+  frame: {
+    position: "fixed",
+    inset: "0",
+    display: "grid",
+    gridTemplateRows: "44px minmax(0, 1fr)",
+    backgroundColor: instrument.bg,
+    color: instrument.text,
+    fontFamily: instrumentFont.sans,
+    fontSize: "12px",
+    lineHeight: 1.4,
+    colorScheme: "dark",
+    accentColor: instrument.signal,
+    caretColor: instrument.signal,
+    WebkitFontSmoothing: "antialiased",
+  },
+  bar: {
+    display: "flex",
+    alignItems: "center",
+    gap: "12px",
+    paddingTop: "0",
+    paddingRight: "14px",
+    paddingBottom: "0",
+    paddingLeft: "14px",
+    borderBottomWidth: "1px",
+    borderBottomStyle: "solid",
+    borderBottomColor: instrument.line,
+    backgroundColor: instrument.bg,
+    minWidth: "0",
+  },
+  home: {
+    display: "inline-flex",
+    alignItems: "center",
+    gap: "6px",
+    color: { default: instrument.text2, ":hover": instrument.text },
+    textDecoration: "none",
+    fontWeight: 500,
+    letterSpacing: "-0.005em",
+    paddingTop: "4px",
+    paddingRight: "2px",
+    paddingBottom: "4px",
+    paddingLeft: "2px",
+    transitionProperty: "color",
+    transitionDuration: "120ms",
+    transitionTimingFunction: "ease-out",
+  },
+  rule: {
+    width: "1px",
+    height: "16px",
+    backgroundColor: instrument.lineStrong,
+  },
+  title: {
+    display: "flex",
+    alignItems: "baseline",
+    gap: "8px",
+    marginTop: "0",
+    marginRight: "0",
+    marginBottom: "0",
+    marginLeft: "0",
+    minWidth: "0",
+    fontSize: "13px",
+    fontWeight: 600,
+    letterSpacing: "-0.01em",
+    whiteSpace: "nowrap",
+    overflow: "hidden",
+    textOverflow: "ellipsis",
+  },
+  subtitle: {
+    fontFamily: instrumentFont.mono,
+    fontSize: "11px",
+    fontWeight: 400,
+    color: instrument.text3,
+    fontVariantNumeric: "tabular-nums",
+  },
+  writeup: {
+    marginLeft: "auto",
+    display: "inline-flex",
+    alignItems: "center",
+    gap: "4px",
+    color: { default: instrument.text2, ":hover": instrument.text },
+    textDecoration: "underline",
+    textDecorationColor: { default: instrument.lineStrong, ":hover": instrument.signal },
+    textUnderlineOffset: "3px",
+  },
+  main: {
+    position: "relative",
+    minHeight: "0",
+    minWidth: "0",
+  },
+  homeLabel: {
+    position: { default: null, "@media (max-width: 759px)": "absolute" },
+    width: { default: null, "@media (max-width: 759px)": "1px" },
+    height: { default: null, "@media (max-width: 759px)": "1px" },
+    overflow: { default: null, "@media (max-width: 759px)": "hidden" },
+    clip: { default: null, "@media (max-width: 759px)": "rect(0, 0, 0, 0)" },
+  },
+  loading: {
+    position: "absolute",
+    inset: "0",
+    display: "grid",
+    placeItems: "center",
+    marginTop: "0",
+    marginRight: "0",
+    marginBottom: "0",
+    marginLeft: "0",
+    color: instrument.text3,
+    fontFamily: instrumentFont.mono,
+    fontSize: "11px",
+  },
+});
 
 const HOME = { href: "/", back: false };
 
@@ -70,25 +183,51 @@ export function ExpFrame({
   }
 
   return (
-    <div className="exp" data-page="instrument">
-      <header className="exp-bar">
-        <a href={backHref} className="exp-bar__home" aria-label="hellotimber, back" onClick={back}>
-          <ArrowLeft size={14} strokeWidth={1} absoluteStrokeWidth aria-hidden="true" />
-          <span>hellotimber</span>
+    <div data-page="instrument" {...stylex.props(styles.frame)}>
+      <header {...stylex.props(instrumentStyles.element, styles.bar)}>
+        <a
+          href={backHref}
+          aria-label="hellotimber, back"
+          onClick={back}
+          {...stylex.props(instrumentStyles.element, instrumentStyles.focus, styles.home)}
+        >
+          <ArrowLeft
+            {...stylex.props(instrumentStyles.element)}
+            size={14}
+            strokeWidth={1}
+            absoluteStrokeWidth
+            aria-hidden="true"
+          />
+          <span {...stylex.props(instrumentStyles.element, styles.homeLabel)}>hellotimber</span>
         </a>
-        <span className="exp-bar__rule" aria-hidden="true" />
-        <h1 className="exp-bar__title">
+        <span aria-hidden="true" {...stylex.props(instrumentStyles.element, styles.rule)} />
+        <h1 {...stylex.props(instrumentStyles.element, styles.title)}>
           {title}
-          {subtitle !== undefined && <span className="exp-bar__subtitle">{subtitle}</span>}
+          {subtitle !== undefined && (
+            <span {...stylex.props(instrumentStyles.element, styles.subtitle)}>{subtitle}</span>
+          )}
         </h1>
         {writeUp !== undefined && (
-          <a className="exp-bar__writeup" href={writeUp.href}>
+          <a
+            href={writeUp.href}
+            {...stylex.props(instrumentStyles.element, instrumentStyles.focus, styles.writeup)}
+          >
             {writeUp.label}
-            <ArrowUpRight size={14} strokeWidth={1} absoluteStrokeWidth aria-hidden="true" />
+            <ArrowUpRight
+              {...stylex.props(instrumentStyles.element)}
+              size={14}
+              strokeWidth={1}
+              absoluteStrokeWidth
+              aria-hidden="true"
+            />
           </a>
         )}
       </header>
-      <main className="exp-main">{children}</main>
+      <main {...stylex.props(instrumentStyles.element, styles.main)}>{children}</main>
     </div>
   );
+}
+
+export function ExperimentLoading({ children }: { children: ReactNode }) {
+  return <p {...stylex.props(instrumentStyles.element, styles.loading)}>{children}</p>;
 }

@@ -1,13 +1,212 @@
+import * as stylex from "@stylexjs/stylex";
+import { instrument, instrumentFont } from "../../tokens.stylex";
+import { instrumentStyles } from "../../components/controls/instrument";
+import { jumpMarker } from "../../components/controls/markers.stylex";
+import { NumberText } from "../../components/controls/Readout";
+import { Chevron } from "../../components/controls/Section";
+import { Hint } from "../../components/controls/Hint";
+import { Led, Readout, Readouts } from "../../components/controls/Readout";
+import { IconButton } from "../../components/controls/Button";
 import { stockMenuFor } from "@hellotimber/nokia-os";
 import { STOCK_DEFAULT_SIM } from "@hellotimber/nokia-kit/system/security";
 import { Copy, CornerDownRight, Trash2 } from "lucide-react";
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
-import { Icon, Led, Readout, Section } from "../../components/controls";
-import type { EmulatorState, Emulator } from "./emulator";
+import { Icon } from "../../components/controls/Icon";
+import { Section } from "../../components/controls/Section";
 import { formatElapsed, logAsText, type LogEntry } from "./event-log";
 import { ancestorPaths, menuTree, type TreeNode } from "./menu-tree";
 import { useLive } from "./live";
 import { batteryBars, signalBars } from "./world";
+import type { EmulatorState, Emulator } from "./emulator";
+
+const styles = stylex.create({
+  depth: (depth: number) => ({ paddingLeft: depth * 14 }),
+  lcd: {
+    marginTop: "0",
+    marginRight: "0",
+    marginBottom: "0",
+    marginLeft: "0",
+    borderWidth: "1px",
+    borderStyle: "solid",
+    borderColor: instrument.line,
+    borderRadius: "4px",
+    backgroundColor: instrument.bg,
+  },
+  caption: {
+    paddingTop: "5px",
+    paddingRight: "8px",
+    paddingBottom: "5px",
+    paddingLeft: "8px",
+    borderBottomWidth: "1px",
+    borderBottomStyle: "solid",
+    borderBottomColor: instrument.line,
+    color: instrument.text3,
+    fontSize: "11px",
+  },
+  text: {
+    marginTop: "0",
+    marginRight: "0",
+    marginBottom: "0",
+    marginLeft: "0",
+    paddingTop: "8px",
+    paddingRight: "8px",
+    paddingBottom: "8px",
+    paddingLeft: "8px",
+    minHeight: "4.6em",
+    color: instrument.signal,
+    fontFamily: instrumentFont.mono,
+    fontSize: "11px",
+    lineHeight: 1.5,
+    whiteSpace: "pre-wrap",
+  },
+  tree: {
+    marginTop: "0",
+    marginRight: "-8px",
+    marginBottom: "0",
+    marginLeft: "-8px",
+  },
+  level: {
+    marginTop: "0",
+    marginRight: "0",
+    marginBottom: "0",
+    marginLeft: "0",
+    paddingTop: "0",
+    paddingRight: "0",
+    paddingBottom: "0",
+    paddingLeft: "0",
+    listStyle: "none",
+  },
+  row: {
+    display: "flex",
+    alignItems: "center",
+    height: "24px",
+
+    borderRadius: "3px",
+    backgroundColor: { default: null, ":hover": instrument.surface2 },
+  },
+  here: {
+    backgroundColor: instrument.signalDim,
+  },
+  disclose: {
+    flex: "none",
+    display: "grid",
+    placeItems: "center",
+    width: "20px",
+    height: "20px",
+    paddingTop: "0",
+    paddingRight: "0",
+    paddingBottom: "0",
+    paddingLeft: "0",
+    borderWidth: "0px",
+    borderStyle: "none",
+    borderColor: "currentColor",
+    backgroundColor: "transparent",
+    backgroundPosition: "0px 0px",
+    cursor: "pointer",
+  },
+  jump: {
+    display: "flex",
+    alignItems: "center",
+    gap: "8px",
+    flex: "1",
+    minWidth: "0",
+    height: "22px",
+    paddingTop: "0",
+    paddingRight: "6px",
+    paddingBottom: "0",
+    paddingLeft: "0",
+    borderWidth: "0px",
+    borderStyle: "none",
+    borderColor: "currentColor",
+    backgroundColor: "transparent",
+    backgroundPosition: "0px 0px",
+    color: { default: instrument.text, ":disabled": instrument.text2 },
+    fontWeight: 400,
+    fontSize: "12px",
+    lineHeight: 1,
+    fontFamily: instrumentFont.sans,
+    fontKerning: "auto",
+    textAlign: "left",
+    cursor: { default: "pointer", ":disabled": "default" },
+  },
+  number: {
+    flex: "none",
+    minWidth: "2.6em",
+    color: instrument.text3,
+  },
+  pathNumber: {
+    color: instrument.signal,
+  },
+  label: {
+    flex: "1",
+    minWidth: "0",
+    overflow: "hidden",
+    textOverflow: "ellipsis",
+    whiteSpace: "nowrap",
+  },
+  jumpIcon: {
+    flex: "none",
+    opacity: {
+      default: 0,
+      [stylex.when.ancestor(":hover:not(:disabled)", jumpMarker)]: 1,
+      [stylex.when.ancestor(":focus-visible", jumpMarker)]: 1,
+    },
+    color: instrument.text3,
+    transitionProperty: { default: "opacity", "@media (prefers-reduced-motion: reduce)": "none" },
+    transitionDuration: { default: "120ms", "@media (prefers-reduced-motion: reduce)": "0s" },
+    transitionTimingFunction: {
+      default: "ease-out",
+      "@media (prefers-reduced-motion: reduce)": "ease",
+    },
+  },
+  log: {
+    marginTop: "0",
+    marginRight: "-14px",
+    marginBottom: "-14px",
+    marginLeft: "-14px",
+    paddingTop: "4px",
+    paddingRight: "0",
+    paddingBottom: "4px",
+    paddingLeft: "0",
+    maxHeight: "260px",
+    overflowY: "auto",
+    listStyle: "none",
+    borderTopWidth: "1px",
+    borderTopStyle: "solid",
+    borderTopColor: instrument.line,
+    backgroundColor: instrument.bg,
+    fontFamily: instrumentFont.mono,
+    fontSize: "11px",
+    lineHeight: "18px",
+  },
+  entry: {
+    display: "grid",
+    gridTemplateColumns: "66px 46px minmax(0, 1fr)",
+    gap: "6px",
+    paddingTop: "0",
+    paddingRight: "14px",
+    paddingBottom: "0",
+    paddingLeft: "14px",
+    backgroundColor: { default: null, ":nth-child(even)": "rgba(255, 255, 255, 0.015)" },
+  },
+  time: {
+    color: instrument.text3,
+    fontVariantNumeric: "tabular-nums",
+  },
+  kind: {
+    color: instrument.text2,
+  },
+  keyKind: {
+    color: instrument.signal,
+  },
+  entryText: {
+    color: instrument.text,
+    overflowWrap: "anywhere",
+  },
+  warning: {
+    color: instrument.amber,
+  },
+});
 
 export function Inspector({ emulator, state }: { emulator: Emulator; state: EmulatorState }) {
   const [open, setOpen] = useState({ machine: true, tree: true, log: true });
@@ -31,24 +230,22 @@ export function Inspector({ emulator, state }: { emulator: Emulator; state: Emul
         onToggle={toggle("log")}
         actions={
           <>
-            <button
+            <IconButton
               type="button"
-              className="emu-icon-button"
               aria-label="Copy the event log"
               title="Copy"
               onClick={() => void navigator.clipboard?.writeText(logAsText(state.log))}
             >
               <Icon icon={Copy} />
-            </button>
-            <button
+            </IconButton>
+            <IconButton
               type="button"
-              className="emu-icon-button"
               aria-label="Clear the event log"
               title="Clear"
               onClick={() => emulator.clearLog()}
             >
               <Icon icon={Trash2} />
-            </button>
+            </IconButton>
           </>
         }
       >
@@ -63,7 +260,7 @@ function Machine({ state }: { state: EmulatorState }) {
   const { machine, world } = state;
   return (
     <>
-      <dl className="emu-readouts">
+      <Readouts>
         <Readout
           label="Power"
           value={machine.poweredOn ? "on" : state.status === "starting" ? "starting" : "off"}
@@ -91,10 +288,19 @@ function Machine({ state }: { state: EmulatorState }) {
           warn={batteryBars(world.batteryPercent) === 0}
         />
         <Readout label="LCD frames" value={live.frames.toLocaleString("en-US")} />
-      </dl>
-      <figure className="emu-lcd-text">
-        <figcaption>LCD text</figcaption>
-        <pre aria-live="polite">{machine.text || "(blank)"}</pre>
+      </Readouts>
+      <figure {...stylex.props(instrumentStyles.element, styles.lcd, instrumentStyles.motion)}>
+        <figcaption
+          {...stylex.props(instrumentStyles.element, styles.caption, instrumentStyles.motion)}
+        >
+          LCD text
+        </figcaption>
+        <pre
+          aria-live="polite"
+          {...stylex.props(instrumentStyles.element, styles.text, instrumentStyles.motion)}
+        >
+          {machine.text || "(blank)"}
+        </pre>
       </figure>
     </>
   );
@@ -127,45 +333,73 @@ function MenuTree({
       return next;
     });
   const render = (nodes: readonly TreeNode[], depth: number) => (
-    <ul className="emu-tree__level" role={depth === 0 ? undefined : "group"}>
+    <ul
+      role={depth === 0 ? undefined : "group"}
+      {...stylex.props(instrumentStyles.element, styles.level, instrumentStyles.motion)}
+    >
       {nodes.map((node) => {
         const isOpen = expanded.has(node.path);
         const here = node.path === path;
         const onPath = !here && path.startsWith(`${node.path}/`);
         return (
-          <li key={node.path}>
+          <li key={node.path} {...stylex.props(instrumentStyles.element, instrumentStyles.motion)}>
             <div
-              className="emu-tree__row"
-              data-here={here ? "" : undefined}
-              data-on-path={onPath ? "" : undefined}
-              style={{ "--depth": depth } as React.CSSProperties}
+              {...stylex.props(
+                instrumentStyles.element,
+                styles.row,
+                here && styles.here,
+                styles.depth(depth),
+                instrumentStyles.motion,
+              )}
             >
               {node.children.length > 0 ? (
                 <button
                   type="button"
-                  className="emu-tree__disclose"
                   aria-expanded={isOpen}
                   aria-label={`${isOpen ? "Collapse" : "Expand"} ${node.label}`}
                   onClick={() => toggle(node.path)}
+                  {...stylex.props(
+                    instrumentStyles.element,
+                    instrumentStyles.focus,
+                    styles.disclose,
+                    instrumentStyles.motion,
+                  )}
                 >
-                  <svg className="emu-chevron" viewBox="0 0 8 8" aria-hidden="true">
-                    <path d="M2.5 1.5 5.5 4 2.5 6.5" />
-                  </svg>
+                  <Chevron open={isOpen} />
                 </button>
               ) : (
-                <span className="emu-tree__leaf" aria-hidden="true" />
+                <span
+                  aria-hidden="true"
+                  {...stylex.props(
+                    instrumentStyles.element,
+                    styles.disclose,
+                    instrumentStyles.motion,
+                  )}
+                />
               )}
               <button
                 type="button"
-                className="emu-tree__jump"
                 disabled={disabled}
                 aria-current={here ? "location" : undefined}
                 title={`Jump the phone to ${node.path}`}
                 onClick={() => onJump(node.path)}
+                {...stylex.props(
+                  instrumentStyles.element,
+                  instrumentStyles.focus,
+                  jumpMarker,
+                  styles.jump,
+                  instrumentStyles.motion,
+                )}
               >
-                <span className="emu-num emu-tree__number">{node.number}</span>
-                <span className="emu-tree__label">{node.label}</span>
-                <Icon icon={CornerDownRight} size={12} />
+                <NumberText style={[styles.number, (here || onPath) && styles.pathNumber]}>
+                  {node.number}
+                </NumberText>
+                <span
+                  {...stylex.props(instrumentStyles.element, styles.label, instrumentStyles.motion)}
+                >
+                  {node.label}
+                </span>
+                <Icon icon={CornerDownRight} size={12} style={styles.jumpIcon} />
               </button>
             </div>
             {isOpen && node.children.length > 0 && render(node.children, depth + 1)}
@@ -175,9 +409,17 @@ function MenuTree({
     </ul>
   );
   return (
-    <nav className="emu-tree" aria-label="Stock menu">
+    <nav
+      aria-label="Stock menu"
+      {...stylex.props(
+        instrumentStyles.element,
+        instrumentStyles.scrollbar,
+        styles.tree,
+        instrumentStyles.motion,
+      )}
+    >
       {render(tree, 0)}
-      {disabled && <p className="emu-hint">Jumps work once the phone is on.</p>}
+      {disabled && <Hint>Jumps work once the phone is on.</Hint>}
     </nav>
   );
 }
@@ -189,23 +431,53 @@ function EventLog({ log }: { log: readonly LogEntry[] }) {
     const element = list.current;
     if (element && pinned.current) element.scrollTop = element.scrollHeight;
   }, [log]);
-  if (log.length === 0) return <p className="emu-hint">Press a key or change the world.</p>;
+  if (log.length === 0) return <Hint>Press a key or change the world.</Hint>;
   return (
     <ol
       ref={list}
-      className="emu-log"
       aria-label="Events, oldest first"
       tabIndex={0}
       onScroll={(event) => {
         const element = event.currentTarget;
         pinned.current = element.scrollHeight - element.scrollTop - element.clientHeight < 8;
       }}
+      {...stylex.props(
+        instrumentStyles.element,
+        instrumentStyles.focus,
+        instrumentStyles.scrollbar,
+        styles.log,
+        instrumentStyles.motion,
+      )}
     >
       {log.map((entry) => (
-        <li key={entry.id} data-kind={entry.kind} data-warn={entry.warn ? "" : undefined}>
-          <span className="emu-log__time">{formatElapsed(entry.at)}</span>
-          <span className="emu-log__kind">{entry.kind}</span>
-          <span className="emu-log__text">{entry.text}</span>
+        <li
+          key={entry.id}
+          {...stylex.props(instrumentStyles.element, styles.entry, instrumentStyles.motion)}
+        >
+          <span {...stylex.props(instrumentStyles.element, styles.time, instrumentStyles.motion)}>
+            {formatElapsed(entry.at)}
+          </span>
+          <span
+            {...stylex.props(
+              instrumentStyles.element,
+              styles.kind,
+              entry.kind === "key" && styles.keyKind,
+              entry.warn && styles.warning,
+              instrumentStyles.motion,
+            )}
+          >
+            {entry.kind}
+          </span>
+          <span
+            {...stylex.props(
+              instrumentStyles.element,
+              styles.entryText,
+              entry.warn && styles.warning,
+              instrumentStyles.motion,
+            )}
+          >
+            {entry.text}
+          </span>
         </li>
       ))}
     </ol>

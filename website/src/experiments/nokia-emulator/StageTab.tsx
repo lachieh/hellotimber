@@ -1,7 +1,15 @@
+import * as stylex from "@stylexjs/stylex";
+import { instrumentStyles } from "../../components/controls/instrument";
+import { IconButton } from "../../components/controls/Button";
+import { Hint } from "../../components/controls/Hint";
 import { Play, RotateCcw } from "lucide-react";
 import { useState } from "react";
 import { REVEAL_MS } from "../../phone/reveal";
-import { Icon, Knob, Section, Slider, Toggle } from "../../components/controls";
+import { Icon } from "../../components/controls/Icon";
+import { Knob } from "../../components/controls/Knob";
+import { Section } from "../../components/controls/Section";
+import { Slider } from "../../components/controls/Slider";
+import { Toggle } from "../../components/controls/Toggle";
 import {
   DEFAULT_STAGE,
   LIGHT_ANGLE,
@@ -11,6 +19,13 @@ import {
   TILT,
   type StageSettings,
 } from "./stage-settings";
+
+const styles = stylex.create({
+  knobs: {
+    display: "flex",
+    gap: "18px",
+  },
+});
 
 const signed = (value: number) => (value > 0 ? `+${value}` : String(value));
 
@@ -40,7 +55,7 @@ export function StageTab({
   return (
     <>
       <Section title="Key light" open={open.light} onToggle={toggle("light")}>
-        <div className="emu-knobs">
+        <div {...stylex.props(instrumentStyles.element, styles.knobs, instrumentStyles.motion)}>
           <Knob
             label="Bearing"
             value={stage.lightAngle}
@@ -62,9 +77,7 @@ export function StageTab({
             onChange={(lightIntensity) => onChange({ lightIntensity })}
           />
         </div>
-        <p className="emu-hint">
-          A rim light sits opposite the key; a warm bounce comes off the floor.
-        </p>
+        <Hint>A rim light sits opposite the key; a warm bounce comes off the floor.</Hint>
       </Section>
 
       <Section
@@ -72,19 +85,18 @@ export function StageTab({
         open={open.lighting}
         onToggle={toggle("lighting")}
         actions={
-          <button
+          <IconButton
             type="button"
-            className="emu-icon-button"
             aria-label="Reset lighting position"
             title="Reset lighting position"
             disabled={!lightingMoved}
             onClick={() => onChange({ tilt: DEFAULT_STAGE.tilt })}
           >
             <Icon icon={RotateCcw} />
-          </button>
+          </IconButton>
         }
       >
-        <div className="emu-knobs">
+        <div {...stylex.props(instrumentStyles.element, styles.knobs, instrumentStyles.motion)}>
           <Knob
             label="Horizontal angle"
             value={stage.tilt.x}
@@ -111,19 +123,18 @@ export function StageTab({
         open={open.position}
         onToggle={toggle("position")}
         actions={
-          <button
+          <IconButton
             type="button"
-            className="emu-icon-button"
             aria-label="Reset phone position"
             title="Reset phone position"
             disabled={!viewMoved}
             onClick={() => onChange({ yaw: DEFAULT_STAGE.yaw, pitch: DEFAULT_STAGE.pitch })}
           >
             <Icon icon={RotateCcw} />
-          </button>
+          </IconButton>
         }
       >
-        <div className="emu-knobs">
+        <div {...stylex.props(instrumentStyles.element, styles.knobs, instrumentStyles.motion)}>
           <Knob
             label="Horizontal rotation"
             value={stage.yaw}
@@ -156,15 +167,9 @@ export function StageTab({
         open={open.reveal}
         onToggle={toggle("reveal")}
         actions={
-          <button
-            type="button"
-            className="emu-icon-button"
-            aria-label="Play the reveal"
-            title="Play"
-            onClick={onReplay}
-          >
+          <IconButton type="button" aria-label="Play the reveal" title="Play" onClick={onReplay}>
             <Icon icon={Play} />
-          </button>
+          </IconButton>
         }
       >
         <Slider
@@ -176,9 +181,7 @@ export function StageTab({
           unit="ms"
           onChange={(reveal) => onChange({ reveal })}
         />
-        <p className="emu-hint">
-          The home page's entrance: the drawing wipes into the model as it leaps.
-        </p>
+        <Hint>The home page's entrance: the drawing wipes into the model as it leaps.</Hint>
       </Section>
 
       <Section title="Size" open={open.size} onToggle={toggle("size")}>

@@ -1,6 +1,6 @@
 import { ClientOnly, createFileRoute } from "@tanstack/react-router";
 import { lazy, Suspense } from "react";
-import { ExpFrame } from "../../components/ExperimentFrame";
+import { ExpFrame, ExperimentLoading } from "../../components/ExperimentFrame";
 import { experimentFontLinks } from "../../experiments/font-links";
 import { phoneAssetLinks } from "../../phone/asset-links";
 import { pageHead } from "../../seo";
@@ -18,7 +18,7 @@ export const Route = createFileRoute("/exp/nokia-emulator")({
 });
 
 function NokiaEmulatorRoute() {
-  const loading = <p className="exp-loading">Loading the emulator…</p>;
+  const loading = <ExperimentLoading>Loading the emulator…</ExperimentLoading>;
   return (
     <ExpFrame
       title="Nokia 3310 emulator"
