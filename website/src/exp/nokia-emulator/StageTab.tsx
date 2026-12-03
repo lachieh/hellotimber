@@ -6,10 +6,9 @@ import {
   DEFAULT_STAGE,
   LIGHT_ANGLE,
   LIGHT_INTENSITY,
-  PITCH,
+  ROTATION,
   SCALE,
   TILT,
-  YAW,
   type StageSettings,
 } from "./stage-settings";
 
@@ -30,7 +29,7 @@ export function StageTab({
   const [open, setOpen] = useState({
     light: true,
     lighting: true,
-    turn: true,
+    position: true,
     reveal: true,
     size: true,
   });
@@ -108,15 +107,15 @@ export function StageTab({
       </Section>
 
       <Section
-        title="Turn"
-        open={open.turn}
-        onToggle={toggle("turn")}
+        title="Position"
+        open={open.position}
+        onToggle={toggle("position")}
         actions={
           <button
             type="button"
             className="emu-icon-button"
-            aria-label="Reset the phone's turn"
-            title="Reset turn"
+            aria-label="Reset phone position"
+            title="Reset phone position"
             disabled={!viewMoved}
             onClick={() => onChange({ yaw: DEFAULT_STAGE.yaw, pitch: DEFAULT_STAGE.pitch })}
           >
@@ -126,19 +125,19 @@ export function StageTab({
       >
         <div className="emu-knobs">
           <Knob
-            label="Turn"
+            label="Horizontal rotation"
             value={stage.yaw}
-            min={YAW.min}
-            max={YAW.max}
+            min={ROTATION.min}
+            max={ROTATION.max}
             format={signed}
             unit="°"
             onChange={(yaw) => onChange({ yaw })}
           />
           <Knob
-            label="Tip"
+            label="Vertical rotation"
             value={stage.pitch}
-            min={PITCH.min}
-            max={PITCH.max}
+            min={ROTATION.min}
+            max={ROTATION.max}
             format={signed}
             unit="°"
             onChange={(pitch) => onChange({ pitch })}

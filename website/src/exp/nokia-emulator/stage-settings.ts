@@ -26,8 +26,7 @@ export interface StageSettings {
 
 export const LIGHT_ANGLE = { min: -180, max: 180 } as const;
 export const LIGHT_INTENSITY = { min: 0, max: 3 } as const;
-export const YAW = { min: -75, max: 75 } as const;
-export const PITCH = { min: -35, max: 35 } as const;
+export const ROTATION = { min: -180, max: 180 } as const;
 export const SCALE = { min: 50, max: 125 } as const;
 /** The tilt sensor's range (tilt.ts saturates past 25°). */
 export const TILT = { min: -25, max: 25 } as const;
@@ -65,7 +64,7 @@ export function rimLightPosition(angle: number, distance = 10): [number, number,
 /** The studio camera: a little above the phone, so its contact shadow reads on the floor. */
 export const CAMERA: StageOrbit = { yaw: 0, pitch: 8 * RAD };
 
-/** The phone turned by the Stage tab's knobs, over its idle `float`. */
+/** The phone turned by the Stage tab's Position knobs, over its idle `float`. */
 export function turned(
   settings: Pick<StageSettings, "yaw" | "pitch">,
   float: StageDrift,
