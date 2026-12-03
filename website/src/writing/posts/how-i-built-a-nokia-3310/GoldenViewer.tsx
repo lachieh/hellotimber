@@ -1,3 +1,4 @@
+import * as stylex from "@stylexjs/stylex";
 import {
   memo,
   useEffect,
@@ -22,8 +23,15 @@ import {
   type SourceMap,
 } from "./goldens";
 import { Choices } from "../../../components/Choices";
-import { Figure, NO_FORM_RESTORE } from "../../../components/Figure";
+import { Figure, FigureButton } from "../../../components/Figure";
 import { PixelLcd } from "../../../components/phone/Lcd";
+
+const styles = stylex.create({
+  // Wide enough that "Play", "Pause" and "Play again" don't move what's beside it.
+  play: {
+    minWidth: "6.5rem",
+  },
+});
 
 const CHOICES = GOLDEN_CHOICES.map((choice) => ({
   id: choice.id,
@@ -284,15 +292,13 @@ export function GoldenViewer({ caption }: { caption: ReactNode }) {
               status={status}
             />
             <div className="fig-golden__transport">
-              <button
-                type="button"
-                className="fig-button"
+              <FigureButton
+                style={styles.play}
                 disabled={playback === null}
-                {...NO_FORM_RESTORE}
                 onClick={() => setPlaying((now) => !now)}
               >
                 {playing ? "Pause" : ms >= durationMs && durationMs > 0 ? "Play again" : "Play"}
-              </button>
+              </FigureButton>
               <p className="fig-golden__frame">
                 {playback !== null && frame !== null
                   ? `Frame ${playback.frames.indexOf(frame) + 1} of ${playback.frames.length}`

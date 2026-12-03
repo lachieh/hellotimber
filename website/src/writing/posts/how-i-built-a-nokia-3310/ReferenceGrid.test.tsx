@@ -24,8 +24,7 @@ describe("ReferenceGrid", () => {
 
   it("renders a numbered figure with lazy images and ordinary links to larger files", () => {
     const html = renderToStaticMarkup(<ReferenceGrid caption="The reference pile." />);
-    expect(html).toContain('data-kind="reference-grid"');
-    expect(html).toContain('<figcaption class="fig-caption">The reference pile.</figcaption>');
+    expect(html).toMatch(/<figcaption[^>]*>The reference pile.<\/figcaption>/);
     expect([...html.matchAll(/loading="lazy"/g)]).toHaveLength(REFERENCES.length);
     for (const reference of REFERENCES) {
       expect(html).toContain(`href="${reference.src}"`);

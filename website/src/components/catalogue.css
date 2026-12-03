@@ -1,4 +1,6 @@
-/* Not yet StyleX. In a layer under it, so a converted element's own styles always win. */
+/* Not yet StyleX. In a layer under it, so a converted element's own styles always win.
+   Nothing here styles a link, a keycap or a focus ring any more: each element does that itself
+   (TextLink, Kbd, focus.ring). */
 @layer reset, legacy;
 
 @layer legacy {
@@ -16,44 +18,6 @@
     column-gap: var(--gutter);
     align-items: start;
     padding: 0 var(--margin) var(--margin);
-  }
-
-  .cat :is(h1, h2, p, ul, ol, dl, dd) {
-    margin: 0;
-  }
-
-  .cat :is(ul, ol) {
-    padding: 0;
-    list-style: none;
-  }
-
-  .cat a {
-    color: inherit;
-    text-decoration-line: underline;
-    text-decoration-thickness: 1px;
-    text-decoration-color: color-mix(in oklch, var(--ink) 35%, transparent);
-    text-underline-offset: 0.22em;
-    transition: text-decoration-color 150ms var(--ease-out);
-  }
-
-  .cat a:hover {
-    text-decoration-color: var(--ink);
-  }
-
-  .cat :is(a, button, summary):focus-visible {
-    outline: 2px solid var(--signal);
-    outline-offset: 3px;
-  }
-
-  .cat kbd {
-    display: inline-block;
-    min-width: 1.6em;
-    padding: 0 0.35em;
-    border: 1px solid var(--ink);
-    border-radius: 3px;
-    font: 600 0.8125rem/1.35 var(--font);
-    font-variant-numeric: tabular-nums;
-    text-align: center;
   }
 
   .cat-display {

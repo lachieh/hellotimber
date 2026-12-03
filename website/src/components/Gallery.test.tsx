@@ -24,9 +24,7 @@ describe("Gallery", () => {
     expect(slides(html)).toEqual(["1 of 3: The desk", "2 of 3: Catalogue", "3 of 3: Item 3"]);
     expect(pages(html)).toEqual(["Show The desk", "Show Catalogue", "Show Item 3"]);
     expect(html).toContain('<p class="fig-gallery__description"><em>The catalogue</em></p>');
-    expect(html).toMatch(
-      /<figure class="fig" data-kind="gallery".*<figcaption class="fig-caption">Iterations<\/figcaption><\/figure>$/s,
-    );
+    expect(html).toMatch(/<figure.*<figcaption[^>]*>Iterations<\/figcaption><\/figure>$/s);
   });
 
   it("renders a caption child in the figcaption and leaves the slide count unchanged", () => {
@@ -40,8 +38,8 @@ describe("Gallery", () => {
     );
     expect(slides(html)).toEqual(["1 of 1: Only"]);
     expect(pages(html)).toEqual(["Show Only"]);
-    expect(html).toContain(
-      '<figcaption class="fig-caption"><a href="https://example.com/">Watch the film</a></figcaption>',
+    expect(html).toMatch(
+      /<figcaption[^>]*><a href="https:\/\/example.com\/">Watch the film<\/a><\/figcaption>/,
     );
   });
 

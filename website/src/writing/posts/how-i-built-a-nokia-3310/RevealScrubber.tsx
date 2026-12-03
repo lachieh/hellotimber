@@ -1,10 +1,18 @@
+import * as stylex from "@stylexjs/stylex";
 import { Nokia3310Sketch } from "@hellotimber/phone-3d/sketch";
 import { lazy, Suspense, useEffect, useRef, useState, type ReactNode } from "react";
 import { StageBoundary } from "../../../components/phone/StageBoundary";
 import { hasWebGL } from "../../../phone/webgl";
 import { REVEAL_MS, revealAt } from "../../../phone/reveal";
 import { DESK_FIT } from "../../../phone/stage-frame";
-import { Figure } from "../../../components/Figure";
+import { Figure, FigureButton, FigureNote } from "../../../components/Figure";
+
+const styles = stylex.create({
+  // Wide enough that "Play", "Pause" and "Play again" don't move what's beside it.
+  play: {
+    minWidth: "6.5rem",
+  },
+});
 
 const RevealStage = lazy(() => import("./RevealStage"));
 
@@ -102,9 +110,9 @@ export function RevealScrubber({ caption }: { caption: ReactNode }) {
         </div>
         <div className="fig-reveal__side">
           <div className="fig-reveal__controls">
-            <button type="button" className="fig-button" onClick={() => setPlaying((now) => !now)}>
+            <FigureButton style={styles.play} onClick={() => setPlaying((now) => !now)}>
               {playing ? "Pause" : ms >= REVEAL_MS ? "Play again" : "Play"}
-            </button>
+            </FigureButton>
             <label className="fig-slider">
               <span className="sr-only">Time into the reveal</span>
               <input
@@ -141,7 +149,7 @@ export function RevealScrubber({ caption }: { caption: ReactNode }) {
               <dd>{(1 / (1 - frame.pose.lift)).toFixed(2)}×</dd>
             </div>
           </dl>
-          {status !== undefined && <p className="fig-note">{status}</p>}
+          {status !== undefined && <FigureNote>{status}</FigureNote>}
         </div>
       </div>
     </Figure>

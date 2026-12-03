@@ -22,7 +22,7 @@ any task below; it is the standard the work is reviewed against.
 
 ## Phase 2: convert each area to StyleX
 
-Five areas, converted in parallel, each in its own checkout. An area is done when none of its
+Six areas, converted in parallel, each in its own checkout. An area is done when none of its
 elements carries an old class name, its rules are gone from the old stylesheets, and its pages
 compare clean against the baseline.
 
@@ -100,26 +100,44 @@ undone.
 
 ### Areas
 
+Three old rule sets were removed or narrowed before the areas began, so every checkout shows what
+they did and each area ports its share:
+
+- `catalogue.css` no longer styles every `a`, `kbd` and focus ring under `.cat`, or zeroes margins
+  and list styles there. Links become `<TextLink>` or `<RouteLink>`, keycaps `<Kbd>`, and every
+  link, button and `<summary>` on a catalogue page takes `focus.ring` (`components/focus.ts`). A
+  focus ring never shows in the comparison: check each interactive element by hand.
+- With the `.cat` margin reset gone, an old declaration it used to override now applies (a
+  `margin` on a `p`, say). The baseline is the truth: port the computed result, not the old rule.
+- The prose rules in `writing.css` (`.post-body strong`, `pre`, `code`, `table`, `blockquote`,
+  `li::marker`, `h2`, `h3`) no longer reach inside a `<figure>`. A figure styles its own.
+
 - [ ] **Home** (port 4321). `src/home/**`, `src/routes/_home.tsx`, `src/routes/_home/**`,
       `home.css`, and the `.phone-*` rules in `global.css`. Routes `/`, `/about`, `/work`,
       `/writing`, `/experiments`, `/contact`, `/chat`, `/snake`.
 - [ ] **Reading layout and prose** (port 4322). `src/writing/*.tsx`, `use-post-*.ts`,
-      `mdx-components.ts`, `build/remark-alerts.ts`, `components/Callout.tsx`; in `writing.css`,
-      everything before "Figures" plus the post rules under "Narrow screens". Route
+      `mdx-components.ts`, `build/remark-alerts.ts`, `build/mdx-plugins.ts`,
+      `components/Callout.tsx`; in `writing.css`, everything before "Figures" except the
+      full-width viewport rules, plus the post rules under "Narrow screens". Route
       `/writing/how-i-built-a-nokia-3310`, compared with `--skip figure`.
-- [ ] **Figures** (port 4323). `components/Figure.tsx`, `FigureBoundary.tsx`, `Choices.tsx`,
-      `Gallery.tsx`, `Screenshot.tsx`, `FullWidthViewport.tsx`, `components/phone/**`, everything
-      in `src/writing/posts/how-i-built-a-nokia-3310/`, its two stylesheets, and "Figures" onward
-      in `writing.css`. Same route, compared with `--scope figure`.
-- [ ] **Experiments** (port 4324). `src/experiments/**`, `components/ExperimentFrame.tsx`,
-      `components/controls/**`, `experiment-frame.css`, `emulator.css`, `website-2017.css`.
-      Routes `/exp/nokia-emulator`, `/exp/hellotimber-website-2017`.
-- [ ] **Dev tools** (port 4325). `src/dev/**`, `feedback.css`. These exist only on the dev server,
+- [ ] **Figure kit and the LCD figures** (port 4323). `components/Figure.tsx`,
+      `FigureBoundary.tsx`, `Choices.tsx`, `components/phone/**`; in the post's folder `LiveLcd`,
+      `KeyReplay`, `StateMachine`, `GoldenViewer`, `ManualVsGolden` and their modules; their rules
+      in `writing.css`. Same route, compared with `--scope` on those figures.
+- [ ] **Galleries and the post's other figures** (port 4324). `components/Gallery.tsx`,
+      `Screenshot.tsx`, `FullWidthViewport.tsx`; in the post's folder `CommitHistory`,
+      `ReferenceGrid`, `ModelHistory`, `ModelStage`, `RevealScrubber`, `RevealStage`,
+      `contributions/` and their modules; `commit-history.css`, `reference-grid.css` and their
+      rules in `writing.css`; `src/routes/writing/$slug.tsx`. Same route, `--scope` on those figures.
+- [ ] **Experiments** (port 4325). `src/experiments/**`, `components/ExperimentFrame.tsx`,
+      `components/controls/**`, `experiment-frame.css`, `emulator.css`, `website-2017.css`,
+      `src/routes/exp/**`. Routes `/exp/nokia-emulator`, `/exp/hellotimber-website-2017`.
+- [ ] **Dev tools** (port 4326). `src/dev/**`, `feedback.css`. These exist only on the dev server,
       so they are checked there by hand and by screenshot.
 
 ## Phase 3: integrate
 
-- [ ] Merge the five areas. Delete `catalogue.css`, the remaining old stylesheets, the legacy block
+- [ ] Merge the six areas. Delete `catalogue.css`, the remaining old stylesheets, the legacy block
       in `global.css`, `legacy-class.ts` and every use of it.
 - [ ] Compare every route against the baseline; fix what the areas could not see alone.
 - [ ] `mise exec -- vp check --fix`, `mise exec -- vp run website#test`,

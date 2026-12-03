@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useReducer, useState, type ReactNode } from "react";
 import type { FigureFirmware } from "./figure-phone";
 import { parseKeys, replay, REPLAY_START, type ReplayAction } from "./machine";
-import { Figure, NO_FORM_RESTORE } from "../../../components/Figure";
+import { Figure, FigureButton } from "../../../components/Figure";
 import { LcdScreen } from "../../../components/phone/Lcd";
 import { keyName } from "../../../phone/keyboard";
 import { useFigurePhone } from "./use-figure-phone";
@@ -105,36 +105,21 @@ export function KeyReplay({
             {state.next} of {steps.length} steps
           </p>
           <div className="fig-replay__controls">
-            <button
-              type="button"
-              className="fig-button"
+            <FigureButton
               disabled={!ready}
-              {...NO_FORM_RESTORE}
               onClick={() => {
                 if (atEnd) reset();
                 dispatch(state.playing ? "pause" : "play");
               }}
             >
               {state.playing ? "Pause" : atEnd ? "Play again" : "Play"}
-            </button>
-            <button
-              type="button"
-              className="fig-button"
-              disabled={!ready || state.playing || atEnd || waiting}
-              {...NO_FORM_RESTORE}
-              onClick={step}
-            >
+            </FigureButton>
+            <FigureButton disabled={!ready || state.playing || atEnd || waiting} onClick={step}>
               Step
-            </button>
-            <button
-              type="button"
-              className="fig-button"
-              disabled={!ready || state.next === 0}
-              {...NO_FORM_RESTORE}
-              onClick={reset}
-            >
+            </FigureButton>
+            <FigureButton disabled={!ready || state.next === 0} onClick={reset}>
               Reset
-            </button>
+            </FigureButton>
           </div>
         </div>
       </div>

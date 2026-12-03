@@ -252,7 +252,7 @@
   }
 
   /* A heading a contents link lands on sits a little below the window's top edge. */
-  .post-body :is(h2, h3) {
+  .post-body :is(h2, h3):where(:not(figure *)) {
     scroll-margin-top: 1.5rem;
   }
 
@@ -266,7 +266,7 @@
     text-wrap: pretty;
   }
 
-  .post-body h2 {
+  .post-body h2:where(:not(figure *)) {
     margin-top: 2.25rem;
     padding-top: 0.625rem;
     border-top: 1px solid var(--ink);
@@ -277,7 +277,7 @@
     text-wrap: balance;
   }
 
-  .post-body h3 {
+  .post-body h3:where(:not(figure *)) {
     margin-top: 1rem;
     font-size: 1.0625rem;
     font-weight: 600;
@@ -299,15 +299,15 @@
     list-style: decimal;
   }
 
-  .post-body li::marker {
+  .post-body li:where(:not(figure *))::marker {
     color: var(--ink-2);
   }
 
-  .post-body strong {
+  .post-body strong:where(:not(figure *)) {
     font-weight: 600;
   }
 
-  .post-body blockquote {
+  .post-body blockquote:where(:not(figure *)) {
     margin: 0;
     padding-left: 1rem;
     border-left: 1px solid var(--ink);
@@ -563,7 +563,7 @@
     color: var(--ink-2);
   }
 
-  .post-body :not(pre) > code {
+  .post-body :not(pre) > code:where(:not(figure *)) {
     font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
     font-size: 0.875em;
     overflow-wrap: anywhere;
@@ -571,7 +571,7 @@
 
   /* Code: ink on paper between an ink rule and a hairline, like a spec table. Shiki colours the
    spans at build time (code-theme.ts). */
-  .post-body pre {
+  .post-body pre:where(:not(figure *)) {
     margin: 0.5rem 0;
     padding: 0.875rem 0 1rem;
     overflow-x: auto;
@@ -583,26 +583,26 @@
     tab-size: 2;
   }
 
-  .post-body pre:focus-visible {
+  .post-body pre:where(:not(figure *)):focus-visible {
     outline: 2px solid var(--signal);
     outline-offset: 3px;
   }
 
-  .post-body table {
+  .post-body table:where(:not(figure *)) {
     border-collapse: collapse;
     font-size: 1rem;
     font-variant-numeric: tabular-nums;
   }
 
-  .post-body th,
-  .post-body td {
+  .post-body th:where(:not(figure *)),
+  .post-body td:where(:not(figure *)) {
     padding: 0.5rem 1rem 0.5625rem 0;
     border-bottom: 1px solid var(--hairline);
     text-align: left;
     vertical-align: top;
   }
 
-  .post-body thead th {
+  .post-body thead th:where(:not(figure *)) {
     border-top: 1px solid var(--ink);
     color: var(--ink-2);
     font-size: var(--label);
@@ -668,65 +668,6 @@
   }
 
   /* --- Figures ----------------------------------------------------------- */
-
-  /* A figure: an ink rule, the exhibit on paper, then the numbered caption under a hairline, as
-   under the homepage's phone. */
-  .fig {
-    counter-increment: figure;
-    margin: 1.25rem 0;
-  }
-
-  .fig-body {
-    padding: 0.5rem 0 1.5rem;
-  }
-
-  .fig-caption {
-    padding-top: 0.5rem;
-    border-top: 1px solid var(--hairline);
-    color: var(--ink-2);
-    font-size: var(--label);
-    line-height: 1.4;
-    text-wrap: pretty;
-  }
-
-  .fig-caption::before {
-    content: "Fig. " counter(figure);
-    margin-right: 0.5em;
-    color: var(--ink);
-    font-weight: 600;
-  }
-
-  /* A figure that failed to render (FigureBoundary): a caption-sized note in its place, under a
-   hairline, with a way to try it again. */
-  .fig-failed {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.25rem 1rem;
-    align-items: baseline;
-    margin: 1.25rem 0;
-    padding-top: 0.5rem;
-    border-top: 1px solid var(--hairline);
-    color: var(--ink-2);
-    font-size: var(--label);
-    line-height: 1.4;
-  }
-
-  .fig-failed button {
-    padding: 0;
-    border: 0;
-    background: none;
-    color: var(--ink);
-    font: inherit;
-    text-decoration: underline;
-    text-decoration-color: color-mix(in oklch, var(--ink) 35%, transparent);
-    text-decoration-thickness: 1px;
-    text-underline-offset: 0.22em;
-    cursor: pointer;
-  }
-
-  .fig-failed button:hover {
-    text-decoration-color: var(--ink);
-  }
 
   /* The phone's screen keeps its own look: the 3310's green-grey LCD in a dark surround. */
   .fig-phone {
@@ -885,47 +826,6 @@
     display: grid;
     place-items: center;
     color: #43523d;
-    font-size: var(--label);
-  }
-
-  /* The keys: the catalogue's keycaps, held while pressed. */
-
-  .fig-button {
-    min-height: 2.5rem;
-    padding: 0 0.75rem;
-    border: 1px solid var(--ink);
-    border-radius: 2px;
-    background: var(--paper);
-    color: var(--ink);
-    font: 600 var(--label) / 1 var(--font);
-    font-variant-numeric: tabular-nums;
-    cursor: pointer;
-    touch-action: manipulation;
-    user-select: none;
-    -webkit-user-select: none;
-    transition:
-      background-color 100ms var(--ease-out),
-      color 100ms var(--ease-out);
-  }
-
-  .fig-button:active:not(:disabled) {
-    background: var(--ink);
-    color: var(--paper);
-  }
-
-  .fig-button:disabled {
-    border-color: var(--hairline);
-    color: var(--ink-2);
-    cursor: default;
-  }
-
-  .fig :is(button, input):focus-visible {
-    outline: 2px solid var(--signal);
-    outline-offset: 3px;
-  }
-
-  .fig-note {
-    color: var(--ink-2);
     font-size: var(--label);
   }
 
@@ -1235,10 +1135,6 @@
     z-index: 2;
   }
 
-  .fig-reveal__controls .fig-button {
-    min-width: 6.5rem;
-  }
-
   .fig-slider {
     flex: 1 1 10rem;
     display: flex;
@@ -1444,10 +1340,6 @@
     gap: 1rem;
   }
 
-  .fig-golden__transport .fig-button {
-    min-width: 6.5rem;
-  }
-
   .fig-golden__frame {
     text-align: right;
     color: var(--ink-2);
@@ -1651,7 +1543,6 @@
       transition: none;
     }
 
-    .fig-button,
     .fig-sketch-keys__fill,
     .fig-sketch-keys__print {
       transition: none;
