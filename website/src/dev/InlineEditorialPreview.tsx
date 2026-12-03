@@ -9,7 +9,7 @@ function normalize(text: string): string {
 export function findPassage(anchor: string): HTMLElement | undefined {
   const prefix = normalize(anchor);
   const matches = [
-    ...document.querySelectorAll<HTMLElement>(".post-article :is(p, h1, h2, h3, h4, h5, h6)"),
+    ...document.querySelectorAll<HTMLElement>("[data-post-article] :is(p, h1, h2, h3, h4, h5, h6)"),
   ].filter(
     (element) =>
       element.getClientRects().length > 0 && normalize(element.innerText).startsWith(prefix),

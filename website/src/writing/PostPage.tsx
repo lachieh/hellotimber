@@ -72,7 +72,7 @@ export function PostPage({ post }: { post: Post }) {
         </div>
       </aside>
       <main className="cat-main post-main">
-        <article className="post-article" ref={articleRef}>
+        <article className="post-article" data-post-article="" ref={articleRef}>
           <header className="post-header">
             <h1 className="cat-display">{post.title}</h1>
             <p className="cat-standfirst">{post.summary}</p>

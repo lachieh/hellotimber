@@ -2,7 +2,7 @@ import { useEffect, type RefObject } from "react";
 
 const DESKTOP = "(min-width: 900px)";
 const CONTENT = "[data-post-content]";
-const VIEWPORT = ".post-viewport-anchor";
+const VIEWPORT = "[data-post-viewport]";
 
 type Bounds = Pick<DOMRectReadOnly, "left" | "top" | "right" | "bottom">;
 

@@ -160,7 +160,7 @@ export function FullWidthViewport(props: FullWidthViewportProps) {
 
   const paddingInline = `${insets.left}px ${insets.right}px`;
   return (
-    <div className="post-viewport-anchor" ref={anchorRef}>
+    <div className="post-viewport-anchor" data-post-viewport="" ref={anchorRef}>
       {/* oxlint-disable-next-line jsx-a11y/no-noninteractive-tabindex -- the scroll mode supports arrow keys */}
       <div
         className={props.className ? `post-viewport ${props.className}` : "post-viewport"}
