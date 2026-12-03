@@ -23,19 +23,20 @@ function scrollViewport(element: Element): Bounds {
 
 export function usePostSideOverlap(
   sideRef: RefObject<HTMLElement | null>,
+  sideContentRef: RefObject<HTMLDivElement | null>,
   articleRef: RefObject<HTMLElement | null>,
   slug: string,
 ) {
   useEffect(() => {
     const side = sideRef.current;
     const article = articleRef.current;
-    const sidebar = side?.querySelector(".post-side__content");
+    const sidebar = sideContentRef.current;
     if (side === null || article === null || !sidebar) return;
 
     const desktop = matchMedia(DESKTOP);
-    const sideItems = side.querySelectorAll(".post-back a, .post-details, .post-contents__label");
-    const contentsScroll = side.querySelector(".post-contents__scroll");
-    const contentsItems = side.querySelectorAll(".post-contents__rail, .post-contents__list");
+    const sideItems = side.querySelectorAll("[data-post-side-item], dl");
+    const contentsScroll = side.querySelector("[data-post-contents-scroll]");
+    const contentsItems = side.querySelectorAll("[data-post-contents-extent]");
     const targets = new Set<Element>();
     const onScreen = new Set<Element>();
     let frame = 0;
@@ -132,7 +133,7 @@ export function usePostSideOverlap(
       const next = new Set<Element>();
       if (desktop.matches) {
         for (const item of article.querySelectorAll(
-          `:scope > :not(.post-body), :scope > .post-body > *, ${CONTENT}`,
+          `:scope > :not([data-post-body]), :scope > [data-post-body] > *, ${CONTENT}`,
         )) {
           // A viewport contributes its painted items. Its track, padding and scrollbars have no
           // bearing on the sidebar.
@@ -170,7 +171,7 @@ export function usePostSideOverlap(
           ({ type, target, addedNodes, removedNodes }) =>
             type === "attributes" ||
             target === article ||
-            (target instanceof Element && target.matches(".post-body")) ||
+            (target instanceof Element && target.matches("[data-post-body]")) ||
             [...addedNodes, ...removedNodes].some(
               (node) =>
                 node instanceof Element &&
@@ -206,5 +207,5 @@ export function usePostSideOverlap(
       contentsScroll?.removeEventListener("scroll", schedule);
       side.removeAttribute("data-content-overlap");
     };
-  }, [sideRef, articleRef, slug]);
+  }, [sideRef, sideContentRef, articleRef, slug]);
 }

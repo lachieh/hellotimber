@@ -1,12 +1,13 @@
 // GitHub's alerts in a post: a blockquote that opens `[!NOTE]` (or TIP, IMPORTANT, WARNING,
-// CAUTION) becomes an `<aside class="post-callout">` titled with its kind, or with the rest of that
+// CAUTION) becomes a `<Callout>` titled with its kind, or with the rest of that
 // first line (`> [!NOTE] TL;DR`, as Obsidian allows). Any other blockquote stays a quote.
 
 interface Node {
   type: string;
   value?: string;
   children?: Node[];
-  data?: { hName?: string; hProperties?: Record<string, unknown> };
+  name?: string;
+  attributes?: { type: "mdxJsxAttribute"; name: string; value: string }[];
 }
 
 export const ALERT_KINDS = ["note", "tip", "important", "warning", "caution"] as const;
@@ -35,21 +36,11 @@ function alertOf(quote: Node): void {
   if (text.value === "") first.children!.shift();
   if (first.children!.length === 0) quote.children!.shift();
 
-  quote.data = {
-    hName: "aside",
-    hProperties: { className: ["post-callout"], dataKind: kind, ariaLabel: title },
-  };
-  quote.children = [
-    {
-      type: "paragraph",
-      data: { hProperties: { className: ["post-callout__title"] } },
-      children: [{ type: "text", value: title }],
-    },
-    {
-      type: "alertBody",
-      data: { hName: "div", hProperties: { className: ["post-callout__body"] } },
-      children: quote.children!,
-    },
+  quote.type = "mdxJsxFlowElement";
+  quote.name = "Callout";
+  quote.attributes = [
+    { type: "mdxJsxAttribute", name: "kind", value: kind },
+    { type: "mdxJsxAttribute", name: "title", value: title },
   ];
 }
 

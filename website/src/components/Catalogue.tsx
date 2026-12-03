@@ -1,7 +1,7 @@
 // The catalogue page (website/DESIGN.md): one grid every page of the site sets its columns on, the
 // running head across its top, and the column the page's own content reads in.
 import * as stylex from "@stylexjs/stylex";
-import type { StyleXStyles } from "@stylexjs/stylex";
+import type { StyleXStyles, CompiledStyles } from "@stylexjs/stylex";
 import { createContext, type ComponentProps, type ReactNode } from "react";
 import { site } from "../content/site";
 import { color, media, page } from "../tokens.stylex";
@@ -60,7 +60,7 @@ const styles = stylex.create({
 export function Catalogue({
   style,
   ...props
-}: Omit<ComponentProps<"div">, "className" | "style"> & { style?: StyleXStyles }) {
+}: Omit<ComponentProps<"div">, "className" | "style"> & { style?: StyleXStyles | CompiledStyles }) {
   return <div {...props} {...stylex.props(styles.page, style)} />;
 }
 

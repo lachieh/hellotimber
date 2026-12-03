@@ -1,103 +1,122 @@
+// @vitest-environment jsdom
+import { compileFunction } from "node:vm";
+import { getByRole } from "@testing-library/dom";
 import mdx from "@mdx-js/rollup";
 import remarkGfm from "remark-gfm";
-import { createElement } from "react";
+import { createElement, type ComponentType } from "react";
+import * as runtime from "react/jsx-runtime";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vite-plus/test";
+import { Callout } from "../../components/Callout";
 import { PostLink } from "../PostLink";
 import { remarkAlerts } from "./remark-alerts";
 
-async function compile(source: string): Promise<string> {
-  const plugin = mdx({ remarkPlugins: [remarkGfm, remarkAlerts], jsx: true }) as unknown as {
+async function compile(source: string): Promise<HTMLElement> {
+  const plugin = mdx({
+    remarkPlugins: [remarkGfm, remarkAlerts],
+    outputFormat: "function-body",
+  }) as unknown as {
     transform: (code: string, id: string) => Promise<{ code: string }>;
   };
-  return (await plugin.transform(source, "/post.mdx")).code.replace(/\s+/g, " ");
+  const { code } = await plugin.transform(source, "/post.mdx");
+  const { default: Content } = compileFunction(code)(runtime) as {
+    default: ComponentType<{ components: { Callout: typeof Callout } }>;
+  };
+  const root = document.createElement("div");
+  root.innerHTML = renderToStaticMarkup(createElement(Content, { components: { Callout } }));
+  return root;
 }
 
 describe("a post's markdown", () => {
-  it("renders a GitHub alert as a callout titled by its kind", async () => {
-    const code = await compile("> [!WARNING]\n> Mind the gap.\n");
-    expect(code).toContain(
-      '<_components.aside className="post-callout" data-kind="warning" aria-label="Warning">',
-    );
-    expect(code).toContain(
-      '<_components.p className="post-callout__title">{"Warning"}</_components.p>',
-    );
-    expect(code).toContain('<_components.div className="post-callout__body">');
-    expect(code).toContain('{"Mind the gap."}');
-    expect(code).not.toContain("[!WARNING]");
-    expect(code).not.toContain("blockquote");
+  it("renders a GitHub alert as a named complementary callout", async () => {
+    const root = await compile("> [!WARNING]\n> Mind the gap.\n");
+    const aside = getByRole(root, "complementary", { name: "Warning" });
+    expect(aside?.getAttribute("aria-label")).toBe("Warning");
+    expect(aside?.textContent).toBe("WarningMind the gap.");
+    expect(root.querySelector("blockquote")).toBeNull();
   });
 
   it("titles an alert with the rest of its first line", async () => {
-    const code = await compile("> [!NOTE] TL;DR\n>\n> - one\n> - two\n");
-    expect(code).toContain('data-kind="note" aria-label="TL;DR"');
-    expect(code).toContain('{"TL;DR"}');
-    expect(code).toContain("<_components.ul>");
+    const root = await compile("> [!NOTE] TL;DR\n>\n> - one\n> - two\n");
+    expect(getByRole(root, "complementary", { name: "TL;DR" }).textContent).toContain("one");
+    expect([...root.querySelectorAll("li")].map((item) => item.textContent)).toEqual([
+      "one",
+      "two",
+    ]);
   });
 
   it("leaves an ordinary quote a quote", async () => {
-    const code = await compile("> [not an alert] just brackets\n");
-    expect(code).toContain("<_components.blockquote>");
-    expect(code).not.toContain("post-callout");
+    const root = await compile("> [not an alert] just brackets\n");
+    expect(root.querySelector("blockquote")?.textContent?.trim()).toBe(
+      "[not an alert] just brackets",
+    );
+    expect(root.querySelector("aside")).toBeNull();
   });
 
   it("parses GitHub's tables, strikethrough, task lists and footnotes", async () => {
-    const code = await compile(
+    const root = await compile(
       "| a | b |\n| - | - |\n| 1 | 2 |\n\n~~gone~~\n\n- [x] done\n\nA claim.[^1]\n\n[^1]: The source.\n",
     );
-    expect(code).toContain("<_components.table>");
-    expect(code).toContain("<_components.del>");
-    expect(code).toContain('type="checkbox"');
-    expect(code).toContain("data-footnotes");
+    expect(root.querySelector("table")?.textContent).toContain("12");
+    expect(root.querySelector("del")?.textContent).toBe("gone");
+    expect(root.querySelector<HTMLInputElement>('input[type="checkbox"]')?.checked).toBe(true);
+    expect(root.querySelector("[data-footnotes]")?.textContent).toContain("The source.");
   });
 
   it("renumbers notes in reference order while keeping named targets and backlinks stable", async () => {
     const notes = "\n\n[^firmware]: The original firmware.\n\n[^canvas]: The first site.";
     const before = await compile("First.[^canvas] Next.[^firmware] Again.[^canvas]" + notes);
     const after = await compile("Next.[^firmware] First.[^canvas] Again.[^canvas]" + notes);
-
-    const reference = (name: string, number: number) =>
-      `href="#user-content-fn-${name}" id="user-content-fnref-${name}" data-footnote-ref aria-describedby="footnote-label">{"${number}"}`;
-
-    expect(before).toContain(reference("canvas", 1));
-    expect(before).toContain(reference("firmware", 2));
-    expect(after).toContain(reference("firmware", 1));
-    expect(after).toContain(reference("canvas", 2));
-
-    const canvasTarget = '<_components.li id="user-content-fn-canvas">';
-    const firmwareTarget = '<_components.li id="user-content-fn-firmware">';
-    expect(before.indexOf(canvasTarget)).toBeGreaterThan(-1);
-    expect(before.indexOf(firmwareTarget)).toBeGreaterThan(before.indexOf(canvasTarget));
-    expect(after.indexOf(firmwareTarget)).toBeGreaterThan(-1);
-    expect(after.indexOf(canvasTarget)).toBeGreaterThan(after.indexOf(firmwareTarget));
-    expect(after).toContain('id="user-content-fnref-canvas-2" data-footnote-ref');
-    expect(after).toContain('href="#user-content-fnref-canvas-2" data-footnote-backref');
+    const reference = (root: HTMLElement, name: string) =>
+      root.querySelector(`[id="user-content-fnref-${name}"]`);
+    expect(reference(before, "canvas")?.textContent).toBe("1");
+    expect(reference(before, "firmware")?.textContent).toBe("2");
+    expect(reference(after, "firmware")?.textContent).toBe("1");
+    expect(reference(after, "canvas")?.textContent).toBe("2");
+    expect(reference(after, "canvas")?.getAttribute("href")).toBe("#user-content-fn-canvas");
+    expect([...before.querySelectorAll("li[id]")].map((item) => item.id)).toEqual([
+      "user-content-fn-canvas",
+      "user-content-fn-firmware",
+    ]);
+    expect([...after.querySelectorAll("li[id]")].map((item) => item.id)).toEqual([
+      "user-content-fn-firmware",
+      "user-content-fn-canvas",
+    ]);
+    expect(after.querySelector('[id="user-content-fnref-canvas-2"]')).not.toBeNull();
+    expect(
+      after.querySelector('[href="#user-content-fnref-canvas-2"][data-footnote-backref]'),
+    ).not.toBeNull();
   });
 
   it("gives footnote navigation semantics separate from ordinary links", () => {
-    const reference = renderToStaticMarkup(
+    const root = document.createElement("div");
+    root.innerHTML = renderToStaticMarkup(
       createElement(
-        PostLink,
-        {
-          href: "#user-content-fn-canvas",
-          "data-footnote-ref": true,
-          "aria-describedby": "footnote-label",
-        },
-        "1",
+        "div",
+        null,
+        createElement(
+          PostLink,
+          {
+            href: "#user-content-fn-canvas",
+            "data-footnote-ref": true,
+            "aria-describedby": "footnote-label",
+          },
+          "1",
+        ),
+        createElement(
+          PostLink,
+          { href: "#user-content-fnref-canvas", "data-footnote-backref": "" },
+          "↩",
+        ),
+        createElement(PostLink, { href: "/writing" }, "Writing"),
       ),
     );
-    const backlink = renderToStaticMarkup(
-      createElement(
-        PostLink,
-        { href: "#user-content-fnref-canvas", "data-footnote-backref": "" },
-        "↩",
-      ),
+    expect(root.querySelector('[role="doc-noteref"]')?.getAttribute("href")).toBe(
+      "#user-content-fn-canvas",
     );
-    const ordinary = renderToStaticMarkup(createElement(PostLink, { href: "/writing" }, "Writing"));
-
-    expect(reference).toContain('href="#user-content-fn-canvas"');
-    expect(reference).toContain('role="doc-noteref"');
-    expect(backlink).toContain('role="doc-backlink"');
-    expect(ordinary).toBe('<a href="/writing">Writing</a>');
+    expect(root.querySelector('[role="doc-backlink"]')?.textContent).toBe("↩");
+    const ordinary = root.querySelector('[href="/writing"]');
+    expect(ordinary?.textContent).toBe("Writing");
+    expect(ordinary?.hasAttribute("role")).toBe(false);
   });
 });

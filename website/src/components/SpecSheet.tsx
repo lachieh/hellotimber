@@ -48,22 +48,24 @@ export function SpecSheet({
   );
 }
 
-/** One fact: its name and its value. `style` sets the row, `termStyle` the name. */
+/** One fact: its name and its value. `style` sets the row, `termStyle` the name, `valueStyle` the value. */
 export function Spec({
   term,
   children,
   style,
   termStyle,
+  valueStyle,
 }: {
   term: ReactNode;
   children: ReactNode;
   style?: StyleXStyles;
   termStyle?: StyleXStyles;
+  valueStyle?: StyleXStyles;
 }) {
   return (
     <div {...stylex.props(styles.row, style)}>
       <dt {...stylex.props(styles.term, termStyle)}>{term}</dt>
-      <dd {...stylex.props(styles.value)}>{children}</dd>
+      <dd {...stylex.props(styles.value, valueStyle)}>{children}</dd>
     </div>
   );
 }

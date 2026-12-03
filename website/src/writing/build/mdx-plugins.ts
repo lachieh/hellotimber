@@ -34,7 +34,7 @@ export function writingMdx({
   cacheOnly: boolean;
 }): Plugin {
   const plugin = mdx({
-    remarkRehypeOptions: { footnoteLabelProperties: { className: ["post-footnotes__label"] } },
+    remarkRehypeOptions: { footnoteLabelProperties: {} },
     remarkPlugins: [
       remarkFrontmatter,
       remarkGfm,

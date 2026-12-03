@@ -1,5 +1,94 @@
+import * as stylex from "@stylexjs/stylex";
+import { color, ease, media } from "../tokens.stylex";
+import { focus } from "../components/focus";
+import { sideMarker } from "../components/Reading.stylex";
 import { useEffect, useId, useRef, useState, type RefObject } from "react";
 import type { PostHeading } from "./frontmatter";
+
+const styles = stylex.create({
+  contents: {
+    display: { default: "grid", [media.narrow]: "none" },
+    gridTemplateRows: "auto minmax(0, 1fr)",
+    gap: "0.5rem",
+    minHeight: 0,
+  },
+  label: {
+    justifySelf: "start",
+    color: color.ink,
+    fontSize: "0.8125rem",
+    fontWeight: 600,
+    lineHeight: 1.35,
+  },
+  body: {
+    display: "grid",
+    minHeight: 0,
+    borderTopWidth: 1,
+    borderTopStyle: "solid",
+    borderTopColor: color.ink,
+  },
+  scroll: {
+    position: "relative",
+    display: "grid",
+    gridTemplateColumns: "2px minmax(0, 1fr)",
+    // One row as tall as the list, so the rail ends where the list does.
+    alignContent: "start",
+    alignItems: "stretch",
+    rowGap: 0,
+    columnGap: "0.75rem",
+    minHeight: 0,
+    overflowY: "auto",
+    // Leave room for the link's focus ring inside the scrolling column.
+    marginBlock: 0,
+    marginInline: "-0.375rem",
+    paddingBlock: "0.5rem",
+    paddingInline: "0.375rem",
+    scrollbarColor: `${color.hairline} transparent`,
+    scrollbarWidth: "thin",
+    pointerEvents: {
+      default: null,
+      [media.wide]: {
+        default: "auto",
+        [stylex.when.ancestor(":is([data-content-overlap]):not(:has(:focus-visible))", sideMarker)]:
+          "none",
+      },
+    },
+  },
+  rail: { position: "relative", overflow: "hidden", backgroundColor: color.hairline },
+  read: (fill: number) => ({
+    position: "absolute",
+    inset: 0,
+    backgroundColor: color.ink,
+    transformOrigin: "top",
+    transform: `scaleY(${fill})`,
+  }),
+  list: {
+    display: "grid",
+    alignContent: "start",
+    gap: "0.5rem",
+    margin: 0,
+    padding: 0,
+    listStyleType: "none",
+  },
+  nested: { paddingLeft: "0.75rem" },
+  link: {
+    display: "block",
+    color: { default: color.ink2, ":hover": color.ink },
+    lineHeight: 1.35,
+    textDecorationLine: { default: "none", ":hover": "underline" },
+    textDecorationColor: {
+      default: null,
+      ":hover": `color-mix(in oklch, ${color.ink} 35%, transparent)`,
+    },
+    textDecorationThickness: { default: null, ":hover": "1px" },
+    textUnderlineOffset: { default: null, ":hover": "0.22em" },
+    transitionProperty: "text-decoration-color",
+    transitionDuration: "150ms",
+    transitionTimingFunction: ease.out,
+    textWrap: "pretty",
+    outlineOffset: { default: null, ":focus-visible": 2 },
+  },
+  current: { color: color.ink, fontWeight: 650 },
+});
 
 /** How far down the window counts as "reading here". */
 const EYE_LINE = 0.3;
@@ -120,22 +209,27 @@ export function PostContents({ headings }: { headings: readonly PostHeading[] })
 
   if (headings.length === 0) return null;
   return (
-    <nav className="post-contents" aria-labelledby={labelId}>
-      <h2 className="post-contents__label" id={labelId}>
+    <nav {...stylex.props(styles.contents)} aria-labelledby={labelId}>
+      <h2 data-post-side-item="" {...stylex.props(styles.label)} id={labelId}>
         On this page
       </h2>
-      <div className="post-contents__body">
-        <div className="post-contents__scroll">
-          <div className="post-contents__rail" aria-hidden="true">
-            <span className="post-contents__read" style={{ transform: `scaleY(${fill})` }} />
+      <div {...stylex.props(styles.body)}>
+        <div data-post-contents-scroll="" {...stylex.props(styles.scroll)}>
+          <div data-post-contents-extent="" {...stylex.props(styles.rail)} aria-hidden="true">
+            <span {...stylex.props(styles.read(fill))} />
           </div>
-          <ol className="post-contents__list" ref={listRef}>
+          <ol data-post-contents-extent="" {...stylex.props(styles.list)} ref={listRef}>
             {headings.map((heading) => (
-              <li key={heading.id} data-level={heading.level}>
+              <li key={heading.id} {...stylex.props(heading.level === 3 && styles.nested)}>
                 <a
                   href={`#${heading.id}`}
                   aria-current={heading.id === current ? "location" : undefined}
                   onClick={() => choose(heading.id)}
+                  {...stylex.props(
+                    focus.ring,
+                    styles.link,
+                    heading.id === current && styles.current,
+                  )}
                 >
                   {heading.text}
                 </a>
