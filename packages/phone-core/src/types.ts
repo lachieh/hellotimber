@@ -152,7 +152,8 @@ export interface MenuListItem {
 
 export interface PhoneConfig<Metadata = unknown> {
   menu: PhoneMenu<Metadata>;
-  carrier?: string; // standby line, default ""
+  /** Standby operator line. A host reader is sampled on standby ticks. Default: empty. */
+  carrier?: string | (() => string);
   clock?: () => string | undefined; // host supplies time; re-read on each tick
   /** Plan 32: the signal ladder's bars on standby, re-read on each tick. Default: full (4). */
   signal?: () => StatusLevel;

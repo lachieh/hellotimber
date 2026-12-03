@@ -13,6 +13,7 @@ import {
   batteryBars,
   DEFAULT_WORLD,
   formatOffset,
+  networkNameError,
   shiftedDate,
   signalBars,
   type WorldSettings,
@@ -21,9 +22,6 @@ import { hostStorage, scopedStorage } from "../../phone/storage";
 
 /** The emulator keeps its EEPROM apart from the homepage phone's. */
 export const EMULATOR_STORAGE_PREFIX = "hellotimber.exp.nokia-emulator/";
-
-/** The emulator's operator line. */
-export const EMULATOR_CARRIER = "LACHLAN";
 
 /** What the phone is doing, as the Inspector reads it. */
 export interface MachineState {
@@ -134,7 +132,7 @@ export class Emulator {
     if (generation !== this.#generation) return;
     const starting = startPhoneRuntime({
       english,
-      carrier: EMULATOR_CARRIER,
+      carrier: () => world().networkName,
       storage: this.storage,
       imei: imeiForHash(__BUILD_HASH__),
       clock: () => hostClock(shiftedDate(world().offsetMinutes)),
@@ -217,7 +215,17 @@ export class Emulator {
     runtime.phone.navigate(path);
   }
 
-  setWorld(patch: Partial<WorldSettings>): void {
+  setNetworkName(name: string): string | undefined {
+    const next = name.trim();
+    const error = networkNameError(next);
+    if (error !== undefined) return error;
+    if (next !== this.#state.world.networkName) {
+      this.#set({ world: { ...this.#state.world, networkName: next } });
+      this.log("net", next === "" ? "Network name cleared" : `Network name: ${next}`);
+    }
+  }
+
+  setWorld(patch: Partial<Omit<WorldSettings, "networkName">>): void {
     const before = this.#state.world;
     const world = { ...before, ...patch };
     this.#set({ world });

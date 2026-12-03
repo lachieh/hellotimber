@@ -1,5 +1,5 @@
 import { HardDrive, MessageSquare, Phone, PhoneOff, RotateCcw } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useEffect, useId, useState } from "react";
 import { hostClock } from "../../phone/host-clock";
 import { updateSettings, useSettings } from "../../settings";
 import { Icon, Led, Readout, Section, Segmented, Slider, Toggle } from "./controls";
@@ -160,6 +160,9 @@ function Network({
   state: EmulatorState;
   disabled: boolean;
 }) {
+  const [name, setName] = useState(state.world.networkName);
+  const [nameError, setNameError] = useState<string>();
+  const nameErrorId = useId();
   const [from, setFrom] = useState("0412345678");
   const [text, setText] = useState("Meet at the lab at 5?");
   const [caller, setCaller] = useState("0498765432");
@@ -167,6 +170,42 @@ function Network({
   const ringing = call !== undefined && call.state !== "ended";
   return (
     <>
+      <form
+        className="emu-form"
+        onSubmit={(event) => {
+          event.preventDefault();
+          const error = emulator.setNetworkName(name);
+          setNameError(error);
+          if (error === undefined) setName(name.trim());
+        }}
+      >
+        <label className="emu-field">
+          <span>Network Name</span>
+          <input
+            autoComplete="off"
+            spellCheck={false}
+            value={name}
+            aria-invalid={nameError !== undefined}
+            aria-describedby={nameError === undefined ? undefined : nameErrorId}
+            onChange={(event) => {
+              setName(event.currentTarget.value);
+              setNameError(undefined);
+            }}
+          />
+        </label>
+        {nameError !== undefined && (
+          <p id={nameErrorId} className="emu-hint" role="alert">
+            {nameError}
+          </p>
+        )}
+        <button
+          type="submit"
+          className="emu-button"
+          disabled={name.trim() === state.world.networkName}
+        >
+          Apply network name
+        </button>
+      </form>
       <form
         className="emu-form"
         onSubmit={(event) => {

@@ -199,7 +199,7 @@ function clampIndex(index: number, length: number): number {
 
 interface Machine<Metadata> {
   config: PhoneConfig<Metadata>;
-  carrier: string;
+  carrier: () => string;
   bootMs: number;
   bootTimeline: Timeline | undefined;
   bootGates: readonly BootGate[];
@@ -794,7 +794,7 @@ function standbyLine<Metadata>(m: Machine<Metadata>): string | undefined {
 
 /** Standby's host values that change with time: the clock, the indicators and the line. */
 function standbySignature<Metadata>(m: Machine<Metadata>): string {
-  const values = [m.config.clock?.(), standbyIndicators(m), standbyLine(m)];
+  const values = [m.carrier(), m.config.clock?.(), standbyIndicators(m), standbyLine(m)];
   return JSON.stringify(values);
 }
 
@@ -834,7 +834,7 @@ function standbyScreen<Metadata>(m: Machine<Metadata>, leaving: boolean): Screen
   const line = standbyLine(m);
   return {
     kind: "standby",
-    carrier: m.carrier,
+    carrier: m.carrier(),
     clock: m.config.clock?.(),
     signal: m.config.signal?.() ?? 4,
     battery: m.config.battery?.() ?? 4,
@@ -2324,9 +2324,10 @@ export function createPhone<Metadata = unknown>(config: PhoneConfig<Metadata>): 
   if (config.standbyLine !== undefined && typeof config.standbyLine !== "function") {
     throw new Error("standbyLine must be a function.");
   }
+  const carrier = config.carrier;
   const m: Machine<Metadata> = {
     config,
-    carrier: config.carrier ?? "",
+    carrier: typeof carrier === "function" ? carrier : () => carrier ?? "",
     bootMs,
     bootTimeline: config.bootTimeline,
     bootGates: resolveBootGates(config, bootMs),

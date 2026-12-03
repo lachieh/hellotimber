@@ -3,6 +3,7 @@ import {
   type KeyEvent,
   type Phone,
   type PhoneApplication,
+  type PhoneConfig,
   type PhoneKey,
   type PhoneSnapshot,
   type ScreenModel,
@@ -75,8 +76,8 @@ import {
 } from "./features/dialling";
 
 export interface StockPhoneConfig extends StockPorts {
-  /** Operator line. Every glyph must exist in the stock small font (validated; throws). */
-  carrier: string;
+  /** Operator line or host reader. Each value must use stock small-font glyphs. */
+  carrier: NonNullable<PhoneConfig["carrier"]>;
   /**
    * Default "animated". "skip" = bootMs 0 (tests, reduced motion): no self-test, hands or welcome
    * note, but the security code is still asked for when Phone security wants it.
@@ -171,6 +172,35 @@ export function createFirmwarePhone(firmware: Firmware, config: StockPhoneConfig
   return createStockPhoneWith(config, { firmware });
 }
 
+function stockCarrier(carrier: StockPhoneConfig["carrier"]): StockPhoneConfig["carrier"] {
+  function validate(name: string): void {
+    const missing = missingStockGlyphs(name, "small");
+    if (missing.length > 0) {
+      throw new Error(
+        `Carrier "${name}" has characters the stock small font lacks: ${missing
+          .map((ch) => JSON.stringify(ch))
+          .join(", ")}.`,
+      );
+    }
+  }
+
+  if (typeof carrier === "string") {
+    validate(carrier);
+    return carrier;
+  }
+
+  let previous = carrier();
+  validate(previous);
+  return () => {
+    const current = carrier();
+    if (current !== previous) {
+      validate(current);
+      previous = current;
+    }
+    return current;
+  };
+}
+
 /**
  * `createStockPhone` with internal options. The phone owns its EEPROM over `config.storage`
  * (read once here, so a malformed record throws now), its settings store and security code over
@@ -181,14 +211,7 @@ export function createStockPhoneWith(
   config: StockPhoneConfig,
   internals: StockPhoneInternals = {},
 ): Phone {
-  const missing = missingStockGlyphs(config.carrier, "small");
-  if (missing.length > 0) {
-    throw new Error(
-      `Carrier "${config.carrier}" has characters the stock small font lacks: ${missing
-        .map((ch) => JSON.stringify(ch))
-        .join(", ")}.`,
-    );
-  }
+  const carrier = stockCarrier(config.carrier);
   const simCard = normaliseSim(config.sim ?? STOCK_DEFAULT_SIM);
   const sim = simCard.id;
   // Plan 30 D9, D10: the host's IMEI and preload, checked before anything is written.
@@ -305,7 +328,7 @@ export function createStockPhoneWith(
       // The kernel keeps only the flags that are true.
       return { message, silent, divert: telephone.divert, ...phoneTime.indicators() };
     },
-    carrier: config.carrier,
+    carrier,
     // Plan 32: the host's signal and battery levels (default full: the captured standby).
     ...(config.signal === undefined ? {} : { signal: config.signal }),
     ...(config.battery === undefined ? {} : { battery: config.battery }),

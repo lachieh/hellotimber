@@ -1,10 +1,11 @@
 // Plan 21 Task 7: standby's clock (12-hour mark) and indicators (D10) against the plan21 stills.
 import type { ScreenModel, StandbyIndicators } from "@hellotimber/phone-core";
 import { Framebuffer } from "@hellotimber/phone-screen";
-import { describe, it } from "vite-plus/test";
+import { describe, expect, it } from "vite-plus/test";
 import { paintStandby } from "@hellotimber/nokia-kit/ui/display/standby";
 import { expectLcd } from "./support/golden.ts";
 import { goldenImage } from "./support/goldens.ts";
+import { standbyRig } from "./support/rig.ts";
 
 function standby(clock: string | undefined, indicators?: StandbyIndicators): Framebuffer {
   const screen: Extract<ScreenModel, { kind: "standby" }> = {
@@ -42,4 +43,20 @@ describe("standby's clock and indicators", () => {
   ] as const)("%s %s", (id, image, clock, indicators) => {
     expectLcd(standby(clock, indicators), goldenImage(id, image), `${id} ${image}`);
   });
+});
+
+it("publishes a fresh standby frame when the host changes the operator name", () => {
+  let carrier = "Vodafone";
+  const rig = standbyRig({ carrier: () => carrier });
+  expect(rig.phone.screen).toMatchObject({ kind: "standby", carrier: "Vodafone" });
+
+  const names: string[] = [];
+  rig.phone.subscribe(({ screen }) => {
+    if (screen.kind === "standby") names.push(screen.carrier);
+  });
+  names.length = 0;
+  carrier = "Orange";
+  rig.advance(1);
+  expect(rig.phone.screen).toMatchObject({ kind: "standby", carrier: "Orange" });
+  expect(names).toContain("Orange");
 });
