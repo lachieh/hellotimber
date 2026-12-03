@@ -1,7 +1,26 @@
-import { Link, useRouter } from "@tanstack/react-router";
+import { useRouter } from "@tanstack/react-router";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
-import type { MouseEvent, ReactNode } from "react";
+import { useEffect, useState, type MouseEvent, type ReactNode } from "react";
 import "./exp.css";
+
+const HOME = { href: "/", back: false };
+
+function backDestination() {
+  const { navigation, location } = window;
+  if (navigation !== undefined) {
+    const index = navigation.currentEntry?.index ?? 0;
+    const previous = index > 0 ? navigation.entries()[index - 1]?.url : undefined;
+    if (previous?.startsWith(`${location.origin}/`)) return { href: previous, back: true };
+    return HOME;
+  }
+
+  // The referrer can omit the fragment. Use it as a normal link when the exact
+  // history entry is unavailable, so the displayed URL is the one we follow.
+  const referrer = document.referrer;
+  return window.history.length > 1 && referrer.startsWith(`${location.origin}/`)
+    ? { href: referrer, back: false }
+    : HOME;
+}
 
 /**
  * The thin frame every experiment under `/exp` shares (plan 32 D17): a Back link,
@@ -20,6 +39,17 @@ export function ExpFrame({
   children: ReactNode;
 }) {
   const router = useRouter();
+  const [backHref, setBackHref] = useState(HOME.href);
+  useEffect(() => {
+    const update = () => setBackHref(backDestination().href);
+    update();
+    window.navigation?.addEventListener("currententrychange", update);
+    window.addEventListener("pageshow", update);
+    return () => {
+      window.navigation?.removeEventListener("currententrychange", update);
+      window.removeEventListener("pageshow", update);
+    };
+  }, []);
 
   function back(event: MouseEvent<HTMLAnchorElement>) {
     if (
@@ -32,13 +62,8 @@ export function ExpFrame({
     )
       return;
 
-    // The Navigation API only exposes back entries within this origin. Older browsers
-    // need the router's state for client transitions and the referrer for document loads.
-    const canGoBack =
-      window.navigation?.canGoBack ??
-      (router.history.canGoBack() ||
-        (window.history.length > 1 && document.referrer.startsWith(`${window.location.origin}/`)));
-    if (!canGoBack) return;
+    const current = backDestination();
+    if (!current.back || current.href !== event.currentTarget.href) return;
 
     event.preventDefault();
     router.history.back();
@@ -47,10 +72,10 @@ export function ExpFrame({
   return (
     <div className="exp">
       <header className="exp-bar">
-        <Link to="/" className="exp-bar__home" aria-label="hellotimber, back" onClick={back}>
+        <a href={backHref} className="exp-bar__home" aria-label="hellotimber, back" onClick={back}>
           <ArrowLeft size={14} strokeWidth={1} absoluteStrokeWidth aria-hidden="true" />
           <span>hellotimber</span>
-        </Link>
+        </a>
         <span className="exp-bar__rule" aria-hidden="true" />
         <h1 className="exp-bar__title">
           {title}
