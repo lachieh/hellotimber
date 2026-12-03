@@ -5,9 +5,38 @@ import { StageBoundary } from "../../../components/phone/StageBoundary";
 import { hasWebGL } from "../../../phone/webgl";
 import { REVEAL_MS, revealAt } from "../../../phone/reveal";
 import { DESK_FIT } from "../../../phone/stage-frame";
+import { media } from "../../../tokens.stylex";
+import { focus } from "../../../components/focus";
+import { VisuallyHidden } from "../../../components/VisuallyHidden";
+import { SpecSheet, Spec } from "../../../components/SpecSheet";
 import { Figure, FigureButton, FigureNote } from "../../../components/Figure";
 
 const styles = stylex.create({
+  body: { overflow: "clip" },
+  reveal: {
+    display: "grid",
+    gridTemplateColumns: { default: "17rem minmax(0, 1fr)", [media.narrow]: "minmax(0, 1fr)" },
+    gap: "2rem 2.5rem",
+    alignItems: "start",
+  },
+  // Room for the phone's lift, which the figure clips.
+  stage: {
+    position: "relative",
+    height: { default: "24rem", [media.narrow]: "20rem" },
+    width: { default: "calc(24rem * 0.55)", [media.narrow]: "calc(20rem * 0.55)" },
+    marginBlock: "2rem",
+    marginInline: "1rem",
+    justifySelf: { default: null, [media.narrow]: "center" },
+  },
+  fill: { position: "absolute", inset: "-30%" },
+  sketch: { zIndex: 1 },
+  // The canvas overscans the stage; the controls stay on top of it.
+  side: { position: "relative", zIndex: 2, display: "grid", gap: "1rem", alignContent: "start" },
+  controls: { display: "flex", flexWrap: "wrap", alignItems: "center", gap: "0.5rem" },
+  slider: { flex: "1 1 10rem", display: "flex" },
+  input: { width: "100%" },
+  readout: { maxWidth: "20rem" },
+  spec: { gridTemplateColumns: "4.75rem minmax(0, 1fr)" },
   // Wide enough that "Play", "Pause" and "Play again" don't move what's beside it.
   play: {
     minWidth: "6.5rem",
@@ -29,6 +58,14 @@ const percent = (share: number) => `${Math.round(share * 100)}%`;
  * no WebGL the drawing and its numbers stay.
  */
 export function RevealScrubber({ caption }: { caption: ReactNode }) {
+  return (
+    <Figure kind="reveal" caption={caption} bodyStyle={styles.body}>
+      <RevealScrubberBody />
+    </Figure>
+  );
+}
+
+function RevealScrubberBody() {
   const [ms, setMs] = useState(0);
   const msRef = useRef(0);
   msRef.current = ms;
@@ -84,74 +121,67 @@ export function RevealScrubber({ caption }: { caption: ReactNode }) {
         ? undefined
         : "Loading the 3D phone…";
   return (
-    <Figure kind="reveal" caption={caption}>
-      <div className="fig-reveal" ref={frameRef}>
-        <div className="fig-reveal__stage">
-          <div className="phone-fill">
-            {(stage === "loading" || ready) && (
-              <StageBoundary onError={() => setStage("drawing-only")}>
-                <Suspense fallback={null}>
-                  <RevealStage
-                    fit={DESK_FIT}
-                    pose={() => revealAt(msRef.current).pose}
-                    onFormStart={() => setStage("ready")}
-                  />
-                </Suspense>
-              </StageBoundary>
-            )}
-            <Nokia3310Sketch
-              className="phone-sketch"
-              fit={DESK_FIT}
-              progress={1}
-              lcdText={stage === "drawing-only" ? CANT_SWITCH_ON : undefined}
-              wipe={ready ? frame.wipe : 0}
-            />
-          </div>
-        </div>
-        <div className="fig-reveal__side">
-          <div className="fig-reveal__controls">
-            <FigureButton style={styles.play} onClick={() => setPlaying((now) => !now)}>
-              {playing ? "Pause" : ms >= REVEAL_MS ? "Play again" : "Play"}
-            </FigureButton>
-            <label className="fig-slider">
-              <span className="sr-only">Time into the reveal</span>
-              <input
-                type="range"
-                min={0}
-                max={REVEAL_MS}
-                step={10}
-                value={Math.round(ms)}
-                aria-valuetext={`${Math.round(ms)} milliseconds`}
-                onChange={(event) => {
-                  setPlaying(false);
-                  setMs(Number(event.target.value));
-                }}
-              />
-            </label>
-          </div>
-          <dl className="cat-specs fig-readout" aria-label="The reveal at this instant">
-            <div>
-              <dt>Time</dt>
-              <dd>
-                {Math.round(ms)} of {REVEAL_MS} ms
-              </dd>
-            </div>
-            <div>
-              <dt>Wipe</dt>
-              <dd>{percent(frame.wipe)}</dd>
-            </div>
-            <div>
-              <dt>Depth</dt>
-              <dd>{percent(frame.pose.depth)}</dd>
-            </div>
-            <div>
-              <dt>Size</dt>
-              <dd>{(1 / (1 - frame.pose.lift)).toFixed(2)}×</dd>
-            </div>
-          </dl>
-          {status !== undefined && <FigureNote>{status}</FigureNote>}
+    <div {...stylex.props(styles.reveal)} ref={frameRef}>
+      <div {...stylex.props(styles.stage)}>
+        <div {...stylex.props(styles.fill)}>
+          {(stage === "loading" || ready) && (
+            <StageBoundary onError={() => setStage("drawing-only")}>
+              <Suspense fallback={null}>
+                <RevealStage
+                  fit={DESK_FIT}
+                  pose={() => revealAt(msRef.current).pose}
+                  onFormStart={() => setStage("ready")}
+                />
+              </Suspense>
+            </StageBoundary>
+          )}
+          <Nokia3310Sketch
+            className={stylex.props(styles.sketch).className}
+            fit={DESK_FIT}
+            progress={1}
+            lcdText={stage === "drawing-only" ? CANT_SWITCH_ON : undefined}
+            wipe={ready ? frame.wipe : 0}
+          />
         </div>
       </div>
-    </Figure>
+      <div {...stylex.props(styles.side)}>
+        <div {...stylex.props(styles.controls)}>
+          <FigureButton style={styles.play} onClick={() => setPlaying((now) => !now)}>
+            {playing ? "Pause" : ms >= REVEAL_MS ? "Play again" : "Play"}
+          </FigureButton>
+          <label {...stylex.props(styles.slider)}>
+            <VisuallyHidden as="span">Time into the reveal</VisuallyHidden>
+            <input
+              {...stylex.props(focus.ring, styles.input)}
+              type="range"
+              min={0}
+              max={REVEAL_MS}
+              step={10}
+              value={Math.round(ms)}
+              aria-valuetext={`${Math.round(ms)} milliseconds`}
+              onChange={(event) => {
+                setPlaying(false);
+                setMs(Number(event.target.value));
+              }}
+            />
+          </label>
+        </div>
+        <SpecSheet style={styles.readout} label="The reveal at this instant">
+          <Spec style={styles.spec} term="Time">
+            {Math.round(ms)} of {REVEAL_MS} ms
+          </Spec>
+          <Spec style={styles.spec} term="Wipe">
+            {percent(frame.wipe)}
+          </Spec>
+          <Spec style={styles.spec} term="Depth">
+            {percent(frame.pose.depth)}
+          </Spec>
+          <Spec style={styles.spec} term="Size">
+            {(1 / (1 - frame.pose.lift)).toFixed(2)}×
+          </Spec>
+        </SpecSheet>
+        {status !== undefined && <FigureNote>{status}</FigureNote>}
+      </div>
+    </div>
   );
 }

@@ -1,10 +1,23 @@
+// @vitest-environment jsdom
 import { renderToStaticMarkup } from "react-dom/server";
+import { within } from "@testing-library/react";
 import { describe, expect, it } from "vite-plus/test";
 import { Gallery, GalleryCaption, GalleryItem } from "./Gallery";
 
+const content = (html: string) => {
+  const element = document.createElement("div");
+  element.innerHTML = html;
+  return within(element);
+};
 const slides = (html: string) =>
-  [...html.matchAll(/class="fig-gallery__slide"[^>]*aria-label="([^"]*)"/g)].map((m) => m[1]);
-const pages = (html: string) => [...html.matchAll(/aria-label="(Show [^"]*)"/g)].map((m) => m[1]);
+  content(html)
+    .getAllByRole("group")
+    .filter((el) => el.getAttribute("aria-label")?.includes(" of "))
+    .map((el) => el.getAttribute("aria-label"));
+const pages = (html: string) =>
+  content(html)
+    .getAllByRole("button")
+    .map((el) => el.getAttribute("aria-label"));
 
 describe("Gallery", () => {
   it("makes each GalleryItem a slide with its description, named by its label or description", () => {
@@ -23,7 +36,7 @@ describe("Gallery", () => {
     );
     expect(slides(html)).toEqual(["1 of 3: The desk", "2 of 3: Catalogue", "3 of 3: Item 3"]);
     expect(pages(html)).toEqual(["Show The desk", "Show Catalogue", "Show Item 3"]);
-    expect(html).toContain('<p class="fig-gallery__description"><em>The catalogue</em></p>');
+    expect(content(html).getByText("The catalogue").tagName).toBe("EM");
     expect(html).toMatch(/<figure.*<figcaption[^>]*>Iterations<\/figcaption><\/figure>$/s);
   });
 
@@ -49,7 +62,7 @@ describe("Gallery", () => {
         <GalleryItem description="Only">x</GalleryItem>
       </Gallery>,
     );
-    expect(html.startsWith('<div class="fig-gallery">')).toBe(true);
+    expect(content(html).getByRole("group", { name: "1 of 1: Only" })).toBeTruthy();
     expect(html).not.toContain("<figure");
   });
 });

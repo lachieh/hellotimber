@@ -1,3 +1,4 @@
+import * as stylex from "@stylexjs/stylex";
 // The 3D half of ModelHistory, in its own chunk: three.js and the models load only for it.
 import { grained, settleRest, tiltBetween, tiltRotation, watchTilt } from "@hellotimber/phone-3d";
 import { useGLTF } from "@react-three/drei";
@@ -6,6 +7,8 @@ import { Suspense, useEffect, useMemo, useRef, useState, type ReactNode } from "
 import * as THREE from "three";
 import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
 import { MODEL_VERSIONS, type ModelVersion } from "./model-history";
+
+const styles = stylex.create({ canvas: { width: "100%", height: "100%" } });
 
 const DRACO = "/draco/";
 /** How tall the phone stands in the scene, as the stage frames it. */
@@ -151,7 +154,7 @@ export default function ModelStage({
   }, [shown, onReady]);
 
   return (
-    <div className="fig-models__canvas">
+    <div {...stylex.props(styles.canvas)}>
       <Canvas dpr={[1, 2]} camera={{ position: [0, 0, 15], fov: 42 }}>
         {shown !== null && (
           // Keyed: each version is a scene of its own (studio, turntable, model), not the last

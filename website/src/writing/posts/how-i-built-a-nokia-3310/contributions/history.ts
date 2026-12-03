@@ -1,8 +1,8 @@
-import { createContext, useContext, useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import type { ContributionHistory } from "./data";
 import { getContributions } from "./functions";
-
-export const ContributionHistoryContext = createContext<ContributionHistory | null>(null);
+// The history the build fetched, until the server sends a fresher one.
+import snapshot from "virtual:contribution-history";
 
 export function summarizeContributions({ months, createdAt, through }: ContributionHistory) {
   const joined = createdAt.slice(0, 10);
@@ -23,8 +23,7 @@ export function summarizeContributions({ months, createdAt, through }: Contribut
 }
 
 export function useContributionHistory() {
-  const initial = useContext(ContributionHistoryContext);
-  if (initial === null) throw new Error("CommitHistory needs the post route’s contribution data");
+  const initial = snapshot;
 
   const [refreshed, setRefreshed] = useState<ContributionHistory | null>(null);
   const history =

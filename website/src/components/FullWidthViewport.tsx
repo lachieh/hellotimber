@@ -1,4 +1,43 @@
+import * as stylex from "@stylexjs/stylex";
+import type { StyleXStyles } from "@stylexjs/stylex";
+import { color } from "../tokens.stylex";
+import { focus } from "./focus";
 import { useLayoutEffect, useRef, useState, type ReactNode, type Ref } from "react";
+
+const styles = stylex.create({
+  anchor: { minWidth: 0 },
+  viewport: {
+    overflowX: { default: null, '[data-mode="scroll"]': "auto", '[data-mode="clip"]': "clip" },
+    overflowY: { default: null, '[data-mode="clip"]': "clip" },
+    overscrollBehaviorX: { default: null, '[data-mode="scroll"]': "contain" },
+    scrollbarColor: { default: null, '[data-mode="scroll"]': `${color.hairline} transparent` },
+    scrollbarWidth: {
+      default: null,
+      ':is([data-mode="scroll"])': { default: "thin", ":is([data-scrollbar])": "none" },
+    },
+    scrollSnapType: { default: null, "[data-scrolling-bar]": "none" },
+    "::-webkit-scrollbar": {
+      display: {
+        default: null,
+        "@supports not (scrollbar-width: none)": { "[data-scrollbar]": "none" },
+      },
+    },
+  },
+  insets: (left: number, right: number, scroll: boolean) => ({
+    marginInline: `${-left}px ${-right}px`,
+    paddingInline: `${left}px ${right}px`,
+    scrollPaddingInline: scroll ? `${left}px ${right}px` : undefined,
+  }),
+  scrollbar: {
+    overflowX: "auto",
+    overscrollBehaviorX: "contain",
+    scrollbarColor: `${color.hairline} transparent`,
+    scrollbarWidth: "thin",
+    minHeight: "0.75rem",
+    overflowY: "hidden",
+  },
+  range: { width: "calc(100% + var(--scroll-range, 0px))" },
+});
 
 export interface ViewportInsets {
   left: number;
@@ -6,7 +45,7 @@ export interface ViewportInsets {
 }
 
 type FullWidthViewportProps = {
-  className?: string;
+  style?: StyleXStyles;
   children: ReactNode;
 } & (
   | {
@@ -24,6 +63,7 @@ type FullWidthViewportProps = {
  * sidebar can respond to their positions as the content moves.
  */
 export function FullWidthViewport(props: FullWidthViewportProps) {
+  const viewportElement = useRef<HTMLDivElement>(null);
   const anchorRef = useRef<HTMLDivElement>(null);
   const scrollbarRef = useRef<HTMLDivElement>(null);
   const [insets, setInsets] = useState<ViewportInsets>({ left: 0, right: 0 });
@@ -55,7 +95,7 @@ export function FullWidthViewport(props: FullWidthViewportProps) {
   useLayoutEffect(() => {
     const anchor = anchorRef.current;
     const bar = scrollbarRef.current;
-    const viewport = anchor?.querySelector<HTMLDivElement>(":scope > .post-viewport");
+    const viewport = viewportElement.current;
     if (!anchor || !bar || !viewport) return;
 
     let mirroredOffset = 0;
@@ -137,7 +177,7 @@ export function FullWidthViewport(props: FullWidthViewportProps) {
     window.addEventListener("pointerup", releasePointer, true);
     window.addEventListener("pointercancel", releasePointer, true);
     window.addEventListener("blur", releaseBar);
-    anchor.setAttribute("data-scrollbar", "");
+    viewport.setAttribute("data-scrollbar", "");
     observeContent();
 
     return () => {
@@ -153,39 +193,44 @@ export function FullWidthViewport(props: FullWidthViewportProps) {
       window.removeEventListener("pointercancel", releasePointer, true);
       window.removeEventListener("blur", releaseBar);
       viewport.removeAttribute("data-scrolling-bar");
-      anchor.removeAttribute("data-scrollbar");
+      viewport.removeAttribute("data-scrollbar");
       bar.hidden = true;
     };
   }, [scroll]);
 
-  const paddingInline = `${insets.left}px ${insets.right}px`;
   return (
-    <div className="post-viewport-anchor" data-post-viewport="" ref={anchorRef}>
+    <div {...stylex.props(styles.anchor)} data-post-viewport="" ref={anchorRef}>
       {/* oxlint-disable-next-line jsx-a11y/no-noninteractive-tabindex -- the scroll mode supports arrow keys */}
       <div
-        className={props.className ? `post-viewport ${props.className}` : "post-viewport"}
         data-mode={props.mode}
-        ref={scroll ? props.viewportRef : undefined}
+        ref={(element) => {
+          viewportElement.current = element;
+          if (scroll) {
+            if (typeof props.viewportRef === "function") props.viewportRef(element);
+            else if (props.viewportRef) props.viewportRef.current = element;
+          }
+        }}
         role={scroll ? "group" : undefined}
         aria-label={scroll ? props.label : undefined}
         tabIndex={scroll ? 0 : undefined}
-        style={{
-          marginInline: `${-insets.left}px ${-insets.right}px`,
-          paddingInline,
-          scrollPaddingInline: scroll ? paddingInline : undefined,
-        }}
+        {...stylex.props(
+          scroll && focus.ring,
+          styles.viewport,
+          styles.insets(insets.left, insets.right, scroll),
+          props.style,
+        )}
       >
         {props.children}
       </div>
       {scroll && (
         <div
-          className="post-viewport-scrollbar"
+          {...stylex.props(styles.scrollbar)}
           ref={scrollbarRef}
           tabIndex={-1}
           aria-hidden
           hidden
         >
-          <div />
+          <div {...stylex.props(styles.range)} />
         </div>
       )}
     </div>

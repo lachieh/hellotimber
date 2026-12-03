@@ -1,3 +1,7 @@
+import * as stylex from "@stylexjs/stylex";
+import { color, font, media, page } from "../../../tokens.stylex";
+import { focus } from "../../../components/focus";
+import { versionStop } from "./model-history.stylex";
 import {
   lazy,
   Suspense,
@@ -5,7 +9,6 @@ import {
   useEffect,
   useRef,
   useState,
-  type CSSProperties,
   type KeyboardEvent,
   type ReactNode,
 } from "react";
@@ -14,6 +17,138 @@ import { hasWebGL } from "../../../phone/webgl";
 import { FullWidthViewport } from "../../../components/FullWidthViewport";
 import { MODEL_VERSIONS } from "./model-history";
 import { Figure } from "../../../components/Figure";
+
+const styles = stylex.create({
+  // The figure pins for a run of scrolling; the ruler travels under the here mark.
+  travel: {
+    // Leave room for the last version and its focus ring on narrow screens.
+    "--stop": {
+      default: "13rem",
+      [media.narrow]: `min(11rem, calc(50vw - ${page.margin} - 1.375rem))`,
+    },
+    "--step": { default: "45svh", [media.narrow]: "40svh" },
+    // Where the rule runs, down from the top of the ruler.
+    "--rule": "2rem",
+    height: "calc(100svh + var(--intervals) * var(--step))",
+  },
+  intervals: (count: number) => ({ "--intervals": count }),
+  frame: {
+    position: "sticky",
+    top: 0,
+    display: "grid",
+    // The measure, rather than the ruler's full length, sets the frame's width.
+    gridTemplateColumns: "minmax(0, 1fr)",
+    gridTemplateRows: "minmax(0, 1fr) auto auto",
+    gap: "0.5rem",
+    height: "100svh",
+    paddingTop: "1.5rem",
+    paddingInline: 0,
+    paddingBottom: "1.25rem",
+  },
+  stage: { minHeight: 0 },
+  viewport: { backgroundColor: color.paper },
+  ruler: {
+    position: "relative",
+    paddingBlock: "0.375rem",
+    // The here mark, where the version on the stage stands.
+    "::after": {
+      content: '""',
+      position: "absolute",
+      top: "calc(0.375rem + var(--rule) - 3px)",
+      left: "calc(50% - 3.5px)",
+      width: 7,
+      height: 7,
+      backgroundColor: color.signal,
+    },
+  },
+  track: {
+    position: "relative",
+    display: "flex",
+    width: "max-content",
+    marginLeft: "50%",
+    transform: "translateX(calc(-1 * var(--at, 0) * var(--stop)))",
+  },
+  // The rule extends through the end marker, with four minor ticks per interval.
+  rule: {
+    position: "absolute",
+    top: "var(--rule)",
+    right: 0,
+    left: 0,
+    height: 6,
+    borderTopWidth: 1,
+    borderTopStyle: "solid",
+    borderTopColor: color.ink,
+    backgroundImage: `repeating-linear-gradient(to right, ${color.hairline} 0 1px, transparent 1px calc(var(--stop) / 5))`,
+  },
+  end: {
+    position: "absolute",
+    top: "calc(var(--rule) - 5px)",
+    left: "calc(100% - 5.5px)",
+    width: 11,
+    height: 11,
+    borderRadius: "50%",
+    backgroundColor: color.ink,
+  },
+  stop: {
+    position: "relative",
+    display: "grid",
+    gridTemplateRows: "var(--rule) auto",
+    justifyItems: "start",
+    alignContent: "start",
+    width: "var(--stop)",
+    paddingTop: 0,
+    paddingRight: "0.75rem",
+    paddingBottom: "0.25rem",
+    paddingLeft: 0,
+    borderWidth: 0,
+    borderStyle: "none",
+    backgroundPosition: "0px 0px",
+    backgroundColor: "transparent",
+    color: color.ink2,
+    fontFamily: font.sans,
+    fontSize: "1rem",
+    fontWeight: 500,
+    lineHeight: 1.3,
+    fontKerning: "auto",
+    textAlign: "left",
+    cursor: "pointer",
+    touchAction: "manipulation",
+  },
+  tick: {
+    position: "absolute",
+    top: "var(--rule)",
+    left: 0,
+    width: 1,
+    height: 11,
+    backgroundColor: color.ink,
+  },
+  number: {
+    fontSize: "1.25rem",
+    fontWeight: 600,
+    lineHeight: 1,
+    fontVariantNumeric: "tabular-nums",
+  },
+  detail: { marginTop: "1.125rem", fontSize: page.label, fontWeight: 400, lineHeight: 1.35 },
+  selected: { color: color.ink },
+  unselectedDetail: {
+    color: { default: null, [stylex.when.ancestor(":hover", versionStop)]: color.ink },
+    textDecorationLine: {
+      default: null,
+      [stylex.when.ancestor(":hover", versionStop)]: "underline",
+    },
+    textDecorationColor: {
+      default: null,
+      [stylex.when.ancestor(":hover", versionStop)]:
+        `color-mix(in oklch, ${color.ink} 35%, transparent)`,
+    },
+    textDecorationThickness: {
+      default: null,
+      [stylex.when.ancestor(":hover", versionStop)]: "1px",
+    },
+    textUnderlineOffset: { default: null, [stylex.when.ancestor(":hover", versionStop)]: "0.22em" },
+  },
+  status: { minHeight: "1lh", color: color.ink2, fontSize: page.label, textAlign: "center" },
+});
 
 const ModelStage = lazy(() => import("./ModelStage"));
 
@@ -32,6 +167,14 @@ const still = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
  * and against the device's tilt. The models load when the figure nears the screen.
  */
 export function ModelHistory({ caption }: { caption: ReactNode }) {
+  return (
+    <Figure kind="models" caption={caption}>
+      <ModelHistoryBody />
+    </Figure>
+  );
+}
+
+function ModelHistoryBody() {
   const [at, setAt] = useState(0);
   const [shown, setShown] = useState<string | null>(null);
   const [stage, setStage] = useState<Stage>("waiting");
@@ -140,59 +283,62 @@ export function ModelHistory({ caption }: { caption: ReactNode }) {
             : "Scroll on for the next version.";
 
   return (
-    <Figure kind="models" caption={caption}>
-      <div
-        className="fig-models"
-        ref={travelRef}
-        style={{ "--intervals": INTERVALS } as CSSProperties}
-      >
-        <div className="fig-models__frame" ref={frameRef}>
-          <div className="fig-models__stage" aria-busy={shown !== version.id}>
-            {stage !== "waiting" && stage !== "failed" && (
-              <StageBoundary onError={() => setStage("failed")}>
-                <Suspense fallback={null}>
-                  <ModelStage version={version} onReady={onReady} />
-                </Suspense>
-              </StageBoundary>
-            )}
-          </div>
-          <FullWidthViewport className="fig-models__ruler-viewport" mode="clip">
-            <div className="fig-models__ruler">
-              <div className="fig-models__track" role="radiogroup" aria-label="Version">
-                <span className="fig-models__rule" data-post-content aria-hidden="true" />
-                <span className="fig-models__end" data-post-content aria-hidden="true" />
-                {MODEL_VERSIONS.map((each, index) => (
-                  <button
-                    key={each.id}
-                    ref={(button) => {
-                      stopsRef.current[index] = button;
-                    }}
-                    type="button"
-                    role="radio"
-                    className="fig-models__stop"
-                    aria-checked={index === at}
-                    aria-label={`Version ${index + 1}: ${each.detail}`}
-                    tabIndex={index === at ? 0 : -1}
-                    onClick={() => goTo(index)}
-                    onKeyDown={onKeyDown}
-                  >
-                    <span className="fig-models__tick" data-post-content aria-hidden="true" />
-                    <span className="fig-models__number" data-post-content>
-                      v{index + 1}
-                    </span>
-                    <span className="fig-models__detail" data-post-content>
-                      {each.detail}
-                    </span>
-                  </button>
-                ))}
-              </div>
-            </div>
-          </FullWidthViewport>
-          <p className="fig-models__status" role="status">
-            {status}
-          </p>
+    <div {...stylex.props(styles.travel, styles.intervals(INTERVALS))} ref={travelRef}>
+      <div {...stylex.props(styles.frame)} ref={frameRef}>
+        <div {...stylex.props(styles.stage)} aria-busy={shown !== version.id}>
+          {stage !== "waiting" && stage !== "failed" && (
+            <StageBoundary onError={() => setStage("failed")}>
+              <Suspense fallback={null}>
+                <ModelStage version={version} onReady={onReady} />
+              </Suspense>
+            </StageBoundary>
+          )}
         </div>
+        <FullWidthViewport style={styles.viewport} mode="clip">
+          <div {...stylex.props(styles.ruler)}>
+            <div {...stylex.props(styles.track)} role="radiogroup" aria-label="Version">
+              <span {...stylex.props(styles.rule)} data-post-content aria-hidden="true" />
+              <span {...stylex.props(styles.end)} data-post-content aria-hidden="true" />
+              {MODEL_VERSIONS.map((each, index) => (
+                <button
+                  key={each.id}
+                  ref={(button) => {
+                    stopsRef.current[index] = button;
+                  }}
+                  type="button"
+                  role="radio"
+                  {...stylex.props(versionStop, focus.ring, styles.stop)}
+                  aria-checked={index === at}
+                  aria-label={`Version ${index + 1}: ${each.detail}`}
+                  tabIndex={index === at ? 0 : -1}
+                  onClick={() => goTo(index)}
+                  onKeyDown={onKeyDown}
+                >
+                  <span {...stylex.props(styles.tick)} data-post-content aria-hidden="true" />
+                  <span
+                    {...stylex.props(styles.number, index === at && styles.selected)}
+                    data-post-content
+                  >
+                    v{index + 1}
+                  </span>
+                  <span
+                    {...stylex.props(
+                      styles.detail,
+                      index === at ? styles.selected : styles.unselectedDetail,
+                    )}
+                    data-post-content
+                  >
+                    {each.detail}
+                  </span>
+                </button>
+              ))}
+            </div>
+          </div>
+        </FullWidthViewport>
+        <p {...stylex.props(styles.status)} role="status">
+          {status}
+        </p>
       </div>
-    </Figure>
+    </div>
   );
 }

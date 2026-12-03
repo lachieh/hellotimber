@@ -1,4 +1,4 @@
-import type { summarizeContributions } from "./contributions/context";
+import type { summarizeContributions } from "./contributions/history";
 
 export const contributionNumber = new Intl.NumberFormat("en-US");
 const monthName = new Intl.DateTimeFormat("en-US", {

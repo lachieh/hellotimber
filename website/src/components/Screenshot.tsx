@@ -1,5 +1,14 @@
-import type { CSSProperties, ReactNode } from "react";
+import * as stylex from "@stylexjs/stylex";
+import { use, type ReactNode } from "react";
+import { GallerySlideContext } from "./Gallery";
+import { TextLink } from "./Link";
 import { Figure } from "./Figure";
+
+const styles = stylex.create({
+  image: { display: "block", width: "100%", height: "auto" },
+  slideImage: (width: number) => ({ width: `min(${width}px, 85cqi)` }),
+  link: { display: "block" },
+});
 
 /**
  * A screenshot, linked to the page it shows when `href` is given: a numbered figure with its
@@ -22,32 +31,46 @@ export function Screenshot({
   href?: string;
   caption?: ReactNode;
 }) {
-  const image = (
-    <img
-      className="fig-shot__image"
-      src={src}
-      alt={alt}
-      width={width}
-      height={height}
-      // Its file's width before it loads, for a gallery that sizes its slides by their images.
-      style={{ "--shot-width": `${width}px` } as CSSProperties}
-      loading="lazy"
-      decoding="async"
-    />
-  );
-  const shot =
-    href === undefined ? (
-      image
-    ) : (
-      <a className="fig-shot__link" href={href}>
-        {image}
-      </a>
-    );
+  const shot = <ScreenshotBody src={src} alt={alt} width={width} height={height} href={href} />;
   return caption === undefined ? (
-    <div className="fig-shot">{shot}</div>
+    <div>{shot}</div>
   ) : (
     <Figure kind="screenshot" caption={caption}>
       {shot}
     </Figure>
+  );
+}
+
+function ScreenshotBody({
+  src,
+  alt,
+  width,
+  height,
+  href,
+}: {
+  src: string;
+  alt: string;
+  width: number;
+  height: number;
+  href?: string;
+}) {
+  const inSlide = use(GallerySlideContext);
+  const image = (
+    <img
+      {...stylex.props(styles.image, inSlide && styles.slideImage(width))}
+      src={src}
+      alt={alt}
+      width={width}
+      height={height}
+      loading="lazy"
+      decoding="async"
+    />
+  );
+  return href === undefined ? (
+    image
+  ) : (
+    <TextLink style={styles.link} href={href}>
+      {image}
+    </TextLink>
   );
 }

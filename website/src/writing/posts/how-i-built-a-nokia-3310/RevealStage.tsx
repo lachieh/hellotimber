@@ -1,6 +1,9 @@
+import * as stylex from "@stylexjs/stylex";
 // The 3D half of the RevealScrubber, in its own chunk: three.js and the model load only for it.
 import { PhoneStage, type FormPose } from "@hellotimber/phone-3d";
 import { useMemo } from "react";
+
+const styles = stylex.create({ stage: { width: "100%", height: "100%" } });
 
 const LCD_BG = "#c7f0d8";
 
@@ -29,7 +32,7 @@ export default function RevealStage({
   const screen = useMemo(blankLcd, []);
   return (
     <PhoneStage
-      className="phone-stage"
+      className={stylex.props(styles.stage).className}
       fit={fit}
       form
       onFormStart={onFormStart}

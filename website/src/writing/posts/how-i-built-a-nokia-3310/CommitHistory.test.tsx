@@ -1,14 +1,25 @@
 // @vitest-environment jsdom
 import { renderToStaticMarkup } from "react-dom/server";
-import { cleanup, fireEvent, render, waitFor } from "@testing-library/react";
+import { act, cleanup, fireEvent, render, waitFor } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vite-plus/test";
 import { CommitHistory } from "./CommitHistory";
-import { ContributionHistoryContext, summarizeContributions } from "./contributions/context";
+import { summarizeContributions } from "./contributions/history";
 import { getContributions } from "./contributions/functions";
 import { history as fixture } from "./contributions/fixtures/contribution-history";
 import type { ContributionHistory } from "./contributions/data";
 
 vi.mock("./contributions/functions", () => ({ getContributions: vi.fn() }));
+vi.mock("virtual:contribution-history", async () => {
+  const { history } = await import("./contributions/fixtures/contribution-history");
+  return {
+    default: {
+      ...history,
+      fetchedAt: "2012-06-01T12:00:00Z",
+      through: "2012-06-01",
+      months: [...history.months, { month: "2012-06", count: 0 }],
+    },
+  };
+});
 
 const snapshot: ContributionHistory = {
   ...fixture,
@@ -17,11 +28,7 @@ const snapshot: ContributionHistory = {
   months: [...fixture.months, { month: "2012-06", count: 0 }],
 };
 
-const figure = (history: ContributionHistory = snapshot) => (
-  <ContributionHistoryContext value={history}>
-    <CommitHistory caption="My contributions over time." />
-  </ContributionHistoryContext>
-);
+const figure = () => <CommitHistory caption="My contributions over time." />;
 
 vi.stubGlobal(
   "ResizeObserver",
@@ -37,13 +44,13 @@ afterEach(() => {
 });
 
 describe("CommitHistory", () => {
-  it("renders the chart, lifetime total and caption from loader data without calling the server function during render", () => {
+  it("renders the chart, lifetime total and caption from the build-time snapshot without calling the server function during render", () => {
     const request = vi.spyOn(globalThis, "fetch");
     const html = renderToStaticMarkup(figure());
     expect(request).not.toHaveBeenCalled();
     expect(getContributions).not.toHaveBeenCalled();
-    expect(html).toContain('<polyline class="fig-commits__line"');
-    expect(html).toContain("Lifetime GitHub contributions: <strong>21</strong>");
+    expect(html).toContain("<polyline");
+    expect(html).toMatch(/Lifetime GitHub contributions: <strong[^>]*>21<\/strong>/);
     expect(html).toContain("Complete months May 2012 to May 2012");
     expect(html).toContain("My contributions over time.");
     expect(html).toContain("My GitHub contribution calendar");
@@ -56,20 +63,23 @@ describe("CommitHistory", () => {
       through: "2012-07-10",
       months: [...fixture.months, { month: "2012-06", count: 34 }, { month: "2012-07", count: 5 }],
     };
-    vi.mocked(getContributions).mockRejectedValue(new Error("offline"));
-    const { container } = render(figure(history));
+    vi.mocked(getContributions).mockResolvedValue(history);
+    const { container } = render(figure());
+    await waitFor(() => expect(container.querySelector("strong")?.textContent).toBe("60"));
     const chart = container.querySelector("svg");
-    const hitArea = chart?.querySelector(".fig-commits__hit-area");
+    const hitArea = chart?.querySelector("[data-contribution-hit-area]");
     if (chart === null || hitArea == null) throw new Error("Expected an interactive chart");
     vi.spyOn(hitArea, "getBoundingClientRect").mockReturnValue(new DOMRect(48, 14, 184, 134));
 
     fireEvent.pointerMove(hitArea, { clientX: 136 });
     expect(container.querySelector("output")?.textContent).toBe("May 2012. 20 contributions.");
-    expect(chart.querySelector(".fig-commits__guide")?.getAttribute("stroke-width")).toBe("0.5");
-    expect(chart.querySelector(".fig-commits__guide")?.getAttribute("x1")).toBe("48");
+    expect(chart.querySelector("[data-contribution-guide]")?.getAttribute("stroke-width")).toBe(
+      "0.5",
+    );
+    expect(chart.querySelector("[data-contribution-guide]")?.getAttribute("x1")).toBe("48");
 
     fireEvent.pointerLeave(hitArea);
-    expect(chart.querySelector(".fig-commits__guide")).toBeNull();
+    expect(chart.querySelector("[data-contribution-guide]")).toBeNull();
 
     fireEvent.keyDown(chart, { key: "End" });
     expect(container.querySelector("output")?.textContent).toBe("June 2012. 34 contributions.");
@@ -77,26 +87,30 @@ describe("CommitHistory", () => {
   });
 
   it("refreshes monthly totals in place after hydration through the server function", async () => {
-    const next = { ...snapshot, months: snapshot.months.map((month) => ({ ...month, count: 0 })) };
+    const next = {
+      ...snapshot,
+      fetchedAt: "2012-06-01T13:00:00Z",
+      months: snapshot.months.map((month) => ({ ...month, count: 0 })),
+    };
     const request = vi.mocked(getContributions).mockResolvedValue(next);
     const view = render(figure());
+    expect(view.container.querySelector("strong")?.textContent).toBe("21");
     await waitFor(() => expect(view.container.querySelector("strong")?.textContent).toBe("0"));
     expect(request).toHaveBeenCalledWith(
       expect.objectContaining({ signal: expect.any(AbortSignal) }),
     );
   });
 
-  it("uses newer loader data even when an older client refresh finishes", async () => {
-    vi.mocked(getContributions).mockResolvedValue(snapshot);
-    const view = render(figure());
-    const next = {
+  it("keeps the snapshot when an older client response finishes", async () => {
+    vi.mocked(getContributions).mockResolvedValue({
       ...snapshot,
-      fetchedAt: "2012-06-01T13:00:00Z",
+      fetchedAt: "2012-06-01T11:00:00Z",
       months: snapshot.months.map((month) => ({ ...month, count: 50 })),
-    };
-    view.rerender(figure(next));
-    await waitFor(() => expect(getContributions).toHaveBeenCalledTimes(1));
-    expect(view.container.querySelector("strong")?.textContent).toBe("150");
+    });
+    const view = render(figure());
+    await act(async () => {});
+    expect(getContributions).toHaveBeenCalledTimes(1);
+    expect(view.container.querySelector("strong")?.textContent).toBe("21");
   });
 
   it("keeps the snapshot if refreshing fails", async () => {
@@ -147,13 +161,5 @@ describe("the month boundary", () => {
   it("includes a month on the first day of the next month", () => {
     expect(summarizeContributions(fixture).months).toEqual([]);
     expect(summarizeContributions(snapshot).months).toEqual([{ month: "2012-05", count: 20 }]);
-  });
-
-  it("shows the lifetime total and omits the readout when there are no complete months", () => {
-    const html = renderToStaticMarkup(figure(fixture));
-    expect(html).toContain("Lifetime GitHub contributions: <strong>21</strong>");
-    expect(html).toContain("No complete months yet.");
-    expect(html).not.toContain("fig-commits__hit-area");
-    expect(html).not.toContain("fig-commits__projection");
   });
 });

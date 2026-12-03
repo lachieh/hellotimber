@@ -1,5 +1,9 @@
+import * as stylex from "@stylexjs/stylex";
+import { color, ease, media, page } from "../tokens.stylex";
+import { focus } from "./focus";
 import {
   Children,
+  createContext,
   isValidElement,
   useEffect,
   useRef,
@@ -8,7 +12,61 @@ import {
   type ReactNode,
 } from "react";
 import { FullWidthViewport, type ViewportInsets } from "./FullWidthViewport";
-import { Figure } from "./Figure";
+import { Figure, flushFigureBody } from "./Figure";
+
+export const GallerySlideContext = createContext(false);
+
+const styles = stylex.create({
+  gallery: { display: "grid", containerType: "inline-size" },
+  track: {
+    display: "grid",
+    gridAutoFlow: "column",
+    gridAutoColumns: "max-content",
+    gap: "1rem",
+    scrollSnapType: { default: "x mandatory", ":is([data-scrolling-bar])": "none" },
+    scrollBehavior: { default: "smooth", [media.reducedMotion]: "auto" },
+    paddingBottom: "0.25rem",
+  },
+  slide: {
+    alignSelf: "start",
+    minWidth: 0,
+    maxWidth: "85cqi",
+    scrollSnapAlign: { default: "start", ":last-child": "end" },
+  },
+  slideWidth: (width: string) => ({ width }),
+  description: {
+    contain: "inline-size",
+    margin: 0,
+    color: color.ink2,
+    fontSize: page.label,
+    lineHeight: 1.4,
+  },
+  pager: { display: "flex", justifyContent: "center" },
+  page: {
+    display: "grid",
+    placeItems: "center",
+    width: "2.75rem",
+    height: "2.75rem",
+    padding: 0,
+    borderWidth: 0,
+    borderStyle: "none",
+    backgroundPosition: "0px 0px",
+    backgroundColor: "transparent",
+    cursor: "pointer",
+    "::before": {
+      content: '""',
+      width: "1rem",
+      height: 2,
+      backgroundColor: { default: color.hairline, ":hover": color.ink2 },
+      transitionProperty: { default: "width, background-color", [media.reducedMotion]: "none" },
+      transitionDuration: { default: "160ms", [media.reducedMotion]: "0s" },
+      transitionTimingFunction: { default: ease.out, [media.reducedMotion]: "ease" },
+    },
+  },
+  current: {
+    "::before": { width: "1.75rem", backgroundColor: { default: color.ink, ":hover": color.ink } },
+  },
+});
 
 interface GalleryItemProps {
   /** Under the item, in the label's grey. */
@@ -23,7 +81,9 @@ export function GalleryItem({ description, children }: GalleryItemProps) {
   return (
     <>
       {children}
-      {description === undefined ? null : <p className="fig-gallery__description">{description}</p>}
+      {description === undefined ? null : (
+        <p {...stylex.props(styles.description)}>{description}</p>
+      )}
     </>
   );
 }
@@ -65,6 +125,29 @@ export function Gallery({
     (child): child is ReactElement<GalleryItemProps> => child.type !== GalleryCaption,
   );
   const figureCaption = caption ?? captionElement;
+  const body = (
+    <GalleryBody items={items} label={label} slideWidth={slideWidth} restart={restart} />
+  );
+  return figureCaption === undefined ? (
+    body
+  ) : (
+    <Figure kind="gallery" caption={figureCaption} bodyStyle={flushFigureBody}>
+      {body}
+    </Figure>
+  );
+}
+
+function GalleryBody({
+  items,
+  label,
+  slideWidth,
+  restart,
+}: {
+  items: ReactElement<GalleryItemProps>[];
+  label?: string;
+  slideWidth?: string;
+  restart?: string;
+}) {
   const trackRef = useRef<HTMLDivElement>(null);
   const [current, setCurrent] = useState(0);
   const [insets, setInsets] = useState<ViewportInsets>({ left: 0, right: 0 });
@@ -115,10 +198,10 @@ export function Gallery({
     });
   };
 
-  const gallery = (
-    <div className="fig-gallery">
+  return (
+    <div {...stylex.props(styles.gallery)}>
       <FullWidthViewport
-        className="fig-gallery__track"
+        style={styles.track}
         mode="scroll"
         label={label}
         viewportRef={trackRef}
@@ -128,23 +211,25 @@ export function Gallery({
           <div
             // oxlint-disable-next-line react/no-array-index-key -- items are fixed, in order
             key={index}
-            className="fig-gallery__slide"
             data-post-content
-            style={slideWidth === undefined ? undefined : { width: slideWidth }}
+            {...stylex.props(
+              styles.slide,
+              slideWidth !== undefined && styles.slideWidth(slideWidth),
+            )}
             role="group"
             aria-label={`${index + 1} of ${items.length}: ${nameOf(item.props, index)}`}
           >
-            {item}
+            <GallerySlideContext value={true}>{item}</GallerySlideContext>
           </div>
         ))}
       </FullWidthViewport>
-      <div className="fig-gallery__pager">
+      <div {...stylex.props(styles.pager)}>
         {items.map((item, index) => (
           <button
             // oxlint-disable-next-line react/no-array-index-key -- items are fixed, in order
             key={index}
             type="button"
-            className="fig-gallery__page"
+            {...stylex.props(focus.ring, styles.page, index === current && styles.current)}
             aria-label={`Show ${nameOf(item.props, index)}`}
             aria-current={index === current ? "true" : undefined}
             onClick={() => goTo(index)}
@@ -152,13 +237,5 @@ export function Gallery({
         ))}
       </div>
     </div>
-  );
-
-  return figureCaption === undefined ? (
-    gallery
-  ) : (
-    <Figure kind="gallery" caption={figureCaption}>
-      {gallery}
-    </Figure>
   );
 }
