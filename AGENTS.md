@@ -61,6 +61,11 @@ packages/
 docs/plans/         numbered implementation plans (the source of truth for tasks)
 ```
 
+Inside `website/`, routes compose, shared UI lives in `src/components/`, each feature has its
+folder, a post is a folder holding its MDX and figures, and every element is styled with StyleX
+beside its markup. The layout, the import rules and the styling conventions are in
+`website/README.md` ("How the code is organized"): read it before changing the website.
+
 Workspace members are declared in `pnpm-workspace.yaml` (`website`, `packages/*`).
 Shared dependency versions live in the `catalog:` section of `pnpm-workspace.yaml` —
 use `"catalog:"` specifiers where a catalog entry exists.
@@ -236,6 +241,9 @@ knownGaps, timeoutsMs })` once and registers no other tests; it runs the goldens
   `vitest.config.ts`.
 - Default env is `node` — correct for phone-core/snake/phone-screen logic. jsdom is for
   website component tests. Never mount an R3F `<Canvas>` in jsdom (no WebGL there).
+- Package tests live in the package's `tests/`. Website tests sit beside the file they test
+  (`src/home/view.ts`, `src/home/view.test.ts`) and find elements by role, label or text, never
+  by class name.
 
 ## Working agreement
 
