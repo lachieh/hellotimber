@@ -1,12 +1,13 @@
 // The posts in `website/content/writing/`, read from their frontmatter at build time. The Writing
 // index, the post pages, the feed, the sitemap and the homepage phone's Writing list all read
 // this one list.
-import { parseFrontmatter, readingMinutes, type PostMeta } from "./frontmatter";
+import { parseFrontmatter, readingMinutes, type PostHeading, type PostMeta } from "./frontmatter";
 
 /** What the `?frontmatter` import of an `.mdx` file gives (vite.config.ts `writingFrontmatter`). */
 export interface FrontmatterModule {
   readonly block: string;
   readonly words: number;
+  readonly headings: readonly PostHeading[];
 }
 
 export interface Post extends PostMeta {
@@ -14,6 +15,8 @@ export interface Post extends PostMeta {
   /** The LCD row: `lcd`, else the title. */
   readonly row: string;
   readonly minutes: number;
+  /** Its `##` and `###` headings, for the contents column. */
+  readonly headings: readonly PostHeading[];
 }
 
 /** `../../content/writing/how-i-built.mdx` → `how-i-built`. */
@@ -32,13 +35,14 @@ export function postsFrom(
   { drafts }: { drafts: boolean },
 ): Post[] {
   return Object.entries(files)
-    .map(([file, { block, words }]): Post => {
+    .map(([file, { block, words, headings }]): Post => {
       const meta = parseFrontmatter(block, file);
       return {
         ...meta,
         slug: slugOfFile(file),
         row: meta.lcd ?? meta.title,
         minutes: readingMinutes(words),
+        headings,
       };
     })
     .filter((post) => drafts || !post.draft)

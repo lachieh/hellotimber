@@ -1,0 +1,153 @@
+{
+  "https://archive.org/download/Nokia_DCT3_firmwares": {
+    "title": "Nokia_DCT3_firmwares directory listing",
+    "site": "archive.org"
+  },
+  "https://cosmonic.com/": {
+    "title": "Cosmonic: Sandbox AI agents and tools",
+    "description": "Sandbox agents and tools. Your AI agent and its tools start with no access to your files, network, or keys, and make only the calls you grant, on your laptop today and across your cluster at scale.",
+    "image": "https://cosmonic.com/home/social-card.png",
+    "site": "Cosmonic"
+  },
+  "https://docs.typesafe.ai/concepts/system-one": {
+    "title": "System One - TypeSafe",
+    "description": "System One models make fast, structured decisions for software. Jev is TypeSafe's flagship model and the first System One model.",
+    "image": "https://ts-docs.mintlify.site/_mintlify/api/og/v2?division=Concepts&title=System+One&description=System+One+models+make+fast%2C+structured+decisions+for+software.+Jev+is+TypeSafe%27s+flagship+model+and+the+first+System+One+model.&theme=4048c8d36d59e46e6e58172d&signature=00997d8c930ebebe43d0e391f4f838acb4f20cc93ef57e55f84ee480c21972af",
+    "site": "TypeSafe"
+  },
+  "https://en.wikipedia.org/wiki/Clean-room_design": {
+    "title": "Clean-room design - Wikipedia",
+    "description": "Clean-room design is the method of copying a design by reverse engineering and then recreating it without infringing any of the copyrights associated with the original design.",
+    "site": "en.wikipedia.org"
+  },
+  "https://en.wikipedia.org/wiki/Cognitive_offloading": {
+    "title": "Cognitive load - Wikipedia",
+    "description": "In cognitive psychology, cognitive load is the effort being used in the working memory.",
+    "site": "en.wikipedia.org"
+  },
+  "https://en.wikipedia.org/wiki/Impostor_syndrome": {
+    "title": "Impostor syndrome - Wikipedia",
+    "site": "en.wikipedia.org",
+    "description": "Impostor syndrome, also known as impostor phenomenon, impostorism, or impostor thoughts, is a psychological experience in which a person suffers from feelings of intellectual and/or professional fraudulence. One source defines it as \"the subjective experience of perceived self-doubt in one's abilities and accomplishments compared with others, despite evidence to suggest the contrary\"."
+  },
+  "https://en.wikipedia.org/wiki/Quadrille": {
+    "title": "Quadrille - Wikipedia",
+    "description": "The quadrille is a dance that was fashionable in late 18th- and 19th-century Europe and its colonies. The quadrille consists of a chain of four to six contredanses.",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/f/f2/The_First_Quadrille_at_Almack%27s.jpg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=thumbnail_unscaled",
+    "site": "en.wikipedia.org"
+  },
+  "https://en.wikipedia.org/wiki/SMS_language": {
+    "title": "SMS language - Wikipedia",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/4/4b/SMS_composition_on_feature_phone.png?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=thumbnail_unscaled",
+    "site": "en.wikipedia.org",
+    "description": "Short Message Service (SMS) language or textese is the abbreviated language and slang commonly used in the late 1990s and early 2000s with mobile phone text messaging, and occasionally through Internet-based communication such as email and instant messaging. Many call the words used in texting \"textisms\" or \"Internet slang.\""
+  },
+  "https://en.wikipedia.org/wiki/Thinking,_Fast_and_Slow": {
+    "title": "Thinking, Fast and Slow - Wikipedia",
+    "description": "Thinking, Fast and Slow is a 2011 popular science book by the Israeli-American psychologist Daniel Kahneman.",
+    "image": "https://upload.wikimedia.org/wikipedia/en/c/c1/Thinking%2C_Fast_and_Slow.jpg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=thumbnail_unscaled",
+    "site": "en.wikipedia.org"
+  },
+  "https://github.com/IlyaSemenov/wikipedia-word-frequency": {
+    "title": "GitHub - IlyaSemenov/wikipedia-word-frequency: Generate multilingual word-frequency datasets from Wikipedia dumps.",
+    "description": "Generate multilingual word-frequency datasets from Wikipedia dumps. - IlyaSemenov/wikipedia-word-frequency",
+    "image": "https://opengraph.githubassets.com/90b80a812730c1d9cb64bc1e16df1dc230f4d1f478bb20f06090accf5f1047b5/IlyaSemenov/wikipedia-word-frequency",
+    "site": "GitHub"
+  },
+  "https://github.com/lachieh/dotfiles": {
+    "title": "GitHub - lachieh/dotfiles: My config files. Managed with chezmoi.",
+    "description": "My config files. Managed with chezmoi. Contribute to lachieh/dotfiles development by creating an account on GitHub.",
+    "image": "https://opengraph.githubassets.com/6916852cf397347fe6ea46e8732ef3b44f0e4852dfd135cac578b06a6b0b2685/lachieh/dotfiles",
+    "site": "GitHub"
+  },
+  "https://impeccable.style": {
+    "title": "The missing design vocabulary for agents.",
+    "description": "Turn AI slop into interfaces you’re proud to ship. Impeccable gives your agent the design expertise to build from scratch, improve what you have, and stay true to your design system.",
+    "image": "https://impeccable.style/og-image-v6.png",
+    "site": "impeccable.style"
+  },
+  "https://lachi.es/calendar": {
+    "title": "Chat | Lachlan Heywood | Cal.com",
+    "description": "15, 30, 60 min meeting with Lachlan Heywood over Google Meet or Phone call or Attendee phone number. Requires the host’s confirmation.",
+    "image": "https://cal.com/api/social/og/image?type=meeting&title=Chat&meetingProfileName=Lachlan+Heywood&meetingImage=https%3A%2F%2Flh3.googleusercontent.com%2Fa%2FACg8ocLrL_TovgAehzshh2kN5GKUkuBzj5GmqdbAsanDRfVDUUk6cgvPKQ%3Ds96-c&names=Lachlan+Heywood&usernames=lachieh&v=84f5340f",
+    "site": "Cal.com"
+  },
+  "https://storybook.js.org/": {
+    "title": "Storybook: Frontend workshop for UI development",
+    "description": "Storybook is a frontend workshop for building UI components and pages in isolation. Thousands of teams use it for UI development, testing, and documentation. It's open source and free.",
+    "image": "https://storybook.js.org/opengraph-image.jpg?841db310ba5a3a1e",
+    "site": "Storybook"
+  },
+  "https://typesafe.ai/": {
+    "title": "Home - TypeSafe AI",
+    "description": "TypeSafe AI is an AI lab building machine-native intelligence infrastructure for automation, designed to make decisions within software. Try our first System One Model, Jev, in early access.",
+    "image": "https://framerusercontent.com/images/RtIGTDwO43jR4ZDilesXiR5znc.jpg",
+    "site": "typesafe.ai"
+  },
+  "https://typesafe.ai/blog/introducing-system-one-models-and-jev": {
+    "title": "Introducing System One Models & Jev - TypeSafe AI Blog",
+    "description": "TypeSafe AI is an AI lab building machine-native intelligence infrastructure for automation, designed to make decisions within software. Try our first System One Model, Jev, in early access.",
+    "image": "https://framerusercontent.com/images/pvRPymJ0yRv5SHXNA3yDzieCZJk.webp?width=1230&height=1008",
+    "site": "typesafe.ai"
+  },
+  "https://usecharming.com": {
+    "title": "Charming - Build your own apps. Cancel the subscriptions.",
+    "description": "Build your own business tools with Claude, ChatGPT, and more, and cancel the SaaS subscriptions they replace. No coding needed. One business saved $2,500 a month.",
+    "image": "https://usecharming.com/og-image.png",
+    "site": "usecharming.com"
+  },
+  "https://usecharming.com?": {
+    "title": "Charming - Build your own apps. Cancel the subscriptions.",
+    "description": "Build your own business tools with Claude, ChatGPT, and more, and cancel the SaaS subscriptions they replace. No coding needed. One business saved $2,500 a month.",
+    "image": "https://usecharming.com/og-image.png",
+    "site": "usecharming.com"
+  },
+  "https://usecharming.com?ref=": {
+    "title": "Charming - Build your own apps. Cancel the subscriptions.",
+    "description": "Build your own business tools with Claude, ChatGPT, and more, and cancel the SaaS subscriptions they replace. No coding needed. One business saved $2,500 a month.",
+    "image": "https://usecharming.com/og-image.png",
+    "site": "usecharming.com"
+  },
+  "https://usecharming.com?ref=heywood.dev": {
+    "title": "Charming - Build your own apps. Cancel the subscriptions.",
+    "description": "Build your own business tools with Claude, ChatGPT, and more, and cancel the SaaS subscriptions they replace. No coding needed. One business saved $2,500 a month.",
+    "image": "https://usecharming.com/og-image.png",
+    "site": "usecharming.com"
+  },
+  "https://usecharming.com?ref=heywood.dev/": {
+    "title": "Charming - Build your own apps. Cancel the subscriptions.",
+    "description": "Build your own business tools with Claude, ChatGPT, and more, and cancel the SaaS subscriptions they replace. No coding needed. One business saved $2,500 a month.",
+    "image": "https://usecharming.com/og-image.png",
+    "site": "usecharming.com"
+  },
+  "https://www.cnn.com/style/article/dieter-rams-film-exhibition-style-intl": {
+    "title": "The legendary designer who influenced Apple | CNN",
+    "description": "German designer Dieter Rams, famous for his sleek Braun consumer products and his 10 principles of good design, is celebrated in a new film and exhibition.",
+    "image": "https://media.cnn.com/api/v1/images/stellar/prod/181115113851-dieter-t1000.jpg?q=x_138,y_78,h_903,w_1604,c_crop/w_800",
+    "site": "CNN"
+  },
+  "https://www.disneyplus.com/browse/entity-f08e9233-5325-45ac-a070-134f9725f1fd": {
+    "title": "Fantasia | Watch on Disney+",
+    "description": "Walt Disney's timeless masterpiece is an extravaganza of sight and sound.",
+    "image": "https://disney.images.edge.bamgrid.com/ripcut-delivery/v2/variant/disney/019b399f-91a9-7c5f-8a40-93550b19dd1a/compose?aspectRatio=1.78&format=webp&width=1200",
+    "site": "disneyplus.com"
+  },
+  "https://www.youtube.com/watch?v=2DX2yVucz24": {
+    "title": "Fantasía.",
+    "description": "https://youtu.be/E5rAN3efQ-8Pelicula Fantasia. El aprendiz de brujoEl aprendiz de brujo (también conocida como El aprendiz de hechicero o mago, título origin...",
+    "image": "https://i.ytimg.com/vi/2DX2yVucz24/hqdefault.jpg",
+    "site": "YouTube"
+  },
+  "https://youtu.be/d_LTJYh7biQ?t=531": {
+    "title": "Secrets Of The Nokia 3310",
+    "description": "Exploring lesser known aspects of the Nokia 3310. One of the most iconic phones of all time. Help support the future of this channel using SuperThanks here o...",
+    "image": "https://i.ytimg.com/vi/d_LTJYh7biQ/maxresdefault.jpg",
+    "site": "YouTube"
+  },
+  "https://zsa.io/moonlander": {
+    "title": "ZSA Moonlander: Next-gen Ergonomics",
+    "description": "An open-source keyboard for serious developers, creative professionals, and people who care deeply about their craft.",
+    "image": "https://www.zsa.io/assets/social/default-sharing.jpg",
+    "site": "zsa.io"
+  }
+}

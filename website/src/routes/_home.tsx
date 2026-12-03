@@ -2,7 +2,8 @@ import type { Callout } from "@hellotimber/phone-3d/sketch";
 import { ClientOnly, createFileRoute, Outlet, useRouterState } from "@tanstack/react-router";
 import { Suspense } from "react";
 import ScreenMirror from "../components/ScreenMirror";
-import { Colophon, Contents, ExhibitCaption, HomeViewContext, RunningHead } from "../home/Home";
+import { Colophon, Contents, ExhibitCaption, RunningHead } from "../home/Home";
+import { HomeViewContext } from "../home/view-context";
 import { useHighlightedSection, useRouterSync } from "../home/use-phone";
 import { homeView } from "../home/view";
 import PhoneSlot from "../phone/PhoneSlot";
@@ -57,11 +58,6 @@ function HomeLayout() {
       <RunningHead />
       <Contents marked={view?.section} />
       <section className="cat-exhibit" aria-label="The phone" aria-describedby="cat-phone-keys">
-        <p id="cat-phone-keys" className="sr-only">
-          A working Nokia 3310. Arrow keys scroll, Enter is the middle key, Escape or Backspace is
-          C, 0 to 9, star and hash type, and P is power. What the screen shows is read out as it
-          changes.
-        </p>
         <div className="cat-exhibit__stage">
           <div className="cat-exhibit__shadow" aria-hidden="true" />
           <PhoneSlot callouts={callouts} />

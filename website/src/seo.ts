@@ -56,7 +56,7 @@ export function postHead(post: Post) {
     datePublished: post.date,
     dateModified: post.updated ?? post.date,
     url,
-    author: { "@type": "Person", name: site.name, url: site.url },
+    author: { "@type": "Person", name: site.authorName, url: site.url },
   };
   return {
     meta: [
@@ -71,7 +71,7 @@ export function postHead(post: Post) {
       ...(post.updated === undefined
         ? []
         : [{ property: "article:modified_time", content: post.updated }]),
-      { name: "author", content: site.name },
+      { name: "author", content: site.authorName },
     ],
     links: [{ rel: "canonical", href: url }, FEED_LINK],
     scripts: [{ type: "application/ld+json", children: JSON.stringify(article) }],
@@ -82,7 +82,7 @@ export function personJsonLd(): Record<string, unknown> {
   return {
     "@context": "https://schema.org",
     "@type": "Person",
-    name: site.name,
+    name: site.authorName,
     url: site.url,
     jobTitle: site.jobTitle,
     description: site.tagline,

@@ -9,16 +9,16 @@ export interface ExitOptions {
   select?: string;
   row?: "top" | "bottom";
   /**
-   * Plan 22: with `to: "standby"`, the key `key` (down now) then starts PhoneConfig.standbyEntry
+   * With `to: "standby"`, the key `key` (down now) then starts PhoneConfig.standbyEntry
    * as if it had gone down at standby; its release reaches the entry. Throws without
    * `to: "standby"` and from a boot gate, an interruption or a wake application; ignored when
    * `key` is not one of `standbyEntry.keys`.
    */
   key?: PhoneKey;
   /**
-   * Keys held across the exit lose their long press as well as their release (plan 21: C held on
-   * the running stopwatch stays on the Stopwatch page). By default only the release is swallowed,
-   * so C held from a screen that leaves at C's down still goes on to standby (plan 19).
+   * Keys held across the exit lose their long press as well as their release (C held on the
+   * running stopwatch stays on the Stopwatch page). By default only the release is swallowed,
+   * so C held from a screen that leaves at C's down still goes on to standby.
    */
   endHolds?: boolean;
 }
@@ -38,12 +38,12 @@ export interface ApplicationContext {
   open(application: PhoneApplication): void;
   /**
    * The menu indicator for this application's position: its menu numbers and, while a
-   * `shortcutEntry` digit is awaited, `typed` (plan 14). Provided by the kernel; optional so
+   * `shortcutEntry` digit is awaited, `typed`. Provided by the kernel; optional so
    * hosts may wrap contexts.
    */
   menuIndicator?(): MenuIndicator;
   /**
-   * Plan 17: power the phone off (deactivation reason `power-off`), as the power key's long press
+   * Power the phone off (deactivation reason `power-off`), as the power key's long press
    * does. Always provided by the kernel (optional so hosts may wrap contexts); a no-op once this
    * activation has ended.
    */
@@ -66,7 +66,7 @@ export interface PhoneApplicationSession {
   render(): ScreenModel;
   onDeactivate?(reason: DeactivationReason): void;
   /**
-   * Plan 22: PhoneConfig.interruption began holding this session (it gets no keys or ticks until
+   * PhoneConfig.interruption began holding this session (it gets no keys or ticks until
    * the interruption ends). Called once per interruption; an exception is ignored.
    */
   onInterrupted?(): void;

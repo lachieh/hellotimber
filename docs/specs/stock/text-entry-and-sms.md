@@ -50,6 +50,10 @@ OCR runs must not stand in for complete stored text.
   Mid-word and after an ordinary space it alternates abc ↔ ABC.
 - **▲ moves right, ▼ left**, wrapping at either end. Mid-text insertion/deletion and
   three-line cursor movement are captured. Tap or hold `*` opens symbols.
+- **▲ on a pending character only ends it**: the cursor blinks right after it (no move, no wrap
+  from the end), so the same key types the next letter at once. Not captured (`text/cursor-one`
+  moves from committed text); from the handset's behaviour, Lachlan, 2026-11-12. ▼ commits it, then
+  moves left.
 
 Symbols have 31 cells, in rows of 11/11/9:
 

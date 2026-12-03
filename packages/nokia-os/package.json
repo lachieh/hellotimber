@@ -5,6 +5,8 @@
   "type": "module",
   "exports": {
     ".": "./src/index.ts",
+    "./golden-format": "./scripts/golden-format.ts",
+    "./goldens/*": "./goldens/*",
     "./package.json": "./package.json"
   },
   "scripts": {

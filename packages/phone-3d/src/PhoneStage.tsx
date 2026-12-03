@@ -1,5 +1,5 @@
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import type { ReactNode } from "react";
 import * as THREE from "three";
 import type { Group } from "three";
@@ -354,6 +354,32 @@ export interface PhoneStageProps extends Nokia3310Props {
   deviceTilt?: () => ScreenTilt | undefined;
 }
 
+/**
+ * R3F throws away the stage's WebGL context half a second after the canvas unmounts (a route
+ * change, a hot reload), and three logs "THREE.WebGLRenderer: Context Lost." when it goes. That
+ * loss is ours, so its event stops before three's listener sees it; a loss while the stage is up
+ * (the GPU reset) still reaches three and still logs.
+ */
+function useQuietContextLoss() {
+  const leaving = useRef(false);
+  useEffect(() => {
+    leaving.current = false;
+    return () => {
+      leaving.current = true;
+    };
+  }, []);
+  return useCallback(({ gl }: { gl: { domElement: HTMLCanvasElement } }) => {
+    leaving.current = false;
+    gl.domElement.addEventListener(
+      "webglcontextlost",
+      (event) => {
+        if (leaving.current) event.stopImmediatePropagation();
+      },
+      { capture: true },
+    );
+  }, []);
+}
+
 /** Convenience scene: Canvas + lighting + resize + light that moves with device tilt (VISION contract).
  *  R3F's Canvas tracks its container size, so resize works out of the box. */
 export function PhoneStage({
@@ -369,9 +395,11 @@ export function PhoneStage({
   deviceTilt,
   ...props
 }: PhoneStageProps) {
+  const quietContextLoss = useQuietContextLoss();
   return (
     <Canvas
       className={className}
+      onCreated={quietContextLoss}
       dpr={[1, 2]}
       camera={{ position: [0, 0, CAMERA_Z], fov: CAMERA_FOV }}
       // Resize with the container every frame it animates. R3F's default debounce lands on the

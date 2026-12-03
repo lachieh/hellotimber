@@ -205,9 +205,11 @@ export function textClear(state: TextState): TextState {
 
 /**
  * ▲ moves the cursor right and ▼ left, each wrapping at the ends (`text/cursor-one`,
- * `-three`); a pending character commits first.
+ * `-three`). ▲ on a pending character only ends it: the cursor blinks after it, so the same key
+ * can type the next letter (the goldens only move from committed text). ▼ commits it, then moves.
  */
 export function textMove(state: TextState, key: "up" | "down"): TextState {
+  if (key === "up" && state.pending !== null) return commit(state);
   const s = commit(state);
   const length = s.text.length;
   if (length === 0) return s;

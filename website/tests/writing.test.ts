@@ -61,6 +61,9 @@ describe("frontmatter", () => {
     expect(() => parseFrontmatter(`${VALID}\nupdated: 2026-11-01`, "x.mdx")).toThrow(
       '"updated" (2026-11-01) is before "date"',
     );
+    expect(() =>
+      parseFrontmatter(VALID.replace('"The kernel: and the firmware."', '"Half typed'), "x.mdx"),
+    ).toThrow('x.mdx: line 4 of the frontmatter, "summary": "Half typed isn\'t a closed');
     expect(() => parseFrontmatter(`${VALID}\ntitle: again`, "x.mdx")).toThrow(
       '"title" is set twice',
     );
@@ -83,7 +86,7 @@ describe("frontmatter", () => {
 });
 
 describe("the post list", () => {
-  const file = (meta: string) => ({ block: meta, words: 460 });
+  const file = (meta: string) => ({ block: meta, words: 460, headings: [] });
 
   it("comes from the files' frontmatter, newest first, with drafts only when asked", () => {
     const files = {
@@ -131,7 +134,13 @@ describe("the post list", () => {
 
 describe("feed, sitemap and head", () => {
   const post = postsFrom(
-    { "x/a-post.mdx": { block: VALID.replace("Nokia 3310", "Nokia <3310> & co"), words: 10 } },
+    {
+      "x/a-post.mdx": {
+        block: VALID.replace("Nokia 3310", "Nokia <3310> & co"),
+        words: 10,
+        headings: [],
+      },
+    },
     { drafts: false },
   )[0]!;
 

@@ -2,15 +2,17 @@ import type { SiteMeta } from "./types";
 
 export const site: SiteMeta = {
   url: "https://hellotimber.com",
-  name: "Lachlan Heywood",
-  jobTitle: "Software Engineer",
+  name: "Hellotimber",
+  authorName: "Lachlan Heywood",
+  jobTitle: "AI Engineering Leader",
   description:
-    "Lachlan Heywood's portfolio: a working Nokia 3310 in three.js. Every menu on the phone is a page on the site.",
-  tagline: "Aussie engineer in Atlanta. This portfolio is a working Nokia 3310.",
+    "The website of Lachlan Heywood. Work, projects, and writing about AI engineering and web development.",
+  tagline: "The website of Lachlan Heywood",
   sameAs: [
+    "https://x.com/lachie_h",
+    "https://instagram.com/heywood.dev",
     "https://github.com/lachieh",
     "https://www.linkedin.com/in/lachlanh/",
     "https://bsky.app/profile/heywood.dev",
-    "https://x.com/lachie_h",
   ],
 };

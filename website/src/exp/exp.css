@@ -139,6 +139,15 @@
   min-width: 0;
 }
 
+/* An old site, whole, in the frame (/exp/hellotimber-website-2017). */
+.exp-site {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
 @media (max-width: 759px) {
   .exp-bar__home span {
     position: absolute;

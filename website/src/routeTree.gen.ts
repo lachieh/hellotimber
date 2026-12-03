@@ -21,6 +21,7 @@ import { Route as HomeSnakeRouteImport } from './routes/_home/snake'
 import { Route as HomeWorkRouteImport } from './routes/_home/work'
 import { Route as HomeWritingRouteImport } from './routes/_home/writing'
 import { Route as ApiSmsRouteImport } from './routes/api/sms'
+import { Route as ExpHellotimberWebsite2017RouteImport } from './routes/exp/hellotimber-website-2017'
 import { Route as ExpNokiaEmulatorRouteImport } from './routes/exp/nokia-emulator'
 import { Route as WritingSlugRouteImport } from './routes/writing/$slug'
 
@@ -83,6 +84,12 @@ const ApiSmsRoute = ApiSmsRouteImport.update({
   path: '/api/sms',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ExpHellotimberWebsite2017Route =
+  ExpHellotimberWebsite2017RouteImport.update({
+    id: '/exp/hellotimber-website-2017',
+    path: '/exp/hellotimber-website-2017',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const ExpNokiaEmulatorRoute = ExpNokiaEmulatorRouteImport.update({
   id: '/exp/nokia-emulator',
   path: '/exp/nokia-emulator',
@@ -106,6 +113,7 @@ export interface FileRoutesByFullPath {
   '/work': typeof HomeWorkRoute
   '/writing': typeof HomeWritingRoute
   '/api/sms': typeof ApiSmsRoute
+  '/exp/hellotimber-website-2017': typeof ExpHellotimberWebsite2017Route
   '/exp/nokia-emulator': typeof ExpNokiaEmulatorRoute
   '/writing/$slug': typeof WritingSlugRoute
 }
@@ -120,6 +128,7 @@ export interface FileRoutesByTo {
   '/work': typeof HomeWorkRoute
   '/writing': typeof HomeWritingRoute
   '/api/sms': typeof ApiSmsRoute
+  '/exp/hellotimber-website-2017': typeof ExpHellotimberWebsite2017Route
   '/exp/nokia-emulator': typeof ExpNokiaEmulatorRoute
   '/writing/$slug': typeof WritingSlugRoute
   '/': typeof HomeIndexRoute
@@ -137,6 +146,7 @@ export interface FileRoutesById {
   '/_home/work': typeof HomeWorkRoute
   '/_home/writing': typeof HomeWritingRoute
   '/api/sms': typeof ApiSmsRoute
+  '/exp/hellotimber-website-2017': typeof ExpHellotimberWebsite2017Route
   '/exp/nokia-emulator': typeof ExpNokiaEmulatorRoute
   '/writing/$slug': typeof WritingSlugRoute
   '/_home/': typeof HomeIndexRoute
@@ -155,6 +165,7 @@ export interface FileRouteTypes {
     | '/work'
     | '/writing'
     | '/api/sms'
+    | '/exp/hellotimber-website-2017'
     | '/exp/nokia-emulator'
     | '/writing/$slug'
   fileRoutesByTo: FileRoutesByTo
@@ -169,6 +180,7 @@ export interface FileRouteTypes {
     | '/work'
     | '/writing'
     | '/api/sms'
+    | '/exp/hellotimber-website-2017'
     | '/exp/nokia-emulator'
     | '/writing/$slug'
     | '/'
@@ -185,6 +197,7 @@ export interface FileRouteTypes {
     | '/_home/work'
     | '/_home/writing'
     | '/api/sms'
+    | '/exp/hellotimber-website-2017'
     | '/exp/nokia-emulator'
     | '/writing/$slug'
     | '/_home/'
@@ -195,6 +208,7 @@ export interface RootRouteChildren {
   RssDotxmlRoute: typeof RssDotxmlRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   ApiSmsRoute: typeof ApiSmsRoute
+  ExpHellotimberWebsite2017Route: typeof ExpHellotimberWebsite2017Route
   ExpNokiaEmulatorRoute: typeof ExpNokiaEmulatorRoute
   WritingSlugRoute: typeof WritingSlugRoute
 }
@@ -285,6 +299,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiSmsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/exp/hellotimber-website-2017': {
+      id: '/exp/hellotimber-website-2017'
+      path: '/exp/hellotimber-website-2017'
+      fullPath: '/exp/hellotimber-website-2017'
+      preLoaderRoute: typeof ExpHellotimberWebsite2017RouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/exp/nokia-emulator': {
       id: '/exp/nokia-emulator'
       path: '/exp/nokia-emulator'
@@ -331,6 +352,7 @@ const rootRouteChildren: RootRouteChildren = {
   RssDotxmlRoute: RssDotxmlRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   ApiSmsRoute: ApiSmsRoute,
+  ExpHellotimberWebsite2017Route: ExpHellotimberWebsite2017Route,
   ExpNokiaEmulatorRoute: ExpNokiaEmulatorRoute,
   WritingSlugRoute: WritingSlugRoute,
 }

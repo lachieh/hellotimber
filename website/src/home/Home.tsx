@@ -3,7 +3,7 @@
 // the section pages and the key guides.
 import { HANDSET } from "@hellotimber/phone-3d/sketch";
 import { Link } from "@tanstack/react-router";
-import { createContext, useContext, useRef } from "react";
+import { useContext, useRef } from "react";
 import type { KeyboardEvent, MouseEvent } from "react";
 import type { PageBlock, PageSection, PhoneSection, Section, Spec } from "../content/section";
 import { SECTIONS } from "../content/sections";
@@ -11,8 +11,7 @@ import { site } from "../content/site";
 import { REPOSITORIES } from "../content/links";
 import { updateSettings, useSettings } from "../settings";
 import type { HomeView } from "./view";
-
-export const HomeViewContext = createContext<HomeView | undefined>(undefined);
+import { HomeViewContext } from "./view-context";
 
 /** The section's number on the phone's menu, as its LCD shows it in the top right corner. */
 const menuNumber = (section: Section) => SECTIONS.indexOf(section) + 1;

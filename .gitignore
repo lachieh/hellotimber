@@ -39,3 +39,7 @@ dist-ssr
 
 # Local reference renders (user-supplied, not licensed for redistribution)
 /nokia-3310/
+
+# Dev feedback from the browser picker (website/src/dev)
+.feedback/
+tmp/

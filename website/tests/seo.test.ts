@@ -6,7 +6,7 @@ describe("seo", () => {
   it("builds a titled head with description meta", () => {
     const head = pageHead({ section: "Phone book", description: "Get in touch." });
     expect(head.meta?.find((m) => "title" in m)).toEqual({
-      title: "Lachlan Heywood — Phone book",
+      title: "Hellotimber — Phone book",
     });
     expect(head.meta?.find((m) => m.name === "description")).toEqual({
       name: "description",
@@ -15,7 +15,7 @@ describe("seo", () => {
   });
   it("home head omits the dash suffix", () => {
     expect(pageHead({ description: "Portfolio." }).meta?.find((m) => "title" in m)).toEqual({
-      title: "Lachlan Heywood",
+      title: "Hellotimber",
     });
   });
   it("lists the homepage, its sections in menu order and the posts, and nothing else (D15)", () => {
@@ -34,6 +34,6 @@ describe("seo", () => {
   it("Person JSON-LD has the expected shape", () => {
     const ld = personJsonLd();
     expect(ld["@type"]).toBe("Person");
-    expect(typeof ld.name).toBe("string");
+    expect(ld.name).toBe("Lachlan Heywood");
   });
 });

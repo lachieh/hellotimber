@@ -19,6 +19,7 @@ import type { Mask } from "./lcd-ink";
 import { LCD_SHADOW, recessShadow as shadowFromLip, towardLightIn } from "./lcd-recess";
 import type { LcdShadow } from "./lcd-recess";
 import { LCD_OPENING } from "./lcd-opening.generated";
+import { displaySurface } from "./lcd-surface";
 import { KEY_NODES, LCD_RECESS, SCREEN_APERTURE, SCREEN_SCALE, STATIC_NODES } from "./layout";
 import {
   BACKLIGHT_COLOR,
@@ -465,7 +466,17 @@ export function Nokia3310({
       ink: maskTexture(width, rows, THREE.NearestFilter),
       shadow: maskTexture(width * INK_SHADOW_SCALE, rows * INK_SHADOW_SCALE, THREE.LinearFilter),
     };
-    const plane = new THREE.PlaneGeometry(rect.w * SCREEN_SCALE, rect.h * SCREEN_SCALE);
+    // The layers lie on the display plane's own lean, a hair above it, in a frame at the
+    // aperture's middle: on it, x runs across the screen and y up its face.
+    const surface = displaySurface(nodes.screen.geometry);
+    const onSurface = new THREE.Group();
+    onSurface.name = "lcd_layers";
+    onSurface.position.set(rect.cx, rect.cy, surface.zAt(rect.cy));
+    onSurface.rotation.x = surface.tilt;
+    const plane = new THREE.PlaneGeometry(
+      rect.w * SCREEN_SCALE,
+      (rect.h * SCREEN_SCALE) / Math.cos(surface.tilt),
+    );
     const shadow = new THREE.Mesh(
       plane,
       new THREE.MeshBasicMaterial({
@@ -479,11 +490,7 @@ export function Nokia3310({
     );
     shadow.name = "lcd_shadow";
     const pixel = (rect.w * SCREEN_SCALE) / width;
-    shadow.position.set(
-      rect.cx + pixel * INK_SHADOW_OFFSET,
-      rect.cy - pixel * INK_SHADOW_OFFSET,
-      rect.z + 0.0003,
-    );
+    shadow.position.set(pixel * INK_SHADOW_OFFSET, -pixel * INK_SHADOW_OFFSET, 0.0003);
     const ink = new THREE.Mesh(
       plane,
       new THREE.MeshBasicMaterial({
@@ -494,7 +501,7 @@ export function Nokia3310({
       }),
     );
     ink.name = "lcd_ink";
-    ink.position.set(rect.cx, rect.cy, rect.z + 0.0005);
+    ink.position.set(0, 0, 0.0005);
     const glass = new THREE.Mesh(
       plane,
       new THREE.MeshPhysicalMaterial({
@@ -510,9 +517,10 @@ export function Nokia3310({
       }),
     );
     glass.name = "lcd_glass";
-    glass.position.set(rect.cx, rect.cy, rect.z + 0.001);
+    glass.position.set(0, 0, 0.001);
+    onSurface.add(shadow, ink, glass);
     const recess = recessShadow(nodes.screen, () => shadowLook.current);
-    const layers = recess === null ? [shadow, ink, glass] : [shadow, ink, glass, recess.mesh];
+    const layers = recess === null ? [onSurface] : [onSurface, recess.mesh];
     const textures = recess === null ? [] : [recess.opening];
     return { layers, ink, lightmaps, masks, textures, leds };
   }, [model, nodes, texture, screenCanvas]);

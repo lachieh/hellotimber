@@ -91,18 +91,42 @@ export interface RecordedPress {
   readonly holdMs: number;
 }
 
+/** A pause in a recorded sequence: no key, just time passing (a multi-tap letter committing). */
+export interface RecordedWait {
+  readonly waitMs: number;
+}
+
+export type RecordedStep = RecordedPress | RecordedWait;
+
 /** A short press; a long one (`c:long`) is held past the firmware's long-press threshold. */
 const SHORT_MS = 120;
 const LONG_MS = 1200;
 
-/** `"navi down down navi c:long"` → presses. Throws on a key the phone doesn't have. */
-export function parseKeys(sequence: string): RecordedPress[] {
+/**
+ * A plain `wait`: past the editor's multi-tap commit (1452 ms after the pending letter's first
+ * redraw, docs/specs/stock/text-entry-and-sms.md), so the next press of the same key starts a new
+ * letter, as letting the phone sit does (▲ does the same without the pause).
+ */
+export const WAIT_MS = 1600;
+
+/**
+ * `"navi down down navi c:long"` → presses; `wait` (or `wait:2000`) is a pause between them.
+ * Throws on a key the phone doesn't have.
+ */
+export function parseKeys(sequence: string): RecordedStep[] {
   return sequence
     .trim()
     .split(/\s+/)
     .filter(Boolean)
-    .map((token) => {
+    .map((token): RecordedStep => {
       const [key, hold] = token.split(":");
+      if (key === "wait") {
+        const waitMs = hold === undefined ? WAIT_MS : Number(hold);
+        if (!Number.isFinite(waitMs) || waitMs <= 0) {
+          throw new Error(`"${token}": a wait is "wait" or "wait:<ms>".`);
+        }
+        return { waitMs };
+      }
       if (!KEYS.includes(key as PhoneKey)) throw new Error(`"${key}" isn't a phone key.`);
       if (hold !== undefined && hold !== "long") throw new Error(`"${token}": only ":long" holds.`);
       return { key: key as PhoneKey, holdMs: hold === "long" ? LONG_MS : SHORT_MS };

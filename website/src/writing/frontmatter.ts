@@ -28,9 +28,15 @@ const KEYS = ["title", "lcd", "date", "updated", "summary", "draft"] as const;
 type Key = (typeof KEYS)[number];
 
 /** A scalar: a double-quoted string (JSON escapes), a single-quoted one, or bare text. */
-function scalar(raw: string): string {
+function scalar(raw: string, where: string): string {
   const value = raw.trim();
-  if (value.startsWith('"')) return JSON.parse(value) as string;
+  if (value.startsWith('"')) {
+    try {
+      return JSON.parse(value) as string;
+    } catch {
+      throw new Error(`${where}: ${value} isn't a closed "double-quoted" string.`);
+    }
+  }
   if (value.startsWith("'") && value.endsWith("'") && value.length >= 2) {
     return value.slice(1, -1).replaceAll("''", "'");
   }
@@ -59,7 +65,7 @@ export function parseFrontmatter(block: string, file: string): PostMeta {
     const key = match[1] as Key;
     if (!KEYS.includes(key)) throw new Error(`${file}: unknown frontmatter field "${match[1]}".`);
     if (key in fields) throw new Error(`${file}: "${key}" is set twice.`);
-    fields[key] = scalar(match[2]!);
+    fields[key] = scalar(match[2]!, `${file}: line ${i + 1} of the frontmatter, "${key}"`);
   }
   const required = (key: "title" | "date" | "summary") => {
     const value = fields[key];
@@ -101,4 +107,77 @@ export function proseWords(body: string): number {
 /** Minutes to read `words` at 230 a minute, at least one. */
 export function readingMinutes(words: number): number {
   return Math.max(1, Math.round(words / 230));
+}
+
+/** A heading in a post: its level (2 or 3), its text and the id its element gets. */
+export interface PostHeading {
+  readonly level: 2 | 3;
+  readonly text: string;
+  readonly id: string;
+}
+
+/** A heading's text as an id: lower case, words joined by hyphens, nothing else. */
+export function headingSlug(text: string): string {
+  return (
+    text
+      .normalize("NFKD")
+      .replace(/\p{M}/gu, "")
+      .toLowerCase()
+      .replace(/[^a-z0-9\s-]/g, "")
+      .trim()
+      .replace(/[\s-]+/g, "-") || "section"
+  );
+}
+
+/** Ids for headings in order: a repeated one gets `-2`, `-3` (remark-heading-ids does the same). */
+export function uniqueIds(): (text: string) => string {
+  const seen = new Map<string, number>();
+  return (text) => {
+    const slug = headingSlug(text);
+    const count = (seen.get(slug) ?? 0) + 1;
+    seen.set(slug, count);
+    return count === 1 ? slug : `${slug}-${count}`;
+  };
+}
+
+/** Markdown inline syntax off a heading's source: links to their text, code, emphasis. */
+function plainText(source: string): string {
+  return source
+    .replace(/!?\[([^\]]*)\]\([^)]*\)/g, "$1")
+    .replace(/`([^`]*)`/g, "$1")
+    .replace(/(\*\*|__|\*|_|~~)(.+?)\1/g, "$2")
+    .replace(/\s+#+\s*$/, "")
+    .trim();
+}
+
+/**
+ * A post's `##` and `###` headings, from its MDX body: not in code fences or `{/* … *\/}`
+ * comments. The post's contents column lists them; the compiled post gives them these ids.
+ */
+export function postHeadings(body: string): PostHeading[] {
+  const id = uniqueIds();
+  const headings: PostHeading[] = [];
+  let fence: string | null = null;
+  let inComment = false;
+  for (const line of body.split(/\r?\n/)) {
+    if (inComment) {
+      if (line.includes("*/}")) inComment = false;
+      continue;
+    }
+    const fenceMark = /^\s*(```|~~~)/.exec(line)?.[1];
+    if (fenceMark !== undefined) {
+      fence = fence === null ? fenceMark : fence === fenceMark ? null : fence;
+      continue;
+    }
+    if (fence !== null) continue;
+    if (/^\s*\{\/\*/.test(line)) {
+      inComment = !line.includes("*/}");
+      continue;
+    }
+    const heading = /^(#{2,3})\s+(.+)$/.exec(line);
+    if (heading === null) continue;
+    const text = plainText(heading[2]!);
+    headings.push({ level: heading[1]!.length as 2 | 3, text, id: id(text) });
+  }
+  return headings;
 }

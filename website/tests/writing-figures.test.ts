@@ -2,6 +2,7 @@ import { englishT9 } from "@hellotimber/nokia-kit/t9-english";
 import { Framebuffer } from "@hellotimber/phone-screen";
 import { describe, expect, it } from "vite-plus/test";
 import { createFigurePhone, pressFor } from "../src/writing/figures/figure-phone";
+import { POSTS } from "../src/writing/posts";
 import {
   focusPath,
   machineTree,
@@ -68,7 +69,7 @@ describe("figure phones", () => {
   it("open at their start path, switched on, and paint the real LCD", () => {
     const figure = createFigurePhone({ firmware: "home", start: "menu/writing" });
     expect(figure.phone.path).toBe("menu/writing");
-    expect(figure.describe()).toContain("Building a 3310");
+    expect(figure.describe()).toContain(POSTS[0]!.row);
     const fb = new Framebuffer(84, 48);
     figure.paint(fb, figure.phone.screen);
     expect(fb.pixels.some((p) => p === 1)).toBe(true);
@@ -80,7 +81,9 @@ describe("figure phones", () => {
       start: "menu/messages/write",
       english: englishT9,
     });
-    for (const { key, holdMs } of parseKeys("4 3 5 5 6 0 9 6 7 5 3")) pressFor(figure, key, holdMs);
+    for (const step of parseKeys("4 3 5 5 6 0 9 6 7 5 3")) {
+      if ("key" in step) pressFor(figure, step.key, step.holdMs);
+    }
     expect(figure.describe()).toContain("Hello world");
   });
 });
@@ -94,6 +97,13 @@ describe("KeyReplay", () => {
     ]);
     expect(() => parseKeys("navi enter")).toThrow('"enter" isn\'t a phone key.');
     expect(() => parseKeys("c:short")).toThrow('only ":long" holds');
+    expect(parseKeys("5 wait 5 wait:2000")).toEqual([
+      { key: "5", holdMs: 120 },
+      { waitMs: 1600 },
+      { key: "5", holdMs: 120 },
+      { waitMs: 2000 },
+    ]);
+    expect(() => parseKeys("wait:soon")).toThrow('a wait is "wait" or "wait:<ms>"');
   });
 
   it("plays, pauses, steps and stops by itself at the end", () => {

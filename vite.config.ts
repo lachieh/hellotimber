@@ -18,6 +18,9 @@ export default defineConfig({
       "packages/*/src/**/generated/**",
       "packages/*/goldens/index/**",
       "packages/*/scripts/generated/**",
+      // oxfmt formats MDX as plain Markdown: it escapes `{/* … */}` comments (and JSX) into text
+      // MDX can no longer parse.
+      "**/*.mdx",
     ],
   },
   lint: {

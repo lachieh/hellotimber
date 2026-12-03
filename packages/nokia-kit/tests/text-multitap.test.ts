@@ -205,6 +205,26 @@ describe("textMove", () => {
     expect(textMove(type("4433"), "down")).toMatchObject({ text: "He", cursor: 1, pending: null });
   });
 
+  it("ends a pending character on ▲, the cursor blinking after it, not past it", () => {
+    // At the end: no wrap to the start.
+    expect(textMove(type("4433555"), "up")).toMatchObject({
+      text: "Hel",
+      cursor: 3,
+      pending: null,
+    });
+    // In the middle: the cursor stays after the character just typed.
+    let s = textMove(textMove(textMove(hello, "down"), "down"), "down");
+    s = textMove(type("99", s, 100_000), "up");
+    expect(s).toMatchObject({ text: "Hexllo", cursor: 3, pending: null });
+  });
+
+  it("types two letters from one key with ▲ between them, as a reader expects", () => {
+    let s = type("4433555");
+    s = textMove(s, "up");
+    s = type("555666", s, 10_000);
+    expect(s).toMatchObject({ text: "Hello", cursor: 5 });
+  });
+
   it("stays at 0 in an empty text", () => {
     expect(textMove(emptyText(), "up").cursor).toBe(0);
     expect(textMove(emptyText(), "down").cursor).toBe(0);

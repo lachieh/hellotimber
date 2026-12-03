@@ -17,10 +17,64 @@
   grid-area: side;
   position: sticky;
   top: 1.5rem;
-  display: grid;
-  gap: 1.25rem;
-  align-content: start;
+  height: calc(100svh - 3rem);
   font-size: var(--label);
+}
+
+.post-side__content {
+  display: grid;
+  grid-template-rows: auto auto minmax(0, 1fr);
+  gap: 1.25rem;
+  max-height: 100%;
+}
+
+@media (min-width: 900px) {
+  .cat-main.post-main {
+    z-index: 4;
+  }
+
+  .post-side {
+    z-index: 5;
+    pointer-events: none;
+  }
+
+  .cat[data-view="post"]::before {
+    content: "";
+    grid-area: side;
+    position: sticky;
+    top: 0;
+    z-index: 3;
+    height: calc(100svh - 0.5rem);
+    margin: -1.5rem calc(-1 * var(--gutter)) 0 calc(-1 * var(--margin));
+    pointer-events: none;
+    background: var(--paper);
+  }
+
+  .post-side,
+  .cat[data-view="post"]::before {
+    transition: opacity 300ms var(--ease-out);
+  }
+
+  .post-side :is(.post-back a, .post-contents__scroll) {
+    pointer-events: auto;
+  }
+
+  .post-side[data-content-overlap]:not(:has(:focus-visible)),
+  .cat[data-view="post"]:has(> .post-side[data-content-overlap]):not(
+      :has(> .post-side :focus-visible)
+    )::before {
+    opacity: 0;
+  }
+
+  .post-side[data-content-overlap]:not(:has(:focus-visible))
+    :is(.post-back a, .post-contents__scroll) {
+    pointer-events: none;
+  }
+
+  .post-side:has(:focus-visible),
+  .cat[data-view="post"]:has(> .post-side :focus-visible)::before {
+    transition: none;
+  }
 }
 
 .post-back a {
@@ -50,23 +104,160 @@
   padding-bottom: 4rem;
 }
 
+/* Keep the header and body on the same 68ch reading measure. */
+.post-header,
+.post-body {
+  max-width: 68ch;
+  font-size: 1.0625rem;
+}
+
 .post-header {
   display: grid;
   gap: 1rem;
-  max-width: 44rem;
 }
 
 .post-header .cat-standfirst {
   max-width: 34em;
 }
 
-/* The measure: 68ch of the reading size. Headings' rules, code and figures share it. */
-.post-body {
+/* The post's contents in the details column, set like the index: an ink label, an ink rule, the
+   headings as plain links underlined on hover (a ### indented), the section being read in ink at
+   650. Beside them a hairline rail fills in ink down to that row, through it as its section is
+   read. When the list is taller than the window it scrolls inside the column, rail and all. */
+.post-contents {
   display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  gap: 0.5rem;
+  min-height: 0;
+}
+
+.post-contents__label {
+  justify-self: start;
+  color: var(--ink);
+  font-size: var(--label);
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.post-contents__body {
+  display: grid;
+  min-height: 0;
+  border-top: 1px solid var(--ink);
+}
+
+.post-contents__scroll {
+  position: relative;
+  display: grid;
+  grid-template-columns: 2px minmax(0, 1fr);
+  /* One row as tall as the list, so the rail ends where the list does. */
+  align-content: start;
+  align-items: stretch;
+  gap: 0 0.75rem;
+  min-height: 0;
+  overflow-y: auto;
+  /* Room for a link's focus ring, which the scrolling would otherwise cut off. */
+  margin: 0 -0.375rem;
+  padding: 0.5rem 0.375rem;
+  scrollbar-color: var(--hairline) transparent;
+  scrollbar-width: thin;
+}
+
+.post-contents__rail {
+  position: relative;
+  overflow: hidden;
+  background: var(--hairline);
+}
+
+.post-contents__read {
+  position: absolute;
+  inset: 0;
+  background: var(--ink);
+  transform-origin: top;
+  transform: scaleY(0);
+}
+
+.post-contents__list {
+  display: grid;
+  align-content: start;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.post-contents__list a {
+  display: block;
+  color: var(--ink-2);
+  line-height: 1.35;
+  text-decoration: none;
+  text-wrap: pretty;
+}
+
+.post-contents__list a:hover {
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in oklch, var(--ink) 35%, transparent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
+}
+
+.post-contents__list a:focus-visible {
+  outline-offset: 2px;
+}
+
+.post-contents__list a[aria-current="location"] {
+  color: var(--ink);
+  font-weight: 650;
+}
+
+.post-contents__list li[data-level="3"] {
+  padding-left: 0.75rem;
+}
+
+/* A heading's link to itself: a link mark just after its text, shown while the heading is
+   hovered, the mark has keyboard focus or the heading is the page's target (faintly all the time
+   on touch, with no hover to reveal it). After the text, not hung in the margin: the details
+   column's paper covers the margin. */
+.post-heading__anchor {
+  display: inline-grid;
+  place-items: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  margin-left: 0.25rem;
+  vertical-align: middle;
+  color: var(--ink-2);
+  opacity: 0;
+  transition: opacity 150ms var(--ease-out);
+}
+
+.post-heading:hover .post-heading__anchor,
+.post-heading:target .post-heading__anchor,
+.post-heading__anchor:focus-visible {
+  opacity: 1;
+}
+
+.post-heading__anchor:hover,
+.post-heading:target .post-heading__anchor {
+  color: var(--ink);
+}
+
+@media (hover: none) {
+  .post-heading__anchor {
+    opacity: 0.5;
+  }
+}
+
+/* A heading a contents link lands on sits a little below the window's top edge. */
+.post-body :is(h2, h3) {
+  scroll-margin-top: 1.5rem;
+}
+
+.post-body {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 1.125rem;
-  max-width: 68ch;
   margin-top: 2rem;
-  font-size: 1.0625rem;
   line-height: 1.6;
   text-wrap: pretty;
 }
@@ -91,6 +282,7 @@
 
 .cat .post-body > :is(ul, ol) {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 0.375rem;
   padding-left: 1.25rem;
 }
@@ -115,6 +307,256 @@
   margin: 0;
   padding-left: 1rem;
   border-left: 1px solid var(--ink);
+}
+
+/* Callouts (a post's TL;DR, GitHub's `> [!NOTE]` alerts): the kind as a label over the text. An
+   alert is framed by the technical drawing's corner marks alone, no rules between them. */
+.post-body .post-callout {
+  --tick: 0.625rem;
+  --tick-ink: var(--ink);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.375rem;
+  margin: 0.75rem 0;
+  padding: 1.125rem 1.5rem 1.25rem;
+  background:
+    linear-gradient(var(--tick-ink), var(--tick-ink)) top left / var(--tick) 1px no-repeat,
+    linear-gradient(var(--tick-ink), var(--tick-ink)) top left / 1px var(--tick) no-repeat,
+    linear-gradient(var(--tick-ink), var(--tick-ink)) top right / var(--tick) 1px no-repeat,
+    linear-gradient(var(--tick-ink), var(--tick-ink)) top right / 1px var(--tick) no-repeat,
+    linear-gradient(var(--tick-ink), var(--tick-ink)) bottom left / var(--tick) 1px no-repeat,
+    linear-gradient(var(--tick-ink), var(--tick-ink)) bottom left / 1px var(--tick) no-repeat,
+    linear-gradient(var(--tick-ink), var(--tick-ink)) bottom right / var(--tick) 1px no-repeat,
+    linear-gradient(var(--tick-ink), var(--tick-ink)) bottom right / 1px var(--tick) no-repeat;
+}
+
+.post-callout__title {
+  color: var(--ink-2);
+  font-size: var(--label);
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.post-callout:is([data-kind="warning"], [data-kind="caution"]) {
+  --tick-ink: var(--signal);
+}
+
+/* An alert (`> [!NOTE]` …) is an aside to the prose: a step under the reading size, its title at
+   the same size in ink. */
+.post-callout:not([data-kind="tldr"]) .post-callout__title {
+  color: var(--ink);
+  font-size: 0.9375rem;
+}
+
+.post-callout:not([data-kind="tldr"]) .post-callout__body {
+  font-size: 0.9375rem;
+  line-height: 1.55;
+}
+
+/* A post's TL;DR closes its header: boxed by rules alone (a heavier ink rule over, an ink rule
+   under), its label reversed out of ink like the strip's toggle, the gist a step up from the
+   reading size and set heavier, across the measure. Then more space before the prose. */
+.post-body .post-callout[data-kind="tldr"] {
+  gap: 0.625rem;
+  background: none;
+  margin: 0 0 1.5rem;
+  padding: 0.875rem 0 1.125rem;
+  border-top: 2px solid var(--ink);
+  border-bottom: 1px solid var(--ink);
+}
+
+.post-callout[data-kind="tldr"] .post-callout__title {
+  justify-self: start;
+  padding: 0.0625rem 0.375rem;
+  border-radius: 2px;
+  background: var(--ink);
+  color: var(--paper);
+  line-height: 1.35;
+}
+
+.post-callout[data-kind="tldr"] abbr {
+  text-decoration: none;
+}
+
+.post-callout[data-kind="tldr"] .post-callout__body {
+  font-size: 1.1875rem;
+  font-weight: 500;
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+.post-callout__body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.75rem;
+  min-width: 0;
+}
+
+.cat .post-callout__body > :is(ul, ol) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.375rem;
+  padding-left: 1.25rem;
+}
+
+.cat .post-callout__body > ul {
+  list-style: square;
+}
+
+.cat .post-callout__body > ol {
+  list-style: decimal;
+}
+
+.cat .post-body [data-footnote-ref],
+.cat .post-body [data-footnote-backref] {
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.cat .post-body [data-footnote-backref] {
+  font-weight: 600;
+}
+
+.cat .post-body [data-footnote-ref] {
+  display: inline-flex;
+  font-weight: normal;
+  align-items: center;
+  justify-content: center;
+  min-inline-size: 1.2em;
+  margin-inline: 0.15em;
+  padding: 0.08em 0.24em;
+  border: 1px solid var(--hairline);
+  border-radius: 0.2em;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  scroll-margin-block: 1.5rem;
+}
+
+.cat .post-body :is([data-footnote-ref], [data-footnote-backref]):is(:hover, :target) {
+  color: var(--signal);
+}
+
+.post-body [data-footnotes] {
+  margin-top: 1rem;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+
+.post-body h2.post-footnotes__label {
+  margin: 0 0 0.75rem;
+  font-size: 1rem;
+  letter-spacing: normal;
+}
+
+.cat .post-body [data-footnotes] > ol {
+  display: grid;
+  gap: 0.5rem;
+  padding-inline-start: 1.5rem;
+  list-style: decimal;
+}
+
+.post-body [data-footnotes] li {
+  padding-inline-start: 0.2rem;
+  scroll-margin-block: 1.5rem;
+}
+
+.post-body [data-footnotes] li:target {
+  background: color-mix(in oklch, var(--signal) 8%, transparent);
+}
+
+.post-body [data-margin-notes] {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: calc(100% + 24px);
+  inline-size: var(--post-footnote-width);
+  margin: 0;
+  font-size: 0.8125rem;
+}
+
+.post-body [data-margin-notes] > .post-footnotes__label {
+  position: absolute;
+  inset: 0 auto auto 0;
+  inline-size: 1px;
+  block-size: 1px;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.post-body [data-margin-notes] > ol > li {
+  position: absolute;
+  inset-inline: 1.25rem 0;
+  display: list-item;
+  padding: 0.0625rem 0.375rem;
+  border-inline-start: 1px solid var(--hairline);
+  background: var(--paper);
+}
+
+.post-body [data-margin-notes] > ol > li:target {
+  background: color-mix(in oklch, var(--signal) 8%, var(--paper));
+}
+
+/* A link's preview card (PostLink): the linked page's image, site, title and description, under
+   the link while it's hovered or focused. */
+.post-link {
+  position: relative;
+}
+
+.post-link__card {
+  position: absolute;
+  z-index: 20;
+  top: calc(100% + 0.375rem);
+  left: 0;
+  display: grid;
+  gap: 0.25rem;
+  width: min(20rem, calc(100vw - 2rem));
+  padding: 0 0 0.75rem;
+  border-top: 1px solid var(--ink);
+  border-bottom: 1px solid var(--hairline);
+  background: var(--paper);
+  box-shadow: 0 12px 32px -12px color-mix(in oklch, var(--ink) 35%, transparent);
+  font-size: var(--label);
+  line-height: 1.4;
+  text-wrap: pretty;
+  pointer-events: none;
+}
+
+.post-link__image {
+  width: 100%;
+  aspect-ratio: 1.91;
+  margin-bottom: 0.25rem;
+  object-fit: cover;
+  background: var(--hairline);
+}
+
+.post-link__site,
+.post-link__title,
+.post-link__description {
+  padding: 0 0.75rem;
+}
+
+.post-link__card > :first-child:not(img) {
+  padding-top: 0.625rem;
+}
+
+.post-link__site {
+  color: var(--ink-2);
+}
+
+.post-link__title {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.post-link__description {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  color: var(--ink-2);
 }
 
 .post-body :not(pre) > code {
@@ -176,6 +618,51 @@
   font-size: var(--label);
 }
 
+/* Full-width viewports extend to the window edges while keeping their starting inset. */
+.post-viewport-anchor {
+  min-width: 0;
+}
+
+.post-viewport[data-mode="scroll"],
+.post-viewport-scrollbar {
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-color: var(--hairline) transparent;
+  scrollbar-width: thin;
+}
+
+.post-viewport-anchor[data-scrollbar] > .post-viewport {
+  scrollbar-width: none;
+}
+
+@supports not (scrollbar-width: none) {
+  .post-viewport-anchor[data-scrollbar] > .post-viewport::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+.post-viewport[data-scrolling-bar] {
+  scroll-snap-type: none;
+}
+
+.post-viewport-scrollbar {
+  min-height: 0.75rem;
+  overflow-y: hidden;
+}
+
+.post-viewport-scrollbar > div {
+  width: calc(100% + var(--scroll-range, 0px));
+}
+
+.post-viewport[data-mode="scroll"]:focus-visible {
+  outline: 2px solid var(--signal);
+  outline-offset: 3px;
+}
+
+.post-viewport[data-mode="clip"] {
+  overflow: clip;
+}
+
 /* --- Figures ----------------------------------------------------------- */
 
 /* A figure: an ink rule, the exhibit on paper, then the numbered caption under a hairline, as
@@ -183,11 +670,10 @@
 .fig {
   counter-increment: figure;
   margin: 1.25rem 0;
-  border-top: 1px solid var(--ink);
 }
 
 .fig-body {
-  padding: 1.5rem 0;
+  padding: 0.5rem 0 1.5rem;
 }
 
 .fig-caption {
@@ -206,6 +692,38 @@
   font-weight: 600;
 }
 
+/* A figure that failed to render (FigureBoundary): a caption-sized note in its place, under a
+   hairline, with a way to try it again. */
+.fig-failed {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+  align-items: baseline;
+  margin: 1.25rem 0;
+  padding-top: 0.5rem;
+  border-top: 1px solid var(--hairline);
+  color: var(--ink-2);
+  font-size: var(--label);
+  line-height: 1.4;
+}
+
+.fig-failed button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  text-decoration: underline;
+  text-decoration-color: color-mix(in oklch, var(--ink) 35%, transparent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
+  cursor: pointer;
+}
+
+.fig-failed button:hover {
+  text-decoration-color: var(--ink);
+}
+
 /* The phone's screen keeps its own look: the 3310's green-grey LCD in a dark surround. */
 .fig-phone {
   display: grid;
@@ -218,9 +736,102 @@
   width: 100%;
 }
 
+/* The LCD with its keys beside it, not under. */
+.fig-phone[data-layout="side"] {
+  width: 100%;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  gap: 1.5rem;
+  align-items: center;
+}
+
+/* The phone's keys, drawn as the homepage's technical drawing draws them: the drawing's line and
+   print on paper, filled in ink while held (the print reversing out), each under a button. */
+.fig-sketch-keys {
+  position: relative;
+  justify-self: center;
+  width: min(100%, 15rem);
+  margin-top: 0.25rem;
+}
+
+.fig-phone[data-layout="side"] .fig-sketch-keys {
+  width: 100%;
+  margin-top: 0;
+}
+
+.fig-sketch-keys svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.fig-sketch-keys[data-disabled] svg {
+  opacity: 0.45;
+}
+
+.fig-sketch-keys__fill {
+  fill: transparent;
+  transition: fill 100ms var(--ease-out);
+}
+
+.fig-sketch-keys__edge {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1.25px;
+  vector-effect: non-scaling-stroke;
+}
+
+.fig-sketch-keys__print {
+  fill: var(--ink);
+  transition: fill 100ms var(--ease-out);
+}
+
+.fig-sketch-keys__key[data-focused] .fig-sketch-keys__edge {
+  stroke: var(--signal);
+  stroke-width: 2.5px;
+}
+
+.fig-sketch-keys__button:focus-visible {
+  outline: none;
+}
+
+.fig-sketch-keys__key[data-held] .fig-sketch-keys__fill {
+  fill: var(--ink);
+}
+
+.fig-sketch-keys__key[data-held] .fig-sketch-keys__print {
+  fill: var(--paper);
+}
+
+.fig-sketch-keys__button {
+  position: absolute;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.fig-sketch-keys__button:disabled {
+  cursor: default;
+}
+
+/* Too narrow for keys beside the screen to be pressable: under it, as usual. */
+@media (max-width: 40rem) {
+  .fig-phone[data-layout="side"] {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: start;
+  }
+
+  .fig-phone[data-layout="side"] .fig-sketch-keys {
+    width: min(100%, 15rem);
+  }
+}
+
 .fig-lcd__pane {
   position: relative;
-  aspect-ratio: 84 / 48;
   width: calc(100% - 1rem);
   margin: 0.5rem;
   padding: 4%;
@@ -235,9 +846,14 @@
   outline-offset: calc(0.5rem + 3px);
 }
 
+/* The 3310's LCD pixels aren't square: about 1.2 times as tall as they are wide (measured against
+   a photo of the real screen, docs/todos-assets/menu-list-reference.png), so 84×48 of them make a
+   screen nearer 84:58 than 84:48. */
 .fig-lcd__screen {
+  --lcd-pixel-aspect: 1.2;
+
   width: 100%;
-  height: 100%;
+  aspect-ratio: 84 / calc(48 * var(--lcd-pixel-aspect));
 }
 
 .fig-lcd__canvas {
@@ -245,6 +861,18 @@
   width: 100%;
   height: 100%;
   image-rendering: pixelated;
+}
+
+.fig-lcd__screen--pixels {
+  position: relative;
+}
+
+.fig-lcd__highlights {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: #c0293f;
 }
 
 .fig-lcd__status {
@@ -257,31 +885,12 @@
 }
 
 /* The keys: the catalogue's keycaps, held while pressed. */
-.fig-keys {
-  display: grid;
-  gap: 0.5rem;
-  width: 100%;
-  margin-top: 0.5rem;
-}
 
-.fig-keys__nav {
-  display: grid;
-  grid-template-columns: 2fr 1fr 1fr 1fr;
-  gap: 0.5rem;
-}
-
-.fig-keys__digits {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 0.375rem;
-}
-
-.fig-key,
 .fig-button {
   min-height: 2.5rem;
   padding: 0 0.75rem;
   border: 1px solid var(--ink);
-  border-radius: 3px;
+  border-radius: 2px;
   background: var(--paper);
   color: var(--ink);
   font: 600 var(--label) / 1 var(--font);
@@ -295,13 +904,11 @@
     color 100ms var(--ease-out);
 }
 
-.fig-key:active:not(:disabled),
 .fig-button:active:not(:disabled) {
   background: var(--ink);
   color: var(--paper);
 }
 
-.fig-key:disabled,
 .fig-button:disabled {
   border-color: var(--hairline);
   color: var(--ink-2);
@@ -326,6 +933,151 @@
   grid-template-columns: 17rem minmax(0, 1fr);
   gap: 2rem 2.5rem;
   align-items: start;
+}
+
+/* ModelHistory: the versions listed like the index beside the phone, which turns in place. */
+/* ModelHistory: the figure pins to the window for a run of scrolling, and the scroll travels a
+   ruler of versions sideways under the "here" mark; the version at the mark is on the stage. */
+.fig-models {
+  --stop: 13rem;
+  --step: 45svh;
+  /* Where the rule runs, down from the top of the ruler. */
+  --rule: 2rem;
+  height: calc(100svh + var(--intervals) * var(--step));
+}
+
+.fig-models__frame {
+  position: sticky;
+  top: 0;
+  display: grid;
+  /* The measure, not the ruler's full length, sets the frame's width. */
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr) auto auto;
+  gap: 0.5rem;
+  height: 100svh;
+  padding: 1.5rem 0 1.25rem;
+}
+
+.fig-models__stage {
+  min-height: 0;
+}
+
+.fig-models__canvas {
+  width: 100%;
+  height: 100%;
+}
+
+.fig-models__ruler-viewport {
+  background: var(--paper);
+}
+
+.fig-models__ruler {
+  position: relative;
+  padding-block: 0.375rem;
+}
+
+/* The here mark: the signal square on the rule, where the version on the stage stands. */
+.fig-models__ruler::after {
+  content: "";
+  position: absolute;
+  top: calc(0.375rem + var(--rule) - 3px);
+  left: calc(50% - 3.5px);
+  width: 7px;
+  height: 7px;
+  background: var(--signal);
+}
+
+.fig-models__track {
+  position: relative;
+  display: flex;
+  width: max-content;
+  margin-left: 50%;
+  transform: translateX(calc(-1 * var(--at, 0) * var(--stop)));
+}
+
+/* The rule extends through the end marker, with four minor ticks per interval. */
+.fig-models__rule {
+  position: absolute;
+  top: var(--rule);
+  right: 0;
+  left: 0;
+  height: 6px;
+  border-top: 1px solid var(--ink);
+  background: repeating-linear-gradient(
+    to right,
+    var(--hairline) 0 1px,
+    transparent 1px calc(var(--stop) / 5)
+  );
+}
+
+.fig-models__end {
+  position: absolute;
+  top: calc(var(--rule) - 5px);
+  left: calc(100% - 5.5px);
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: var(--ink);
+}
+
+.fig-models__stop {
+  position: relative;
+  display: grid;
+  grid-template-rows: var(--rule) auto;
+  justify-items: start;
+  align-content: start;
+  width: var(--stop);
+  padding: 0 0.75rem 0.25rem 0;
+  border: 0;
+  background: none;
+  color: var(--ink-2);
+  font: 500 1rem / 1.3 var(--font);
+  text-align: left;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+/* Its tick, down from the rule. */
+.fig-models__tick {
+  position: absolute;
+  top: var(--rule);
+  left: 0;
+  width: 1px;
+  height: 11px;
+  background: var(--ink);
+}
+
+.fig-models__number {
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.fig-models__detail {
+  margin-top: 1.125rem;
+  font-size: var(--label);
+  font-weight: 400;
+  line-height: 1.35;
+}
+
+.fig-models__stop[aria-checked="true"] :is(.fig-models__number, .fig-models__detail) {
+  color: var(--ink);
+}
+
+.fig-models__stop[aria-checked="false"]:hover .fig-models__detail {
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in oklch, var(--ink) 35%, transparent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
+}
+
+.fig-models__status {
+  min-height: 1lh;
+  color: var(--ink-2);
+  font-size: var(--label);
+  text-align: center;
 }
 
 /* StateMachine: the menu drawn like the catalogue's index. */
@@ -438,6 +1190,13 @@
   font-size: 0.75rem;
 }
 
+/* A pause in the sequence: no key, so no keycap, just the word in the caption's grey. */
+.fig-replay__wait {
+  color: var(--ink-2);
+  font-size: var(--label);
+  font-style: italic;
+}
+
 .fig-replay__count {
   color: var(--ink-2);
   font-size: var(--label);
@@ -493,9 +1252,324 @@
   grid-template-columns: 4.75rem minmax(0, 1fr);
 }
 
+/* GoldenViewer: a picker, Animation and Source tabs, and the two panels in one box. */
+/* ManualVsGolden: the hand-drawn screen, the captured one, and the pixels between them. */
+.fig-compare {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+}
+
+/* A gallery: a track that scrolls sideways a panel at a time, each panel as wide as what's in it
+   (an image's own width; a figure sizes a canvas itself), the next one peeking in at the edge. */
+.fig-gallery {
+  display: grid;
+  /* An item's own width (an image's, say) up to most of the column, the next one peeking in. */
+  container-type: inline-size;
+}
+
+/* The pager ending a figure: its 44px targets already leave room above the caption. */
+.fig-body:has(.fig-gallery:last-child > .fig-gallery__pager:last-child) {
+  padding-bottom: 0;
+}
+
+.fig-gallery__track {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: max-content;
+  gap: 1rem;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  padding-bottom: 0.25rem;
+}
+
+.fig-gallery__slide {
+  align-self: start;
+  min-width: 0;
+  max-width: 85cqi;
+  scroll-snap-align: start;
+}
+
+.fig-gallery__slide:last-child {
+  scroll-snap-align: end;
+}
+
+/* An image keeps its own width (its file's, set before it loads) in a slide, up to the slide's
+   limit; a description wraps to the slide rather than widening it. */
+.fig-gallery__slide .fig-shot__image {
+  width: min(var(--shot-width), 85cqi);
+}
+
+.fig-gallery__description {
+  contain: inline-size;
+}
+
+/* The pager: a short rule per panel, the one in view longer and in ink. Each sits in a 44px
+   button so it's easy to tap; only the rule shows. */
+.fig-gallery__pager {
+  display: flex;
+  justify-content: center;
+}
+
+.fig-gallery__page {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.fig-gallery__page::before {
+  content: "";
+  width: 1rem;
+  height: 2px;
+  background: var(--hairline);
+  transition:
+    width 160ms var(--ease-out),
+    background-color 160ms var(--ease-out);
+}
+
+.fig-gallery__page:hover::before {
+  background: var(--ink-2);
+}
+
+.fig-gallery__page[aria-current="true"]::before {
+  width: 1.75rem;
+  background: var(--ink);
+}
+
+.fig-gallery__description {
+  margin-top: 0.25rem;
+  color: var(--ink-2);
+  font-size: var(--label);
+  line-height: 1.4;
+}
+
+.fig-golden {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+}
+
+/* Screenshot: the image across the measure, square, linked to the page it shows. */
+.fig-shot__link {
+  display: block;
+}
+
+.fig-shot__image {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.fig-shot__link:focus-visible {
+  outline: 2px solid var(--signal);
+  outline-offset: 3px;
+}
+
+/* FigureChoices: which thing a figure shows, set like the index. A rule over each choice; the
+   chosen one is ruled in ink and set heavier, the way the index marks the page you're on. */
+.fig-choices {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+  gap: 0 1rem;
+}
+
+.fig-choices__choice {
+  display: grid;
+  align-content: start;
+  gap: 0.125rem;
+  min-height: 2.75rem;
+  padding: 0.5rem 0 0.375rem;
+  border: 0;
+  border-top: 1px solid var(--hairline);
+  background: none;
+  color: var(--ink);
+  font: 500 1rem / 1.3 var(--font);
+  text-align: left;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.fig-choices__choice[aria-checked="true"] {
+  border-top: 2px solid var(--ink);
+  padding-top: calc(0.5rem - 1px);
+  font-weight: 650;
+}
+
+.fig-choices__choice[aria-checked="false"]:hover .fig-choices__label {
+  text-decoration: underline;
+  text-decoration-color: color-mix(in oklch, var(--ink) 35%, transparent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
+}
+
+.fig-choices__detail {
+  color: var(--ink-2);
+  font-size: var(--label);
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+}
+
+/* The golden's text on the left, the file's name across the top; the LCD and its controls on the
+   right. The text is as tall as one frame and scrolls to the one showing. */
+
+.fig-golden__stage {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 13rem;
+  gap: 1rem 1.5rem;
+}
+
+.fig-golden__screen {
+  display: grid;
+  align-content: start;
+  gap: 0.5rem;
+}
+
+.fig-golden__screen .fig-lcd__pane {
+  margin-top: 0;
+}
+
+.fig-golden__transport {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.fig-golden__transport .fig-button {
+  min-width: 6.5rem;
+}
+
+.fig-golden__frame {
+  text-align: right;
+  color: var(--ink-2);
+  font-size: var(--label);
+  font-variant-numeric: tabular-nums;
+}
+
+/* The frames as segments on a track; the one showing is ink, the playhead a signal line. */
+.fig-track {
+  position: relative;
+  height: 1.75rem;
+  margin: 0.375rem 0;
+  touch-action: none;
+  cursor: pointer;
+}
+
+.fig-track:focus-visible {
+  outline: 2px solid var(--signal);
+  outline-offset: 4px;
+}
+
+.fig-track__segment {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  border-right: 2px solid var(--paper);
+  background: var(--hairline);
+}
+
+.fig-track__segment[data-state="past"] {
+  background: color-mix(in oklch, var(--ink-2) 45%, var(--paper));
+}
+
+.fig-track__segment[data-state="current"] {
+  background: var(--ink);
+}
+
+.fig-track__playhead {
+  position: absolute;
+  top: -0.375rem;
+  bottom: -0.375rem;
+  width: 2px;
+  margin-left: -1px;
+  background: var(--signal);
+  pointer-events: none;
+}
+
+/* The golden's text in an always-dark editor, its file name in the title bar. The code is sized so
+   a frame's 84 columns fill the width inside its padding (a monospace character is about 0.6em
+   wide), one line per em, and tall enough for a frame whole: an @image block reads as the picture
+   beside it. */
+.fig-golden__source {
+  --editor-bg: #121416;
+  --editor-bar: #1b1e21;
+  --editor-line: rgba(255, 255, 255, 0.08);
+  --editor-text: #5d656c;
+  --editor-current: #e4e8ea;
+  --editor-current-bg: rgba(143, 227, 165, 0.14);
+
+  overflow: hidden;
+  border-radius: 6px;
+  background: var(--editor-bg);
+  color-scheme: dark;
+}
+
+.fig-golden__bar {
+  display: flex;
+  align-items: center;
+  padding: 0.375rem 0.75rem;
+  border-bottom: 1px solid var(--editor-line);
+  background: var(--editor-bar);
+}
+
+.post-body .fig-golden__file {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: #c3c9ce;
+  font-size: var(--label);
+}
+
+.fig-golden__code {
+  --gutter: 0.5rem;
+
+  container-type: inline-size;
+}
+
+.post-body .fig-golden__code pre {
+  height: 49em;
+  margin: 0;
+  padding: 0 var(--gutter);
+  border: 0;
+  overflow: auto;
+  color: var(--editor-text);
+  font-size: max(6px, calc((100cqi - 2 * var(--gutter)) / 84 / 0.6));
+  line-height: 1;
+  scrollbar-color: #3a4046 transparent;
+  scrollbar-width: thin;
+}
+
+.fig-golden__code pre:focus-visible {
+  outline: 2px solid var(--signal);
+  outline-offset: -2px;
+}
+
+/* A line a block (exact offsets to scroll by); an empty one keeps its height. */
+.fig-golden__line {
+  display: block;
+  min-height: 1em;
+}
+
+.fig-golden__line[data-current] {
+  margin: 0 calc(-1 * var(--gutter));
+  padding: 0 var(--gutter);
+  background: var(--editor-current-bg);
+  color: var(--editor-current);
+}
+
 /* --- Narrow screens ---------------------------------------------------- */
 
 @media (max-width: 899px) {
+  /* The details are a line above the post here: the contents would push it down a screen. */
+  .post-contents {
+    display: none;
+  }
+
   .cat[data-view="post"] {
     grid-template-columns: minmax(0, 1fr);
     grid-template-areas: "head" "side" "main";
@@ -503,8 +1577,13 @@
 
   .post-side {
     position: static;
-    gap: 0.75rem;
+    height: auto;
     margin-bottom: 1.5rem;
+  }
+
+  .post-side__content {
+    grid-template-rows: none;
+    gap: 0.75rem;
   }
 
   .post-details {
@@ -526,8 +1605,13 @@
 
   .fig-machine,
   .fig-replay,
-  .fig-reveal {
+  .fig-reveal,
+  .fig-golden__stage {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .fig-golden__screen {
+    order: -1;
   }
 
   .fig-phone {
@@ -539,11 +1623,33 @@
     height: 20rem;
     width: calc(20rem * 0.55);
   }
+
+  /* The phone above its versions, so a choice and what it changes are on screen together. */
+  .fig-models {
+    /* Leave room for the final version and its focus ring on narrow screens. */
+    --stop: min(11rem, calc(50vw - var(--margin) - 1.375rem));
+    --step: 40svh;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .fig-key,
-  .fig-button {
+  .cat[data-view="post"]::before,
+  .post-side,
+  .post-heading__anchor {
+    transition: none;
+  }
+
+  .fig-gallery__track {
+    scroll-behavior: auto;
+  }
+
+  .fig-gallery__page::before {
+    transition: none;
+  }
+
+  .fig-button,
+  .fig-sketch-keys__fill,
+  .fig-sketch-keys__print {
     transition: none;
   }
 }

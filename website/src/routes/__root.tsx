@@ -1,6 +1,5 @@
-import { HeadContent, Link, Scripts, createRootRoute } from "@tanstack/react-router";
-import { TanStackRouterDevtoolsPanel } from "@tanstack/react-router-devtools";
-import { TanStackDevtools } from "@tanstack/react-devtools";
+import { ClientOnly, HeadContent, Link, Scripts, createRootRoute } from "@tanstack/react-router";
+import { lazy, Suspense } from "react";
 import { site } from "../content/site";
 import { personJsonLd } from "../seo";
 
@@ -62,6 +61,8 @@ function NotFound() {
   );
 }
 
+const SiteDevtools = __SITE_DEVTOOLS__ ? lazy(() => import("../dev/SiteDevtools")) : null;
+
 function RootDocument({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
@@ -71,17 +72,13 @@ function RootDocument({ children }: { children: React.ReactNode }) {
       </head>
       <body>
         {children}
-        <TanStackDevtools
-          config={{
-            position: "bottom-right",
-          }}
-          plugins={[
-            {
-              name: "Tanstack Router",
-              render: <TanStackRouterDevtoolsPanel />,
-            },
-          ]}
-        />
+        {SiteDevtools !== null && (
+          <ClientOnly>
+            <Suspense fallback={null}>
+              <SiteDevtools />
+            </Suspense>
+          </ClientOnly>
+        )}
         <Scripts />
       </body>
     </html>

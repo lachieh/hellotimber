@@ -41,6 +41,7 @@ catalog:
   "@mdx-js/rollup": ^3.1.1
   "@types/mdx": ^2.0.13
   remark-frontmatter: ^5.0.0
+  remark-gfm: ^4.0.1
   "@shikijs/rehype": ^4.0.0
   shiki: ^4.0.0
   dialkit: ^2.1.0
@@ -58,3 +59,5 @@ minimumReleaseAgeExclude:
   - "@vercel/python@6.45.0"
   - vercel@54.14.0
   - "@anthropic-ai/sdk@0.109.1"
+patchedDependencies:
+  "@react-three/fiber@9.6.1": patches/@react-three__fiber@9.6.1.patch
