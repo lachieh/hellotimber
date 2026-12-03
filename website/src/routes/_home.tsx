@@ -1,6 +1,6 @@
 import type { Callout } from "@hellotimber/phone-3d/sketch";
 import { ClientOnly, createFileRoute, Outlet, useRouterState } from "@tanstack/react-router";
-import { Suspense, useState } from "react";
+import { Suspense } from "react";
 import ScreenMirror from "../components/ScreenMirror";
 import { Colophon, Contents, ExhibitCaption, HomeViewContext, RunningHead } from "../home/Home";
 import { useHighlightedSection, useRouterSync } from "../home/use-phone";
@@ -51,16 +51,9 @@ function HomeLayout() {
   const highlighted = useHighlightedSection();
   const view = homeView(pathname, highlighted);
   useRouterSync();
-  const [collapsedPath, setCollapsedPath] = useState<string>();
-  const collapsed = collapsedPath === pathname;
-  if (collapsedPath !== undefined && !collapsed) setCollapsedPath(undefined);
   const callouts = SPEC_CALLOUTS && view?.kind !== "docked" ? CALLOUTS : undefined;
   return (
-    <div
-      className="cat"
-      data-view={view?.kind ?? "spread"}
-      data-phone={collapsed ? "collapsed" : undefined}
-    >
+    <div className="cat" data-view={view?.kind ?? "spread"}>
       <RunningHead />
       <Contents marked={view?.section} />
       <section className="cat-exhibit" aria-label="The phone" aria-describedby="cat-phone-keys">
@@ -69,34 +62,12 @@ function HomeLayout() {
           C, 0 to 9, star and hash type, and P is power. What the screen shows is read out as it
           changes.
         </p>
-        <div className="cat-exhibit__stage" id="cat-phone-stage">
+        <div className="cat-exhibit__stage">
           <div className="cat-exhibit__shadow" aria-hidden="true" />
           <PhoneSlot callouts={callouts} />
-          {view?.kind === "docked" && (
-            // The strip's phone is too small to press: a tap opens it (the toggle below does the
-            // same for the keyboard and screen readers).
-            <button
-              type="button"
-              className="cat-exhibit__open"
-              tabIndex={-1}
-              aria-hidden="true"
-              onClick={() => setCollapsedPath(undefined)}
-            />
-          )}
         </div>
         <div className="cat-exhibit__caption">
           <ExhibitCaption view={view} />
-          {view?.kind === "docked" && (
-            <button
-              type="button"
-              className="cat-exhibit__toggle"
-              aria-controls="cat-phone-stage"
-              aria-expanded={!collapsed}
-              onClick={() => setCollapsedPath(collapsed ? undefined : pathname)}
-            >
-              {collapsed ? "Use the phone" : "Smaller"}
-            </button>
-          )}
         </div>
         <ClientOnly>
           <Suspense>

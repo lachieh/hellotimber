@@ -350,12 +350,6 @@
   color: var(--ink);
 }
 
-/* The strip's controls only exist on narrow screens (below). */
-.cat-exhibit__open,
-.cat-exhibit__toggle {
-  display: none;
-}
-
 .phone-callouts {
   z-index: 2;
   font-size: 1rem;
@@ -622,7 +616,7 @@
     margin-top: 2.5rem;
   }
 
-  /* Section pages start with a playable phone and can tuck it into a strip. */
+  /* Section pages keep the phone playable on narrow screens. */
   .cat[data-view="docked"] .cat-exhibit {
     justify-self: stretch;
     display: grid;
@@ -635,19 +629,6 @@
     border-block-end: 1px solid var(--hairline);
   }
 
-  .cat[data-view="docked"][data-phone="collapsed"] {
-    --stage: 9rem;
-  }
-
-  .cat[data-phone="collapsed"] .cat-exhibit {
-    grid-template-columns: auto minmax(0, 1fr);
-    justify-items: start;
-  }
-
-  .cat[data-phone="collapsed"] .phone-fill {
-    pointer-events: none;
-  }
-
   .cat[data-view="docked"] .cat-exhibit__caption {
     position: relative;
     z-index: 2;
@@ -656,37 +637,5 @@
     padding: 0;
     border: 0;
     contain: none;
-    display: grid;
-    gap: 0.75rem;
-    justify-items: start;
-  }
-
-  .cat[data-phone="collapsed"] .cat-exhibit__open {
-    display: block;
-    position: absolute;
-    inset: 0;
-    z-index: 3;
-    border: 0;
-    background: none;
-    cursor: zoom-in;
-  }
-
-  .cat[data-view="docked"] .cat-exhibit__toggle {
-    display: inline-block;
-    min-height: 2.75rem;
-    padding: 0.5rem 0.875rem;
-    border: 1px solid var(--ink);
-    border-radius: 2px;
-    background: none;
-    color: var(--ink);
-    font: inherit;
-    font-size: var(--label);
-    font-weight: 600;
-    cursor: pointer;
-  }
-
-  .cat[data-view="docked"] .cat-exhibit__toggle[aria-expanded="false"] {
-    background: var(--ink);
-    color: var(--paper);
   }
 }
