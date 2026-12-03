@@ -25,7 +25,7 @@ export const EXPERIMENTS = {
   id: "experiments",
   label: "Experiments",
   route: "/experiments",
-  summary: "A Nokia 3310 emulator and a recreation of Hellotimber from 2017.",
+  summary: "Interactive recreations you can try in your browser.",
   description:
     "Try Lachlan Heywood's Nokia 3310 emulator and the interactive Hellotimber website from July 2017.",
   specs: ENTRIES.map(({ title }, index) => ({ label: String(index + 1), value: title })),
