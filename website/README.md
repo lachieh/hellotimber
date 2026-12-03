@@ -1,6 +1,6 @@
 # hellotimber website
 
-The TanStack Start app composes the homepage firmware (`src/home/firmware.ts`), the section
+The TanStack Start app composes the homepage firmware (`src/home/phone/firmware.ts`), the section
 content records (`src/content/`), the canvas renderer and the 3D handset. The phone stage lives
 once in `src/routes/_home.tsx`; each section's page is server-rendered, crawlable and
 screen-reader reachable. The stock firmware runs in the emulator at `/exp/nokia-emulator`.
@@ -125,8 +125,9 @@ export function Label({
 - **Breakpoints are `media.narrow` and `media.wide`** (one column under 900px). In one value,
   later media conditions override earlier ones, so list them in the order CSS would.
 - **Write longhands** (`paddingBlock`, `borderBottomWidth`, `backgroundImage`). A longhand always
-  beats a shorthand whatever the order. `border`, `borderTop`…, `background` and `animation`
-  compile to nothing: never use them.
+  beats a shorthand whatever the order. `border` and its sides (`borderTop`, `borderInline`…),
+  `background`, `animation` and `all` compile to nothing, silently; `src/styles.test.ts` fails
+  on them.
 - **A value that changes every frame** is a dynamic style (`bar: (width: string) => ({ width })`)
   or a custom property the script sets, never a rebuilt class.
 - **Markup this code doesn't write** (a canvas a renderer creates, a package's component that takes

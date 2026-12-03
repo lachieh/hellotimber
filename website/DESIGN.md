@@ -112,7 +112,7 @@ The catalogue is refined, not skeuomorphic: no paper texture, no props, no imita
 
 ## Colors
 
-Paper and ink, a grey for secondary text, a grey for hairlines, and one signal. Defined in OKLCH in `src/styles.css`; hex here is the sRGB equivalent.
+Paper and ink, a grey for secondary text, a grey for hairlines, and one signal. Defined in OKLCH in `src/tokens.stylex.ts`; hex here is the sRGB equivalent.
 
 ### Primary
 
@@ -165,7 +165,7 @@ A three-column grid under a running head: **index** (11rem) | **exhibit** (the p
 
 **The phone's size.** The stage is `min(100svh − 10rem, real size)`, where real size is 113 mm at the CSS pixels in an inch for the kind of screen (110 on desktop, 120 at high density, 132 on tablets, 160 on phones) and the handset spans 0.87 of it. The canvas overscans the stage 1.6× each way so the lift is never cut off.
 
-**Views** (`.cat[data-view]`, derived from the route and the phone, `home/view.ts`):
+**Views** (derived from the route and the phone, `home/view.ts`):
 
 - **spread** (`/`): index | phone at real size | the spread (max 32rem).
 - **docked** (all seven section routes): index | phone at the same size, sticky | section page (max 42rem; body 68ch). Chat and Snake show their key guides and details in the page body.
@@ -218,7 +218,7 @@ Under a hairline: the **sound switch** (`role="switch"`, labelled "Sound", the l
 
 ### Reading layout (posts)
 
-`/writing/<slug>` (`src/writing/PostPage.tsx`, `writing.css`): the running head, then two columns: the **index column** (11rem, sticky) holds "← Writing" (back to the list), the post's details as a spec sheet (Published and Updated as `<time>`, Reading in minutes) and its contents ("On this page": the `##`/`###` headings as links, the one being read at 650, a rail filling in ink down to it); the **main column** holds the title (Display), the summary (Standfirst) and the body. No phone docks here (D10). The body is one 68ch measure at the Reading size: paragraphs, square-bulleted lists, `h2`s opened by an ink rule (1.5rem, 600), and code blocks between an ink rule and a hairline on paper, highlighted at build time by Shiki in ink and Ink 2 only (bold keywords and names, italic comments; `code-theme.ts`). Narrow screens: one column, the details as a wrapped line above the title.
+`/writing/<slug>` (`src/writing/PostPage.tsx`): the running head, then two columns: the **index column** (11rem, sticky) holds "← Writing" (back to the list), the post's details as a spec sheet (Published and Updated as `<time>`, Reading in minutes) and its contents ("On this page": the `##`/`###` headings as links, the one being read at 650, a rail filling in ink down to it); the **main column** holds the title (Display), the summary (Standfirst) and the body. No phone docks here (D10). The body is one 68ch measure at the Reading size: paragraphs, square-bulleted lists, `h2`s opened by an ink rule (1.5rem, 600), and code blocks between an ink rule and a hairline on paper, highlighted at build time by Shiki in ink and Ink 2 only (bold keywords and names, italic comments; `code-theme.ts`). Narrow screens: one column, the details as a wrapped line above the title.
 
 ### Figures (posts)
 

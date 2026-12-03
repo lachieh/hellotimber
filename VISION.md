@@ -42,7 +42,7 @@ order, key semantics, timings, sounds — is a hard requirement, specified in
 ## The menu is the sitemap
 
 Plan 32 defines this website contract (it supersedes plan 31's URL = `/` + stock phone path).
-The homepage firmware (`website/src/home/firmware.ts`) is a hand-written tree composed with
+The homepage firmware (`website/src/home/phone/firmware.ts`) is a hand-written tree composed with
 `composeFirmware` over the stock handset; Chat and Snake II are the stock features remounted
 to their places. Each top-level item is one section and one route:
 
@@ -58,7 +58,7 @@ to their places. Each top-level item is one section and one route:
 | 7    | Games       | Stock Games with Snake II only                              | `/snake`       | Key guide beside the phone                               |
 
 The phone anywhere inside a section is on its route; standby and the carousel are `/`
-(`website/src/home/routes.ts`). Old `/menu/...` URLs return 404 (D15).
+(`website/src/home/phone/routes.ts`). Old `/menu/...` URLs return 404 (D15).
 `/now` redirects to `/experiments`. The sitemap lists the routes above, then each published post.
 
 **Content (D14).** Each section is one typed record in `website/src/content/` (`about.ts`,
@@ -78,15 +78,16 @@ always present and works without JavaScript. The page is set as a Braun product 
 The phone keeps the homepage size as visitors move between the menu and section pages. On
 narrow screens it fits the viewport and sits above the page.
 
-**Writing (plan 32 Phase 4).** Posts are MDX files in `website/content/writing/<slug>.mdx` with
+**Writing (plan 32 Phase 4).** Each post is a folder, `website/src/writing/posts/<slug>/`, whose `post.mdx` has
 typed frontmatter (`title`, `date`, `summary`, optional `lcd` for the LCD row, `updated`,
 `draft`). `website/src/writing/posts.ts` reads only the frontmatter at build time (a
 `?frontmatter` import, `vite.config.ts`) and is the one list the `/writing` index, the phone's
 Writing rows, `/rss.xml` and the sitemap read; drafts are left out of production builds.
 `/writing/<slug>` is the reading layout (no phone; a "Back to the phone" link), its MDX compiled
-by `@mdx-js/rollup` with Shiki highlighting at build time. Posts use the figure kit in
-`website/src/writing/figures/` (`LiveLcd`, `StateMachine`, `KeyReplay`, `RevealScrubber`): the
-real firmware, painter and reveal, loaded lazily as each figure nears the screen. The emulator's
+by `@mdx-js/rollup` with Shiki highlighting at build time. A post imports its own figures from
+its folder, beside its images and data (`LiveLcd`, `KeyReplay`, `RevealScrubber` in the Nokia
+post: the real firmware, painter and reveal, loaded lazily as each figure nears the screen);
+the figure frame, gallery and LCD they compose are in `website/src/components/`. The emulator's
 frame links to its write-up.
 
 Portfolio copy is sourced from Lachlan's public GitHub profile and history or supplied
@@ -118,7 +119,7 @@ snake (standalone package; unused by the website after cutover)
 | `@hellotimber/snake`        | Snake II rules engine + pure bitmap rasterizer (`Uint8Array`), zero deps                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 | none                                                               |
 | `@hellotimber/nokia-os`     | Strict reproduction of the stock 3310 v6.39 firmware on the phone-core kernel: stock menu, SMS through a host network port (plan 18), T9 English (open dictionary, plan 18b), number entry, calls and the call register over the same port (plan 22), the SIM card port with its phone book (plan 19), clock and alerts (plan 21), SIM content and SIM services (SIM-stored SMS, sender names, the SIM Toolkit's Menu 14, IMEI, preload, screen text; plan 30), placeholder applications, stock painter, fonts/icons/boot frames derived from committed LCD goldens, buzzer/tone/vibrator events from sound goldens, keyguard and display/keypad LED events on the light tick (plan 25), standalone demo | `phone-core`, `phone-screen` (runtime: LCD toolkit)                |
 
-The homepage creates one runtime per session (`website/src/home/runtime.ts`) running the
+The homepage creates one runtime per session (`website/src/home/phone/runtime.ts`) running the
 homepage firmware through `createFirmwarePhone`, with a SIM holding the personas, a Snake II
 level preload, its own localStorage EEPROM prefix (`hellotimber.home/`, so stock-firmware state
 from older visits can't reach it), the network, sound, lights, Eastern clock and build-derived
@@ -1323,7 +1324,8 @@ export function tickIntervalMs(speed: number): number;
 export const MAZE_NAMES: readonly string[]; // ['No maze','Box','Tunnel','Mill','Rails','Apartment']
 ```
 
-`website/src/phone/` hosts the runtime adapters and router bridge. The stock OS has its own
+`website/src/phone/` hosts the runtime adapters; the homepage's handset, with its router bridge,
+is `website/src/home/phone/`. The stock OS has its own
 Snake II engine reproduced from v6.39 captures (plan 23 D1). The website has no
 dependency on `@hellotimber/snake`; the standalone package remains available.
 
