@@ -1,9 +1,67 @@
+import * as stylex from "@stylexjs/stylex";
+import type { StyleXStyles } from "@stylexjs/stylex";
+import { color, ease, media } from "../../tokens.stylex";
+import { PhoneLayoutContext } from "./PhoneFrame";
 import type { PhoneKey } from "@hellotimber/phone-core";
 import { boundsOf, SKETCH_KEYS } from "@hellotimber/phone-3d/sketch";
-import { useId, useState, type PointerEvent } from "react";
+import { use, useId, useState, type PointerEvent } from "react";
 import { keyName } from "../../phone/keyboard";
 import { NO_FORM_RESTORE } from "../Figure";
-import type { PhoneHandle } from "./phone-handle";
+import { focus } from "../focus";
+import { usePhone } from "./phone-handle";
+
+const styles = stylex.create({
+  keys: (aspectRatio: string) => ({
+    position: "relative",
+    justifySelf: "center",
+    width: "min(100%, 15rem)",
+    marginTop: "0.25rem",
+    aspectRatio,
+  }),
+  side: {
+    width: { default: "100%", "@media (max-width: 40rem)": "min(100%, 15rem)" },
+    marginTop: 0,
+  },
+  drawing: { display: "block", width: "100%", height: "100%", overflow: "visible" },
+  disabled: { opacity: 0.45 },
+  fill: {
+    fill: "transparent",
+    transitionProperty: { default: "fill", [media.reducedMotion]: "none" },
+    transitionDuration: { default: "100ms", [media.reducedMotion]: "0s" },
+    transitionTimingFunction: { default: ease.out, [media.reducedMotion]: "ease" },
+  },
+  held: { fill: color.ink },
+  edge: {
+    fill: "none",
+    stroke: color.ink,
+    strokeWidth: "1.25px",
+    vectorEffect: "non-scaling-stroke",
+  },
+  focused: { stroke: color.signal, strokeWidth: "2.5px" },
+  print: {
+    fill: color.ink,
+    transitionProperty: { default: "fill", [media.reducedMotion]: "none" },
+    transitionDuration: { default: "100ms", [media.reducedMotion]: "0s" },
+    transitionTimingFunction: { default: ease.out, [media.reducedMotion]: "ease" },
+  },
+  heldPrint: { fill: color.paper },
+  button: (left: string, top: string, width: string, height: string, clipPath: string) => ({
+    position: "absolute",
+    padding: 0,
+    borderWidth: 0,
+    borderStyle: "none",
+    backgroundColor: "transparent",
+    backgroundPosition: "0px 0px",
+    cursor: { default: "pointer", ":disabled": "default" },
+    touchAction: "manipulation",
+    userSelect: "none",
+    left,
+    top,
+    width,
+    height,
+    clipPath,
+  }),
+});
 
 const NAV_KEYS: readonly PhoneKey[] = ["navi", "c", "up", "down"];
 
@@ -23,7 +81,9 @@ const KEYPAD_MARGIN = 0.05;
  * each under a transparent button: held while the pointer or the key is down, as on the handset,
  * and filled in ink while it's held. `digits` adds the number keys under the NaviKey, C and rocker.
  */
-export function Keypad({ phone, digits = false }: { phone: PhoneHandle; digits?: boolean }) {
+export function Keypad({ digits = false, style }: { digits?: boolean; style?: StyleXStyles }) {
+  const phone = usePhone();
+  const sideBySide = use(PhoneLayoutContext);
   const disabled = phone.status !== "ready";
   const [held, setHeld] = useState<ReadonlySet<string>>(new Set());
   // The key with keyboard focus, drawn in the signal colour: a button's own focus ring would be
@@ -50,13 +110,15 @@ export function Keypad({ phone, digits = false }: { phone: PhoneHandle; digits?:
 
   return (
     <div
-      className="fig-sketch-keys"
       role="group"
       aria-label="Phone keys"
-      data-disabled={disabled ? "" : undefined}
-      style={{ aspectRatio: `${width} / ${height}` }}
+      {...stylex.props(styles.keys(`${width} / ${height}`), sideBySide && styles.side, style)}
     >
-      <svg viewBox={`${x} ${y} ${width} ${height}`} aria-hidden="true">
+      <svg
+        {...stylex.props(styles.drawing, disabled && styles.disabled)}
+        viewBox={`${x} ${y} ${width} ${height}`}
+        aria-hidden="true"
+      >
         <defs>
           {keys.map((key) => (
             <clipPath key={key.id} id={`${uid}-${key.id}`}>
@@ -65,24 +127,23 @@ export function Keypad({ phone, digits = false }: { phone: PhoneHandle; digits?:
           ))}
         </defs>
         {keys.map((key) => (
-          <g
-            key={key.id}
-            className="fig-sketch-keys__key"
-            data-held={held.has(key.id) ? "" : undefined}
-            data-focused={focused === key.id ? "" : undefined}
-          >
+          <g key={key.id}>
             <path
-              className="fig-sketch-keys__fill"
+              {...stylex.props(styles.fill, held.has(key.id) && styles.held)}
               d={key.outline}
               clipPath={`url(#${uid}-${key.id})`}
             />
             <path
-              className="fig-sketch-keys__edge"
+              {...stylex.props(styles.edge, focused === key.id && styles.focused)}
               d={key.outline}
               // The rocker's two ends share its outline: each draws its own half of it.
               clipPath={key.id === "up" || key.id === "down" ? `url(#${uid}-${key.id})` : undefined}
             />
-            <path className="fig-sketch-keys__print" d={key.print} fillRule="evenodd" />
+            <path
+              {...stylex.props(styles.print, held.has(key.id) && styles.heldPrint)}
+              d={key.print}
+              fillRule="evenodd"
+            />
           </g>
         ))}
       </svg>
@@ -92,24 +153,21 @@ export function Keypad({ phone, digits = false }: { phone: PhoneHandle; digits?:
           <button
             key={key.id}
             type="button"
-            className="fig-sketch-keys__button"
             data-key={key.id}
             disabled={disabled}
             {...NO_FORM_RESTORE}
             aria-label={KEY_LABELS[id] ?? `Key ${keyName(id)}`}
-            style={{
-              left: percent(key.hit[0] - x, width),
-              top: percent(key.hit[1] - y, height),
-              width: percent(key.hit[2] - key.hit[0], width),
-              height: percent(key.hit[3] - key.hit[1], height),
-              // Only its own area takes the press: the rocker's ends are cut on a diagonal.
-              clipPath: `polygon(${key.area
-                .map(
-                  ([px, py]) =>
-                    `${percent(px - key.hit[0], key.hit[2] - key.hit[0])} ${percent(py - key.hit[1], key.hit[3] - key.hit[1])}`,
-                )
-                .join(", ")})`,
-            }}
+            {...stylex.props(
+              focus.ring,
+              styles.button(
+                percent(key.hit[0] - x, width),
+                percent(key.hit[1] - y, height),
+                percent(key.hit[2] - key.hit[0], width),
+                percent(key.hit[3] - key.hit[1], height),
+                // Only its own area takes the press: the rocker's ends are cut on a diagonal.
+                `polygon(${key.area.map(([px, py]) => `${percent(px - key.hit[0], key.hit[2] - key.hit[0])} ${percent(py - key.hit[1], key.hit[3] - key.hit[1])}`).join(", ")})`,
+              ),
+            )}
             onFocus={(event) => {
               if (event.currentTarget.matches(":focus-visible")) setFocused(key.id);
             }}

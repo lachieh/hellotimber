@@ -1,4 +1,6 @@
+import type { StyleXStyles } from "@stylexjs/stylex";
 import * as stylex from "@stylexjs/stylex";
+import { editor } from "./golden.stylex";
 import {
   memo,
   useEffect,
@@ -22,14 +24,126 @@ import {
   type Playback,
   type SourceMap,
 } from "./goldens";
-import { Choices } from "../../../components/Choices";
+import { Choices, Choice } from "../../../components/Choices";
 import { Figure, FigureButton } from "../../../components/Figure";
+import { color, media, page } from "../../../tokens.stylex";
+import { focus } from "../../../components/focus";
+import { VisuallyHidden } from "../../../components/VisuallyHidden";
 import { PixelLcd } from "../../../components/phone/Lcd";
 
 const styles = stylex.create({
   // Wide enough that "Play", "Pause" and "Play again" don't move what's beside it.
-  play: {
-    minWidth: "6.5rem",
+  play: { minWidth: "6.5rem" },
+  golden: { display: "grid", gridTemplateColumns: "minmax(0, 1fr)", gap: "1rem" },
+  stage: {
+    display: "grid",
+    gridTemplateColumns: { default: "minmax(0, 1fr) 13rem", [media.narrow]: "minmax(0, 1fr)" },
+    gap: "1rem 1.5rem",
+  },
+  screen: {
+    display: "grid",
+    alignContent: "start",
+    gap: "0.5rem",
+    order: { default: null, [media.narrow]: -1 },
+  },
+  pane: { marginTop: 0 },
+  transport: {
+    display: "flex",
+    alignItems: "center",
+    justifyContent: "space-between",
+    gap: "1rem",
+  },
+  frame: {
+    textAlign: "right",
+    color: color.ink2,
+    fontSize: page.label,
+    fontVariantNumeric: "tabular-nums",
+  },
+  track: {
+    position: "relative",
+    height: "1.75rem",
+    marginBlock: "0.375rem",
+    marginInline: 0,
+    touchAction: "none",
+    cursor: "pointer",
+    outlineOffset: { default: null, ":focus-visible": 4 },
+  },
+  segment: (left: string, width: string) => ({
+    position: "absolute",
+    top: 0,
+    bottom: 0,
+    borderRightWidth: 2,
+    borderRightStyle: "solid",
+    borderRightColor: color.paper,
+    backgroundColor: color.hairline,
+    left,
+    width,
+  }),
+  past: { backgroundColor: `color-mix(in oklch, ${color.ink2} 45%, ${color.paper})` },
+  current: { backgroundColor: color.ink },
+  playhead: (left: string) => ({
+    position: "absolute",
+    top: "-0.375rem",
+    bottom: "-0.375rem",
+    width: 2,
+    marginLeft: -1,
+    backgroundColor: color.signal,
+    pointerEvents: "none",
+    left,
+  }),
+  // An always-dark editor. Each 84-column image fills the width, never under 6px per em.
+  source: {
+    overflow: "hidden",
+    borderRadius: 6,
+    backgroundColor: editor.background,
+    colorScheme: "dark",
+  },
+  bar: {
+    display: "flex",
+    alignItems: "center",
+    paddingBlock: "0.375rem",
+    paddingInline: "0.75rem",
+    borderBottomWidth: 1,
+    borderBottomStyle: "solid",
+    borderBottomColor: editor.rule,
+    backgroundColor: editor.bar,
+  },
+  file: {
+    overflow: "hidden",
+    textOverflow: "ellipsis",
+    whiteSpace: "nowrap",
+    color: editor.file,
+    fontSize: page.label,
+    fontFamily: 'ui-monospace, "SF Mono", Menlo, Consolas, monospace',
+    overflowWrap: "anywhere",
+  },
+  code: { containerType: "inline-size" },
+  pre: {
+    height: "49em",
+    margin: 0,
+    paddingBlock: 0,
+    paddingInline: editor.gutter,
+    borderWidth: 0,
+    borderStyle: "none",
+    fontFamily: 'ui-monospace, "SF Mono", Menlo, Consolas, monospace',
+    tabSize: 2,
+    overflow: "auto",
+    color: editor.text,
+    fontSize: `max(6px, calc((100cqi - 2 * ${editor.gutter}) / 84 / 0.6))`,
+    lineHeight: 1,
+    scrollbarColor: `${editor.scrollbar} transparent`,
+    scrollbarWidth: "thin",
+    outlineOffset: { default: null, ":focus-visible": -2 },
+  },
+  // An empty line keeps its height so the showing block has exact offsets to scroll by.
+  line: { display: "block", minHeight: "1em" },
+  currentLine: {
+    marginBlock: 0,
+    marginInline: `calc(-1 * ${editor.gutter})`,
+    paddingBlock: 0,
+    paddingInline: editor.gutter,
+    backgroundColor: editor.currentBackground,
+    color: editor.current,
   },
 });
 
@@ -61,7 +175,8 @@ function FrameTrack({
 }) {
   const segments = useMemo(() => (playback === null ? [] : segmentsOf(playback)), [playback]);
   const trackRef = useRef<HTMLDivElement>(null);
-  if (playback === null) return <div className="fig-track" aria-hidden="true" />;
+  if (playback === null)
+    return <div {...stylex.props(focus.ring, styles.track)} aria-hidden="true" />;
 
   const { frames } = playback;
   const current = frames.indexOf(frameAt(playback, ms));
@@ -95,7 +210,7 @@ function FrameTrack({
   return (
     <div
       ref={trackRef}
-      className="fig-track"
+      {...stylex.props(focus.ring, styles.track)}
       role="slider"
       tabIndex={0}
       aria-label="Frame"
@@ -110,15 +225,14 @@ function FrameTrack({
       {segments.map((segment, index) => (
         <span
           key={frames[index]!.frame}
-          className="fig-track__segment"
-          data-state={index < current ? "past" : index === current ? "current" : "future"}
-          style={{ left: `${segment.left}%`, width: `${segment.width}%` }}
+          {...stylex.props(
+            styles.segment(`${segment.left}%`, `${segment.width}%`),
+            index < current && styles.past,
+            index === current && styles.current,
+          )}
         />
       ))}
-      <span
-        className="fig-track__playhead"
-        style={{ left: `${trackPosition(playback, segments, ms)}%` }}
-      />
+      <span {...stylex.props(styles.playhead(`${trackPosition(playback, segments, ms)}%`))} />
     </div>
   );
 }
@@ -136,12 +250,11 @@ const SourceLines = memo(function SourceLines({
   return lines.map((line, index) => (
     <span
       key={index}
-      className="fig-golden__line"
-      data-current={
-        (block !== null && index >= block.start && index <= block.end) || index === row
-          ? ""
-          : undefined
-      }
+      {...stylex.props(
+        styles.line,
+        ((block !== null && index >= block.start && index <= block.end) || index === row) &&
+          styles.currentLine,
+      )}
     >
       {line}
     </span>
@@ -174,13 +287,13 @@ function SourcePane({
     if (pre && line instanceof HTMLElement) pre.scrollTop = line.offsetTop - pre.offsetTop;
   }, [block]);
   return (
-    <div className="fig-golden__source">
-      <div className="fig-golden__bar">
-        <code className="fig-golden__file">{label}</code>
+    <div {...stylex.props(styles.source)}>
+      <div {...stylex.props(styles.bar)}>
+        <code {...stylex.props(styles.file)}>{label}</code>
       </div>
-      <div className="fig-golden__code">
+      <div {...stylex.props(styles.code)}>
         {/* oxlint-disable-next-line jsx-a11y/no-noninteractive-tabindex -- scrollable, so focusable */}
-        <pre ref={preRef} tabIndex={0} aria-label={label}>
+        <pre {...stylex.props(focus.ring, styles.pre)} ref={preRef} tabIndex={0} aria-label={label}>
           {source === null ? status : <SourceLines lines={source.lines} block={block} row={row} />}
         </pre>
       </div>
@@ -192,7 +305,7 @@ function SourcePane({
  * A golden from the real firmware: the text file the acceptance tests read, the showing frame
  * marked in it, beside an 84×48 LCD playing it over a track of the recording's frames.
  */
-export function GoldenViewer({ caption }: { caption: ReactNode }) {
+function GoldenViewerBody() {
   // `attempt` reloads the same choice (after a failure); a choice the reader made plays once it's
   // loaded, the first one shown on arrival doesn't (the reveal is the page's one moving thing).
   const [{ choice, attempt, play }, setPick] = useState({
@@ -265,57 +378,70 @@ export function GoldenViewer({ caption }: { caption: ReactNode }) {
   const file = `${choice}.lcd.txt`;
 
   return (
-    <Figure kind="golden" caption={caption}>
-      <div className="fig-golden">
-        <Choices label="Recording" choices={CHOICES} value={choice} onChoose={choose} />
-        <p className="sr-only" aria-live="polite">
-          {failed
-            ? `Couldn't load ${picked.label}. Choose it again to retry.`
-            : playback === null
-              ? `Loading ${picked.label}…`
-              : `${picked.label}: ${recordingDetail(picked)}.`}
-        </p>
-        <div className="fig-golden__stage">
-          <SourcePane
-            source={showing?.source ?? null}
-            image={frame?.image ?? null}
-            frame={frame?.frame ?? null}
-            label={file}
+    <div {...stylex.props(styles.golden)}>
+      <Choices label="Recording" value={choice} onChoose={choose}>
+        {CHOICES.map((item) => (
+          <Choice key={item.id} id={item.id} detail={item.detail}>
+            {item.label}
+          </Choice>
+        ))}
+      </Choices>
+      <VisuallyHidden aria-live="polite">
+        {failed
+          ? `Couldn't load ${picked.label}. Choose it again to retry.`
+          : playback === null
+            ? `Loading ${picked.label}…`
+            : `${picked.label}: ${recordingDetail(picked)}.`}
+      </VisuallyHidden>
+      <div {...stylex.props(styles.stage)}>
+        <SourcePane
+          source={showing?.source ?? null}
+          image={frame?.image ?? null}
+          frame={frame?.frame ?? null}
+          label={file}
+          status={status}
+        />
+        <div {...stylex.props(styles.screen)}>
+          <PixelLcd
+            paneStyle={styles.pane}
+            pixels={frame?.pixels ?? null}
+            label={
+              frame === null ? "The LCD" : `The LCD at frame ${frame.frame}, image ${frame.image}`
+            }
             status={status}
           />
-          <div className="fig-golden__screen">
-            <PixelLcd
-              pixels={frame?.pixels ?? null}
-              label={
-                frame === null ? "The LCD" : `The LCD at frame ${frame.frame}, image ${frame.image}`
-              }
-              status={status}
-            />
-            <div className="fig-golden__transport">
-              <FigureButton
-                style={styles.play}
-                disabled={playback === null}
-                onClick={() => setPlaying((now) => !now)}
-              >
-                {playing ? "Pause" : ms >= durationMs && durationMs > 0 ? "Play again" : "Play"}
-              </FigureButton>
-              <p className="fig-golden__frame">
-                {playback !== null && frame !== null
-                  ? `Frame ${playback.frames.indexOf(frame) + 1} of ${playback.frames.length}`
-                  : ""}
-              </p>
-            </div>
-            <FrameTrack
-              playback={playback}
-              ms={ms}
-              onSeek={(next) => {
-                setPlaying(false);
-                setMs(next);
-              }}
-            />
+          <div {...stylex.props(styles.transport)}>
+            <FigureButton
+              style={styles.play}
+              disabled={playback === null}
+              onClick={() => setPlaying((now) => !now)}
+            >
+              {playing ? "Pause" : ms >= durationMs && durationMs > 0 ? "Play again" : "Play"}
+            </FigureButton>
+            <p {...stylex.props(styles.frame)}>
+              {playback !== null && frame !== null
+                ? `Frame ${playback.frames.indexOf(frame) + 1} of ${playback.frames.length}`
+                : ""}
+            </p>
           </div>
+          <FrameTrack
+            playback={playback}
+            ms={ms}
+            onSeek={(next) => {
+              setPlaying(false);
+              setMs(next);
+            }}
+          />
         </div>
       </div>
+    </div>
+  );
+}
+
+export function GoldenViewer({ caption, style }: { caption: ReactNode; style?: StyleXStyles }) {
+  return (
+    <Figure kind="golden" caption={caption} style={style}>
+      <GoldenViewerBody />
     </Figure>
   );
 }

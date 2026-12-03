@@ -1,34 +1,53 @@
+import type { StyleXStyles } from "@stylexjs/stylex";
+import * as stylex from "@stylexjs/stylex";
+import { color, font, page } from "../../../tokens.stylex";
+import { Kbd } from "../../../components/Kbd";
 import { useEffect, useMemo, useReducer, useState, type ReactNode } from "react";
 import type { FigureFirmware } from "./figure-phone";
 import { parseKeys, replay, REPLAY_START, type ReplayAction } from "./machine";
 import { Figure, FigureButton } from "../../../components/Figure";
 import { LcdScreen } from "../../../components/phone/Lcd";
 import { keyName } from "../../../phone/keyboard";
-import { useFigurePhone } from "./use-figure-phone";
+import { FigurePhoneProvider, useFigurePhoneContext } from "./use-figure-phone";
+import { PhoneFrame, PhoneExplanation } from "../../../components/phone/PhoneFrame";
+
+const styles = stylex.create({
+  side: { display: "grid", gap: "1rem", alignContent: "start" },
+  keys: {
+    display: "flex",
+    flexWrap: "wrap",
+    gap: "0.5rem",
+    margin: 0,
+    padding: 0,
+    listStyle: "none",
+  },
+  step: { display: "inline-flex", alignItems: "center", gap: "0.25rem", color: color.ink2 },
+  key: {
+    minWidth: "2em",
+    paddingBlock: "0.125rem",
+    paddingInline: "0.375rem",
+    borderColor: color.hairline,
+    fontFamily: font.sans,
+    fontSize: page.label,
+    fontWeight: 600,
+    lineHeight: 1.35,
+    fontKerning: "auto",
+    fontVariantNumeric: "normal",
+  },
+  done: { borderColor: color.ink, color: color.ink },
+  current: { backgroundColor: color.ink, color: color.paper },
+  hold: { fontSize: "0.75rem" },
+  wait: { color: color.ink2, fontSize: page.label, fontStyle: "italic" },
+  count: { color: color.ink2, fontSize: page.label, fontVariantNumeric: "tabular-nums" },
+  controls: { display: "flex", flexWrap: "wrap", alignItems: "center", gap: "0.5rem" },
+});
 
 /** The pause between one press's release and the next press, while playing. */
 const GAP_MS = 650;
 
-/**
- * Plays a recorded key sequence (`keys="navi down down navi"`, `c:long` for a held key, `wait` for
- * a pause long enough for a multi-tap letter to commit) on a live LCD, a step at a time: Play,
- * Pause, Step and Reset.
- */
-export function KeyReplay({
-  firmware = "home",
-  start,
-  keys,
-  t9 = false,
-  caption,
-}: {
-  firmware?: FigureFirmware;
-  start?: string;
-  keys: string;
-  t9?: boolean;
-  caption: ReactNode;
-}) {
+function KeyReplayBody({ keys }: { keys: string }) {
   const steps = useMemo(() => parseKeys(keys), [keys]);
-  const phone = useFigurePhone({ firmware, start, t9 });
+  const phone = useFigurePhoneContext();
   const [state, dispatch] = useReducer(
     (current: typeof REPLAY_START, action: ReplayAction) => replay(current, action, steps.length),
     REPLAY_START,
@@ -73,56 +92,86 @@ export function KeyReplay({
   };
   const atEnd = state.next >= steps.length;
   return (
-    <Figure kind="replay" caption={caption}>
-      <div className="fig-replay" ref={phone.frameRef}>
-        <div className="fig-phone">
-          <LcdScreen
-            phone={phone}
-            label="A Nokia 3310 screen replaying key presses"
-            interactive={false}
-          />
-        </div>
-        <div className="fig-replay__side">
-          <ol className="fig-replay__keys" aria-label="The key presses">
-            {steps.map((p, i) => (
-              <li
-                key={i}
-                data-done={i < state.next ? "" : undefined}
-                aria-current={i === state.next - 1 ? "step" : undefined}
-              >
-                {"key" in p ? (
-                  <>
-                    <kbd>{keyName(p.key)}</kbd>
-                    {p.holdMs > 500 && <span className="fig-replay__hold">held</span>}
-                  </>
-                ) : (
-                  <span className="fig-replay__wait">wait</span>
-                )}
-              </li>
-            ))}
-          </ol>
-          <p className="fig-replay__count" aria-live="polite">
-            {state.next} of {steps.length} steps
-          </p>
-          <div className="fig-replay__controls">
-            <FigureButton
-              disabled={!ready}
-              onClick={() => {
-                if (atEnd) reset();
-                dispatch(state.playing ? "pause" : "play");
-              }}
+    <PhoneExplanation ref={phone.frameRef}>
+      <PhoneFrame>
+        <LcdScreen label="A Nokia 3310 screen replaying key presses" interactive={false} />
+      </PhoneFrame>
+      <div {...stylex.props(styles.side)}>
+        <ol {...stylex.props(styles.keys)} aria-label="The key presses">
+          {steps.map((p, i) => (
+            <li
+              key={i}
+              {...stylex.props(styles.step)}
+              aria-current={i === state.next - 1 ? "step" : undefined}
             >
-              {state.playing ? "Pause" : atEnd ? "Play again" : "Play"}
-            </FigureButton>
-            <FigureButton disabled={!ready || state.playing || atEnd || waiting} onClick={step}>
-              Step
-            </FigureButton>
-            <FigureButton disabled={!ready || state.next === 0} onClick={reset}>
-              Reset
-            </FigureButton>
-          </div>
+              {"key" in p ? (
+                <>
+                  <Kbd
+                    style={[
+                      styles.key,
+                      i < state.next && styles.done,
+                      i === state.next - 1 && styles.current,
+                    ]}
+                  >
+                    {keyName(p.key)}
+                  </Kbd>
+                  {p.holdMs > 500 && <span {...stylex.props(styles.hold)}>held</span>}
+                </>
+              ) : (
+                <span {...stylex.props(styles.wait)}>wait</span>
+              )}
+            </li>
+          ))}
+        </ol>
+        <p {...stylex.props(styles.count)} aria-live="polite">
+          {state.next} of {steps.length} steps
+        </p>
+        <div {...stylex.props(styles.controls)}>
+          <FigureButton
+            disabled={!ready}
+            onClick={() => {
+              if (atEnd) reset();
+              dispatch(state.playing ? "pause" : "play");
+            }}
+          >
+            {state.playing ? "Pause" : atEnd ? "Play again" : "Play"}
+          </FigureButton>
+          <FigureButton disabled={!ready || state.playing || atEnd || waiting} onClick={step}>
+            Step
+          </FigureButton>
+          <FigureButton disabled={!ready || state.next === 0} onClick={reset}>
+            Reset
+          </FigureButton>
         </div>
       </div>
+    </PhoneExplanation>
+  );
+}
+
+/**
+ * Plays a recorded key sequence (`keys="navi down down navi"`, `c:long` for a held key, `wait` for
+ * a pause long enough for a multi-tap letter to commit) on a live LCD, a step at a time: Play,
+ * Pause, Step and Reset.
+ */
+export function KeyReplay({
+  firmware = "home",
+  start,
+  t9 = false,
+  caption,
+  style,
+  ...props
+}: Parameters<typeof KeyReplayBody>[0] & {
+  caption: ReactNode;
+  style?: StyleXStyles;
+  firmware?: FigureFirmware;
+  start?: string;
+  t9?: boolean;
+}) {
+  return (
+    <Figure kind="replay" caption={caption} style={style}>
+      <FigurePhoneProvider firmware={firmware} start={start} t9={t9}>
+        <KeyReplayBody {...props} />
+      </FigurePhoneProvider>
     </Figure>
   );
 }

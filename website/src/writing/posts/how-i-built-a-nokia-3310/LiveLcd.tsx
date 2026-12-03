@@ -1,9 +1,30 @@
+import type { StyleXStyles } from "@stylexjs/stylex";
 import type { ReactNode } from "react";
 import type { FigureFirmware } from "./figure-phone";
 import { Figure } from "../../../components/Figure";
 import { Keypad } from "../../../components/phone/Keypad";
 import { LcdScreen } from "../../../components/phone/Lcd";
-import { useFigurePhone } from "./use-figure-phone";
+import { FigurePhoneProvider, useFigurePhoneContext } from "./use-figure-phone";
+import { PhoneFrame } from "../../../components/phone/PhoneFrame";
+
+function LiveLcdBody({
+  firmware = "home",
+  digits = false,
+  sideBySide = false,
+}: {
+  firmware?: FigureFirmware;
+  digits?: boolean;
+  sideBySide?: boolean;
+}) {
+  const phone = useFigurePhoneContext();
+  const which = firmware === "home" ? "the homepage firmware" : "the stock v6.39 firmware";
+  return (
+    <PhoneFrame sideBySide={sideBySide} ref={phone.frameRef}>
+      <LcdScreen label={`A live Nokia 3310 screen running ${which}`} />
+      <Keypad digits={digits} />
+    </PhoneFrame>
+  );
+}
 
 /**
  * A live 84×48 LCD: the real firmware and the real painter, no 3D, with the phone's keys under it
@@ -13,26 +34,21 @@ import { useFigurePhone } from "./use-figure-phone";
 export function LiveLcd({
   firmware = "home",
   start,
-  digits = false,
   t9 = false,
-  sideBySide = false,
   caption,
-}: {
-  firmware?: FigureFirmware;
-  start?: string;
-  digits?: boolean;
-  t9?: boolean;
-  sideBySide?: boolean;
+  style,
+  ...props
+}: Parameters<typeof LiveLcdBody>[0] & {
   caption: ReactNode;
+  style?: StyleXStyles;
+  start?: string;
+  t9?: boolean;
 }) {
-  const phone = useFigurePhone({ firmware, start, t9 });
-  const which = firmware === "home" ? "the homepage firmware" : "the stock v6.39 firmware";
   return (
-    <Figure kind="lcd" caption={caption}>
-      <div className="fig-phone" data-layout={sideBySide ? "side" : undefined} ref={phone.frameRef}>
-        <LcdScreen phone={phone} label={`A live Nokia 3310 screen running ${which}`} />
-        <Keypad phone={phone} digits={digits} />
-      </div>
+    <Figure kind="lcd" caption={caption} style={style}>
+      <FigurePhoneProvider firmware={firmware} start={start} t9={t9}>
+        <LiveLcdBody firmware={firmware} {...props} />
+      </FigurePhoneProvider>
     </Figure>
   );
 }

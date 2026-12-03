@@ -1,22 +1,28 @@
 // A figure's live phone in React: loaded once the figure nears the screen, ticked by the frame
 // clock only while it's in view, its LCD painted into a canvas the figure shows.
 import type { PhoneKey, ScreenModel } from "@hellotimber/phone-core";
-import { useCallback, useEffect, useRef, useState } from "react";
+import {
+  createContext,
+  createElement,
+  use,
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+  type ReactNode,
+} from "react";
 import type { FigureFirmware, FigurePhone } from "./figure-phone";
 
-export interface FigurePhoneHandle {
+import { PhoneContext, type PhoneHandle } from "../../../components/phone/phone-handle";
+import { lcdCanvasClassName } from "../../../components/phone/Lcd";
+
+export interface FigurePhoneHandle extends PhoneHandle {
   /** Where the figure's frame is: the hook watches it to load and to pause off screen. */
   readonly frameRef: (element: HTMLElement | null) => void;
-  /** Where the LCD canvas goes. */
-  readonly screenRef: (element: HTMLElement | null) => void;
-  readonly status: "waiting" | "loading" | "ready" | "failed";
   /** The phone's path and screen, for the StateMachine; undefined until it's ready. */
   readonly state: { readonly path: string; readonly screen: ScreenModel } | undefined;
-  /** The LCD as text, for the live region. */
-  readonly text: string;
   /** The loaded phone, for the StateMachine's tree. */
   readonly figure: FigurePhone | undefined;
-  input(key: PhoneKey, action: "down" | "up"): void;
   /** A fresh phone at `start` again. */
   reset(): void;
 }
@@ -75,7 +81,7 @@ export function useFigurePhone({
         if (cancelled) return;
         const next = createFigurePhone({ firmware, start, english: dictionary });
         const renderer = createScreenRenderer({ paint: next.paint });
-        renderer.canvas.className = "fig-lcd__canvas";
+        renderer.canvas.className = lcdCanvasClassName;
         renderer.canvas.setAttribute("aria-hidden", "true");
         const show = () => {
           renderer.render(next.phone.screen);
@@ -145,4 +151,25 @@ export function useFigurePhone({
     input,
     reset,
   };
+}
+
+const FigurePhoneContext = createContext<FigurePhoneHandle | null>(null);
+
+/** Loads one phone for the figure; the LCD, keys and explanation read their own view of it. */
+export function FigurePhoneProvider({
+  children,
+  ...options
+}: Parameters<typeof useFigurePhone>[0] & { children: ReactNode }) {
+  const phone = useFigurePhone(options);
+  return createElement(
+    FigurePhoneContext,
+    { value: phone },
+    createElement(PhoneContext, { value: phone }, children),
+  );
+}
+
+export function useFigurePhoneContext(): FigurePhoneHandle {
+  const phone = use(FigurePhoneContext);
+  if (phone === null) throw new Error("A figure phone needs FigurePhoneProvider");
+  return phone;
 }

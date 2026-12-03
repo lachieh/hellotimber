@@ -666,172 +666,9 @@
   .post-viewport[data-mode="clip"] {
     overflow: clip;
   }
-
   /* --- Figures ----------------------------------------------------------- */
 
-  /* The phone's screen keeps its own look: the 3310's green-grey LCD in a dark surround. */
-  .fig-phone {
-    display: grid;
-    gap: 0.875rem;
-    justify-items: start;
-    width: min(100%, 21rem);
-  }
-
-  .fig-lcd {
-    width: 100%;
-  }
-
-  /* The LCD with its keys beside it, not under. */
-  .fig-phone[data-layout="side"] {
-    width: 100%;
-    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
-    gap: 1.5rem;
-    align-items: center;
-  }
-
-  /* The phone's keys, drawn as the homepage's technical drawing draws them: the drawing's line and
-   print on paper, filled in ink while held (the print reversing out), each under a button. */
-  .fig-sketch-keys {
-    position: relative;
-    justify-self: center;
-    width: min(100%, 15rem);
-    margin-top: 0.25rem;
-  }
-
-  .fig-phone[data-layout="side"] .fig-sketch-keys {
-    width: 100%;
-    margin-top: 0;
-  }
-
-  .fig-sketch-keys svg {
-    display: block;
-    width: 100%;
-    height: 100%;
-    overflow: visible;
-  }
-
-  .fig-sketch-keys[data-disabled] svg {
-    opacity: 0.45;
-  }
-
-  .fig-sketch-keys__fill {
-    fill: transparent;
-    transition: fill 100ms var(--ease-out);
-  }
-
-  .fig-sketch-keys__edge {
-    fill: none;
-    stroke: var(--ink);
-    stroke-width: 1.25px;
-    vector-effect: non-scaling-stroke;
-  }
-
-  .fig-sketch-keys__print {
-    fill: var(--ink);
-    transition: fill 100ms var(--ease-out);
-  }
-
-  .fig-sketch-keys__key[data-focused] .fig-sketch-keys__edge {
-    stroke: var(--signal);
-    stroke-width: 2.5px;
-  }
-
-  .fig-sketch-keys__button:focus-visible {
-    outline: none;
-  }
-
-  .fig-sketch-keys__key[data-held] .fig-sketch-keys__fill {
-    fill: var(--ink);
-  }
-
-  .fig-sketch-keys__key[data-held] .fig-sketch-keys__print {
-    fill: var(--paper);
-  }
-
-  .fig-sketch-keys__button {
-    position: absolute;
-    padding: 0;
-    border: 0;
-    background: transparent;
-    cursor: pointer;
-    touch-action: manipulation;
-    user-select: none;
-    -webkit-user-select: none;
-  }
-
-  .fig-sketch-keys__button:disabled {
-    cursor: default;
-  }
-
-  /* Too narrow for keys beside the screen to be pressable: under it, as usual. */
-  @media (max-width: 40rem) {
-    .fig-phone[data-layout="side"] {
-      grid-template-columns: minmax(0, 1fr);
-      justify-items: start;
-    }
-
-    .fig-phone[data-layout="side"] .fig-sketch-keys {
-      width: min(100%, 15rem);
-    }
-  }
-
-  .fig-lcd__pane {
-    position: relative;
-    width: calc(100% - 1rem);
-    margin: 0.5rem;
-    padding: 4%;
-    background: #c7f0d8;
-    box-shadow:
-      inset 0 0 0 1px #43523d,
-      0 0 0 0.5rem #2b302a;
-  }
-
-  .fig-lcd__pane:focus-visible {
-    outline: 2px solid var(--signal);
-    outline-offset: calc(0.5rem + 3px);
-  }
-
-  /* The 3310's LCD pixels aren't square: about 1.2 times as tall as they are wide (measured against
-   a photo of the real screen, docs/todos-assets/menu-list-reference.png), so 84×48 of them make a
-   screen nearer 84:58 than 84:48. */
-  .fig-lcd__screen {
-    --lcd-pixel-aspect: 1.2;
-
-    width: 100%;
-    aspect-ratio: 84 / calc(48 * var(--lcd-pixel-aspect));
-  }
-
-  .fig-lcd__canvas {
-    display: block;
-    width: 100%;
-    height: 100%;
-    image-rendering: pixelated;
-  }
-
-  .fig-lcd__screen--pixels {
-    position: relative;
-  }
-
-  .fig-lcd__highlights {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    fill: #c0293f;
-  }
-
-  .fig-lcd__status {
-    position: absolute;
-    inset: 0;
-    display: grid;
-    place-items: center;
-    color: #43523d;
-    font-size: var(--label);
-  }
-
   /* A live phone beside what it explains. */
-  .fig-machine,
-  .fig-replay,
   .fig-reveal {
     display: grid;
     grid-template-columns: 17rem minmax(0, 1fr);
@@ -983,131 +820,12 @@
     font-size: var(--label);
     text-align: center;
   }
-
-  /* StateMachine: the menu drawn like the catalogue's index. */
-  .fig-tree {
-    font-size: var(--label);
-    line-height: 1.35;
-  }
-
-  .fig-tree ol {
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-
-  .fig-tree ol ol {
-    margin-left: 0.25rem;
-    padding-left: 0.875rem;
-    border-left: 1px solid var(--hairline);
-  }
-
-  .fig-tree__node {
-    position: relative;
-    display: inline-flex;
-    gap: 0.5rem;
-    padding: 0.1875rem 0;
-    color: var(--ink-2);
-  }
-
-  .fig-tree__num {
-    min-width: 1.75rem;
-    font-variant-numeric: tabular-nums;
-  }
-
-  /* Where the phone is (its screen, and the screens above it) in ink. */
-  .fig-tree li[data-on-path] > .fig-tree__node {
-    color: var(--ink);
-  }
-
-  /* What it has highlighted, or is on: the catalogue's one mark, the signal square. */
-  .fig-tree li[data-focus] > .fig-tree__node {
-    color: var(--ink);
-    font-weight: 650;
-  }
-
-  .fig-tree li[data-focus] > .fig-tree__node::before {
-    content: "";
-    position: absolute;
-    left: -0.875rem;
-    top: 50%;
-    width: 0.4375rem;
-    height: 0.4375rem;
-    translate: -50% -50%;
-    background: var(--signal);
-  }
-
-  .fig-tree > ol > li[data-focus] > .fig-tree__node::before {
-    left: -0.625rem;
-  }
-
-  .fig-tree__wait {
-    padding: 0.25rem 0 0 0.875rem;
-    color: var(--ink-2);
-  }
-
-  /* KeyReplay: the presses as keycaps, done ones in ink, the last one filled. */
-  .fig-replay__side,
   .fig-reveal__side {
     display: grid;
     gap: 1rem;
     align-content: start;
   }
 
-  .fig-replay__keys {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-
-  .fig-replay__keys li {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.25rem;
-    color: var(--ink-2);
-  }
-
-  .fig-replay__keys kbd {
-    display: inline-block;
-    min-width: 2em;
-    padding: 0.125rem 0.375rem;
-    border: 1px solid var(--hairline);
-    border-radius: 3px;
-    font: 600 var(--label) / 1.35 var(--font);
-    text-align: center;
-  }
-
-  .fig-replay__keys li[data-done] kbd {
-    border-color: var(--ink);
-    color: var(--ink);
-  }
-
-  .fig-replay__keys li[aria-current] kbd {
-    background: var(--ink);
-    color: var(--paper);
-  }
-
-  .fig-replay__hold {
-    font-size: 0.75rem;
-  }
-
-  /* A pause in the sequence: no key, so no keycap, just the word in the caption's grey. */
-  .fig-replay__wait {
-    color: var(--ink-2);
-    font-size: var(--label);
-    font-style: italic;
-  }
-
-  .fig-replay__count {
-    color: var(--ink-2);
-    font-size: var(--label);
-    font-variant-numeric: tabular-nums;
-  }
-
-  .fig-replay__controls,
   .fig-reveal__controls {
     display: flex;
     flex-wrap: wrap;
@@ -1150,14 +868,6 @@
 
   .fig-readout > div {
     grid-template-columns: 4.75rem minmax(0, 1fr);
-  }
-
-  /* GoldenViewer: a picker, Animation and Source tabs, and the two panels in one box. */
-  /* ManualVsGolden: the hand-drawn screen, the captured one, and the pixels between them. */
-  .fig-compare {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    gap: 1rem;
   }
 
   /* A gallery: a track that scrolls sideways a panel at a time, each panel as wide as what's in it
@@ -1248,12 +958,6 @@
     line-height: 1.4;
   }
 
-  .fig-golden {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    gap: 1rem;
-  }
-
   /* Screenshot: the image across the measure, square, linked to the page it shows. */
   .fig-shot__link {
     display: block;
@@ -1268,194 +972,6 @@
   .fig-shot__link:focus-visible {
     outline: 2px solid var(--signal);
     outline-offset: 3px;
-  }
-
-  /* FigureChoices: which thing a figure shows, set like the index. A rule over each choice; the
-   chosen one is ruled in ink and set heavier, the way the index marks the page you're on. */
-  .fig-choices {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
-    gap: 0 1rem;
-  }
-
-  .fig-choices__choice {
-    display: grid;
-    align-content: start;
-    gap: 0.125rem;
-    min-height: 2.75rem;
-    padding: 0.5rem 0 0.375rem;
-    border: 0;
-    border-top: 1px solid var(--hairline);
-    background: none;
-    color: var(--ink);
-    font: 500 1rem / 1.3 var(--font);
-    text-align: left;
-    cursor: pointer;
-    touch-action: manipulation;
-  }
-
-  .fig-choices__choice[aria-checked="true"] {
-    border-top: 2px solid var(--ink);
-    padding-top: calc(0.5rem - 1px);
-    font-weight: 650;
-  }
-
-  .fig-choices__choice[aria-checked="false"]:hover .fig-choices__label {
-    text-decoration: underline;
-    text-decoration-color: color-mix(in oklch, var(--ink) 35%, transparent);
-    text-decoration-thickness: 1px;
-    text-underline-offset: 0.22em;
-  }
-
-  .fig-choices__detail {
-    color: var(--ink-2);
-    font-size: var(--label);
-    font-weight: 400;
-    font-variant-numeric: tabular-nums;
-  }
-
-  /* The golden's text on the left, the file's name across the top; the LCD and its controls on the
-   right. The text is as tall as one frame and scrolls to the one showing. */
-
-  .fig-golden__stage {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) 13rem;
-    gap: 1rem 1.5rem;
-  }
-
-  .fig-golden__screen {
-    display: grid;
-    align-content: start;
-    gap: 0.5rem;
-  }
-
-  .fig-golden__screen .fig-lcd__pane {
-    margin-top: 0;
-  }
-
-  .fig-golden__transport {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1rem;
-  }
-
-  .fig-golden__frame {
-    text-align: right;
-    color: var(--ink-2);
-    font-size: var(--label);
-    font-variant-numeric: tabular-nums;
-  }
-
-  /* The frames as segments on a track; the one showing is ink, the playhead a signal line. */
-  .fig-track {
-    position: relative;
-    height: 1.75rem;
-    margin: 0.375rem 0;
-    touch-action: none;
-    cursor: pointer;
-  }
-
-  .fig-track:focus-visible {
-    outline: 2px solid var(--signal);
-    outline-offset: 4px;
-  }
-
-  .fig-track__segment {
-    position: absolute;
-    top: 0;
-    bottom: 0;
-    border-right: 2px solid var(--paper);
-    background: var(--hairline);
-  }
-
-  .fig-track__segment[data-state="past"] {
-    background: color-mix(in oklch, var(--ink-2) 45%, var(--paper));
-  }
-
-  .fig-track__segment[data-state="current"] {
-    background: var(--ink);
-  }
-
-  .fig-track__playhead {
-    position: absolute;
-    top: -0.375rem;
-    bottom: -0.375rem;
-    width: 2px;
-    margin-left: -1px;
-    background: var(--signal);
-    pointer-events: none;
-  }
-
-  /* The golden's text in an always-dark editor, its file name in the title bar. The code is sized so
-   a frame's 84 columns fill the width inside its padding (a monospace character is about 0.6em
-   wide), one line per em, and tall enough for a frame whole: an @image block reads as the picture
-   beside it. */
-  .fig-golden__source {
-    --editor-bg: #121416;
-    --editor-bar: #1b1e21;
-    --editor-line: rgba(255, 255, 255, 0.08);
-    --editor-text: #5d656c;
-    --editor-current: #e4e8ea;
-    --editor-current-bg: rgba(143, 227, 165, 0.14);
-
-    overflow: hidden;
-    border-radius: 6px;
-    background: var(--editor-bg);
-    color-scheme: dark;
-  }
-
-  .fig-golden__bar {
-    display: flex;
-    align-items: center;
-    padding: 0.375rem 0.75rem;
-    border-bottom: 1px solid var(--editor-line);
-    background: var(--editor-bar);
-  }
-
-  .post-body .fig-golden__file {
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-    color: #c3c9ce;
-    font-size: var(--label);
-  }
-
-  .fig-golden__code {
-    --gutter: 0.5rem;
-
-    container-type: inline-size;
-  }
-
-  .post-body .fig-golden__code pre {
-    height: 49em;
-    margin: 0;
-    padding: 0 var(--gutter);
-    border: 0;
-    overflow: auto;
-    color: var(--editor-text);
-    font-size: max(6px, calc((100cqi - 2 * var(--gutter)) / 84 / 0.6));
-    line-height: 1;
-    scrollbar-color: #3a4046 transparent;
-    scrollbar-width: thin;
-  }
-
-  .fig-golden__code pre:focus-visible {
-    outline: 2px solid var(--signal);
-    outline-offset: -2px;
-  }
-
-  /* A line a block (exact offsets to scroll by); an empty one keeps its height. */
-  .fig-golden__line {
-    display: block;
-    min-height: 1em;
-  }
-
-  .fig-golden__line[data-current] {
-    margin: 0 calc(-1 * var(--gutter));
-    padding: 0 var(--gutter);
-    background: var(--editor-current-bg);
-    color: var(--editor-current);
   }
 
   /* --- Narrow screens ---------------------------------------------------- */
@@ -1499,19 +1015,8 @@
       margin-top: 1.25rem;
     }
 
-    .fig-machine,
-    .fig-replay,
-    .fig-reveal,
-    .fig-golden__stage {
+    .fig-reveal {
       grid-template-columns: minmax(0, 1fr);
-    }
-
-    .fig-golden__screen {
-      order: -1;
-    }
-
-    .fig-phone {
-      justify-self: center;
     }
 
     .fig-reveal__stage {
@@ -1540,11 +1045,6 @@
     }
 
     .fig-gallery__page::before {
-      transition: none;
-    }
-
-    .fig-sketch-keys__fill,
-    .fig-sketch-keys__print {
       transition: none;
     }
   }

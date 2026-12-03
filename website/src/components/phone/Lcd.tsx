@@ -1,10 +1,44 @@
+import * as stylex from "@stylexjs/stylex";
+import type { StyleXStyles } from "@stylexjs/stylex";
+import { color, page } from "../../tokens.stylex";
 // The phone's LCD outside the 3D handset: a live phone's canvas, or raw 84×48 pixels. It keeps the
 // phone's own green-grey whatever page it sits on.
 import { createScreenRenderer, type ScreenRenderer } from "@hellotimber/phone-screen";
 import { useEffect, useMemo, useRef, type KeyboardEvent } from "react";
 import { phoneKeyForKeyboardKey } from "../../phone/keyboard";
+import { focus } from "../focus";
 import { ScreenMirror } from "./ScreenMirror";
-import type { PhoneHandle } from "./phone-handle";
+import { usePhone, type PhoneHandle } from "./phone-handle";
+
+const styles = stylex.create({
+  lcd: { width: "100%" },
+  pane: {
+    position: "relative",
+    width: "calc(100% - 1rem)",
+    margin: "0.5rem",
+    padding: "4%",
+    backgroundColor: "#c7f0d8",
+    boxShadow: "inset 0 0 0 1px #43523d, 0 0 0 0.5rem #2b302a",
+    outline: { default: null, ":focus-visible": `2px solid ${color.signal}` },
+    outlineOffset: { default: null, ":focus-visible": "calc(0.5rem + 3px)" },
+  },
+  // The 3310's pixels are about 1.2 times as tall as wide, measured from the real screen.
+  screen: { width: "100%", aspectRatio: "84 / 57.6" },
+  canvas: { display: "block", width: "100%", height: "100%", imageRendering: "pixelated" },
+  pixels: { position: "relative" },
+  highlights: { position: "absolute", inset: 0, width: "100%", height: "100%", fill: "#c0293f" },
+  status: {
+    position: "absolute",
+    inset: 0,
+    display: "grid",
+    placeItems: "center",
+    color: "#43523d",
+    fontSize: page.label,
+  },
+});
+
+/** Class for a canvas created by the phone renderer. */
+export const lcdCanvasClassName = stylex.props(styles.canvas).className ?? "";
 
 const LOADING_TEXT: Record<PhoneHandle["status"], string> = {
   waiting: "",
@@ -18,14 +52,15 @@ const LOADING_TEXT: Record<PhoneHandle["status"], string> = {
  * Focus it and the keyboard works the phone as on the homepage: arrows, Enter, Escape, digits.
  */
 export function LcdScreen({
-  phone,
   label,
   interactive = true,
+  style,
 }: {
-  phone: PhoneHandle;
   label: string;
   interactive?: boolean;
+  style?: StyleXStyles;
 }) {
+  const phone = usePhone();
   const onKey = (action: "down" | "up") => (event: KeyboardEvent<HTMLDivElement>) => {
     if (!interactive || event.metaKey || event.ctrlKey || event.altKey) return;
     const key = phoneKeyForKeyboardKey(event.key);
@@ -35,18 +70,18 @@ export function LcdScreen({
     phone.input(key, action);
   };
   return (
-    <div className="fig-lcd" data-status={phone.status}>
+    <div {...stylex.props(styles.lcd, style)} data-status={phone.status}>
       <div
-        className="fig-lcd__pane"
+        {...stylex.props(focus.ring, styles.pane)}
         role="group"
         aria-label={label}
         tabIndex={interactive && phone.status === "ready" ? 0 : -1}
         onKeyDown={onKey("down")}
         onKeyUp={onKey("up")}
       >
-        <div className="fig-lcd__screen" ref={phone.screenRef} />
+        <div {...stylex.props(styles.screen)} ref={phone.screenRef} />
         {phone.status !== "ready" && (
-          <p className="fig-lcd__status">{LOADING_TEXT[phone.status]}</p>
+          <p {...stylex.props(styles.status)}>{LOADING_TEXT[phone.status]}</p>
         )}
       </div>
       <ScreenMirror>
@@ -65,11 +100,15 @@ export function PixelLcd({
   highlights,
   label,
   status = null,
+  paneStyle,
+  style,
 }: {
   pixels: Uint8Array | null;
   highlights?: Uint8Array;
   label: string;
   status?: string | null;
+  paneStyle?: StyleXStyles;
+  style?: StyleXStyles;
 }) {
   const screenRef = useRef<HTMLDivElement>(null);
   const rendererRef = useRef<ScreenRenderer | null>(null);
@@ -80,7 +119,7 @@ export function PixelLcd({
         if (screen.kind === "custom") fb.blitBitmap(screen.frame, 0, 0);
       },
     });
-    renderer.canvas.className = "fig-lcd__canvas";
+    renderer.canvas.className = lcdCanvasClassName;
     screenRef.current?.append(renderer.canvas);
     rendererRef.current = renderer;
     return () => {
@@ -105,12 +144,12 @@ export function PixelLcd({
     return path;
   }, [highlights]);
   return (
-    <div className="fig-lcd">
-      <div className="fig-lcd__pane" role="img" aria-label={label}>
-        <div className="fig-lcd__screen fig-lcd__screen--pixels" ref={screenRef}>
+    <div {...stylex.props(styles.lcd, style)}>
+      <div {...stylex.props(styles.pane, paneStyle)} role="img" aria-label={label}>
+        <div {...stylex.props(styles.screen, styles.pixels)} ref={screenRef}>
           {highlightPath !== "" && (
             <svg
-              className="fig-lcd__highlights"
+              {...stylex.props(styles.highlights)}
               viewBox="0 0 84 48"
               preserveAspectRatio="none"
               shapeRendering="crispEdges"
@@ -120,7 +159,7 @@ export function PixelLcd({
             </svg>
           )}
         </div>
-        {status !== null && <p className="fig-lcd__status">{status}</p>}
+        {status !== null && <p {...stylex.props(styles.status)}>{status}</p>}
       </div>
     </div>
   );
