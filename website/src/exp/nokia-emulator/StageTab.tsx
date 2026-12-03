@@ -29,7 +29,7 @@ export function StageTab({
 }) {
   const [open, setOpen] = useState({
     light: true,
-    tilt: true,
+    lighting: true,
     turn: true,
     reveal: true,
     size: true,
@@ -37,7 +37,7 @@ export function StageTab({
   const toggle = (key: keyof typeof open) => () =>
     setOpen((prev) => ({ ...prev, [key]: !prev[key] }));
   const viewMoved = stage.yaw !== DEFAULT_STAGE.yaw || stage.pitch !== DEFAULT_STAGE.pitch;
-  const tilted = stage.tilt.x !== 0 || stage.tilt.y !== 0;
+  const lightingMoved = stage.tilt.x !== 0 || stage.tilt.y !== 0;
   return (
     <>
       <Section title="Key light" open={open.light} onToggle={toggle("light")}>
@@ -69,17 +69,17 @@ export function StageTab({
       </Section>
 
       <Section
-        title="Device tilt"
-        open={open.tilt}
-        onToggle={toggle("tilt")}
+        title="Lighting"
+        open={open.lighting}
+        onToggle={toggle("lighting")}
         actions={
           <button
             type="button"
             className="emu-icon-button"
-            aria-label="Level the device"
-            title="Level"
-            disabled={!tilted}
-            onClick={() => onChange({ tilt: { x: 0, y: 0 } })}
+            aria-label="Reset lighting position"
+            title="Reset lighting position"
+            disabled={!lightingMoved}
+            onClick={() => onChange({ tilt: DEFAULT_STAGE.tilt })}
           >
             <Icon icon={RotateCcw} />
           </button>
@@ -87,7 +87,7 @@ export function StageTab({
       >
         <div className="emu-knobs">
           <Knob
-            label="Roll"
+            label="Horizontal angle"
             value={stage.tilt.x}
             min={TILT.min}
             max={TILT.max}
@@ -96,7 +96,7 @@ export function StageTab({
             onChange={(x) => onChange({ tilt: { ...stage.tilt, x } })}
           />
           <Knob
-            label="Pitch"
+            label="Vertical angle"
             value={stage.tilt.y}
             min={TILT.min}
             max={TILT.max}
@@ -105,9 +105,6 @@ export function StageTab({
             onChange={(y) => onChange({ tilt: { ...stage.tilt, y } })}
           />
         </div>
-        <p className="emu-hint">
-          Holds the handset tilted, as the tilt sensor would: the lights swing against it.
-        </p>
       </Section>
 
       <Section
