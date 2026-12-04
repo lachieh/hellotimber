@@ -1,10 +1,12 @@
 import { createRouter as createTanStackRouter } from "@tanstack/react-router";
 import type { Experiment } from "./components/ExperimentFrame";
+import { RouteError } from "./components/RouteError";
 import { routeTree } from "./routeTree.gen";
 
 export function getRouter() {
   return createTanStackRouter({
     routeTree,
+    defaultErrorComponent: RouteError,
     scrollRestoration: true,
     defaultPreload: "intent",
     defaultPreloadStaleTime: 0,
