@@ -1,6 +1,8 @@
 // The homepage's phone: one runtime per session running the homepage firmware, on its own
 // EEPROM (so stock-firmware state an older visit left in localStorage can't reach it).
+import { sitePath, type SiteLink } from "../../content/links";
 import { PEOPLE } from "../../content/people";
+import type { LinkTarget } from "../../content/section";
 import { hostClock, hostDate } from "./host-clock";
 import { imeiForHash } from "./imei";
 import { createPortfolioNetwork } from "./network";
@@ -16,23 +18,23 @@ export const HOME_SIM = {
   phoneBook: { entries: PEOPLE.map(({ name, number }) => ({ name, number })) },
 };
 
-/** Who follows the phone's links to site paths (the router bridge); none: a full page load. */
-const siteLinkListeners = new Set<(path: string) => void>();
+/** Who follows the phone's links to pages of the site (the router bridge); none: a full page load. */
+const siteLinkListeners = new Set<(page: SiteLink) => void>();
 
-/** Calls `listener` for each site path the phone opens until the returned function is called. */
-export function onSiteLink(listener: (path: string) => void): () => void {
+/** Calls `listener` for each page of the site the phone opens until the returned function is called. */
+export function onSiteLink(listener: (page: SiteLink) => void): () => void {
   siteLinkListeners.add(listener);
   return () => siteLinkListeners.delete(listener);
 }
 
-/** An absolute URL opens in a new tab (a key press is the user gesture); a site path navigates. */
-export function openLink(href: string): void {
-  if (/^[a-z]+:/i.test(href)) {
-    window.open(href, "_blank", "noopener,noreferrer");
+/** A URL off the site opens in a new tab (a key press is the user gesture); a page navigates. */
+export function openLink(target: LinkTarget): void {
+  if (target.kind === "link") {
+    window.open(target.href, "_blank", "noopener,noreferrer");
     return;
   }
-  if (siteLinkListeners.size === 0) window.location.assign(href);
-  for (const listener of Array.from(siteLinkListeners)) listener(href);
+  if (siteLinkListeners.size === 0) window.location.assign(sitePath(target.page));
+  for (const listener of Array.from(siteLinkListeners)) listener(target.page);
 }
 
 function createRuntime(english: Parameters<typeof startPhoneRuntime>[0]["english"]) {

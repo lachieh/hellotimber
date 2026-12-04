@@ -1,9 +1,8 @@
 import { createFirmwarePhone, createMemoryStorage } from "@hellotimber/nokia-os";
 import type { Phone, PhoneKey } from "@hellotimber/phone-core";
 import { homeFirmware } from "./firmware";
-import type { AnyRouter } from "@tanstack/react-router";
 import { describe, expect, it } from "vite-plus/test";
-import { connectPhoneToRouter } from "./router-sync";
+import { connectPhoneToRouter, type RouterPort } from "./router-sync";
 
 // ── minimal fake router: subscribe/navigate/state, navigations recorded ──
 interface ResolvedEvent {
@@ -15,14 +14,14 @@ function fakeRouter(initialPathname: string) {
   const listeners = new Set<(e: ResolvedEvent) => void>();
   const fake = {
     state: { location: { pathname: initialPathname } },
-    navigations: [] as { to: string; replace?: boolean }[],
+    navigations: [] as Parameters<RouterPort["navigate"]>[0][],
     subscribe(_ev: "onResolved", cb: (e: ResolvedEvent) => void): () => void {
       listeners.add(cb);
       return () => {
         listeners.delete(cb);
       };
     },
-    navigate(opts: { to: string; replace?: boolean }): Promise<void> {
+    navigate(opts: Parameters<RouterPort["navigate"]>[0]): Promise<void> {
       fake.navigations.push(opts);
       fake.settle(opts.to); // a real router resolves then fires onResolved
       return Promise.resolve();
@@ -72,7 +71,7 @@ function homePhone(on = true) {
 }
 
 function connect(router: ReturnType<typeof fakeRouter>, phone: Phone): () => void {
-  return connectPhoneToRouter(router as unknown as AnyRouter, phone);
+  return connectPhoneToRouter(router, phone);
 }
 
 const carouselItem = (phone: Phone) =>

@@ -85,7 +85,11 @@ A test sits beside the file it tests (`view.ts`, `view.test.ts`).
    never thread handles or flags through props.
 4. **No route factory, no page builder.** Eight section routes that look alike are eight short
    files that each compose `<SectionPage>`.
-5. **What pages under one path share is a layout route:** a `route.tsx` in their folder that
+5. **A link to a page of the site goes through the router.** `RouteLink` for a route written in
+   the code; `PageLink` for a post or experiment a content record names (a `SiteLink` in
+   `content/links.ts`, which the phone's menu follows too). `TextLink` is for links off the site
+   and to files. A route that is renamed then fails the typecheck wherever it is linked.
+6. **What pages under one path share is a layout route:** a `route.tsx` in their folder that
    renders the shared frame around `<Outlet />` and declares the shared `head()`. A page tells its
    layout about itself with `staticData` (an experiment's title in the frame's bar), typed in
    `src/router.tsx`.

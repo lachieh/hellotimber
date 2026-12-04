@@ -33,7 +33,12 @@ export function useRouterSync(): void {
     void loadHomeRuntime().then(({ phone }) => {
       if (!mounted) return;
       const unsync = connectPhoneToRouter(router, phone);
-      const unlink = onSiteLink((path) => void router.navigate({ to: path }));
+      const unlink = onSiteLink(
+        (page) =>
+          void ("params" in page
+            ? router.navigate({ to: page.to, params: page.params })
+            : router.navigate({ to: page.to })),
+      );
       disconnect = () => {
         unsync();
         unlink();

@@ -43,8 +43,7 @@ it("stands in for a route that failed, and loads it again on request", async () 
   root = createRoot(host);
   await act(async () => {
     await router.load();
-    // The app's router is registered for types; this one has its own two routes.
-    root.render(<RouterProvider router={router as never} />);
+    root.render(<RouterProvider router={router} />);
   });
 
   const page = within(host);

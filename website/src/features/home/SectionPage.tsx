@@ -8,7 +8,7 @@ import {
   EntryBody,
 } from "../../components/DatedEntries";
 import { Kbd } from "../../components/Kbd";
-import { TextLink } from "../../components/Link";
+import { PageLink, TextLink } from "../../components/Link";
 import { RuledList, RuledItem } from "../../components/RuledList";
 import { SpecSheet, Spec } from "../../components/SpecSheet";
 import { color, media } from "../../tokens.stylex";
@@ -78,9 +78,13 @@ function Block({ block }: { block: PageBlock }) {
                 {entry.link !== undefined && (
                   <>
                     {" "}
-                    <TextLink href={entry.link.href} rel={entry.link.rel}>
-                      {entry.link.label}
-                    </TextLink>
+                    {"page" in entry.link ? (
+                      <PageLink page={entry.link.page}>{entry.link.label}</PageLink>
+                    ) : (
+                      <TextLink href={entry.link.href} rel={entry.link.rel}>
+                        {entry.link.label}
+                      </TextLink>
+                    )}
                   </>
                 )}
               </EntryBody>

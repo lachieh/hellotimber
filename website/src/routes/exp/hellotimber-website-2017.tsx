@@ -10,7 +10,7 @@ export const Route = createFileRoute("/exp/hellotimber-website-2017")({
     experiment: {
       title: "hellotimber.com",
       subtitle: "9 July 2017",
-      writeUp: { href: "/writing/how-i-built-a-nokia-3310", label: "See the related blog post" },
+      writeUp: { slug: "how-i-built-a-nokia-3310", label: "See the related blog post" },
     },
   },
   head: () => pageHead({ section: "hellotimber, 2017", description }),

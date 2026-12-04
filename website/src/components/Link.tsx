@@ -2,6 +2,7 @@ import * as stylex from "@stylexjs/stylex";
 import type { StyleXStyles } from "@stylexjs/stylex";
 import { createLink } from "@tanstack/react-router";
 import type { ComponentProps } from "react";
+import type { SiteLink } from "../content/links";
 import { color, ease } from "../tokens.stylex";
 import { focus } from "./focus";
 
@@ -37,3 +38,12 @@ export function TextLink({ bare = false, style, ...props }: TextLinkProps) {
 
 /** The same link to a route of the site, typed by the router. */
 export const RouteLink = createLink(TextLink);
+
+/** The same link to a post or an experiment that a content record names. */
+export function PageLink({ page, ...props }: Omit<TextLinkProps, "href"> & { page: SiteLink }) {
+  return "params" in page ? (
+    <RouteLink to={page.to} params={page.params} {...props} />
+  ) : (
+    <RouteLink to={page.to} {...props} />
+  );
+}

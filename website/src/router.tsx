@@ -9,7 +9,6 @@ export function getRouter() {
     defaultErrorComponent: RouteError,
     scrollRestoration: true,
     defaultPreload: "intent",
-    defaultPreloadStaleTime: 0,
   });
 }
 

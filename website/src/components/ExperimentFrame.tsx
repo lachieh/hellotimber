@@ -1,7 +1,7 @@
 import * as stylex from "@stylexjs/stylex";
 import { instrument, instrumentFont } from "../tokens.stylex";
 import { instrumentStyles } from "./controls/instrument";
-import { useRouter } from "@tanstack/react-router";
+import { Link, useRouter } from "@tanstack/react-router";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import { useEffect, useState, type MouseEvent, type ReactNode } from "react";
 
@@ -139,8 +139,8 @@ function backDestination() {
 export interface Experiment {
   title: string;
   subtitle?: string;
-  /** The post about the experiment: `/writing/<slug>`. */
-  writeUp?: { href: string; label: string };
+  /** The post about the experiment, by its slug. */
+  writeUp?: { slug: string; label: string };
 }
 
 /**
@@ -210,8 +210,9 @@ export function ExpFrame({
           )}
         </h1>
         {writeUp !== undefined && (
-          <a
-            href={writeUp.href}
+          <Link
+            to="/writing/$slug"
+            params={{ slug: writeUp.slug }}
             {...stylex.props(instrumentStyles.element, instrumentStyles.focus, styles.writeup)}
           >
             {writeUp.label}
@@ -222,7 +223,7 @@ export function ExpFrame({
               absoluteStrokeWidth
               aria-hidden="true"
             />
-          </a>
+          </Link>
         )}
       </header>
       <main {...stylex.props(instrumentStyles.element, styles.main)}>{children}</main>

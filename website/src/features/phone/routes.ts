@@ -2,7 +2,7 @@
 // homepage firmware and one route. The phone anywhere inside a section is on its route; at
 // standby or the carousel it is on `/`. Pure: the router bridge (`router-sync.ts`) uses it.
 import type { ScreenModel } from "@hellotimber/phone-core";
-import type { SectionId } from "../../content/section";
+import type { SectionId, SectionRoute } from "../../content/section";
 import { SECTIONS } from "../../content/sections";
 
 /** A section's top-level item: its slug in the tree (Snake lives in Games). */
@@ -73,7 +73,7 @@ export function highlightedSection(phone: PhoneState | undefined): SectionId | u
 }
 
 /** The route of phone path `path`: its section's, else `/` (standby, the carousel). */
-export function routeOfPhonePath(path: string): string {
+export function routeOfPhonePath(path: string): "/" | SectionRoute {
   const section = sectionOfPhonePath(path);
   return section === undefined ? "/" : SECTIONS.find((s) => s.id === section)!.route;
 }

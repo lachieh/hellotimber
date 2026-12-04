@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vite-plus/test";
+import { sitePath } from "../../content/links";
 import { WRITING } from "../../content/writing";
 import { SITEMAP_PATHS, postHead } from "../../seo";
 import { renderFeed } from "./feed";
@@ -118,7 +119,7 @@ describe("the post list", () => {
   });
 
   it("feeds the phone's Writing list and the index from the same posts", () => {
-    expect(WRITING.lcd.items.map((item) => [item.label, item.opens.href])).toEqual(
+    expect(WRITING.lcd.items.map((item) => [item.label, sitePath(item.opens.page)])).toEqual(
       POSTS.map((post) => [post.row, `/writing/${post.slug}`]),
     );
     expect(WRITING.page[0].entries.map((entry) => entry.title)).toEqual(POSTS.map((p) => p.title));

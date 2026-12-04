@@ -1,4 +1,4 @@
-import { createFileRoute, Outlet, useRouterState } from "@tanstack/react-router";
+import { createFileRoute, Outlet, useMatches } from "@tanstack/react-router";
 import { Home } from "../../features/home/Home";
 import { useHighlightedSection, useRouterSync } from "../../features/phone/use-phone";
 import { homeView } from "../../features/home/view";
@@ -13,7 +13,8 @@ export const Route = createFileRoute("/_home")({
 // `/`, `/about` and every other child route, and only the `<Outlet />` inside it changes. Don't
 // key this layout by the pathname or move the phone into a child route (integration-notes §3).
 function HomeLayout() {
-  const pathname = useRouterState({ select: (state) => state.location.pathname });
+  // The page that is rendered, not the one a navigation is still loading.
+  const pathname = useMatches({ select: (matches) => matches.at(-1)?.pathname ?? "/" });
   const highlighted = useHighlightedSection();
   useRouterSync();
   return (

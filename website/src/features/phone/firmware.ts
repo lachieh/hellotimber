@@ -12,14 +12,14 @@ import {
   type StockFeature,
   type StockTreeNode,
 } from "@hellotimber/nokia-os";
-import type { Lcd, PageSection, SectionId } from "../../content/section";
+import type { Lcd, LinkTarget, PageSection, SectionId } from "../../content/section";
 import { SECTIONS } from "../../content/sections";
 import { HOME_ICONS } from "./icons";
 import { readerPages } from "./lcd";
 import { SECTION_SLUGS } from "./routes";
 
-/** Where a link leaf goes: an absolute URL or a site path. */
-export type OpenLink = (href: string) => void;
+/** Follows a link leaf: a URL off the site, or one of its pages. */
+export type OpenLink = (target: LinkTarget) => void;
 
 const STOCK_CHAT = "3";
 const STOCK_GAMES = "8";
@@ -91,14 +91,14 @@ function lcdNode(lcd: Lcd, number: string): Pick<StockTreeNode, "opens" | "child
 }
 
 /** The tree: one top-level item per section, in the sections' order. */
-function homeTree(): { tree: FirmwareNode[]; links: Record<string, string> } {
-  const links: Record<string, string> = {};
+function homeTree(): { tree: FirmwareNode[]; links: Record<string, LinkTarget> } {
+  const links: Record<string, LinkTarget> = {};
   const tree = SECTIONS.map((section, i): FirmwareNode => {
     const number = String(i + 1);
     if (section.kind === "page") {
       if (section.lcd.kind === "list") {
         section.lcd.items.forEach((item, j) => {
-          if (item.opens.kind === "link") links[`${number}-${j + 1}`] = item.opens.href;
+          if (item.opens.kind !== "reader") links[`${number}-${j + 1}`] = item.opens;
         });
       }
       return pageNode(section, number);
@@ -128,10 +128,10 @@ export function homeFirmware(open: OpenLink): Firmware {
   const linksFeature: StockFeature = {
     name: "home-links",
     screens: Object.fromEntries(
-      Object.entries(links).map(([number, href]) => [
+      Object.entries(links).map(([number, target]) => [
         number,
         () => () => {
-          open(href);
+          open(target);
           return undefined;
         },
       ]),

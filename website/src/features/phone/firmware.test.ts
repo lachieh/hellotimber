@@ -116,7 +116,10 @@ describe("the homepage firmware", () => {
     press("navi");
     expect(text()).toContain(POSTS[0]!.row);
     press("navi");
-    expect(open).toHaveBeenCalledWith(`/writing/${POSTS[0]!.slug}`);
+    expect(open).toHaveBeenCalledWith({
+      kind: "page",
+      page: { to: "/writing/$slug", params: { slug: POSTS[0]!.slug } },
+    });
     expect(phone.path).toBe("menu/writing");
   });
 
@@ -128,11 +131,14 @@ describe("the homepage firmware", () => {
     expect(phone.path).toBe("menu/experiments");
     expect(text()).toContain("Nokia 3310");
     press("navi");
-    expect(open).toHaveBeenLastCalledWith("/exp/nokia-emulator");
+    expect(open).toHaveBeenLastCalledWith({ kind: "page", page: { to: "/exp/nokia-emulator" } });
     press("down");
     expect(text()).toContain("Website 2017");
     press("navi");
-    expect(open).toHaveBeenLastCalledWith("/exp/hellotimber-website-2017");
+    expect(open).toHaveBeenLastCalledWith({
+      kind: "page",
+      page: { to: "/exp/hellotimber-website-2017" },
+    });
     expect(open).toHaveBeenCalledTimes(2);
     expect(phone.path).toBe("menu/experiments");
   });
@@ -141,10 +147,13 @@ describe("the homepage firmware", () => {
     const { phone, press, open } = boot();
     phone.navigate("menu/contact");
     press("navi");
-    expect(open).toHaveBeenCalledWith("https://github.com/lachieh");
+    expect(open).toHaveBeenCalledWith({ kind: "link", href: "https://github.com/lachieh" });
     press("down");
     press("navi");
-    expect(open).toHaveBeenLastCalledWith("https://www.linkedin.com/in/lachlanh/");
+    expect(open).toHaveBeenLastCalledWith({
+      kind: "link",
+      href: "https://www.linkedin.com/in/lachlanh/",
+    });
     expect(phone.path).toBe("menu/contact");
   });
 

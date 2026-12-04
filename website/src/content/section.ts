@@ -1,6 +1,6 @@
 // A section of the homepage (plan 32 D14): one typed record that both the phone's LCD and the
 // section's HTML page read, so the two can't drift apart.
-import type { ExternalLink } from "./links";
+import type { ExternalLink, SiteLink } from "./links";
 
 export type SectionId = "about" | "work" | "writing" | "experiments" | "contact" | "chat" | "snake";
 export type SectionRoute = `/${SectionId}`;
@@ -24,11 +24,16 @@ export interface LcdItem {
   readonly opens: { readonly kind: "reader"; readonly text: string } | LinkTarget;
 }
 
-export interface LinkTarget {
-  readonly kind: "link";
-  /** An absolute URL opens in a new tab; a site path navigates. */
-  readonly href: string;
-}
+/** What Select on a row opens: a URL off the site, in a new tab, or a page of the site. */
+export type LinkTarget =
+  | { readonly kind: "link"; readonly href: string }
+  | { readonly kind: "page"; readonly page: SiteLink };
+
+/** An entry's link: off the site, or to one of its pages. */
+export type EntryLink = { readonly label: string } & (
+  | { readonly href: string; readonly rel?: string }
+  | { readonly page: SiteLink }
+);
 
 /** An entry on a section's page: a job, a project, a post. */
 export interface PageEntry {
@@ -37,7 +42,7 @@ export interface PageEntry {
   /** `when` as a machine-readable date (`YYYY-MM-DD`), set as `<time>`. */
   readonly datetime?: string;
   readonly body: string;
-  readonly link?: { readonly href: string; readonly label: string; readonly rel?: string };
+  readonly link?: EntryLink;
 }
 
 /** The long form: paragraphs, entries and link lists, in order. */

@@ -174,6 +174,14 @@ Paths in the phases above are the ones in use at the time; these moves came afte
 - [x] The router has a default error component, `components/RouteError.tsx`. It takes the colours
       of where it lands, so it reads in the homepage's column, in the instrument frame and alone.
 
+- [x] Changes from a review against TanStack's own agent skills (`pnpm exec intent list`): links
+      to posts and experiments go through the router, typed (`SiteLink`, `PageLink`); the phone
+      bridge states what it needs of the router (`RouterPort`) and the registered router has to
+      fit it; the emulator route is `ssr: false` with a `pendingComponent`; preloaded loader data
+      keeps the router's default freshness; the home layout reads the rendered match; the devtools
+      packages are dev dependencies. Not taken: turning off `verbatimModuleSyntax`, which the
+      Start skill advises without saying why, and no leak was found in the build.
+
 ## Decisions
 
 - **Tailwind is removed.** Only its reset was in use. `global.css` carries the same reset in

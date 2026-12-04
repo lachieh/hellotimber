@@ -1,5 +1,5 @@
 import type { Phone } from "@hellotimber/phone-core";
-import type { AnyRouter } from "@tanstack/react-router";
+import type { SectionRoute } from "../../content/section";
 import {
   onRoute,
   routeOfPhonePath,
@@ -10,13 +10,29 @@ import {
 } from "./routes";
 
 /**
+ * What the bridge needs of the site's router. The registered router has to fit it where the bridge
+ * is connected (`use-phone.ts`), so a section route that no longer exists fails the typecheck there.
+ */
+export interface RouterPort {
+  readonly state: { readonly location: { readonly pathname: string } };
+  subscribe(
+    event: "onResolved",
+    listener: (event: {
+      readonly toLocation: { readonly pathname: string };
+      readonly pathChanged: boolean;
+    }) => void,
+  ): () => void;
+  navigate(options: { to: "/" | SectionRoute; replace?: boolean }): unknown;
+}
+
+/**
  * Two-way URL ⇄ phone sync for the homepage (plan 32 D9): entering a section on the phone goes to
  * its route, leaving it for the carousel goes to `/`; landing on a route opens the phone there.
  * Loop safety: each direction does nothing while the URL and the phone already agree
  * (`onRoute`), and a flag swallows the path changes a URL-driven move makes. Returns a disconnect
  * function.
  */
-export function connectPhoneToRouter(router: AnyRouter, phone: Phone): () => void {
+export function connectPhoneToRouter(router: RouterPort, phone: Phone): () => void {
   let echo = false;
 
   const align = (pathname: string) => {

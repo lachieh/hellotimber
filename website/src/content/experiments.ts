@@ -1,4 +1,4 @@
-import type { PageSection } from "./section";
+import type { PageEntry, PageSection } from "./section";
 
 const ENTRIES = [
   {
@@ -7,7 +7,7 @@ const ENTRIES = [
     row: "Nokia 3310",
     when: "Firmware v6.39",
     body: "Explore the original phone menus and games in a working browser emulator.",
-    link: { href: "/exp/nokia-emulator", label: "Open the emulator" },
+    link: { page: { to: "/exp/nokia-emulator" }, label: "Open the emulator" },
   },
   {
     slug: "hellotimber-website-2017",
@@ -16,9 +16,9 @@ const ENTRIES = [
     when: "9 July 2017",
     datetime: "2017-07-09",
     body: "An earlier version of this site, rebuilt from the original source. Move the pointer to make the circles grow.",
-    link: { href: "/exp/hellotimber-website-2017", label: "Open the 2017 website" },
+    link: { page: { to: "/exp/hellotimber-website-2017" }, label: "Open the 2017 website" },
   },
-];
+] as const satisfies readonly (PageEntry & { readonly slug: string; readonly row: string })[];
 
 export const EXPERIMENTS = {
   kind: "page",
@@ -34,7 +34,7 @@ export const EXPERIMENTS = {
     items: ENTRIES.map(({ slug, row, link }) => ({
       slug,
       label: row,
-      opens: { kind: "link", href: link.href } as const,
+      opens: { kind: "page", page: link.page } as const,
     })),
   },
   page: [{ kind: "entries", entries: ENTRIES }],

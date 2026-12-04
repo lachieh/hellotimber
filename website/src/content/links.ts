@@ -7,6 +7,20 @@ export interface ExternalLink {
   readonly rel?: string;
 }
 
+/**
+ * A page of this site that isn't a section: a post or an experiment, named as the router names
+ * its route, so a link to it is checked against the routes wherever it is followed.
+ */
+export type SiteLink =
+  | { readonly to: "/writing/$slug"; readonly params: { readonly slug: string } }
+  | { readonly to: "/exp/nokia-emulator" }
+  | { readonly to: "/exp/hellotimber-website-2017" };
+
+/** The page's path, for a full page load. */
+export function sitePath(page: SiteLink): string {
+  return "params" in page ? page.to.replace("$slug", page.params.slug) : page.to;
+}
+
 export const PROFILES = {
   github: {
     name: "GitHub",

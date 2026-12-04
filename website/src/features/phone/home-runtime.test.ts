@@ -78,15 +78,16 @@ it("creates one homepage runtime on its own EEPROM, with the personas' SIM and r
   expect(audioStart).toHaveBeenCalledOnce();
 });
 
-it("opens absolute links in a new tab and hands site paths to the router", () => {
+it("opens links off the site in a new tab and hands its own pages to the router", () => {
   const open = vi.fn();
   vi.stubGlobal("open", open);
   const follow = vi.fn();
   const stop = onSiteLink(follow);
-  openLink("https://github.com/lachieh");
+  openLink({ kind: "link", href: "https://github.com/lachieh" });
   expect(open).toHaveBeenCalledWith("https://github.com/lachieh", "_blank", "noopener,noreferrer");
-  openLink("/writing/how-i-built-a-nokia-3310");
-  expect(follow).toHaveBeenCalledWith("/writing/how-i-built-a-nokia-3310");
+  const post = { to: "/writing/$slug", params: { slug: "how-i-built-a-nokia-3310" } } as const;
+  openLink({ kind: "page", page: post });
+  expect(follow).toHaveBeenCalledWith(post);
   expect(open).toHaveBeenCalledOnce();
   stop();
 });
