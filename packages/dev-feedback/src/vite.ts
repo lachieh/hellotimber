@@ -1,13 +1,15 @@
 // The dev server's end of the feedback picker: `POST /__feedback` appends the note, stamped, to
-// `.feedback/inbox.jsonl` at the repo root (gitignored), one JSON object per line.
+// the inbox file, one JSON object per line, and `/__editorial-review` serves the review of `source`.
 import { appendFile, mkdir } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import type { Plugin } from "vite-plus";
-import { EDITORIAL_ENDPOINT } from "./editorial";
-import { editorialMiddleware } from "./editorial-http";
-import { inspectEditorialMdx } from "./editorial-mdx";
-import { createEditorialReview } from "./editorial-review";
-import { FEEDBACK_ENDPOINT, type Feedback } from "./feedback";
+import { EDITORIAL_ENDPOINT } from "./editorial.ts";
+import { editorialMiddleware } from "./editorial-http.ts";
+import { createEditorialReview } from "./editorial-review.ts";
+import { FEEDBACK_ENDPOINT, type Feedback } from "./feedback.ts";
+import type { InspectMdx } from "./inspect-mdx.ts";
+
+export { mdxInspector, type InspectMdx, type MdxInspection } from "./inspect-mdx.ts";
 
 const MAX_BYTES = 100_000;
 
@@ -36,7 +38,18 @@ export async function recordFeedback(
   return { ok: true, line };
 }
 
-export function feedbackInbox({ inbox, source }: { inbox: string; source: string }): Plugin {
+export function feedbackInbox({
+  inbox,
+  source,
+  inspect,
+}: {
+  /** The JSONL file notes are appended to; the review's files sit beside it. */
+  inbox: string;
+  /** The MDX file the editorial review edits. */
+  source: string;
+  /** Checks an edited `source` before it is written (`mdxInspector`). */
+  inspect: InspectMdx;
+}): Plugin {
   return {
     name: "hellotimber:feedback-inbox",
     apply: "serve",
@@ -47,7 +60,7 @@ export function feedbackInbox({ inbox, source }: { inbox: string; source: string
           proposals: join(dirname(inbox), "editorial-suggestions.json"),
           decisions: join(dirname(inbox), "editorial-decisions.json"),
         },
-        inspectEditorialMdx,
+        inspect,
       );
       const handleReview = editorialMiddleware(review, server.config.logger);
       server.middlewares.use((req, res, next) => {

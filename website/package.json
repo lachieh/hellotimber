@@ -36,6 +36,7 @@
     "three": "catalog:"
   },
   "devDependencies": {
+    "@hellotimber/dev-feedback": "workspace:*",
     "@mdx-js/rollup": "catalog:",
     "@shikijs/rehype": "catalog:",
     "@stylexjs/unplugin": "catalog:",

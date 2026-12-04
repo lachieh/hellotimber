@@ -1,7 +1,7 @@
 import type { IncomingMessage, ServerResponse } from "node:http";
 import type { Logger } from "vite-plus";
-import { EDITORIAL_HEADER, isEditorialAction } from "./editorial";
-import { EditorialError, type createEditorialReview } from "./editorial-review";
+import { EDITORIAL_HEADER, isEditorialAction } from "./editorial.ts";
+import { EditorialError, type createEditorialReview } from "./editorial-review.ts";
 
 const MAX_BYTES = 100_000;
 

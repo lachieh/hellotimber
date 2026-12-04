@@ -7,8 +7,8 @@ import {
   type EditorialAction,
   type EditorialProposal,
   type EditorialSuggestion,
-} from "./editorial";
-import type { inspectEditorialMdx } from "./editorial-mdx";
+} from "./editorial.ts";
+import type { InspectMdx } from "./inspect-mdx.ts";
 
 interface EditorialPaths {
   readonly source: string;
@@ -29,11 +29,12 @@ type Decision = SavedProposal &
   );
 
 export class EditorialError extends Error {
-  constructor(
-    readonly status: 409 | 422,
-    message: string,
-  ) {
+  readonly status: 409 | 422;
+
+  // No parameter property: Node loads this file as it is when a Vite config imports the package.
+  constructor(status: 409 | 422, message: string) {
     super(message);
+    this.status = status;
   }
 }
 
@@ -120,7 +121,7 @@ function matchesReviewedFrontmatter(
   return frontmatter === lines.join("");
 }
 
-export function createEditorialReview(paths: EditorialPaths, inspect: typeof inspectEditorialMdx) {
+export function createEditorialReview(paths: EditorialPaths, inspect: InspectMdx) {
   let work: Promise<unknown> = Promise.resolve();
   function serialize<T>(task: () => Promise<T>): Promise<T> {
     const result = work.then(task);

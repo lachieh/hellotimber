@@ -166,6 +166,14 @@ Paths in the phases above are the ones in use at the time; these moves came afte
       answers 404. The home layout is `routes/_home/route.tsx`; `/now` redirects from
       `routes/now.tsx`, outside the layout it never rendered.
 
+- [x] `home/` and `experiments/` are in `src/features/` too.
+- [x] The feedback picker and editorial review are the package `@hellotimber/dev-feedback`
+      (`packages/dev-feedback/`), with no router and nothing of the site in it. `website/src/dev/`
+      keeps the wiring: which page is under review, and the site's frontmatter and remark plugins
+      for the check an edit has to pass.
+- [x] The router has a default error component, `components/RouteError.tsx`. It takes the colours
+      of where it lands, so it reads in the homepage's column, in the instrument frame and alone.
+
 ## Decisions
 
 - **Tailwind is removed.** Only its reset was in use. `global.css` carries the same reset in

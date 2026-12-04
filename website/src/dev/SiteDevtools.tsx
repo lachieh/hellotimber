@@ -1,8 +1,15 @@
+import { FeedbackPicker } from "@hellotimber/dev-feedback";
 import { TanStackDevtools } from "@tanstack/react-devtools";
+import { useLocation } from "@tanstack/react-router";
 import { TanStackRouterDevtoolsPanel } from "@tanstack/react-router-devtools";
-import FeedbackPicker from "./FeedbackPicker";
+
+/** The post whose file the dev server's editorial review edits (`vite.config.ts`). */
+const EDITORIAL_POST = "/writing/how-i-built-a-nokia-3310";
 
 export default function SiteDevtools() {
+  const onReviewedPost = useLocation({
+    select: ({ pathname }) => pathname.replace(/\/$/, "") === EDITORIAL_POST,
+  });
   return (
     <>
       <TanStackDevtools
@@ -14,7 +21,7 @@ export default function SiteDevtools() {
           },
         ]}
       />
-      <FeedbackPicker />
+      <FeedbackPicker review={onReviewedPost ? "[data-post-article]" : undefined} />
     </>
   );
 }

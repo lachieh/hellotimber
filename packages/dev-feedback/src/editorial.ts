@@ -1,4 +1,3 @@
-export const EDITORIAL_POST = "/writing/how-i-built-a-nokia-3310";
 export const EDITORIAL_ENDPOINT = "/__editorial-review";
 export const EDITORIAL_HEADER = "x-hellotimber-editorial-review";
 

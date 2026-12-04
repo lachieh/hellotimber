@@ -2,8 +2,20 @@ import { mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach, expect, it } from "vite-plus/test";
-import { createEditorialReview } from "./editorial-review";
-import { inspectEditorialMdx } from "./editorial-mdx";
+import { createEditorialReview } from "../src/editorial-review";
+import { mdxInspector } from "../src/inspect-mdx";
+
+// A site's frontmatter check, as small as these tests need: the block, with a real date.
+const inspectEditorialMdx = mdxInspector({
+  frontmatter(source, path) {
+    const block = /^---\n([\s\S]*?)\n---\n/.exec(source)?.[1] ?? "";
+    const date = /^date: (.*)$/m.exec(block)?.[1];
+    if (date === undefined || Number.isNaN(Date.parse(date))) {
+      throw new Error(`${path}: the date isn't a date.`);
+    }
+    return block;
+  },
+});
 
 const header = "---\ntitle: Nokia\ndate: 2026-11-03\nsummary: A phone\n---\n\n";
 const before = "A paragraph about a phone.";

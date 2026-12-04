@@ -39,7 +39,7 @@ src/
 │   └── writing/         the post pipeline: index, frontmatter, feed, reading layout
 │       └── build/       the MDX compiler's plugins, run by Vite
 ├── posts/<slug>/        post.mdx and everything only that post uses: figures, data, images, models
-├── dev/                 tools that exist only on the dev server
+├── dev/                 the dev server's tools: TanStack devtools and @hellotimber/dev-feedback, wired to the site
 ├── components/          every reusable UI element, styled with StyleX
 │   ├── phone/           the LCD and keypad outside the 3D handset, and the keyboard map
 │   └── controls/        instrument controls: knob, slider, toggle, readout
@@ -57,6 +57,8 @@ A test sits beside the file it tests (`view.ts`, `view.test.ts`).
   [file naming](https://tanstack.com/router/latest/docs/framework/react/routing/file-naming-conventions)).
   A route file holds no styles and no logic beyond its loader: it composes.
 - **Portfolio copy:** the section's record in `src/content/`.
+- **What a route that fails shows:** `src/components/RouteError.tsx`, the router's default error
+  component (`src/router.tsx`). A route that needs its own sets `errorComponent`.
 - **How a piece of UI looks:** its component. Shared ones are in `src/components/`; one a single
   feature uses is in that feature's folder.
 - **The homepage phone's menu or behaviour:** `src/features/phone/firmware.ts`. In that folder,
@@ -69,7 +71,7 @@ A test sits beside the file it tests (`view.ts`, `view.test.ts`).
 
 ### Rules
 
-1. **Imports point one way:** `routes → features, posts → components → content, tokens`.
+1. **Imports point one way:** `routes, dev → features, posts → components → content, tokens`.
    Nothing imports from `routes/`. Among the features, `home/`, `experiments/` and a post may
    import `phone/`; nothing else crosses from one feature to another. Three imports
    go the other way, all to reach the posts: `features/writing/posts.ts` and `bodies.ts` find

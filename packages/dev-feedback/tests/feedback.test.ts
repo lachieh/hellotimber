@@ -2,8 +2,8 @@ import { mkdtemp, readFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { describe, expect, it } from "vite-plus/test";
-import { shortSource } from "./feedback";
-import { recordFeedback } from "./feedback-inbox";
+import { shortSource } from "../src/feedback";
+import { recordFeedback } from "../src/vite";
 
 describe("the dev feedback inbox", () => {
   it("appends each note as one stamped JSON line, making the folder if it has to", async () => {

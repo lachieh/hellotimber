@@ -58,6 +58,7 @@ packages/
   phone-services/   @hellotimber/phone-services — shared phone state: SMS, chat, phone book, SIM, telephone, call log, network port
   nokia-kit/        @hellotimber/nokia-kit    — the modular Nokia OS: ui (widgets, painter, resources, text, sound), system, apps
   nokia-os/         @hellotimber/nokia-os     — stock v6.39 firmware engine and snapshot (menu, features, tree, goldens, demo)
+  dev-feedback/     @hellotimber/dev-feedback — dev-server feedback picker and editorial review (React, StyleX, a Vite plugin)
 docs/plans/         numbered implementation plans (the source of truth for tasks)
 ```
 
@@ -79,12 +80,13 @@ use `"catalog:"` specifiers where a catalog entry exists.
 2. **Allowed internal dependency direction** (type-level or runtime):
 
    ```
-   website ──▶ nokia-os, nokia-kit, phone-services, phone-core (types/router bridge), phone-screen (renderer), phone-3d
+   website ──▶ nokia-os, nokia-kit, phone-services, phone-core (types/router bridge), phone-screen (renderer), phone-3d,
+               dev-feedback (dev server only)
    nokia-os ──▶ nokia-kit, phone-services, phone-core, phone-screen
    nokia-kit ──▶ phone-services, phone-core, phone-screen   (runtime: kernel/menu model/Timeline; LCD toolkit)
    phone-services ──▶ (no internal deps)
    phone-screen ──▶ phone-core (type-only imports of ScreenModel — no runtime dep)
-   snake, phone-3d ──▶ (no internal deps)
+   snake, phone-3d, dev-feedback ──▶ (no internal deps)
    ```
 
    Anything else is a boundary violation. Packages import each other only by package

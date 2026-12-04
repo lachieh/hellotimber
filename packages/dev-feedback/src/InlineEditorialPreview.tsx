@@ -45,10 +45,11 @@ function normalize(text: string): string {
   return text.replace(/\s+/g, " ").trim();
 }
 
-export function findPassage(anchor: string): HTMLElement | undefined {
+/** The one visible paragraph or heading inside `within` that starts with `anchor`. */
+export function findPassage(anchor: string, within: string): HTMLElement | undefined {
   const prefix = normalize(anchor);
   const matches = [
-    ...document.querySelectorAll<HTMLElement>("[data-post-article] :is(p, h1, h2, h3, h4, h5, h6)"),
+    ...document.querySelectorAll<HTMLElement>(`:is(${within}) :is(p, h1, h2, h3, h4, h5, h6)`),
   ].filter(
     (element) =>
       element.getClientRects().length > 0 && normalize(element.innerText).startsWith(prefix),
@@ -59,15 +60,17 @@ export function findPassage(anchor: string): HTMLElement | undefined {
 export function InlineEditorialPreview({
   suggestion,
   replacement,
+  within,
 }: {
   readonly suggestion: EditorialSuggestion;
   readonly replacement: string;
+  readonly within: string;
 }) {
   const [mount, setMount] = useState<HTMLElement | null>(null);
   const { anchor, id, title, before } = suggestion;
 
   useEffect(() => {
-    const target = anchor === undefined ? undefined : findPassage(anchor);
+    const target = anchor === undefined ? undefined : findPassage(anchor, within);
     if (target === undefined) {
       setMount(null);
       return;
@@ -78,7 +81,7 @@ export function InlineEditorialPreview({
     target.after(element);
     setMount(element);
     return () => element.remove();
-  }, [anchor, id]);
+  }, [anchor, id, within]);
 
   if (mount === null) return null;
   return createPortal(

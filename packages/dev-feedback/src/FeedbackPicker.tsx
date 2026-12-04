@@ -1,5 +1,4 @@
 import * as stylex from "@stylexjs/stylex";
-import { useLocation } from "@tanstack/react-router";
 import { useCallback, useEffect, useRef, useState, type KeyboardEvent } from "react";
 import {
   FEEDBACK_ENDPOINT,
@@ -8,7 +7,6 @@ import {
   type Feedback,
   type PickedElement,
 } from "./feedback";
-import { EDITORIAL_POST } from "./editorial";
 import { EditorialReview } from "./EditorialReview";
 import {
   DevActions,
@@ -254,12 +252,10 @@ function Composer({
  * Dev only: pick an element (or the page) and leave a note on it for the agent working on the
  * site. Alt+Shift+C or the button starts picking; Esc stops.
  */
-export default function FeedbackPicker() {
+export function FeedbackPicker({ review }: { review?: string }) {
   const [mode, setMode] = useState<Mode>({ kind: "idle" });
   const [reviewTarget, setReviewTarget] = useState<HTMLElement | null>(null);
-  const canReview = useLocation({
-    select: ({ pathname }) => pathname.replace(/\/$/, "") === EDITORIAL_POST,
-  });
+  const canReview = review !== undefined;
   const [hovered, setHovered] = useState<Element | null>(null);
   const modeRef = useRef(mode);
   modeRef.current = mode;
@@ -377,8 +373,9 @@ export default function FeedbackPicker() {
         >
           Note
         </DevDockButton>
-        {canReview && (
+        {review !== undefined && (
           <EditorialReview
+            within={review}
             open={mode.kind === "reviewing"}
             onOpen={() => setMode({ kind: "reviewing" })}
             onClose={stop}

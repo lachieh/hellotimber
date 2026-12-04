@@ -11,9 +11,10 @@ const config = defineConfig(async ({ command, isPreview }) => {
   const development = command === "serve" && !isPreview && !process.env.VITEST;
   const developmentPlugins: Plugin[] = [];
   if (development) {
-    const [{ devtools }, { feedbackInbox }] = await Promise.all([
+    const [{ devtools }, { feedbackInbox }, { inspectEditorialMdx }] = await Promise.all([
       import("@tanstack/devtools-vite"),
-      import("./src/dev/feedback-inbox.ts"),
+      import("@hellotimber/dev-feedback/vite"),
+      import("./src/dev/editorial-mdx.ts"),
     ]);
     developmentPlugins.push(
       ...devtools(),
@@ -22,6 +23,7 @@ const config = defineConfig(async ({ command, isPreview }) => {
         source: fileURLToPath(
           new URL("src/posts/how-i-built-a-nokia-3310/post.mdx", import.meta.url),
         ),
+        inspect: inspectEditorialMdx,
       }),
     );
   }
@@ -43,6 +45,7 @@ const config = defineConfig(async ({ command, isPreview }) => {
         "@hellotimber/nokia-os",
         "@hellotimber/nokia-kit",
         "@hellotimber/phone-services",
+        "@hellotimber/dev-feedback",
       ],
     },
     plugins: [

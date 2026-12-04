@@ -96,7 +96,10 @@ export function EditorialReview({
   onOpen,
   onClose,
   onOutline,
+  within,
 }: {
+  /** A selector for the element whose paragraphs and headings the suggestions are about. */
+  readonly within: string;
   readonly open: boolean;
   readonly onOpen: () => void;
   readonly onClose: () => void;
@@ -155,7 +158,7 @@ export function EditorialReview({
   };
 
   const passage = (id: string, anchor: string) => {
-    const target = findPassage(anchor);
+    const target = findPassage(anchor, within);
     if (target === undefined) {
       onOutline(null);
       setFeedback({
@@ -198,6 +201,7 @@ export function EditorialReview({
           <InlineEditorialPreview
             key={suggestion.id}
             suggestion={suggestion}
+            within={within}
             replacement={editor?.id === suggestion.id ? editor.replacement : suggestion.after}
           />
         ))}
