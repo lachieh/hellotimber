@@ -1,8 +1,8 @@
 import { createFileRoute, Outlet, useRouterState } from "@tanstack/react-router";
-import { Home } from "../home/Home";
-import { useHighlightedSection, useRouterSync } from "../features/phone/use-phone";
-import { homeView } from "../home/view";
-import { phoneAssetLinks } from "../features/phone/asset-links";
+import { Home } from "../../home/Home";
+import { useHighlightedSection, useRouterSync } from "../../features/phone/use-phone";
+import { homeView } from "../../home/view";
+import { phoneAssetLinks } from "../../features/phone/asset-links";
 
 export const Route = createFileRoute("/_home")({
   head: () => ({ links: phoneAssetLinks }),

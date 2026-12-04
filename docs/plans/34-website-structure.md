@@ -151,6 +151,21 @@ Not compared, because nothing renders them or the tool can't see them: `StateMac
 hover and focus states beyond the ones each area checked by script, and what the WebGL canvases
 draw.
 
+## Phase 4: features, posts and layout routes (done)
+
+Paths in the phases above are the ones in use at the time; these moves came after.
+
+- [x] `src/features/phone/` merges `src/phone/` and `src/home/phone/`. The homepage's runtime is
+      `home-runtime.ts` beside the shared `runtime.ts`. `src/features/writing/` is the post
+      pipeline, and posts are `src/posts/<slug>/`.
+- [x] The keyboard map is `components/phone/keyboard.ts`, beside the keypad and LCD that use it,
+      and `highlightedSection` is in `features/phone/routes.ts`, so components don't import a
+      feature and the phone doesn't import the homepage.
+- [x] `routes/exp/route.tsx` is a layout route: it renders the instrument frame and declares the
+      experiment fonts once, and each experiment's title is its route's `staticData`. `/exp` still
+      answers 404. The home layout is `routes/_home/route.tsx`; `/now` redirects from
+      `routes/now.tsx`, outside the layout it never rendered.
+
 ## Decisions
 
 - **Tailwind is removed.** Only its reset was in use. `global.css` carries the same reset in

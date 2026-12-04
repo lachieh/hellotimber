@@ -9,7 +9,9 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as HomeRouteImport } from './routes/_home'
+import { Route as HomeRouteRouteImport } from './routes/_home/route'
+import { Route as ExpRouteRouteImport } from './routes/exp/route'
+import { Route as NowRouteImport } from './routes/now'
 import { Route as RssDotxmlRouteImport } from './routes/rss[.]xml'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as HomeIndexRouteImport } from './routes/_home/index'
@@ -17,17 +19,27 @@ import { Route as HomeAboutRouteImport } from './routes/_home/about'
 import { Route as HomeChatRouteImport } from './routes/_home/chat'
 import { Route as HomeContactRouteImport } from './routes/_home/contact'
 import { Route as HomeExperimentsRouteImport } from './routes/_home/experiments'
-import { Route as HomeNowRouteImport } from './routes/_home/now'
 import { Route as HomeSnakeRouteImport } from './routes/_home/snake'
 import { Route as HomeWorkRouteImport } from './routes/_home/work'
 import { Route as HomeWritingRouteImport } from './routes/_home/writing'
 import { Route as ApiSmsRouteImport } from './routes/api/sms'
+import { Route as ExpIndexRouteImport } from './routes/exp/index'
 import { Route as ExpHellotimberWebsite2017RouteImport } from './routes/exp/hellotimber-website-2017'
 import { Route as ExpNokiaEmulatorRouteImport } from './routes/exp/nokia-emulator'
 import { Route as WritingSlugRouteImport } from './routes/writing/$slug'
 
-const HomeRoute = HomeRouteImport.update({
+const HomeRouteRoute = HomeRouteRouteImport.update({
   id: '/_home',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ExpRouteRoute = ExpRouteRouteImport.update({
+  id: '/exp',
+  path: '/exp',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const NowRoute = NowRouteImport.update({
+  id: '/now',
+  path: '/now',
   getParentRoute: () => rootRouteImport,
 } as any)
 const RssDotxmlRoute = RssDotxmlRouteImport.update({
@@ -43,63 +55,63 @@ const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
 const HomeIndexRoute = HomeIndexRouteImport.update({
   id: '/',
   path: '/',
-  getParentRoute: () => HomeRoute,
+  getParentRoute: () => HomeRouteRoute,
 } as any)
 const HomeAboutRoute = HomeAboutRouteImport.update({
   id: '/about',
   path: '/about',
-  getParentRoute: () => HomeRoute,
+  getParentRoute: () => HomeRouteRoute,
 } as any)
 const HomeChatRoute = HomeChatRouteImport.update({
   id: '/chat',
   path: '/chat',
-  getParentRoute: () => HomeRoute,
+  getParentRoute: () => HomeRouteRoute,
 } as any)
 const HomeContactRoute = HomeContactRouteImport.update({
   id: '/contact',
   path: '/contact',
-  getParentRoute: () => HomeRoute,
+  getParentRoute: () => HomeRouteRoute,
 } as any)
 const HomeExperimentsRoute = HomeExperimentsRouteImport.update({
   id: '/experiments',
   path: '/experiments',
-  getParentRoute: () => HomeRoute,
-} as any)
-const HomeNowRoute = HomeNowRouteImport.update({
-  id: '/now',
-  path: '/now',
-  getParentRoute: () => HomeRoute,
+  getParentRoute: () => HomeRouteRoute,
 } as any)
 const HomeSnakeRoute = HomeSnakeRouteImport.update({
   id: '/snake',
   path: '/snake',
-  getParentRoute: () => HomeRoute,
+  getParentRoute: () => HomeRouteRoute,
 } as any)
 const HomeWorkRoute = HomeWorkRouteImport.update({
   id: '/work',
   path: '/work',
-  getParentRoute: () => HomeRoute,
+  getParentRoute: () => HomeRouteRoute,
 } as any)
 const HomeWritingRoute = HomeWritingRouteImport.update({
   id: '/writing',
   path: '/writing',
-  getParentRoute: () => HomeRoute,
+  getParentRoute: () => HomeRouteRoute,
 } as any)
 const ApiSmsRoute = ApiSmsRouteImport.update({
   id: '/api/sms',
   path: '/api/sms',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ExpIndexRoute = ExpIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => ExpRouteRoute,
+} as any)
 const ExpHellotimberWebsite2017Route =
   ExpHellotimberWebsite2017RouteImport.update({
-    id: '/exp/hellotimber-website-2017',
-    path: '/exp/hellotimber-website-2017',
-    getParentRoute: () => rootRouteImport,
+    id: '/hellotimber-website-2017',
+    path: '/hellotimber-website-2017',
+    getParentRoute: () => ExpRouteRoute,
   } as any)
 const ExpNokiaEmulatorRoute = ExpNokiaEmulatorRouteImport.update({
-  id: '/exp/nokia-emulator',
-  path: '/exp/nokia-emulator',
-  getParentRoute: () => rootRouteImport,
+  id: '/nokia-emulator',
+  path: '/nokia-emulator',
+  getParentRoute: () => ExpRouteRoute,
 } as any)
 const WritingSlugRoute = WritingSlugRouteImport.update({
   id: '/writing/$slug',
@@ -109,13 +121,14 @@ const WritingSlugRoute = WritingSlugRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof HomeIndexRoute
+  '/exp': typeof ExpRouteRouteWithChildren
+  '/now': typeof NowRoute
   '/rss.xml': typeof RssDotxmlRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/about': typeof HomeAboutRoute
   '/chat': typeof HomeChatRoute
   '/contact': typeof HomeContactRoute
   '/experiments': typeof HomeExperimentsRoute
-  '/now': typeof HomeNowRoute
   '/snake': typeof HomeSnakeRoute
   '/work': typeof HomeWorkRoute
   '/writing': typeof HomeWritingRoute
@@ -123,15 +136,16 @@ export interface FileRoutesByFullPath {
   '/exp/hellotimber-website-2017': typeof ExpHellotimberWebsite2017Route
   '/exp/nokia-emulator': typeof ExpNokiaEmulatorRoute
   '/writing/$slug': typeof WritingSlugRoute
+  '/exp/': typeof ExpIndexRoute
 }
 export interface FileRoutesByTo {
+  '/now': typeof NowRoute
   '/rss.xml': typeof RssDotxmlRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/about': typeof HomeAboutRoute
   '/chat': typeof HomeChatRoute
   '/contact': typeof HomeContactRoute
   '/experiments': typeof HomeExperimentsRoute
-  '/now': typeof HomeNowRoute
   '/snake': typeof HomeSnakeRoute
   '/work': typeof HomeWorkRoute
   '/writing': typeof HomeWritingRoute
@@ -140,17 +154,19 @@ export interface FileRoutesByTo {
   '/exp/nokia-emulator': typeof ExpNokiaEmulatorRoute
   '/writing/$slug': typeof WritingSlugRoute
   '/': typeof HomeIndexRoute
+  '/exp': typeof ExpIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
-  '/_home': typeof HomeRouteWithChildren
+  '/_home': typeof HomeRouteRouteWithChildren
+  '/exp': typeof ExpRouteRouteWithChildren
+  '/now': typeof NowRoute
   '/rss.xml': typeof RssDotxmlRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/_home/about': typeof HomeAboutRoute
   '/_home/chat': typeof HomeChatRoute
   '/_home/contact': typeof HomeContactRoute
   '/_home/experiments': typeof HomeExperimentsRoute
-  '/_home/now': typeof HomeNowRoute
   '/_home/snake': typeof HomeSnakeRoute
   '/_home/work': typeof HomeWorkRoute
   '/_home/writing': typeof HomeWritingRoute
@@ -159,18 +175,20 @@ export interface FileRoutesById {
   '/exp/nokia-emulator': typeof ExpNokiaEmulatorRoute
   '/writing/$slug': typeof WritingSlugRoute
   '/_home/': typeof HomeIndexRoute
+  '/exp/': typeof ExpIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/exp'
+    | '/now'
     | '/rss.xml'
     | '/sitemap.xml'
     | '/about'
     | '/chat'
     | '/contact'
     | '/experiments'
-    | '/now'
     | '/snake'
     | '/work'
     | '/writing'
@@ -178,15 +196,16 @@ export interface FileRouteTypes {
     | '/exp/hellotimber-website-2017'
     | '/exp/nokia-emulator'
     | '/writing/$slug'
+    | '/exp/'
   fileRoutesByTo: FileRoutesByTo
   to:
+    | '/now'
     | '/rss.xml'
     | '/sitemap.xml'
     | '/about'
     | '/chat'
     | '/contact'
     | '/experiments'
-    | '/now'
     | '/snake'
     | '/work'
     | '/writing'
@@ -195,16 +214,18 @@ export interface FileRouteTypes {
     | '/exp/nokia-emulator'
     | '/writing/$slug'
     | '/'
+    | '/exp'
   id:
     | '__root__'
     | '/_home'
+    | '/exp'
+    | '/now'
     | '/rss.xml'
     | '/sitemap.xml'
     | '/_home/about'
     | '/_home/chat'
     | '/_home/contact'
     | '/_home/experiments'
-    | '/_home/now'
     | '/_home/snake'
     | '/_home/work'
     | '/_home/writing'
@@ -213,15 +234,16 @@ export interface FileRouteTypes {
     | '/exp/nokia-emulator'
     | '/writing/$slug'
     | '/_home/'
+    | '/exp/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
-  HomeRoute: typeof HomeRouteWithChildren
+  HomeRouteRoute: typeof HomeRouteRouteWithChildren
+  ExpRouteRoute: typeof ExpRouteRouteWithChildren
+  NowRoute: typeof NowRoute
   RssDotxmlRoute: typeof RssDotxmlRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   ApiSmsRoute: typeof ApiSmsRoute
-  ExpHellotimberWebsite2017Route: typeof ExpHellotimberWebsite2017Route
-  ExpNokiaEmulatorRoute: typeof ExpNokiaEmulatorRoute
   WritingSlugRoute: typeof WritingSlugRoute
 }
 
@@ -231,7 +253,21 @@ declare module '@tanstack/react-router' {
       id: '/_home'
       path: ''
       fullPath: '/'
-      preLoaderRoute: typeof HomeRouteImport
+      preLoaderRoute: typeof HomeRouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/exp': {
+      id: '/exp'
+      path: '/exp'
+      fullPath: '/exp'
+      preLoaderRoute: typeof ExpRouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/now': {
+      id: '/now'
+      path: '/now'
+      fullPath: '/now'
+      preLoaderRoute: typeof NowRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/rss.xml': {
@@ -253,63 +289,56 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof HomeIndexRouteImport
-      parentRoute: typeof HomeRoute
+      parentRoute: typeof HomeRouteRoute
     }
     '/_home/about': {
       id: '/_home/about'
       path: '/about'
       fullPath: '/about'
       preLoaderRoute: typeof HomeAboutRouteImport
-      parentRoute: typeof HomeRoute
+      parentRoute: typeof HomeRouteRoute
     }
     '/_home/chat': {
       id: '/_home/chat'
       path: '/chat'
       fullPath: '/chat'
       preLoaderRoute: typeof HomeChatRouteImport
-      parentRoute: typeof HomeRoute
+      parentRoute: typeof HomeRouteRoute
     }
     '/_home/contact': {
       id: '/_home/contact'
       path: '/contact'
       fullPath: '/contact'
       preLoaderRoute: typeof HomeContactRouteImport
-      parentRoute: typeof HomeRoute
+      parentRoute: typeof HomeRouteRoute
     }
     '/_home/experiments': {
       id: '/_home/experiments'
       path: '/experiments'
       fullPath: '/experiments'
       preLoaderRoute: typeof HomeExperimentsRouteImport
-      parentRoute: typeof HomeRoute
-    }
-    '/_home/now': {
-      id: '/_home/now'
-      path: '/now'
-      fullPath: '/now'
-      preLoaderRoute: typeof HomeNowRouteImport
-      parentRoute: typeof HomeRoute
+      parentRoute: typeof HomeRouteRoute
     }
     '/_home/snake': {
       id: '/_home/snake'
       path: '/snake'
       fullPath: '/snake'
       preLoaderRoute: typeof HomeSnakeRouteImport
-      parentRoute: typeof HomeRoute
+      parentRoute: typeof HomeRouteRoute
     }
     '/_home/work': {
       id: '/_home/work'
       path: '/work'
       fullPath: '/work'
       preLoaderRoute: typeof HomeWorkRouteImport
-      parentRoute: typeof HomeRoute
+      parentRoute: typeof HomeRouteRoute
     }
     '/_home/writing': {
       id: '/_home/writing'
       path: '/writing'
       fullPath: '/writing'
       preLoaderRoute: typeof HomeWritingRouteImport
-      parentRoute: typeof HomeRoute
+      parentRoute: typeof HomeRouteRoute
     }
     '/api/sms': {
       id: '/api/sms'
@@ -318,19 +347,26 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiSmsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/exp/': {
+      id: '/exp/'
+      path: '/'
+      fullPath: '/exp/'
+      preLoaderRoute: typeof ExpIndexRouteImport
+      parentRoute: typeof ExpRouteRoute
+    }
     '/exp/hellotimber-website-2017': {
       id: '/exp/hellotimber-website-2017'
-      path: '/exp/hellotimber-website-2017'
+      path: '/hellotimber-website-2017'
       fullPath: '/exp/hellotimber-website-2017'
       preLoaderRoute: typeof ExpHellotimberWebsite2017RouteImport
-      parentRoute: typeof rootRouteImport
+      parentRoute: typeof ExpRouteRoute
     }
     '/exp/nokia-emulator': {
       id: '/exp/nokia-emulator'
-      path: '/exp/nokia-emulator'
+      path: '/nokia-emulator'
       fullPath: '/exp/nokia-emulator'
       preLoaderRoute: typeof ExpNokiaEmulatorRouteImport
-      parentRoute: typeof rootRouteImport
+      parentRoute: typeof ExpRouteRoute
     }
     '/writing/$slug': {
       id: '/writing/$slug'
@@ -342,39 +378,55 @@ declare module '@tanstack/react-router' {
   }
 }
 
-interface HomeRouteChildren {
+interface HomeRouteRouteChildren {
   HomeAboutRoute: typeof HomeAboutRoute
   HomeChatRoute: typeof HomeChatRoute
   HomeContactRoute: typeof HomeContactRoute
   HomeExperimentsRoute: typeof HomeExperimentsRoute
-  HomeNowRoute: typeof HomeNowRoute
   HomeSnakeRoute: typeof HomeSnakeRoute
   HomeWorkRoute: typeof HomeWorkRoute
   HomeWritingRoute: typeof HomeWritingRoute
   HomeIndexRoute: typeof HomeIndexRoute
 }
 
-const HomeRouteChildren: HomeRouteChildren = {
+const HomeRouteRouteChildren: HomeRouteRouteChildren = {
   HomeAboutRoute: HomeAboutRoute,
   HomeChatRoute: HomeChatRoute,
   HomeContactRoute: HomeContactRoute,
   HomeExperimentsRoute: HomeExperimentsRoute,
-  HomeNowRoute: HomeNowRoute,
   HomeSnakeRoute: HomeSnakeRoute,
   HomeWorkRoute: HomeWorkRoute,
   HomeWritingRoute: HomeWritingRoute,
   HomeIndexRoute: HomeIndexRoute,
 }
 
-const HomeRouteWithChildren = HomeRoute._addFileChildren(HomeRouteChildren)
+const HomeRouteRouteWithChildren = HomeRouteRoute._addFileChildren(
+  HomeRouteRouteChildren,
+)
+
+interface ExpRouteRouteChildren {
+  ExpHellotimberWebsite2017Route: typeof ExpHellotimberWebsite2017Route
+  ExpNokiaEmulatorRoute: typeof ExpNokiaEmulatorRoute
+  ExpIndexRoute: typeof ExpIndexRoute
+}
+
+const ExpRouteRouteChildren: ExpRouteRouteChildren = {
+  ExpHellotimberWebsite2017Route: ExpHellotimberWebsite2017Route,
+  ExpNokiaEmulatorRoute: ExpNokiaEmulatorRoute,
+  ExpIndexRoute: ExpIndexRoute,
+}
+
+const ExpRouteRouteWithChildren = ExpRouteRoute._addFileChildren(
+  ExpRouteRouteChildren,
+)
 
 const rootRouteChildren: RootRouteChildren = {
-  HomeRoute: HomeRouteWithChildren,
+  HomeRouteRoute: HomeRouteRouteWithChildren,
+  ExpRouteRoute: ExpRouteRouteWithChildren,
+  NowRoute: NowRoute,
   RssDotxmlRoute: RssDotxmlRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   ApiSmsRoute: ApiSmsRoute,
-  ExpHellotimberWebsite2017Route: ExpHellotimberWebsite2017Route,
-  ExpNokiaEmulatorRoute: ExpNokiaEmulatorRoute,
   WritingSlugRoute: WritingSlugRoute,
 }
 export const routeTree = rootRouteImport

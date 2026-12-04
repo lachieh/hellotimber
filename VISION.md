@@ -1331,7 +1331,7 @@ dependency on `@hellotimber/snake`; the standalone package remains available.
 
 ## Router integration design (website)
 
-- The 3D scene mounts once in a pathless layout route (`routes/_home.tsx`), client-only via
+- The 3D scene mounts once in a pathless layout route (`routes/_home/route.tsx`), client-only via
   the router's `<ClientOnly>` + `lazy()` (SSR renders the contents column and the page; the
   canvas hydrates in). Route changes between `/` and the section routes never remount it.
 - **URL → phone** (`features/phone/router-sync.ts`): landing on a section's route navigates the phone to

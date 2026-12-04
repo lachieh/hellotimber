@@ -190,13 +190,13 @@ matched across navigations never remounts; only changed child matches swap throu
 ```
 website/src/routes/
   __root.tsx          (unchanged shell)
-  _home.tsx           ← layout: canvas mounts here, persists
+  _home/route.tsx     ← layout: canvas mounts here, persists
   _home/index.tsx     ← matches "/"
   _home/about.tsx     ← matches "/about"   (etc.)
 ```
 
 ```tsx
-// website/src/routes/_home.tsx
+// website/src/routes/_home/route.tsx
 import { Outlet, createFileRoute, ClientOnly } from "@tanstack/react-router";
 import { lazy, Suspense } from "react";
 

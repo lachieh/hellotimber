@@ -55,7 +55,7 @@ against emulator captures of the real firmware.
   it, and its interactive figures run the real firmware, painter and reveal (a live LCD with its
   keys, the menu as states, a key replayer, the reveal scrubber). `/rss.xml` is the feed. The first
   post is how the phone was built, and the emulator links to it.
-- The 3D phone stage (`PhoneStageHost`) mounts once in `routes/_home.tsx` and must never
+- The 3D phone stage (`PhoneStageHost`) mounts once in `routes/_home/route.tsx` and must never
   remount across the section routes.
 - The phone packages must not know about the router; the website owns all bridging.
 - The phone renders at most its real physical size; the server sends a technical drawing of it

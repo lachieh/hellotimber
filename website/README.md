@@ -2,7 +2,7 @@
 
 The TanStack Start app composes the homepage firmware (`src/features/phone/firmware.ts`), the section
 content records (`src/content/`), the canvas renderer and the 3D handset. The phone stage lives
-once in `src/routes/_home.tsx`; each section's page is server-rendered, crawlable and
+once in `src/routes/_home/route.tsx`; each section's page is server-rendered, crawlable and
 screen-reader reachable. The stock firmware runs in the emulator at `/exp/nokia-emulator`.
 
 Run from the monorepo root with mise Node 22:
@@ -25,11 +25,12 @@ On a busy shared machine, `VITEST_MAX_WORKERS=2` limits test contention without 
 src/
 ├── routes/              one file per URL: its loader, head() and the page, composed from the folders below
 │   ├── __root.tsx       the document: <html>, global.css, the not-found page
-│   ├── _home.tsx        the layout that keeps the handset mounted while its <Outlet /> changes
-│   ├── _home/           /, /about, /work, /writing, /experiments, /contact, /chat, /snake
+│   ├── _home/           route.tsx is the layout that keeps the handset mounted while its <Outlet />
+│   │                    changes: /, /about, /work, /writing, /experiments, /contact, /chat, /snake
+│   ├── exp/             route.tsx is the instrument frame around /exp/nokia-emulator and
+│   │                    /exp/hellotimber-website-2017
 │   ├── writing/$slug.tsx
-│   ├── exp/             /exp/nokia-emulator, /exp/hellotimber-website-2017
-│   └── api/sms.ts, rss[.]xml.ts, sitemap[.]xml.ts
+│   └── now.tsx, api/sms.ts, rss[.]xml.ts, sitemap[.]xml.ts
 ├── home/                the portfolio page around the phone: layout, contents, exhibit, section pages
 ├── experiments/         nokia-emulator/, website-2017/
 ├── posts/<slug>/        post.mdx and everything only that post uses: figures, data, images, models
@@ -81,6 +82,10 @@ A test sits beside the file it tests (`view.ts`, `view.test.ts`).
    never thread handles or flags through props.
 4. **No route factory, no page builder.** Eight section routes that look alike are eight short
    files that each compose `<SectionPage>`.
+5. **What pages under one path share is a layout route:** a `route.tsx` in their folder that
+   renders the shared frame around `<Outlet />` and declares the shared `head()`. A page tells its
+   layout about itself with `staticData` (an experiment's title in the frame's bar), typed in
+   `src/router.tsx`.
 
 ### Styling: StyleX
 

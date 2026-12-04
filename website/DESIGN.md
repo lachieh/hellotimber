@@ -230,7 +230,7 @@ A figure takes the measure: the exhibit, then the caption under a hairline, "**F
 
 ### Spec callouts (off)
 
-`Nokia3310Callouts` draws leader lines from the formed phone's display, Navi key, C key and keypad to labels beside it. `SPEC_CALLOUTS` in `routes/_home.tsx` is **false**: in the browser the labels run into the spread and the key guide and repeat what the caption and the drawing's dimensions already say.
+`Nokia3310Callouts` draws leader lines from the formed phone's display, Navi key, C key and keypad to labels beside it. `SPEC_CALLOUTS` in `routes/_home/route.tsx` is **false**: in the browser the labels run into the spread and the key guide and repeat what the caption and the drawing's dimensions already say.
 
 ## Motion
 

@@ -135,6 +135,14 @@ function backDestination() {
     : HOME;
 }
 
+/** What the frame's bar says about the experiment inside it. */
+export interface Experiment {
+  title: string;
+  subtitle?: string;
+  /** The post about the experiment: `/writing/<slug>`. */
+  writeUp?: { href: string; label: string };
+}
+
 /**
  * The thin frame every experiment under `/exp` shares (plan 32 D17): a Back link,
  * the experiment's title and a link to its write-up.
@@ -144,13 +152,7 @@ export function ExpFrame({
   subtitle,
   writeUp,
   children,
-}: {
-  title: string;
-  subtitle?: string;
-  /** The post about the experiment: `/writing/<slug>`. */
-  writeUp?: { href: string; label: string };
-  children: ReactNode;
-}) {
+}: Experiment & { children: ReactNode }) {
   const router = useRouter();
   const [backHref, setBackHref] = useState(HOME.href);
   useEffect(() => {
