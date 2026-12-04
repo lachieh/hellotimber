@@ -98,7 +98,8 @@ export default function PhoneSlot() {
       const canvas = root.querySelector("canvas");
       if (!canvas) return;
       const { className } = stylex.props(styles.canvas);
-      if (className) canvas.classList.add(className);
+      // In dev StyleX adds a readable name beside the atomic class.
+      if (className) canvas.classList.add(...className.split(" "));
       observer.disconnect();
     };
     const observer = new MutationObserver(applyCanvasStyle);
