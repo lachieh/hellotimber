@@ -42,7 +42,7 @@ order, key semantics, timings, sounds — is a hard requirement, specified in
 ## The menu is the sitemap
 
 Plan 32 defines this website contract (it supersedes plan 31's URL = `/` + stock phone path).
-The homepage firmware (`website/src/home/phone/firmware.ts`) is a hand-written tree composed with
+The homepage firmware (`website/src/features/phone/firmware.ts`) is a hand-written tree composed with
 `composeFirmware` over the stock handset; Chat and Snake II are the stock features remounted
 to their places. Each top-level item is one section and one route:
 
@@ -58,7 +58,7 @@ to their places. Each top-level item is one section and one route:
 | 7    | Games       | Stock Games with Snake II only                              | `/snake`       | Key guide beside the phone                               |
 
 The phone anywhere inside a section is on its route; standby and the carousel are `/`
-(`website/src/home/phone/routes.ts`). Old `/menu/...` URLs return 404 (D15).
+(`website/src/features/phone/routes.ts`). Old `/menu/...` URLs return 404 (D15).
 `/now` redirects to `/experiments`. The sitemap lists the routes above, then each published post.
 
 **Content (D14).** Each section is one typed record in `website/src/content/` (`about.ts`,
@@ -78,9 +78,9 @@ always present and works without JavaScript. The page is set as a Braun product 
 The phone keeps the homepage size as visitors move between the menu and section pages. On
 narrow screens it fits the viewport and sits above the page.
 
-**Writing (plan 32 Phase 4).** Each post is a folder, `website/src/writing/posts/<slug>/`, whose `post.mdx` has
+**Writing (plan 32 Phase 4).** Each post is a folder, `website/src/posts/<slug>/`, whose `post.mdx` has
 typed frontmatter (`title`, `date`, `summary`, optional `lcd` for the LCD row, `updated`,
-`draft`). `website/src/writing/posts.ts` reads only the frontmatter at build time (a
+`draft`). `website/src/features/writing/posts.ts` reads only the frontmatter at build time (a
 `?frontmatter` import, `vite.config.ts`) and is the one list the `/writing` index, the phone's
 Writing rows, `/rss.xml` and the sitemap read; drafts are left out of production builds.
 `/writing/<slug>` is the reading layout (no phone; a "Back to the phone" link), its MDX compiled
@@ -119,12 +119,12 @@ snake (standalone package; unused by the website after cutover)
 | `@hellotimber/snake`        | Snake II rules engine + pure bitmap rasterizer (`Uint8Array`), zero deps                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 | none                                                               |
 | `@hellotimber/nokia-os`     | Strict reproduction of the stock 3310 v6.39 firmware on the phone-core kernel: stock menu, SMS through a host network port (plan 18), T9 English (open dictionary, plan 18b), number entry, calls and the call register over the same port (plan 22), the SIM card port with its phone book (plan 19), clock and alerts (plan 21), SIM content and SIM services (SIM-stored SMS, sender names, the SIM Toolkit's Menu 14, IMEI, preload, screen text; plan 30), placeholder applications, stock painter, fonts/icons/boot frames derived from committed LCD goldens, buzzer/tone/vibrator events from sound goldens, keyguard and display/keypad LED events on the light tick (plan 25), standalone demo | `phone-core`, `phone-screen` (runtime: LCD toolkit)                |
 
-The homepage creates one runtime per session (`website/src/home/phone/runtime.ts`) running the
+The homepage creates one runtime per session (`website/src/features/phone/home-runtime.ts`) running the
 homepage firmware through `createFirmwarePhone`, with a SIM holding the personas, a Snake II
 level preload, its own localStorage EEPROM prefix (`hellotimber.home/`, so stock-firmware state
 from older visits can't reach it), the network, sound, lights, Eastern clock and build-derived
 IMEI. `firmwarePainter(firmware)` draws its screens. The emulator runs the stock firmware
-through the same runtime (`website/src/phone/runtime.ts`) on its own prefix. The website's
+through the same runtime (`website/src/features/phone/runtime.ts`) on its own prefix. The website's
 mute control sets the sound adapter's master gain; firmware settings and the light port own the
 handset's sound choices and LED state.
 
@@ -1324,8 +1324,8 @@ export function tickIntervalMs(speed: number): number;
 export const MAZE_NAMES: readonly string[]; // ['No maze','Box','Tunnel','Mill','Rails','Apartment']
 ```
 
-`website/src/phone/` hosts the runtime adapters; the homepage's handset, with its router bridge,
-is `website/src/home/phone/`. The stock OS has its own
+`website/src/features/phone/` hosts the runtime adapters and the homepage's handset, with its
+router bridge. The stock OS has its own
 Snake II engine reproduced from v6.39 captures (plan 23 D1). The website has no
 dependency on `@hellotimber/snake`; the standalone package remains available.
 
@@ -1334,7 +1334,7 @@ dependency on `@hellotimber/snake`; the standalone package remains available.
 - The 3D scene mounts once in a pathless layout route (`routes/_home.tsx`), client-only via
   the router's `<ClientOnly>` + `lazy()` (SSR renders the contents column and the page; the
   canvas hydrates in). Route changes between `/` and the section routes never remount it.
-- **URL → phone** (`phone/router-sync.ts`): landing on a section's route navigates the phone to
+- **URL → phone** (`features/phone/router-sync.ts`): landing on a section's route navigates the phone to
   its node (`menu/work`, `menu/games/snake`); a deep link sets the boot's target path. Going
   back to `/` from inside a section puts the carousel on that section's item.
 - **Phone → URL:** on `pathchange`, the route of the phone's section; standby replaces the

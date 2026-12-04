@@ -5,8 +5,8 @@ import { HANDSET } from "@hellotimber/phone-3d/sketch";
 import { ClientOnly } from "@tanstack/react-router";
 import { Suspense, useEffect, useState } from "react";
 import { ScreenMirror } from "../components/phone/ScreenMirror";
-import PhoneSlot from "./phone/PhoneSlot";
-import { getHomeRuntime } from "./phone/runtime";
+import PhoneSlot from "../features/phone/PhoneSlot";
+import { getHomeRuntime } from "../features/phone/home-runtime";
 import type { HomeView } from "./view";
 
 const styles = stylex.create({

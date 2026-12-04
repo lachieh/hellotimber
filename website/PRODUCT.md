@@ -50,7 +50,7 @@ against emulator captures of the real firmware.
   works without JavaScript.
 - Contact's LCD list opens GitHub, LinkedIn, Bluesky and X in a new tab; Writing's list opens
   the post's page. Chat texts the personas through `/api/sms`; Games has Snake II.
-- Writing: each post is a folder with its MDX, figures and images (`website/src/writing/posts/<slug>/`). `/writing` lists them beside the
+- Writing: each post is a folder with its MDX, figures and images (`website/src/posts/<slug>/`). `/writing` lists them beside the
   docked phone; `/writing/<slug>` is a full reading layout without the phone, with a link back to
   it, and its interactive figures run the real firmware, painter and reveal (a live LCD with its
   keys, the menu as states, a key replayer, the reveal scrubber). `/rss.xml` is the feed. The first

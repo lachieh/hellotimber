@@ -61,8 +61,8 @@ packages/
 docs/plans/         numbered implementation plans (the source of truth for tasks)
 ```
 
-Inside `website/`, routes compose, shared UI lives in `src/components/`, each feature has its
-folder, a post is a folder holding its MDX and figures, and every element is styled with StyleX
+Inside `website/`, routes compose, shared UI lives in `src/components/`, the phone and the post
+pipeline are `src/features/`, a post is a folder in `src/posts/` holding its MDX and figures, and every element is styled with StyleX
 beside its markup. The layout, the import rules and the styling conventions are in
 `website/README.md` ("How the code is organized"): read it before changing the website.
 

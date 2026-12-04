@@ -1,9 +1,9 @@
 import mdx from "@mdx-js/rollup";
 import remarkFrontmatter from "remark-frontmatter";
 import remarkGfm from "remark-gfm";
-import { parseFrontmatter, splitFrontmatter } from "../writing/frontmatter";
-import { remarkAlerts } from "../writing/build/remark-alerts";
-import { remarkHeadingIds } from "../writing/build/remark-heading-ids";
+import { parseFrontmatter, splitFrontmatter } from "../features/writing/frontmatter";
+import { remarkAlerts } from "../features/writing/build/remark-alerts";
+import { remarkHeadingIds } from "../features/writing/build/remark-heading-ids";
 
 interface Attribute {
   type: string;

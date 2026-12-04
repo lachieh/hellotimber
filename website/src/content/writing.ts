@@ -1,8 +1,8 @@
-import { formatDate, POSTS, postPath } from "../writing/posts";
+import { formatDate, POSTS, postPath } from "../features/writing/posts";
 import type { PageSection } from "./section";
 
 /**
- * Writing: the posts in `src/writing/posts/` (plan 32 Phase 4), from their frontmatter. The
+ * Writing: the posts in `src/posts/` (plan 32 Phase 4), from their frontmatter. The
  * phone's list and the index read the same posts; Select on a row opens the post's page (D10).
  */
 export const WRITING = {

@@ -5,7 +5,7 @@ import { STOCK_FONTS } from "@hellotimber/nokia-kit/ui/resources";
 import { textWidth } from "@hellotimber/phone-screen";
 import { describe, expect, it } from "vite-plus/test";
 import { SECTIONS } from "./sections";
-import { readerPages } from "../home/phone/lcd";
+import { readerPages } from "../features/phone/lcd";
 
 describe("section records", () => {
   it("cover each section once, routed by id", () => {

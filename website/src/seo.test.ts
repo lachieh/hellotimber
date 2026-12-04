@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vite-plus/test";
 import { pageHead, personJsonLd, SITEMAP_PATHS } from "./seo";
-import { POSTS } from "./writing/posts";
+import { POSTS } from "./features/writing/posts";
 
 describe("seo", () => {
   it("builds a titled head with description meta", () => {

@@ -1,6 +1,6 @@
 # hellotimber website
 
-The TanStack Start app composes the homepage firmware (`src/home/phone/firmware.ts`), the section
+The TanStack Start app composes the homepage firmware (`src/features/phone/firmware.ts`), the section
 content records (`src/content/`), the canvas renderer and the 3D handset. The phone stage lives
 once in `src/routes/_home.tsx`; each section's page is server-rendered, crawlable and
 screen-reader reachable. The stock firmware runs in the emulator at `/exp/nokia-emulator`.
@@ -30,18 +30,19 @@ src/
 │   ├── writing/$slug.tsx
 │   ├── exp/             /exp/nokia-emulator, /exp/hellotimber-website-2017
 │   └── api/sms.ts, rss[.]xml.ts, sitemap[.]xml.ts
-├── components/          every reusable UI element, styled with StyleX
-│   ├── phone/           the LCD and keypad outside the 3D handset
-│   └── controls/        instrument controls: knob, slider, toggle, readout
 ├── home/                the portfolio page around the phone: layout, contents, exhibit, section pages
-│   └── phone/           its handset: firmware, runtime, 3D slot, URL sync, SMS replies
-├── content/             the section records, read by both the LCD and the HTML page
-├── writing/             the post pipeline: index, frontmatter, feed, reading layout
-│   ├── build/           the MDX compiler's plugins, run by Vite
-│   └── posts/<slug>/    post.mdx and everything only that post uses: figures, data, images, models
 ├── experiments/         nokia-emulator/, website-2017/
-├── phone/               handset plumbing with no UI: runtime, storage, keyboard, sound, reveal
+├── posts/<slug>/        post.mdx and everything only that post uses: figures, data, images, models
 ├── dev/                 tools that exist only on the dev server
+├── features/            what more than one page is built on
+│   ├── phone/           the handset: runtime, storage, sound and reveal, plus the homepage's
+│   │                    firmware, 3D slot, URL sync and SMS replies
+│   └── writing/         the post pipeline: index, frontmatter, feed, reading layout
+│       └── build/       the MDX compiler's plugins, run by Vite
+├── components/          every reusable UI element, styled with StyleX
+│   ├── phone/           the LCD and keypad outside the 3D handset, and the keyboard map
+│   └── controls/        instrument controls: knob, slider, toggle, readout
+├── content/             the section records, read by both the LCD and the HTML page
 ├── tokens.stylex.ts     colour, type, motion and breakpoints
 └── global.css           font files and the element reset: the only stylesheet
 ```
@@ -57,19 +58,21 @@ A test sits beside the file it tests (`view.ts`, `view.test.ts`).
 - **Portfolio copy:** the section's record in `src/content/`.
 - **How a piece of UI looks:** its component. Shared ones are in `src/components/`; one a single
   feature uses is in that feature's folder.
-- **The homepage phone's menu or behaviour:** `src/home/phone/firmware.ts`.
-- **A post:** `src/writing/posts/<slug>/post.mdx`. A figure only that post uses sits beside it and
+- **The homepage phone's menu or behaviour:** `src/features/phone/firmware.ts`. In that folder,
+  `runtime.ts` starts any phone (the emulator's too) and `home-runtime.ts` is the homepage's own.
+- **A post:** `src/posts/<slug>/post.mdx`. A figure only that post uses sits beside it and
   the post imports it. Tags a post doesn't import (`<Gallery>`, `<Screenshot>`, `<TLDR>`, links,
-  headings) come from `src/writing/mdx-components.ts`.
-- **A new post:** a new folder under `src/writing/posts/` with a `post.mdx`. Its folder name is its slug.
+  headings) come from `src/features/writing/mdx-components.ts`.
+- **A new post:** a new folder under `src/posts/` with a `post.mdx`. Its folder name is its slug.
 - **An experiment:** its folder in `src/experiments/`, and its route in `src/routes/exp/`.
 
 ### Rules
 
-1. **Imports point one way:** `routes → home, writing, experiments → components → phone, content, tokens`.
-   Nothing imports from `routes/`. A feature doesn't import another feature's internals, with two
-   exceptions: the Nokia post's live figures run the homepage firmware, and `content/writing.ts`
-   builds the Writing section's record from the post index.
+1. **Imports point one way:** `routes → home, experiments, posts, dev → features → components → content, tokens`.
+   Nothing imports from `routes/`, and the two features don't import each other. Three imports
+   go the other way, all to reach the posts: `features/writing/posts.ts` and `bodies.ts` find
+   every `posts/*/post.mdx` by glob, `content/writing.ts` builds the Writing section's record
+   from that index, and `seo.ts` reads it for post metadata and the sitemap.
 2. **UI that two features use lives in `components/`.** One component family per file, named
    exports, no index files. Import from the file.
 3. **Compose, don't configure.** A component takes children rather than a list of options. Parts

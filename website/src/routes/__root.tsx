@@ -3,7 +3,7 @@ import { ClientOnly, HeadContent, Scripts, createRootRoute } from "@tanstack/rea
 import { lazy, Suspense, useEffect } from "react";
 import { RouteLink } from "../components/Link";
 import { site } from "../content/site";
-import { RETURN_VISIT_SCRIPT } from "../phone/return-visit";
+import { RETURN_VISIT_SCRIPT } from "../features/phone/return-visit";
 import { personJsonLd } from "../seo";
 import { color, font } from "../tokens.stylex";
 

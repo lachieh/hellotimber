@@ -5,7 +5,7 @@ import { color, page } from "../../tokens.stylex";
 // phone's own green-grey whatever page it sits on.
 import { createScreenRenderer, type ScreenRenderer } from "@hellotimber/phone-screen";
 import { useEffect, useMemo, useRef, type KeyboardEvent } from "react";
-import { phoneKeyForKeyboardKey } from "../../phone/keyboard";
+import { phoneKeyForKeyboardKey } from "./keyboard";
 import { focus } from "../focus";
 import { ScreenMirror } from "./ScreenMirror";
 import { usePhone, type PhoneHandle } from "./phone-handle";

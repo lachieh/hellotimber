@@ -6,9 +6,9 @@ import { Nokia3310Sketch } from "@hellotimber/phone-3d/sketch";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import * as THREE from "three";
 import type { StageDrift } from "@hellotimber/phone-3d";
-import { attachKeyboard } from "../../phone/keyboard";
-import { REVEAL_MS, revealAt, WIPE_MS } from "../../phone/reveal";
-import type { PhoneRuntime } from "../../phone/runtime";
+import { attachKeyboard } from "../../components/phone/keyboard";
+import { REVEAL_MS, revealAt, WIPE_MS } from "../../features/phone/reveal";
+import type { PhoneRuntime } from "../../features/phone/runtime";
 import type { Emulator } from "./emulator";
 import { shadowUnder } from "./floor-shadow";
 import {

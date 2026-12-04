@@ -4,7 +4,7 @@ import { IconButton } from "../../components/controls/Button";
 import { Hint } from "../../components/controls/Hint";
 import { Play, RotateCcw } from "lucide-react";
 import { useState } from "react";
-import { REVEAL_MS } from "../../phone/reveal";
+import { REVEAL_MS } from "../../features/phone/reveal";
 import { Icon } from "../../components/controls/Icon";
 import { Knob } from "../../components/controls/Knob";
 import { Section } from "../../components/controls/Section";

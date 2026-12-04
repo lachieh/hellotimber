@@ -3,7 +3,7 @@
 import "@tanstack/react-start";
 import Anthropic from "@anthropic-ai/sdk";
 import { createFileRoute } from "@tanstack/react-router";
-import { generateReply, validateSmsRequest } from "../../home/phone/generate-reply";
+import { generateReply, validateSmsRequest } from "../../features/phone/generate-reply";
 
 /**
  * POST /api/sms (plan 08): { contactId, text, history } → { reply }.

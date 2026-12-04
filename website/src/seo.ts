@@ -1,6 +1,6 @@
 import { site } from "./content/site";
 import { SECTIONS } from "./content/sections";
-import { POSTS, postPath, type Post } from "./writing/posts";
+import { POSTS, postPath, type Post } from "./features/writing/posts";
 
 export interface PageHeadInput {
   section?: string; // omit for home

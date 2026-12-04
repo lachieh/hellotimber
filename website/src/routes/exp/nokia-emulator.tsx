@@ -2,7 +2,7 @@ import { ClientOnly, createFileRoute } from "@tanstack/react-router";
 import { lazy, Suspense } from "react";
 import { ExpFrame, ExperimentLoading } from "../../components/ExperimentFrame";
 import { experimentFontLinks } from "../../experiments/font-links";
-import { phoneAssetLinks } from "../../phone/asset-links";
+import { phoneAssetLinks } from "../../features/phone/asset-links";
 import { pageHead } from "../../seo";
 
 const NokiaEmulator = lazy(() => import("../../experiments/nokia-emulator/NokiaEmulator"));

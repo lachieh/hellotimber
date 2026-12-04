@@ -195,9 +195,9 @@
   }
 }
 
-/* Back in a tab where the phone already formed (phone/return-visit.ts marks <html> before first
-   paint): the drawing waits on a blank LCD, then gives way to the phone at rest. The loading bar
-   is inside the drawing's SVG, out of reach of PhoneSlot's styles. */
+/* Back in a tab where the phone already formed (features/phone/return-visit.ts marks <html>
+   before first paint): the drawing waits on a blank LCD, then gives way to the phone at rest. The
+   loading bar is inside the drawing's SVG, out of reach of PhoneSlot's styles. */
 :root[data-phone-formed] [data-phone] [role="progressbar"] {
   display: none;
 }

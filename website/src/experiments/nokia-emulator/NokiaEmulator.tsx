@@ -24,8 +24,8 @@ import {
 } from "react";
 import type { KeyboardEvent, ReactNode } from "react";
 import { StageBoundary } from "../../components/phone/StageBoundary";
-import { REVEAL_MS } from "../../phone/reveal";
-import type { PhoneRuntime } from "../../phone/runtime";
+import { REVEAL_MS } from "../../features/phone/reveal";
+import type { PhoneRuntime } from "../../features/phone/runtime";
 import { Icon } from "../../components/controls/Icon";
 import { Emulator } from "./emulator";
 import { Inspector } from "./Inspector";

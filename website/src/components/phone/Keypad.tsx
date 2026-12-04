@@ -5,7 +5,7 @@ import { PhoneLayoutContext } from "./PhoneFrame";
 import type { PhoneKey } from "@hellotimber/phone-core";
 import { boundsOf, SKETCH_KEYS } from "@hellotimber/phone-3d/sketch";
 import { use, useId, useState, type PointerEvent } from "react";
-import { keyName } from "../../phone/keyboard";
+import { keyName } from "./keyboard";
 import { NO_FORM_RESTORE } from "../Figure";
 import { focus } from "../focus";
 import { usePhone } from "./phone-handle";

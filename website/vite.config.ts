@@ -4,8 +4,8 @@ import { tanstackStart } from "@tanstack/react-start/plugin/vite";
 import viteReact from "@vitejs/plugin-react";
 import { nitro } from "nitro/vite";
 import { defineConfig, type Plugin } from "vite-plus";
-import { contributionHistory } from "./src/writing/posts/how-i-built-a-nokia-3310/contributions/build.ts";
-import { writingFrontmatter, writingMdx } from "./src/writing/build/mdx-plugins.ts";
+import { contributionHistory } from "./src/posts/how-i-built-a-nokia-3310/contributions/build.ts";
+import { writingFrontmatter, writingMdx } from "./src/features/writing/build/mdx-plugins.ts";
 
 const config = defineConfig(async ({ command, isPreview }) => {
   const development = command === "serve" && !isPreview && !process.env.VITEST;
@@ -20,7 +20,7 @@ const config = defineConfig(async ({ command, isPreview }) => {
       feedbackInbox({
         inbox: fileURLToPath(new URL("../.feedback/inbox.jsonl", import.meta.url)),
         source: fileURLToPath(
-          new URL("src/writing/posts/how-i-built-a-nokia-3310/post.mdx", import.meta.url),
+          new URL("src/posts/how-i-built-a-nokia-3310/post.mdx", import.meta.url),
         ),
       }),
     );
@@ -56,7 +56,9 @@ const config = defineConfig(async ({ command, isPreview }) => {
       contributionHistory(),
       writingFrontmatter(),
       writingMdx({
-        cacheFile: fileURLToPath(new URL("src/writing/build/link-previews.json", import.meta.url)),
+        cacheFile: fileURLToPath(
+          new URL("src/features/writing/build/link-previews.json", import.meta.url),
+        ),
         cacheOnly: command === "serve" || Boolean(process.env.VITEST),
       }),
       tanstackStart(),
