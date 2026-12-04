@@ -1,15 +1,15 @@
 import * as stylex from "@stylexjs/stylex";
-import { instrumentStyles } from "../../components/controls/instrument";
-import { IconButton } from "../../components/controls/Button";
-import { Hint } from "../../components/controls/Hint";
+import { instrumentStyles } from "../../../components/controls/instrument";
+import { IconButton } from "../../../components/controls/Button";
+import { Hint } from "../../../components/controls/Hint";
 import { Play, RotateCcw } from "lucide-react";
 import { useState } from "react";
-import { REVEAL_MS } from "../../features/phone/reveal";
-import { Icon } from "../../components/controls/Icon";
-import { Knob } from "../../components/controls/Knob";
-import { Section } from "../../components/controls/Section";
-import { Slider } from "../../components/controls/Slider";
-import { Toggle } from "../../components/controls/Toggle";
+import { REVEAL_MS } from "../../phone/reveal";
+import { Icon } from "../../../components/controls/Icon";
+import { Knob } from "../../../components/controls/Knob";
+import { Section } from "../../../components/controls/Section";
+import { Slider } from "../../../components/controls/Slider";
+import { Toggle } from "../../../components/controls/Toggle";
 import {
   DEFAULT_STAGE,
   LIGHT_ANGLE,

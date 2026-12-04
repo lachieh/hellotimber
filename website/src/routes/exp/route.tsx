@@ -1,6 +1,6 @@
 import { createFileRoute, Outlet, useMatches } from "@tanstack/react-router";
 import { ExpFrame } from "../../components/ExperimentFrame";
-import { experimentFontLinks } from "../../experiments/font-links";
+import { experimentFontLinks } from "../../features/experiments/font-links";
 
 export const Route = createFileRoute("/exp")({
   head: () => ({ links: experimentFontLinks }),

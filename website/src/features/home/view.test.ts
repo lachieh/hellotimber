@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vite-plus/test";
-import { SECTIONS } from "../content/sections";
+import { SECTIONS } from "../../content/sections";
 import { homeView } from "./view";
 
 describe("the homepage view", () => {

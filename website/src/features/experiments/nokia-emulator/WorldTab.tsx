@@ -1,24 +1,24 @@
 import * as stylex from "@stylexjs/stylex";
-import { instrumentStyles } from "../../components/controls/instrument";
+import { instrumentStyles } from "../../../components/controls/instrument";
 import {
   Field,
   FieldCount,
   FieldForm,
   FieldInput,
   FieldTextarea,
-} from "../../components/controls/Field";
-import { Button, ButtonRow } from "../../components/controls/Button";
-import { Hint } from "../../components/controls/Hint";
-import { Led, Readout, Readouts } from "../../components/controls/Readout";
+} from "../../../components/controls/Field";
+import { Button, ButtonRow } from "../../../components/controls/Button";
+import { Hint } from "../../../components/controls/Hint";
+import { Led, Readout, Readouts } from "../../../components/controls/Readout";
 import { HardDrive, MessageSquare, Phone, PhoneOff, RotateCcw } from "lucide-react";
 import { useEffect, useId, useState } from "react";
-import { hostClock } from "../../features/phone/host-clock";
-import { updateSettings, useSettings } from "../../settings";
-import { Icon } from "../../components/controls/Icon";
-import { Section } from "../../components/controls/Section";
-import { Segmented } from "../../components/controls/Segmented";
-import { Slider } from "../../components/controls/Slider";
-import { Toggle } from "../../components/controls/Toggle";
+import { hostClock } from "../../phone/host-clock";
+import { updateSettings, useSettings } from "../../../settings";
+import { Icon } from "../../../components/controls/Icon";
+import { Section } from "../../../components/controls/Section";
+import { Segmented } from "../../../components/controls/Segmented";
+import { Slider } from "../../../components/controls/Slider";
+import { Toggle } from "../../../components/controls/Toggle";
 import { useLive } from "./live";
 import type { Emulator, EmulatorState } from "./emulator";
 import {

@@ -69,7 +69,7 @@ short form (reader text or a list of readers and links, checked against the stoc
 record, so they can't drift apart. Writing's record (`content/writing.ts`) is built from the
 posts. The homepage SIM carries only the three personas in its phone book, so Chat's Search finds them.
 
-**Around the phone (D8, D9, D11, D12).** `website/src/home/view.ts` derives what the page shows
+**Around the phone (D8, D9, D11, D12).** `website/src/features/home/view.ts` derives what the page shows
 from the route and the phone. The homepage shows the highlighted menu item's spread, with an
 intro at standby. Section pages show the phone beside the content. On `/chat` and `/snake` the
 content is a key guide. A contents column of plain links to every section is

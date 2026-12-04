@@ -4,9 +4,9 @@
 //   route `/`         → spread: the highlighted carousel item's section (none at standby: intro)
 //   a section route  → docked: the section's page beside the phone
 //   any other route   → none (the phone isn't on it)
-import type { Section, SectionId } from "../content/section";
-import { sectionById } from "../content/sections";
-import { sectionOfRoute } from "../features/phone/routes";
+import type { Section, SectionId } from "../../content/section";
+import { sectionById } from "../../content/sections";
+import { sectionOfRoute } from "../phone/routes";
 
 export type HomeView =
   | { readonly kind: "spread"; readonly section: Section | undefined }

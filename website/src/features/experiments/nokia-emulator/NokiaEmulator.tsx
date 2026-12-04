@@ -1,14 +1,21 @@
 import * as stylex from "@stylexjs/stylex";
-import { instrument, instrumentFont } from "../../tokens.stylex";
-import { instrumentStyles } from "../../components/controls/instrument";
+import { instrument, instrumentFont } from "../../../tokens.stylex";
+import { instrumentStyles } from "../../../components/controls/instrument";
 import {
   Dock,
   Panel as DockPanel,
   PanelBar,
   panelToggleStyle,
-} from "../../components/controls/Dock";
-import { IconButton } from "../../components/controls/Button";
-import { Tabs, TabList, Tab, TabLabel, TabPanel, TabContent } from "../../components/controls/Tabs";
+} from "../../../components/controls/Dock";
+import { IconButton } from "../../../components/controls/Button";
+import {
+  Tabs,
+  TabList,
+  Tab,
+  TabLabel,
+  TabPanel,
+  TabContent,
+} from "../../../components/controls/Tabs";
 import { Nokia3310Sketch } from "@hellotimber/phone-3d/sketch";
 import { Globe, PanelRightClose, PanelRightOpen, ScanSearch, SunMedium } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
@@ -23,10 +30,10 @@ import {
   useSyncExternalStore,
 } from "react";
 import type { KeyboardEvent, ReactNode } from "react";
-import { StageBoundary } from "../../components/phone/StageBoundary";
-import { REVEAL_MS } from "../../features/phone/reveal";
-import type { PhoneRuntime } from "../../features/phone/runtime";
-import { Icon } from "../../components/controls/Icon";
+import { StageBoundary } from "../../../components/phone/StageBoundary";
+import { REVEAL_MS } from "../../phone/reveal";
+import type { PhoneRuntime } from "../../phone/runtime";
+import { Icon } from "../../../components/controls/Icon";
 import { Emulator } from "./emulator";
 import { Inspector } from "./Inspector";
 import {

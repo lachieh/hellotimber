@@ -4,8 +4,8 @@
 import * as stylex from "@stylexjs/stylex";
 import { useRef } from "react";
 import { Catalogue, CatalogueMain, Masthead } from "../../components/Catalogue";
+import { ContentsMenu } from "../../components/Contents";
 import { Display, Standfirst } from "../../components/Display";
-import { ContentsMenu } from "../../home/Contents";
 import { RouteLink, TextLink } from "../../components/Link";
 import { SpecSheet, Spec } from "../../components/SpecSheet";
 import { ProseBody } from "../../components/Prose";

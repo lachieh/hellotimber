@@ -1,16 +1,16 @@
 import * as stylex from "@stylexjs/stylex";
-import { instrument } from "../../tokens.stylex";
-import { instrumentStyles } from "../../components/controls/instrument";
-import { NumberText } from "../../components/controls/Readout";
-import { Dock, Panel, PanelBar, PanelBody } from "../../components/controls/Dock";
-import { Field, FieldInput } from "../../components/controls/Field";
-import { Hint } from "../../components/controls/Hint";
-import { IconButton } from "../../components/controls/Button";
+import { instrument } from "../../../tokens.stylex";
+import { instrumentStyles } from "../../../components/controls/instrument";
+import { NumberText } from "../../../components/controls/Readout";
+import { Dock, Panel, PanelBar, PanelBody } from "../../../components/controls/Dock";
+import { Field, FieldInput } from "../../../components/controls/Field";
+import { Hint } from "../../../components/controls/Hint";
+import { IconButton } from "../../../components/controls/Button";
 import { PanelRightClose, PanelRightOpen, RotateCcw, SlidersHorizontal } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
-import { Icon } from "../../components/controls/Icon";
-import { Section } from "../../components/controls/Section";
-import { Slider } from "../../components/controls/Slider";
+import { Icon } from "../../../components/controls/Icon";
+import { Section } from "../../../components/controls/Section";
+import { Slider } from "../../../components/controls/Slider";
 import { createCanvas2017 } from "./canvas";
 import { DEFAULT_2017, type Settings2017 } from "./model";
 

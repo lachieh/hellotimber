@@ -2,8 +2,8 @@
 import { within } from "@testing-library/dom";
 import { renderToStaticMarkup } from "react-dom/server";
 import { expect, it } from "vite-plus/test";
-import { EXPERIMENTS } from "../content/experiments";
-import { SNAKE } from "../content/snake";
+import { EXPERIMENTS } from "../../content/experiments";
+import { SNAKE } from "../../content/snake";
 import { SectionPage } from "./SectionPage";
 
 it("puts the experiment links in the HTML without starting the phone", () => {

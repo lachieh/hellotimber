@@ -1,10 +1,12 @@
+// The site's contents (website/DESIGN.md "Index"): the index beside the phone on wide screens,
+// and the disclosure the running head carries on narrow ones.
 import { useMatchRoute } from "@tanstack/react-router";
 import * as stylex from "@stylexjs/stylex";
-import { InkLabel, inkLabel } from "../components/InkLabel";
-import { RouteLink } from "../components/Link";
-import { focus } from "../components/focus";
+import { InkLabel, inkLabel } from "./InkLabel";
+import { RouteLink } from "./Link";
+import { focus } from "./focus";
 import { color, media, page } from "../tokens.stylex";
-import { contentsDisclosure } from "./home.stylex";
+import { contentsDisclosure } from "./contents.stylex";
 import { useRef, type KeyboardEvent, type MouseEvent } from "react";
 import { SECTIONS } from "../content/sections";
 

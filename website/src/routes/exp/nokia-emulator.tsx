@@ -4,7 +4,7 @@ import { ExperimentLoading } from "../../components/ExperimentFrame";
 import { phoneAssetLinks } from "../../features/phone/asset-links";
 import { pageHead } from "../../seo";
 
-const NokiaEmulator = lazy(() => import("../../experiments/nokia-emulator/NokiaEmulator"));
+const NokiaEmulator = lazy(() => import("../../features/experiments/nokia-emulator/NokiaEmulator"));
 const description =
   "The Nokia 3310's v6.39 firmware, reproduced pixel for pixel and running in your browser, with an inspector, world controls and a studio stage.";
 

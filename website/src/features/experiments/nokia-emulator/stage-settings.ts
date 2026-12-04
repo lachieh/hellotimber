@@ -1,5 +1,5 @@
 import type { ScreenTilt, StageDrift, StageOrbit } from "@hellotimber/phone-3d";
-import { REVEAL_MS } from "../../features/phone/reveal";
+import { REVEAL_MS } from "../../phone/reveal";
 
 /** The phone's technical drawing in the studio: light lines on the dark stage. */
 export const DRAWING = { ink: "#c9ced3", paper: "#16181b" } as const;

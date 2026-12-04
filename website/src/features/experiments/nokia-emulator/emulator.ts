@@ -5,9 +5,9 @@ import {
   type SyntheticRing,
 } from "@hellotimber/nokia-os";
 import type { PhoneKey, PhoneSnapshot } from "@hellotimber/phone-core";
-import { hostClock, hostDate, hostTimestamp } from "../../features/phone/host-clock";
-import { imeiForHash } from "../../features/phone/imei";
-import { loadEnglishT9, startPhoneRuntime, type PhoneRuntime } from "../../features/phone/runtime";
+import { hostClock, hostDate, hostTimestamp } from "../../phone/host-clock";
+import { imeiForHash } from "../../phone/imei";
+import { loadEnglishT9, startPhoneRuntime, type PhoneRuntime } from "../../phone/runtime";
 import { appendLog, keyText, type LogEntry, type LogKind } from "./event-log";
 import {
   batteryBars,
@@ -18,7 +18,7 @@ import {
   signalBars,
   type WorldSettings,
 } from "./world";
-import { hostStorage, scopedStorage } from "../../features/phone/storage";
+import { hostStorage, scopedStorage } from "../../phone/storage";
 
 /** The emulator keeps its EEPROM apart from the homepage phone's. */
 export const EMULATOR_STORAGE_PREFIX = "hellotimber.exp.nokia-emulator/";

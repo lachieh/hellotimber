@@ -1,4 +1,4 @@
-import type { PageBlock, Section } from "../content/section";
+import type { PageBlock, Section } from "../../content/section";
 import * as stylex from "@stylexjs/stylex";
 import {
   DatedEntries,
@@ -6,12 +6,12 @@ import {
   EntryTitle,
   EntryWhen,
   EntryBody,
-} from "../components/DatedEntries";
-import { Kbd } from "../components/Kbd";
-import { TextLink } from "../components/Link";
-import { RuledList, RuledItem } from "../components/RuledList";
-import { SpecSheet, Spec } from "../components/SpecSheet";
-import { color, media } from "../tokens.stylex";
+} from "../../components/DatedEntries";
+import { Kbd } from "../../components/Kbd";
+import { TextLink } from "../../components/Link";
+import { RuledList, RuledItem } from "../../components/RuledList";
+import { SpecSheet, Spec } from "../../components/SpecSheet";
+import { color, media } from "../../tokens.stylex";
 import { SectionHeading } from "./SectionDetails";
 
 const styles = stylex.create({

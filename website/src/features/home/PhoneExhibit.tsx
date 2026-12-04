@@ -1,12 +1,12 @@
 import * as stylex from "@stylexjs/stylex";
-import { Kbd } from "../components/Kbd";
-import { color, media, page } from "../tokens.stylex";
+import { Kbd } from "../../components/Kbd";
+import { color, media, page } from "../../tokens.stylex";
 import { HANDSET } from "@hellotimber/phone-3d/sketch";
 import { ClientOnly } from "@tanstack/react-router";
 import { Suspense, useEffect, useState } from "react";
-import { ScreenMirror } from "../components/phone/ScreenMirror";
-import PhoneSlot from "../features/phone/PhoneSlot";
-import { getHomeRuntime } from "../features/phone/home-runtime";
+import { ScreenMirror } from "../../components/phone/ScreenMirror";
+import PhoneSlot from "../phone/PhoneSlot";
+import { getHomeRuntime } from "../phone/home-runtime";
 import type { HomeView } from "./view";
 
 const styles = stylex.create({

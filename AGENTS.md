@@ -61,8 +61,8 @@ packages/
 docs/plans/         numbered implementation plans (the source of truth for tasks)
 ```
 
-Inside `website/`, routes compose, shared UI lives in `src/components/`, the phone and the post
-pipeline are `src/features/`, a post is a folder in `src/posts/` holding its MDX and figures, and every element is styled with StyleX
+Inside `website/`, routes compose, shared UI lives in `src/components/`, the homepage, the phone, the post
+pipeline and the experiments are `src/features/`, a post is a folder in `src/posts/` holding its MDX and figures, and every element is styled with StyleX
 beside its markup. The layout, the import rules and the styling conventions are in
 `website/README.md` ("How the code is organized"): read it before changing the website.
 
@@ -242,7 +242,7 @@ knownGaps, timeoutsMs })` once and registers no other tests; it runs the goldens
 - Default env is `node` — correct for phone-core/snake/phone-screen logic. jsdom is for
   website component tests. Never mount an R3F `<Canvas>` in jsdom (no WebGL there).
 - Package tests live in the package's `tests/`. Website tests sit beside the file they test
-  (`src/home/view.ts`, `src/home/view.test.ts`) and find elements by role, label or text, never
+  (`src/features/home/view.ts`, `src/features/home/view.test.ts`) and find elements by role, label or text, never
   by class name.
 
 ## Working agreement

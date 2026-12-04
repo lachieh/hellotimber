@@ -1,10 +1,10 @@
 import * as stylex from "@stylexjs/stylex";
 import { useContext } from "react";
-import { Display, Standfirst } from "../components/Display";
-import { RouteLink } from "../components/Link";
-import { SpecSheet, Spec } from "../components/SpecSheet";
-import { site } from "../content/site";
-import { color, ease, media, page } from "../tokens.stylex";
+import { Display, Standfirst } from "../../components/Display";
+import { RouteLink } from "../../components/Link";
+import { SpecSheet, Spec } from "../../components/SpecSheet";
+import { site } from "../../content/site";
+import { color, ease, media, page } from "../../tokens.stylex";
 import { SectionHeading } from "./SectionDetails";
 import { HomeViewContext } from "./view-context";
 

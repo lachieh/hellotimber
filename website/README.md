@@ -31,15 +31,15 @@ src/
 │   │                    /exp/hellotimber-website-2017
 │   ├── writing/$slug.tsx
 │   └── now.tsx, api/sms.ts, rss[.]xml.ts, sitemap[.]xml.ts
-├── home/                the portfolio page around the phone: layout, contents, exhibit, section pages
-├── experiments/         nokia-emulator/, website-2017/
-├── posts/<slug>/        post.mdx and everything only that post uses: figures, data, images, models
-├── dev/                 tools that exist only on the dev server
-├── features/            what more than one page is built on
+├── features/
+│   ├── home/            the portfolio page around the phone: layout, contents, exhibit, section pages
+│   ├── experiments/     nokia-emulator/, website-2017/
 │   ├── phone/           the handset: runtime, storage, sound and reveal, plus the homepage's
 │   │                    firmware, 3D slot, URL sync and SMS replies
 │   └── writing/         the post pipeline: index, frontmatter, feed, reading layout
 │       └── build/       the MDX compiler's plugins, run by Vite
+├── posts/<slug>/        post.mdx and everything only that post uses: figures, data, images, models
+├── dev/                 tools that exist only on the dev server
 ├── components/          every reusable UI element, styled with StyleX
 │   ├── phone/           the LCD and keypad outside the 3D handset, and the keyboard map
 │   └── controls/        instrument controls: knob, slider, toggle, readout
@@ -65,12 +65,13 @@ A test sits beside the file it tests (`view.ts`, `view.test.ts`).
   the post imports it. Tags a post doesn't import (`<Gallery>`, `<Screenshot>`, `<TLDR>`, links,
   headings) come from `src/features/writing/mdx-components.ts`.
 - **A new post:** a new folder under `src/posts/` with a `post.mdx`. Its folder name is its slug.
-- **An experiment:** its folder in `src/experiments/`, and its route in `src/routes/exp/`.
+- **An experiment:** its folder in `src/features/experiments/`, and its route in `src/routes/exp/`.
 
 ### Rules
 
-1. **Imports point one way:** `routes → home, experiments, posts, dev → features → components → content, tokens`.
-   Nothing imports from `routes/`, and the two features don't import each other. Three imports
+1. **Imports point one way:** `routes → features, posts → components → content, tokens`.
+   Nothing imports from `routes/`. Among the features, `home/`, `experiments/` and a post may
+   import `phone/`; nothing else crosses from one feature to another. Three imports
    go the other way, all to reach the posts: `features/writing/posts.ts` and `bodies.ts` find
    every `posts/*/post.mdx` by glob, `content/writing.ts` builds the Writing section's record
    from that index, and `seo.ts` reads it for post metadata and the sitemap.

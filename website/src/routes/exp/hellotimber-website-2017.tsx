@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { Website2017 } from "../../experiments/website-2017/Website2017";
+import { Website2017 } from "../../features/experiments/website-2017/Website2017";
 import { pageHead } from "../../seo";
 
 const description =

@@ -165,7 +165,7 @@ A three-column grid under a running head: **index** (11rem) | **exhibit** (the p
 
 **The phone's size.** The stage is `min(100svh − 10rem, real size)`, where real size is 113 mm at the CSS pixels in an inch for the kind of screen (110 on desktop, 120 at high density, 132 on tablets, 160 on phones) and the handset spans 0.87 of it. The canvas overscans the stage 1.6× each way so the lift is never cut off.
 
-**Views** (derived from the route and the phone, `home/view.ts`):
+**Views** (derived from the route and the phone, `features/home/view.ts`):
 
 - **spread** (`/`): index | phone at real size | the spread (max 32rem).
 - **docked** (all seven section routes): index | phone at the same size, sticky | section page (max 42rem; body 68ch). Chat and Snake show their key guides and details in the page body.
