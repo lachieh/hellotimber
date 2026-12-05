@@ -1,6 +1,7 @@
 import { ClientOnly, HeadContent, Link, Scripts, createRootRoute } from "@tanstack/react-router";
 import { lazy, Suspense } from "react";
 import { site } from "../content/site";
+import { RETURN_VISIT_SCRIPT } from "../phone/return-visit";
 import { personJsonLd } from "../seo";
 
 import appCss from "../styles.css?url";
@@ -65,8 +66,10 @@ const SiteDevtools = __SITE_DEVTOOLS__ ? lazy(() => import("../dev/SiteDevtools"
 
 function RootDocument({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
+    // The return-visit script marks <html> before hydration.
+    <html lang="en" suppressHydrationWarning>
       <head>
+        <script dangerouslySetInnerHTML={{ __html: RETURN_VISIT_SCRIPT }} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: PERSON_JSON_LD }} />
         <HeadContent />
       </head>

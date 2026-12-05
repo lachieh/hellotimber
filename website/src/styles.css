@@ -85,6 +85,12 @@ body {
   z-index: 1;
 }
 
+/* Back in a tab where the phone already formed (phone/return-visit.ts): the drawing waits on a
+   blank LCD, then gives way to the phone at rest. */
+:root[data-phone-formed] .phone-sketch [role="progressbar"] {
+  display: none;
+}
+
 /* PhoneStageHost frames the phone differently per breakpoint (stage-frame.ts MOBILE). */
 @media (max-width: 899px) {
   .phone-sketch--wide {
