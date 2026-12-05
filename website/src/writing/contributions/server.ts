@@ -1,5 +1,5 @@
 import "@tanstack/react-start/server-only";
-import snapshot from "./snapshot.ts";
+import snapshot from "virtual:contribution-history";
 import type { ContributionHistory } from "./data.ts";
 import { fetchContributionHistory } from "./github.ts";
 

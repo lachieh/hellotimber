@@ -1,29 +1,28 @@
-import { readFile, writeFile } from "node:fs/promises";
 import type { Plugin } from "vite-plus";
-import { isContributionHistory } from "./data.ts";
+import type { ContributionHistory } from "./data.ts";
 import { fetchContributionHistory } from "./github.ts";
 
-export function contributionSnapshot(): Plugin {
-  let refreshed: Promise<void> | undefined;
-  const file = new URL("./snapshot.json", import.meta.url);
+export const CONTRIBUTION_HISTORY_ID = "virtual:contribution-history";
+const RESOLVED_ID = `\0${CONTRIBUTION_HISTORY_ID}`;
+
+/**
+ * `virtual:contribution-history`: the GitHub contribution history, fetched once per build or dev
+ * server. It is never written to disk. A failed fetch fails the module, and the next load retries.
+ */
+export function contributionHistory(): Plugin {
+  let history: Promise<ContributionHistory> | undefined;
   return {
-    name: "hellotimber:contribution-snapshot",
-    apply: "build",
-    buildStart() {
-      refreshed ??= (async () => {
-        try {
-          const history = await fetchContributionHistory();
-          // Written in place, not renamed over: a dev server watching src/ takes a rename as the
-          // file's deletion and serves 404 for it until it restarts.
-          await writeFile(file, `${JSON.stringify(history, null, 2)}\n`);
-        } catch (error) {
-          const cached: unknown = JSON.parse(await readFile(file, "utf8"));
-          if (!isContributionHistory(cached))
-            throw new Error("No valid GitHub contribution snapshot", { cause: error });
-          this.warn(`GitHub unavailable; using contribution snapshot from ${cached.fetchedAt}`);
-        }
-      })();
-      return refreshed;
+    name: "hellotimber:contribution-history",
+    resolveId(id) {
+      return id === CONTRIBUTION_HISTORY_ID ? RESOLVED_ID : null;
+    },
+    async load(id) {
+      if (id !== RESOLVED_ID) return null;
+      history ??= fetchContributionHistory().catch((error: unknown) => {
+        history = undefined;
+        throw new Error("GitHub contribution history is unavailable", { cause: error });
+      });
+      return `export default ${JSON.stringify(await history)};`;
     },
   };
 }

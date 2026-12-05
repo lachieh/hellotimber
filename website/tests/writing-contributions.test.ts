@@ -1,9 +1,6 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vite-plus/test";
-import {
-  aggregateContributions,
-  isContributionHistory,
-} from "../src/writing/contributions/data.ts";
+import { aggregateContributions } from "../src/writing/contributions/data.ts";
 import { parseContributionCalendar } from "../src/writing/contributions/github.ts";
 
 const calendar = readFileSync(new URL("fixtures/contributions.html", import.meta.url), "utf8");
@@ -51,10 +48,5 @@ describe("GitHub contributions", () => {
         { month: "2024-04", count: 2 },
       ],
     });
-    expect(isContributionHistory(history)).toBe(true);
-    expect(isContributionHistory({ ...history, months: [{ month: "2024-01", count: -1 }] })).toBe(
-      false,
-    );
-    expect(isContributionHistory({ ...history, months: [] })).toBe(false);
   });
 });

@@ -18,7 +18,7 @@ import { remarkAlerts } from "./src/writing/remark-alerts.ts";
 import { remarkHeadingIds } from "./src/writing/remark-heading-ids.ts";
 import { remarkLinkPreviews } from "./src/writing/link-previews.ts";
 
-import { contributionSnapshot } from "./src/writing/contributions/build.ts";
+import { contributionHistory } from "./src/writing/contributions/build.ts";
 
 const FRONTMATTER_QUERY = "?frontmatter";
 
@@ -123,7 +123,7 @@ const config = defineConfig(async ({ command, isPreview }) => {
     plugins: [
       ...developmentPlugins,
       tailwindcss(),
-      contributionSnapshot(),
+      contributionHistory(),
       writingFrontmatter(),
       writingMdx(command === "serve" || Boolean(process.env.VITEST)),
       tanstackStart(),
