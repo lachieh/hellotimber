@@ -1,5 +1,5 @@
 ---
-title: "Rebuilding My Understanding of What It Means to Build with AI"
+title: "Rebuilding my understanding of what it means to build with AI"
 lcd: "Rebuild with AI"
 date: 2026-11-03
 summary: "A journey of existential crises and technical exploration while building a Nokia 3310 emulator as my personal website"
@@ -9,13 +9,13 @@ summary: "A journey of existential crises and technical exploration while buildi
 
 I rebuilt the Nokia 3310 as the foundation of my website. The phone runs the site menu, sends texts and yep, even runs Snake. Building it allowed me to take a closer look at how I build with AI and what that means for me.
 
-If you want the full nostalgia hit, you can also play with the full recreation [in the emulator](/exp/nokia-emulator).
+If you want the full nostalgia hit, you can also play with the complete firmware [in the emulator](/exp/nokia-emulator).
 
 </TLDR>
 
-For almost a decade, my personal website was [a small experiment with the HTML `<canvas>` API](/exp/hellotimber-website-2017). I kept meaning to go back and turn it into a proper site but something else always took priority.
+For almost a decade, my personal website was [a small experiment with the HTML `<canvas>` API](/exp/hellotimber-website-2017). I kept meaning to go back and turn it into a proper site, but something else always took priority.
 
-The explosion of AI capability in recent months has become a force multiplier, giving me a huge increase in bandwidth to be able to get projects like this done.
+The explosion of AI capability in recent months has been a force multiplier. It has given me the bandwidth to get projects like this done.
 
 You can see this increase in my GitHub contributions.
 
@@ -25,64 +25,64 @@ I've spent years honing my skills in traditional software development[^tradition
 
 [^traditional]: Gotta say, not loving this naming. I'm going to feel pretty old if we keep pushing this term.
 
-This blog post is an exploration of that journey. If you've questioned your own work, or even your purpose, read on. Maybe you'll find some resonance here.
+This post is about that journey. If you've questioned your own work, or even your purpose, read on. Maybe you'll find some resonance here.
 
-## The Crisis of Worth
+## The crisis of worth
 
-As a software engineer with some years of experience, I've seen a few technological leaps that have changed how we "do software" and improve our collective developer experience for the better. I remember when my first boss, Rob, said that he was going to "launch a website", what he actually meant was "manually copy files from his computer to the production web server and hope the connection stays up".
+As a software engineer with some years of experience, I've seen a few technological leaps that have changed how we "do software" and improved our collective developer experience. I remember my first boss, Rob, saying he was going to "launch a website". What he actually meant was "manually copy files from his computer to the production web server and hope the connection stays up".
 
 When we finally had the tools to automate much of this process, no one was sorry when that particular engineering [quadrille](https://en.wikipedia.org/wiki/Quadrille) was removed from the dance card.
 
-With this AI shift, the change feels different. This time, the change is not just a simple automation of an existing process, but a wholesale replacement of hours and hours of skills that are no longer necessary.
+This AI shift feels different. It isn't automating one existing process. It's replacing skills that took hours and hours to learn.
 
 I used to spend a good chunk of time in my code editor adjusting keymaps, setting up chorded shortcuts and configuring plugins, memorizing syntax and making my code elegant and readable. I put my 10,000 hours in. I got good at my craft. Today, most of my time is spent holding a single key on my [ridiculous keyboard](https://zsa.io/moonlander) and yapping into a mic.
 
-So, if I'm no longer directly writing the code, does that mean I didn't actually build anything? Who owns the output? If that's not me, then does that mean my value as an engineer in the marketplace is diminished? Scary to think about at the surface.
+So, if I'm no longer directly writing the code, does that mean I didn't actually build anything? Who owns the output? If that's not me, then does that mean my value as an engineer in the marketplace is diminished? Scary to think about on the surface.
 
 > [!NOTE] A note on faith
-> When dealing with questions of worth and purpose, it would be disingenuous to say that my faith does not influence my perspective here. Personally, my faith assures me that my value does not come from what I do, but who I am in Christ. This post is not about my faith specifically and I don't typically share much in a professional context but if you're interested in chatting one-on-one&mdash;[let's connect sometime](https://lachi.es/calendar).
+> When dealing with questions of worth and purpose, it would be disingenuous to say that my faith does not influence my perspective here. Personally, my faith assures me that my value does not come from what I do, but from who I am in Christ. This post is not about my faith specifically, and I don't typically share much in a professional context, but if you're interested in chatting one-on-one&mdash;[let's connect sometime](https://lachi.es/calendar).
 
-Personally, I've found that the answer depends on how we value engineering contributions when writing code isn't the main thing we measure. The typical metric of value in engineering has been the ability to write code effectively and efficiently. AI models are only going to get better on this metric. If you tie your personal worth to the skills you possess rather than the outcomes you create then it is very easy to feel obsolete when those skills are no longer in demand.
+I've found that the answer depends on how we value engineering contributions when writing code isn't the main thing we measure. The typical metric of value in engineering has been the ability to write code effectively and efficiently. AI models are only going to get better on this metric. If you tie your personal worth to the skills you possess rather than the outcomes you create, it's easy to feel obsolete when those skills are no longer in demand.
 
-This is not to say that I don't miss the hands-on aspect of coding and the satisfaction that comes from hitting that flow state and being fully immersed in coding. I will mourn that loss for a good while yet.
+I do miss the hands-on side of coding, and the satisfaction of hitting that flow state, fully immersed in the code. I will mourn that loss for a good while yet.
 
-I don't think I've thought about a keyboard shortcut in months. In fact, I actually removed a bunch of aliases and plugins from my [dotfiles](https://github.com/lachieh/dotfiles) because I no longer spend nearly as much time in my terminal as I once did. I'm going to take this as a sign of acceptance. I've found new ways to build and the satisfaction comes from seeing the outcomes of my work, even if the process looks different than it used to.
+I don't think I've thought about a keyboard shortcut in months. I removed a bunch of aliases and plugins from my [dotfiles](https://github.com/lachieh/dotfiles) because I no longer spend nearly as much time in my terminal as I once did. I'm going to take this as a sign of acceptance. I've found new ways to build and the satisfaction comes from seeing the outcomes of my work, even if the process looks different than it used to.
 
-### The Indestructible Nokia 3310
+### The indestructible Nokia 3310
 
-I've always been a fan of the Nokia 3310. It was one of my first phones and it lasted me for years. It's got a somewhat notorious reputation for indestructibility and I certainly wasn't one to handle it gently. I've had the idea of recreating it in some form for a few years. I was originally just going try to replicate its look and feel in a 3d model, but as you'll see, what I ended up with went far beyond that.
+I've always been a fan of the Nokia 3310. It was one of my first phones and it lasted me for years. It's got a somewhat notorious reputation for indestructibility and I certainly wasn't one to handle it gently. I've had the idea of recreating it in some form for a few years. I was originally just going to try to replicate its look and feel in a 3D model, but as you'll see, what I ended up with went far beyond that.
 
-Unfortunately, I don't have my original 3310 anymore but I still wanted to know how the original phone worked. I started by manually searching for videos and taking screenshots to get some references of the phone's interface. Then I tried recreating translating the screenshots into data by typing out crude ascii art examples for each one I could find. This was an absolute timesuck. Do not recommend.
+Unfortunately, I don't have my original 3310 anymore but I still wanted to know how the original phone worked. I started by manually searching for videos and taking screenshots to get some references of the phone's interface. Then I tried translating the screenshots into data by typing out crude ASCII art examples for each one I could find. This was an absolute timesuck. Do not recommend.
 
 <ReferenceGrid caption="The reference pile: menus, icons and screens collected from the web and YouTube." />
 
 One of the tricks to effective, long-running prompts is giving the agents the ability to verify their work. The agents needed a way to check that their screens matched the original. I needed a way to get those screens without drawing each one by hand.
 
-People were [modifying the 3310 firmware](https://youtu.be/d_LTJYh7biQ?t=531) while the phone was still popular. That gave me a lead. I found a [dump of the original firmware](https://archive.org/download/Nokia_DCT3_firmwares) and could run it in an emulator.
+People were [modifying the 3310 firmware](https://youtu.be/d_LTJYh7biQ?t=531) while the phone was still popular. That gave me a lead. I found a [dump of the original firmware](https://archive.org/download/Nokia_DCT3_firmwares) that I could run in an emulator.
 
 I pointed a swarm of agents at the original firmware to record all the relevant display information that was rendered. After about two hours I had a set of golden captures—recordings of what the original firmware displayed that I could use to verify output in tests. The agents also extended my text format to describe sequences of frames.
 
 <GoldenViewer caption="Golden captures, with source and animation views" />
 
-Once everything had been processed, we ended up with some 3,000+ captures. I compared my hand-drawn screens with the relevant captures. Every single one I drew was off.
+Once everything had been processed, we ended up with more than 3,000 captures. I compared my hand-drawn screens with the relevant captures. Every single one I drew was off.
 
 <ManualVsGolden caption="Two screens as they were recreated from screenshots, beside the same screens captured from the original firmware. Differing pixels are marked in red on the third view." />
 
-### Owning the Result
+### Owning the result
 
-So, did I create something worthwhile? Did I actually create _anything?_ Some people argue that anything created with AI is not truly "creative," but I think it's much more nuanced than that. A naïve stance on creativity would dismiss the role of AI entirely, but I see it as a tool that extends my capabilities rather than replaces them.
+So, did I create something worthwhile? Did I actually create _anything?_ Some people argue that anything created with AI is not truly "creative," but I think it's much more nuanced than that. A naïve stance on creativity would dismiss the role of AI entirely, but I see it as a tool that extends my capabilities rather than replacing them.
 
-I orchestrated the creation, guided development, reframed intent when agents went off on their own tangents, and ensured the the end result met both my vision as well as my standards. While I may not have typed every line of code, I am ultimately accountable for the result, and that is the ownership that matters.
+I orchestrated the creation, guided development, reframed intent when agents went off on their own tangents, and ensured the end result met both my vision and my standards. While I may not have typed every line of code, I am ultimately accountable for the result, and that is the ownership that matters.
 
-## The Crisis of Control
+## The crisis of control
 
-How much do I have to let go of in order to be still considered "in control" of something?
+How much do I have to let go of to still be considered "in control" of something?
 
-At the middle of 2025, I was able to generate output that worked reasonably well with the models available[^models]. I was on a company offsite for [Cosmonic](https://cosmonic.com/) and had wanted to get our UI library into a [Storybook](https://storybook.js.org/) instance for a while, but having too much other work on at the time. So, I set an agent to start working on it autonomously. It wasn't _good_ but it worked. This was also the first time I heard the false whispers of the _Crisis of Worth_, but the tinkerer in me was too excited to play with a new toy than to worry about its implications.
+In March 2025, I was able to generate output that worked reasonably well with the models available[^models]. I was on a company offsite for [Cosmonic](https://cosmonic.com/) and had wanted to get our UI library into a [Storybook](https://storybook.js.org/) instance for a while, but had too much other work on at the time. So, I set an agent to start working on it autonomously. It wasn't _good_, but it worked. This was also the first time I heard the false whispers of the _Crisis of Worth_, but the tinkerer in me was more excited to play with a new toy than worried about its implications.
 
-[^models]: I can't recall exactly, but I'm pretty sure I had used Opus 3 for most work at the time.
+[^models]: I was using Opus 3 for most of my work at the time.
 
-In *The Sorcerer's Apprentice*, Mickey Mouse is asked to mop the floors of Sorcerer's workshop. He decides to outsource his work by using a spell that brings the broom to life. The problem is, the broom doesn't stop, chaos ensues and Mickey struggles to regain control.[^fantasia] That's about how my early attempts at delegating to agents felt.
+In *The Sorcerer's Apprentice*, Mickey Mouse is left to carry buckets of water in the sorcerer's workshop. He decides to outsource his work by using a spell that brings the broom to life. The problem is, the broom doesn't stop, chaos ensues and Mickey struggles to regain control.[^fantasia] That's about how my early attempts at delegating to agents felt.
 
 [^fantasia]: [*Fantasia*](https://www.disneyplus.com/browse/entity-f08e9233-5325-45ac-a070-134f9725f1fd) still holds up. Get it on your watchlist if you haven't seen it.
 
@@ -96,48 +96,48 @@ In *The Sorcerer's Apprentice*, Mickey Mouse is asked to mop the floors of Sorce
   <GalleryItem>
     <Screenshot src="/writing/how-i-built-a-nokia-3310/sorcerers-apprentice-3.jpg" width={2000} height={1502} alt="A line of enchanted brooms pours buckets of water into the flood." />
   </GalleryItem>
-  <GalleryCaption>Stills from The Sorcerer's Apprentice..</GalleryCaption>
+  <GalleryCaption>Stills from The Sorcerer's Apprentice.</GalleryCaption>
 </Gallery>
 
-Our brains have [two systems of thinking](https://en.wikipedia.org/wiki/Thinking,_Fast_and_Slow): System One (fast) and System Two (slow). Fast thinking is intuitive, automatic, and often relies on heuristics. Slow thinking is deliberate, analytical, and requires conscious effort. As we continue to produce information at exponential rates, it would be impossible for us to function without being able to switch between these two modes. AI can augment both modes of thinking[^system-one] but letting it take over either mode entirely is where cognitive offloading gives way to cognitive surrender.
+Our brains have [two systems of thinking](https://en.wikipedia.org/wiki/Thinking,_Fast_and_Slow): System One (fast) and System Two (slow). Fast thinking is intuitive, automatic, and often relies on heuristics. Slow thinking is deliberate, analytical, and requires conscious effort. As we continue to produce information at exponential rates, it would be impossible for us to function without being able to switch between these two modes. AI can augment both modes of thinking[^system-one], but letting it take over either mode entirely is where cognitive offloading gives way to cognitive surrender.
 
-[^system-one]: The first model from [TypeSafe.ai](https://typesafe.ai/), Jev, is referred to by the team as [System One](https://docs.typesafe.ai/concepts/system-one) model since it is based on the same principles.
+[^system-one]: The first model from [TypeSafe.ai](https://typesafe.ai/), Jev, is what the team calls a [System One](https://docs.typesafe.ai/concepts/system-one) model, because it is based on the same principles.
 
-As I write this, frontier models have become significantly better at inferring intent and context from limited input, but I've found you still have to know where the control is needed. You have to be critical with the output, constantly evaluating and guiding the agents to ensure the result actually aligns with your goals. You can offload tasks, you cannot offload critical thinking. Knowing the difference is what changes the outcome from AI Slop, to something genuinely useful.
+As I write this, frontier models have become much better at inferring intent and context from limited input, but I've found you still have to know where the control is needed. You have to be critical with the output, constantly evaluating and guiding the agents to ensure the result actually aligns with your goals. You can offload tasks. You cannot offload critical thinking. Knowing the difference is what turns the outcome from AI slop into something useful.
 
-### Everything in Its Right Place
+### Everything in its right place
 
-As I started to move onto implementation, I noticed that the swarm had taken the pixel accuracy I wanted for the screens as a brief for the whole project. One group chased millisecond accurate timing. Another set out to reproduce the firmware's architecture. I knew I was building the phone so that it would act as the menu for my website, but I'd never actually said that in any of my prompts.
+As I started to move onto implementation, I noticed that the swarm had taken the pixel accuracy I wanted for the screens as a brief for the whole project. One group chased millisecond-accurate timing. Another set out to reproduce the firmware's architecture. I knew I was building the phone so that it would act as the menu for my website, but I'd never actually said that in any of my prompts.
 
 I eventually landed on a collection of packages needed for the site, as well as everything needed to reproduce the firmware as it is in the original device.
 
 - `phone-core`: the main application kernel (menu model, keys, timeline, path)
-- `phone-screen`: a 84&#x00d7;48 framebuffer, the fonts, a canvas renderer
+- `phone-screen`: an 84&#x00d7;48 framebuffer, the fonts, a canvas renderer
 - `phone-services`: the handset state (SMS, phone book, SIM, calls, network port)
 - `phone-3d`: a three.js handset; takes a canvas, reports key presses
 - `nokia-kit`: the Nokia OS as a collection of parts (`ui`, `system`, apps)
 
 > [!NOTE] OSS Packages
-> If you're interested in exploring the individual components of the Nokia 3310 emulation, these packages are all open source and can be found in the repository. If you end up building something, [tell me about it!](/contact)
+> If you're interested in exploring the individual components of the Nokia 3310 emulation, these packages are all open source and can be found in [the repository](https://github.com/lachieh/hellotimber). If you end up building something, [tell me about it!](/contact)
 
-These packages form the foundation for the emulated Nokia 3310 experience. Each package handles a specific aspect of the phone's functionality. Opus' attempt to recreate the phone exactly piqued my interest, so just to see that I could, I assembled the parts from `nokia-kit` into a fully functioning `nokia-os`. You can play with it yourself in a full experience [here](/exp/nokia-emulator).
+Opus' attempt to recreate the phone exactly piqued my interest, so just to see if I could, I assembled the parts from `nokia-kit` into a fully functioning `nokia-os`. You can play with it yourself [in the emulator](/exp/nokia-emulator).
 
-<LiveLcd firmware="stock" digits sideBySide caption="The working versions of the stock v6.39 firmware. Take 30 seconds and play a game of Snake II." />
+<LiveLcd firmware="stock" digits sideBySide caption="A working copy of the stock v6.39 firmware. Take 30 seconds and play a game of Snake II." />
 
-### I'm just a T9 Dirtbag, Baby
+### I'm just a T9 dirtbag, baby
 
-Another example of needing to balance fidelity with usability is the implementation of a specific feature of phones at the time: the T9 predictive text system.
+T9 predictive text was another place where I had to balance fidelity with usability.
 
-Before touch keyboards were a thing, text input on phones relied on tapping the same key multiple times to cycle through the letters. I could probably still tap out a message on a keypad if I had to but it might trigger a relapse into the emotional turmoil of teenage angst and we just don't need to go there.
+Before touch keyboards were a thing, text input on phones relied on tapping the same key multiple times to cycle through the letters. I could probably still tap out a message on a keypad if I had to, but it might trigger a relapse into the emotional turmoil of teenage angst and we just don't need to go there.
 
 <KeyReplay
   firmware="stock"
   start="menu/messages/write"
   keys="4 4 3 3 5 5 5 up 5 5 5 6 6 6 0 9 6 6 6 7 7 7 5 5 5 3"
-  caption='Multi-tap typing: Pressing "4 4 3 3 5 5 5" for "Hel", then "up" to get out of character mode, then "5 5 5 6 6 6" for "lo", with "0" for space followed by "9 6 6 6 7 7 7 5 5 5 3" for "world"'
+  caption='Multi-tap typing: pressing "4 4 3 3 5 5 5" for "Hel", then "up" to get out of character mode, then "5 5 5 6 6 6" for "lo", with "0" for space followed by "9 6 6 6 7 7 7 5 5 5 3" for "world"'
 />
 
-When the T9 predictive text system was introduced, it allowed teens to burn through top-up credit (and in my case, social capital) at lightning speed. It did this by predicting the intended word based on the key sequence and a dictionary of common words rather than multiple taps on each key. This implementation uses a word-frequency generator[^word-frequency] to count words from Wikipedia.
+When the T9 predictive text system was introduced, it allowed teens to burn through top-up credit (and in my case, social capital) at lightning speed. It did this by predicting the intended word based on the key sequence and a dictionary of common words rather than multiple taps on each key. My version ranks its dictionary by how often each word appears in Wikipedia, counted by a word-frequency generator.[^word-frequency]
 
 [^word-frequency]: [Ilya Semenov's word-frequency generator](https://github.com/IlyaSemenov/wikipedia-word-frequency) creates a word list by counting over words in Wikipedia and assigning each word a weight.
 
@@ -149,29 +149,29 @@ When the T9 predictive text system was introduced, it allowed teens to burn thro
   caption='T9 English on the stock firmware: 4 3 5 5 6 gives "Hello" (the editor starts in sentence case), 0 is a space, and 9 6 7 5 3 gives "world".'
 />
 
-This is a well simplified version of the original T9 predictive text system but that's sufficient for the purposes of this project. If I'd have let Opus cook, it would have generated a full-fledged predictive text engine with nine different languages, a sophisticated ranking algorithms and a whole lot of unnecessary complexity given the scope of what I was trying to achieve. This unnecessary complexity is just slop of a different kind.
+This is a much simpler version of the original T9 system, but it's enough for this project. If I'd let Opus cook, it would have generated a full-fledged predictive text engine with nine different languages, a sophisticated ranking algorithm and a whole lot of complexity this project didn't need. That complexity is just slop of a different kind.
 
 The challenge with external intelligence[^external-intelligence] is not surrendering control of your own thinking. Without deliberation or verification you end up with slop. It's low effort, and people can tell. Slop lowers the quality bar for everyone involved and undermines genuine effort and creativity.
 
 [^external-intelligence]: In this case, I'm referring to AI models, but the same principle applies to people as well. Don't outsource your thinking to other people, either.
 
-## The Crisis of Choice
+## The crisis of choice
 
-This last crisis is one that I'm still currently in the middle of. As we've been building [Charming](https://usecharming.com), we've found that a large portion of people get stuck on the blank canvas problem.
+I'm still in the middle of this last crisis. As we've been building [Charming](https://usecharming.com), we've found that a large portion of people get stuck on the blank canvas problem.
 
 Some people thrive on a blank canvas. They see the empty state of the platform and immediately have ideas for how to fill it. The opposite is more common: some feel overwhelmed by the lack of direction, some are hit with the hesitance to make a mark and build something "wrong", and some see too many possibilities and don't know which one to choose.
 
-### Just Do Something
+### Just do something
 
-I've found that the best way to overcome the blank canvas problem is to just do something. As you build or experiment you will find the edges of the medium that you're working with And it's actually those constraints that lead to a better outcome. In this case, the constraints of the 3310 guided my creative process. The other constraint was the AI models and what they could produce (or rather, fail to produce).
+I've found that the best way to overcome the blank canvas problem is to just do something. As you build or experiment you will find the edges of the medium that you're working with, and it's actually those constraints that lead to a better outcome. In this case, the constraints of the 3310 guided my creative process. The other constraint was the AI models and what they could produce (or rather, fail to produce).
 
 <ModelHistory caption="The phone's 3D model, version by version." />
 
-So once I knew what the phone looked like, and what it would be capable of, I had a better sense of what to build around it. Originally I had the goal to put everything on the phone itself but, let's be honest, no one wants to read an entire blog post on an 84x48 pixel screen. There was a reason [sms speak](https://en.wikipedia.org/wiki/SMS_language) existed.
+So once I knew what the phone looked like, and what it would be capable of, I had a better sense of what to build around it. Originally I had the goal to put everything on the phone itself but, let's be honest, no one wants to read an entire blog post on an 84&#x00d7;48 pixel screen. There was a reason [SMS speak](https://en.wikipedia.org/wiki/SMS_language) existed.
 
-For this site, "just doing something" looked like experimenting with different nostalgic presentations and contexts for the phone. I was going to lean in on the early 2000s aesthetic, and I used [impeccable](https://impeccable.style) to whip up a couple of themes but what I found was that the most effective presentations were those that highlighted the phone itself rather than the surrounding era. As cool as it was to see a UI control in the form of a post-it note, it just didn't match the minimal and focused aesthetic I was aiming for.
+For this site, "just doing something" looked like experimenting with different nostalgic presentations and contexts for the phone. I was going to lean into the early 2000s aesthetic, and I used [Impeccable](https://impeccable.style) to whip up a couple of themes, but what I found was that the most effective presentations were those that highlighted the phone itself rather than the surrounding era. As cool as it was to see a UI control in the form of a Post-it note, it just didn't match the minimal and focused aesthetic I was aiming for.
 
-<Gallery caption="Working through the prototypes; various stages of ideation, experimentation and refinement.">
+<Gallery caption="Working through the prototypes, from ideation to experimentation and refinement.">
   <GalleryItem description="The back pages of a magazine">
     <Screenshot src="/writing/how-i-built-a-nokia-3310/homepage-1-prototype-back-pages.webp" width={1440} height={900} alt="The phone between loud magazine-ad panels: controls, now playing, whose phone is this, the operator logo, the tune and Snake II." />
   </GalleryItem>
@@ -186,26 +186,26 @@ For this site, "just doing something" looked like experimenting with different n
   </GalleryItem>
 </Gallery>
 
-One of [Dieter Rams'](https://www.cnn.com/style/article/dieter-rams-film-exhibition-style-intl) key principles is that _good design is as little design as possible_. I like that. His style is the foundation of the site I landed on. It allows for the phone to take center stage and still has a sense of intentionality with the rest of the UI. Simple lines and subtle accents allow for the content to remain the focus.
+One of [Dieter Rams'](https://www.cnn.com/style/article/dieter-rams-film-exhibition-style-intl) key principles is that _good design is as little design as possible_. I like that. His style is the foundation of the site I landed on. It lets the phone take center stage while the rest of the UI still feels intentional. Simple lines and subtle accents keep the focus on the content.
 
 Maybe one of these other designs appeals to you over my final homepage design—_and that is totally fine_. This is my taste. I've made a choice and it feels right to me.
 
-### Constraints Refine Taste
+### Constraints refine taste
 
-Making choices through the design process often leads to constraints that you may not have a full understanding of at the time but really have a strong impact on the final outcome.
+The choices you make during design create constraints that you may not fully understand at the time, but they have a strong impact on the final outcome.
 
 When dealing with large 3D files on the web it's pretty typical to have a loading state because it's a bad experience to force someone to wait when the 3D model itself is not critical to the content. By making the choice to build the 3310, I committed to the constraint of needing a loading state. By making the choice to use a particular style for the website, I further constrained how that loading state could look and feel.
 
-What I ended up with was a 3D sticker type effect where the technical drawing of the phone peels off the page and pops out into a working 3D model of the 3310. This is another example of a feature that Claude didn't get right at all—even when using a model like Fable 5.2. I ended up having claude generate a temporary ui—a jig if you will—that allowed me to adjust and fine tune the animation timeline without trying to describe it in words.
+What I ended up with was a 3D sticker effect where the technical drawing of the phone peels off the page and pops out into a working 3D model of the 3310. This is another example of a feature that Claude didn't get right at all—even when using a model like Fable 5.2. I ended up having Claude generate a temporary UI—a jig if you will—that allowed me to adjust and fine-tune the animation timeline without trying to describe it in words.
 
 <RevealScrubber caption="The final result of the reveal sequence" />
 
 So, as you stare at your next blank canvas, my advice is to make a choice—just do something. As you see the results of your choices unfold, you'll refine your taste and better understand the constraints that shape your work.
 
-## The Next Crisis
+## The next crisis
 
-I am certain that there will be another "crisis" that I encounter at some point that will make me question what it is that I'm even doing and if I even belong in this space. The thing is, that's just [imposter syndrome](https://en.wikipedia.org/wiki/Impostor_syndrome), and the problem with imposter syndrome is not encountering it, but rather the decisions you make when you inevitably do encounter it.
+I am certain that there will be another "crisis" that I encounter at some point that will make me question what it is that I'm even doing and if I even belong in this space. That's just [imposter syndrome](https://en.wikipedia.org/wiki/Impostor_syndrome). The problem with imposter syndrome isn't encountering it. It's the decisions you make when you inevitably do.
 
-If you've enjoyed reading this, please let me know. You can find me on a variety of platforms.
+If you've enjoyed reading this, please [let me know](/contact).
 
 Whatever you do, keep building, regardless of the crises you encounter.
