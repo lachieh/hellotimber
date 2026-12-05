@@ -19,7 +19,7 @@ const menuNumber = (section: Section) => SECTIONS.indexOf(section) + 1;
 /** The handset's size and weight, as a spec sheet gives them. */
 const HANDSET_SIZE = `${HANDSET.heightMm} × ${HANDSET.widthMm} × ${HANDSET.depthMm} mm, ${HANDSET.weightG} g`;
 
-/** The running head across the top of every page. */
+/** The running head across the top of every page; on narrow screens it carries the contents. */
 export function RunningHead() {
   return (
     <header className="cat-head">
@@ -27,21 +27,18 @@ export function RunningHead() {
         {site.name}
       </Link>
       <p className="cat-head__line">{site.jobTitle}, Atlanta</p>
+      <MenuDisclosure />
     </header>
   );
 }
 
-function SectionLinks({
-  marked,
-  onSelect,
-}: {
-  marked: Section | undefined;
-  onSelect?: (event: MouseEvent<HTMLAnchorElement>) => void;
-}) {
+/** The sections, the current route's marked: entering a section moves the mark, not highlighting
+ *  it on the phone. */
+function SectionLinks({ onSelect }: { onSelect?: (event: MouseEvent<HTMLAnchorElement>) => void }) {
   return (
     <ol>
       {SECTIONS.map((section) => (
-        <li key={section.id} data-marked={section === marked ? "" : undefined}>
+        <li key={section.id}>
           <Link to={section.route} activeProps={{ "aria-current": "page" }} onClick={onSelect}>
             <span className="cat-num">{menuNumber(section)}</span>
             {section.label}
@@ -52,8 +49,8 @@ function SectionLinks({
   );
 }
 
-/** The index: visible on desktop and a native disclosure on narrow screens. */
-export function Contents({ marked }: { marked: Section | undefined }) {
+/** The contents as a native disclosure in the running head, shown on narrow screens only. */
+function MenuDisclosure() {
   const disclosure = useRef<HTMLDetailsElement>(null);
   const summary = useRef<HTMLElement>(null);
 
@@ -85,13 +82,8 @@ export function Contents({ marked }: { marked: Section | undefined }) {
   }
 
   return (
-    <nav className="cat-index" aria-label="Contents">
-      <div className="cat-index__desktop">
-        <h2 className="cat-label">Contents</h2>
-        <SectionLinks marked={marked} />
-      </div>
+    <nav className="cat-head__menu" aria-label="Contents">
       <details
-        className="cat-index__mobile"
         ref={disclosure}
         onBlur={(event) => {
           if (!event.currentTarget.contains(event.relatedTarget)) event.currentTarget.open = false;
@@ -102,8 +94,18 @@ export function Contents({ marked }: { marked: Section | undefined }) {
         <summary ref={summary} className="cat-label">
           Contents
         </summary>
-        <SectionLinks marked={marked} onSelect={select} />
+        <SectionLinks onSelect={select} />
       </details>
+    </nav>
+  );
+}
+
+/** The index beside the phone on wide screens. */
+export function Contents() {
+  return (
+    <nav className="cat-index" aria-label="Contents">
+      <h2 className="cat-label">Contents</h2>
+      <SectionLinks />
     </nav>
   );
 }

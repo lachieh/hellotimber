@@ -56,7 +56,7 @@ function HomeLayout() {
   return (
     <div className="cat" data-view={view?.kind ?? "spread"}>
       <RunningHead />
-      <Contents marked={view?.section} />
+      <Contents />
       <section className="cat-exhibit" aria-label="The phone" aria-describedby="cat-phone-keys">
         <div className="cat-exhibit__stage">
           <div className="cat-exhibit__shadow" aria-hidden="true" />

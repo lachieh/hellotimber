@@ -146,6 +146,10 @@
   color: var(--ink-2);
 }
 
+.cat-head__menu {
+  display: none;
+}
+
 /* --- Index ------------------------------------------------------------- */
 
 .cat-index {
@@ -156,21 +160,17 @@
   margin-top: calc(-1.35 * var(--label) - 0.75rem);
 }
 
-.cat-index__mobile {
-  display: none;
-}
-
 .cat-index ol {
   margin-top: 0.75rem;
   border-top: 1px solid var(--ink);
 }
 
-.cat-index li {
+:is(.cat-index, .cat-head__menu) li {
   position: relative;
   border-bottom: 1px solid var(--hairline);
 }
 
-.cat-index a {
+:is(.cat-index, .cat-head__menu) a {
   display: grid;
   grid-template-columns: 1.75rem 1fr;
   padding: 0.45rem 0;
@@ -178,22 +178,23 @@
   text-decoration: none;
 }
 
-.cat-index a:hover {
+:is(.cat-index, .cat-head__menu) a:hover {
   text-decoration: underline;
   text-decoration-thickness: 1px;
 }
 
-.cat-index .cat-num {
+:is(.cat-index, .cat-head__menu) .cat-num {
   color: var(--ink-2);
   font-weight: 400;
 }
 
-.cat-index [aria-current="page"] {
+:is(.cat-index, .cat-head__menu) [aria-current="page"] {
   font-weight: 650;
 }
 
-/* Where the phone is: the one mark in the signal colour, hung in the margin. */
-.cat-index li[data-marked]::before {
+/* The section you're on: the one mark in the signal colour, hung in the margin. It moves when a
+   section is entered, not as the phone's menu scrolls past it. */
+:is(.cat-index, .cat-head__menu) li:has(> [aria-current="page"])::before {
   content: "";
   position: absolute;
   left: -1rem;
@@ -497,64 +498,83 @@
     --margin: 1.25rem;
     grid-template-columns: minmax(0, 1fr);
     grid-template-rows: none;
-    grid-template-areas: "head" "index" "exhibit" "main" "colophon";
+    grid-template-areas: "head" "exhibit" "main" "colophon";
   }
 
+  /* The contents fold into the running head: the name and line on the left, the toggle on the
+     right, the list dropping over the page beneath the rule. */
   .cat-head {
-    display: flex;
-    justify-content: space-between;
-    gap: 1rem;
+    position: relative;
+    z-index: 3;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: 1rem;
+    align-items: center;
     margin-bottom: 0.75rem;
+    padding-block: 0.5rem;
   }
 
-  .cat-index {
-    margin-top: 0;
+  .cat-head__line {
+    grid-column: 1;
   }
 
-  .cat-index__desktop {
-    display: none;
-  }
-
-  .cat-index__mobile {
+  .cat-head__menu {
     display: block;
+    grid-column: 2;
+    grid-row: 1 / span 2;
   }
 
-  .cat-index__mobile summary {
+  .cat-head__menu summary {
     display: flex;
     min-height: 2.75rem;
     align-items: center;
-    justify-content: space-between;
-    border-bottom: 1px solid var(--hairline);
+    gap: 0.625rem;
     cursor: pointer;
     list-style: none;
   }
 
-  .cat-index__mobile summary::-webkit-details-marker {
+  .cat-head__menu summary::-webkit-details-marker {
     display: none;
   }
 
-  .cat-index__mobile summary::after {
+  .cat-head__menu summary::after {
     content: "";
     width: 0.5rem;
     height: 0.5rem;
-    margin-right: 0.25rem;
+    margin: 0 0.25rem 0.25rem 0;
     border: solid currentColor;
     border-width: 0 1px 1px 0;
     rotate: 45deg;
   }
 
-  .cat-index__mobile[open] summary::after {
+  .cat-head__menu details[open] summary::after {
+    margin: 0.25rem 0.25rem 0 0;
     rotate: 225deg;
   }
 
-  .cat-index ol {
-    margin: 0;
-    border: 0;
+  .cat-head__menu ol {
+    position: absolute;
+    /* Below the head's rule, which sits outside the padding box `top` measures from. */
+    top: calc(100% + 1px);
+    left: 0;
+    right: 0;
+    padding-left: 1rem;
+    border-bottom: 1px solid var(--ink);
+    background: var(--paper);
+    font-size: 1rem;
   }
 
-  .cat-index a {
+  .cat-head__menu li:last-child {
+    border-bottom: 0;
+  }
+
+  .cat-head__menu a {
     min-height: 2.75rem;
     align-items: center;
+  }
+
+  .cat-index {
+    display: none;
   }
 
   .cat-exhibit {
