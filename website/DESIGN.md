@@ -6,7 +6,7 @@ colors:
   ink: "#191816"
   ink-2: "#565552"
   hairline: "#cbcac7"
-  signal: "#dd530f"
+  signal: "#00fe92"
   lcd-tint: "#c7f0d8"
 typography:
   display:
@@ -96,7 +96,7 @@ components:
 
 **Creative North Star: "The 3310 in the Braun catalogue"**
 
-The site is a product catalogue of the kind Braun printed in the 1960s and 70s, with one product in it: a working Nokia 3310. Off-white paper, near-black type, a precise grid ruled with hairlines, the product photographed on the page as the exhibit, and spec-sheet captions in tabular figures. One functional colour, signal orange, is used the way Braun used its power marks: rarely, and only to say "here" or "on".
+The site is a product catalogue of the kind Braun printed in the 1960s and 70s, with one product in it: a working Nokia 3310. Off-white paper, near-black type, a precise grid ruled with hairlines, the product photographed on the page as the exhibit, and spec-sheet captions in tabular figures. One functional colour, signal green (the background of Lachlan's GitHub avatar), is used the way Braun used its power marks: rarely, and only to say "here" or "on".
 
 The phone arrives as a technical drawing, its front elevation with dimension lines (113 mm by 48 mm), and a fine rule sweeps down the figure turning it into the 3D phone, which pitches up off the page and settles. That reveal is the page's one authored moment. Everything else is quick and quiet.
 
@@ -107,7 +107,7 @@ The catalogue is refined, not skeuomorphic: no paper texture, no props, no imita
 - The phone is the exhibit, at about its real size, and nothing covers it.
 - One typeface, Archivo, in three weights; numbers in tabular figures wherever they're data.
 - Hairline rules organise everything: a full ink rule opens each table, list and index; grey hairlines separate rows.
-- The signal orange appears in exactly two places: where the phone is (in the index, or in a post's menu diagram), and the sound lamp when sound is on (plus the focus ring, caret and `accent-color`).
+- The signal green appears in exactly two places: the section you're on (in the index, or in a post's menu diagram), and the sound lamp when sound is on (plus the focus ring, caret and `accent-color`).
 - Section numbers are the phone's own menu numbers, the figure its LCD shows in the corner.
 
 ## Colors
@@ -120,7 +120,7 @@ Paper and ink, a grey for secondary text, a grey for hairlines, and one signal. 
 
 ### Secondary
 
-- **Signal** (`signal`, `oklch(62% 0.185 41)`): the square hung in the index's margin beside the section the phone is on (and, in a post's StateMachine figure, beside the state the phone is on); the sound lamp when sound is on; focus rings; the caret; `accent-color`. Never type, never a fill larger than 8px. 3.6:1 on paper.
+- **Signal** (`signal`, `oklch(87.5% 0.218 155)`): the square hung in the index's margin beside the current route's section (and, in a post's StateMachine figure, beside the state the phone is on); the sound lamp when sound is on; focus rings; the caret; `accent-color`. Never type, never a fill larger than 8px. Only 1.2:1 on paper by luminance; its saturation is what carries it.
 
 ### Neutral
 
@@ -190,7 +190,7 @@ The name (Label, links home) over the index column and "Software Engineer, Atlan
 
 ### Index (contents)
 
-`nav` labelled "Contents": an ordered list of every section, always present, rendered on the server, plain links in tab order. Each row: the menu number (tabular, Ink 2) in a 1.75rem column, the label (500), a hairline under it; an ink rule opens the list. The current route is `aria-current="page"` and 650. The section the phone is on (its carousel highlight, or the page it's at) gets a 7px signal square hung 1rem into the margin.
+`nav` labelled "Contents": an ordered list of every section, always present, rendered on the server, plain links in tab order. Each row: the menu number (tabular, Ink 2) in a 1.75rem column, the label (500), a hairline under it; an ink rule opens the list. The current route is `aria-current="page"` and 650. The current route's section gets a 7px signal square hung 1rem into the margin; scrolling the phone's menu past a section doesn't move it, entering one does. On narrow screens the same list folds into the running head as a "Contents" disclosure, dropping over the page beneath the head's rule.
 
 ### Exhibit and figure caption
 

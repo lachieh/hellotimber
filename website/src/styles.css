@@ -32,7 +32,7 @@
   --ink: oklch(21% 0.004 95);
   --ink-2: oklch(45% 0.005 95);
   --hairline: oklch(84% 0.005 95);
-  --signal: oklch(62% 0.185 41);
+  --signal: oklch(87.5% 0.218 155);
   --font: "Archivo", "Helvetica Neue", Arial, sans-serif;
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
 
