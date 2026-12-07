@@ -14,6 +14,8 @@
   },
   "dependencies": {
     "@anthropic-ai/sdk": "catalog:",
+    "@hellotimber/nokia-games": "workspace:*",
+    "@hellotimber/nokia-games-sandbox": "workspace:*",
     "@hellotimber/nokia-kit": "workspace:*",
     "@hellotimber/nokia-os": "workspace:*",
     "@hellotimber/phone-3d": "workspace:*",

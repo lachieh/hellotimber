@@ -5,7 +5,7 @@ export const SNAKE = {
   id: "snake",
   label: "Snake",
   route: "/snake",
-  summary: "Snake II, as it shipped on the 3310.",
+  summary: "Snake II, as it shipped on the 3310, and 2048.",
   description: "Play Snake II on a working Nokia 3310.",
   specs: [
     { label: "Game", value: "Snake II" },

@@ -39,6 +39,8 @@ vi.mock("@hellotimber/phone-screen", async (original) => ({
     render() {},
   }),
 }));
+const { siteGames } = vi.hoisted(() => ({ siteGames: [] as unknown[] }));
+vi.mock("./games", () => ({ loadSiteGames: async () => siteGames }));
 vi.mock("./stock-sound", () => ({
   WebAudioSound: class {
     muted = false;
@@ -65,6 +67,7 @@ it("creates one homepage runtime on its own EEPROM, with the personas' SIM and r
     boot: "skip",
     imei: expect.stringMatching(/^35\d{13}$/),
     t9: { english: expect.anything() },
+    games: siteGames,
   });
   // The site's own mute setting and the older visit's key aside, everything is the phone's.
   const keys = Object.keys(localStorage).filter(

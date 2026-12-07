@@ -5,6 +5,7 @@
   "type": "module",
   "exports": {
     ".": "./src/index.ts",
+    "./examples/*.nokia-game.json": "./examples/*.nokia-game.json",
     "./package.json": "./package.json"
   },
   "scripts": {

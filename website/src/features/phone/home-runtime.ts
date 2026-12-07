@@ -9,6 +9,7 @@ import { createPortfolioNetwork } from "./network";
 import { loadEnglishT9, startPhoneRuntime, type PhoneRuntime } from "./runtime";
 import { hostStorage, scopedStorage } from "./storage";
 import { homeFirmware } from "./firmware";
+import { loadSiteGames } from "./games";
 
 export const HOME_STORAGE_PREFIX = "hellotimber.home/";
 
@@ -37,10 +38,13 @@ export function openLink(target: LinkTarget): void {
   for (const listener of Array.from(siteLinkListeners)) listener(target.page);
 }
 
-function createRuntime(english: Parameters<typeof startPhoneRuntime>[0]["english"]) {
+type RuntimeConfig = Parameters<typeof startPhoneRuntime>[0];
+
+function createRuntime([english, games]: [RuntimeConfig["english"], RuntimeConfig["games"]]) {
   const storage = scopedStorage(hostStorage(), HOME_STORAGE_PREFIX);
   return startPhoneRuntime({
     english,
+    games,
     firmware: homeFirmware(openLink),
     carrier: "LACHLAN",
     storage,
@@ -56,7 +60,8 @@ let runtime: PhoneRuntime | undefined;
 let loading: Promise<PhoneRuntime> | undefined;
 export function loadHomeRuntime(): Promise<PhoneRuntime> {
   if (typeof window === "undefined") throw new Error("Phone runtime is client-only");
-  return (loading ??= loadEnglishT9()
+  // Games load beside the dictionary, and only for as long (`loadSiteGames` bounds it).
+  return (loading ??= Promise.all([loadEnglishT9(), loadSiteGames()])
     .then(createRuntime)
     .then((ready) => (runtime = ready)));
 }
