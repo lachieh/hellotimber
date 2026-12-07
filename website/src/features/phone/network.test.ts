@@ -142,7 +142,7 @@ function home() {
 }
 it("uses the homepage Chat to send to a persona and show its reply", async () => {
   const { phone, press, wait, fetcher } = home();
-  phone.navigate("menu/chat");
+  phone.navigate("menu/contact/chat");
   wait(1000);
   for (const digit of number) press(digit as PhoneKey);
   press("navi");

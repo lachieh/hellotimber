@@ -58,7 +58,7 @@ describe("the homepage firmware", () => {
     const { phone, press } = boot();
     press("navi");
     const seen = [carousel(phone.screen)];
-    for (let i = 0; i < 6; i++) {
+    for (let i = 0; i < 5; i++) {
       press("down");
       seen.push(carousel(phone.screen));
     }
@@ -67,8 +67,7 @@ describe("the homepage firmware", () => {
       "2 Writing",
       "3 Experiments",
       "4 Contact",
-      "5 Chat",
-      "6 Games",
+      "5 Games",
       "1 About",
     ]);
   });
@@ -76,7 +75,7 @@ describe("the homepage firmware", () => {
   it("paints every carousel item with its graphic", () => {
     const { press, lcd } = boot();
     press("navi");
-    for (let i = 0; i < 6; i++) {
+    for (let i = 0; i < 5; i++) {
       const fb = lcd();
       let lit = 0;
       for (let y = 23; y < 37; y++) for (let x = 0; x < 84; x++) lit += fb.getPixel(x, y) ? 1 : 0;
@@ -158,15 +157,23 @@ describe("the homepage firmware", () => {
     expect(phone.path).toBe("menu/contact");
   });
 
-  it("opens the stock Chat, finds Lachlan with Search, and C returns to the carousel", () => {
+  it("opens Chat from Contact, finds Lachlan with Search, and backs out to Contact", () => {
     const { phone, press, text } = boot();
-    phone.navigate("menu/chat");
-    expect(text()).toBe("Phone number: [Search]");
-    press("c");
-    expect(carousel(phone.screen)).toBe("5 Chat");
     press("navi");
+    for (let i = 0; i < 3; i++) press("down");
+    press("navi");
+    expect(phone.path).toBe("menu/contact");
+    press("up");
+    expect(text()).toContain("Chat");
+    press("navi");
+    expect(phone.path).toBe("menu/contact/chat");
+    expect(text()).toBe("Phone number: [Search]");
     press("navi");
     expect(text()).toContain("Lachlan");
+    press("c");
+    press("c");
+    expect(phone.path).toBe("menu/contact");
+    expect(text()).toContain("Chat");
   });
 
   it("plays Snake II from Games", () => {

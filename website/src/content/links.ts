@@ -8,11 +8,12 @@ export interface ExternalLink {
 }
 
 /**
- * A page of this site that isn't a section: a post or an experiment, named as the router names
+ * A page linked from a content record, named as the router names
  * its route, so a link to it is checked against the routes wherever it is followed.
  */
 export type SiteLink =
   | { readonly to: "/writing/$slug"; readonly params: { readonly slug: string } }
+  | { readonly to: "/contact/chat" }
   | { readonly to: "/exp/nokia-emulator" }
   | { readonly to: "/exp/hellotimber-website-2017" };
 

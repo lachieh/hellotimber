@@ -1,5 +1,5 @@
 import { site } from "./content/site";
-import { SECTIONS } from "./content/sections";
+import { ROUTED_SECTIONS } from "./content/sections";
 import { POSTS, postPath, type Post } from "./features/writing/posts";
 
 export interface PageHeadInput {
@@ -32,7 +32,7 @@ export function pageHead(input: PageHeadInput): { meta: MetaTag[] } {
 /** The indexable paths: the homepage and its sections in the phone's menu order, then the posts. */
 export const SITEMAP_PATHS: readonly string[] = [
   "/",
-  ...SECTIONS.map((section) => section.route),
+  ...ROUTED_SECTIONS.map((section) => section.route),
   ...POSTS.map(postPath),
 ];
 

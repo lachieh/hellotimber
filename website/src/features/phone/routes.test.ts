@@ -1,6 +1,6 @@
 import type { ScreenModel } from "@hellotimber/phone-core";
 import { describe, expect, it } from "vite-plus/test";
-import { SECTIONS } from "../../content/sections";
+import { ROUTED_SECTIONS, SECTIONS } from "../../content/sections";
 import { homeFirmware } from "./firmware";
 import {
   highlightedSection,
@@ -18,7 +18,7 @@ const list = { kind: "list" } as unknown as ScreenModel;
 
 describe("the route map", () => {
   it("maps each section's route to its phone path and back", () => {
-    for (const section of SECTIONS) {
+    for (const section of ROUTED_SECTIONS) {
       const path = SECTION_PHONE_PATHS[section.id];
       expect(sectionOfRoute(section.route)).toBe(section.id);
       expect(routeOfPhonePath(path)).toBe(section.route);
@@ -29,12 +29,14 @@ describe("the route map", () => {
   it("puts standby and the carousel on /", () => {
     expect(routeOfPhonePath("standby")).toBe("/");
     expect(routeOfPhonePath("menu")).toBe("/");
+    expect(routeOfPhonePath("menu/contact/hours")).toBe("/contact");
     expect(sectionOfRoute("/")).toBe("home");
   });
 
   it("knows no other route, the old /menu ones included", () => {
     for (const path of [
       "/work",
+      "/chat",
       "/menu",
       "/menu/games/snake",
       "/exp/nokia-emulator",
@@ -54,7 +56,7 @@ describe("the route map", () => {
     expect(firmware.tree.map((node) => node.slug)).toEqual(
       SECTIONS.map((section) => SECTION_SLUGS[section.id]),
     );
-    for (const section of SECTIONS) {
+    for (const section of ROUTED_SECTIONS) {
       const slugs = SECTION_PHONE_PATHS[section.id].split("/").slice(1);
       let nodes = firmware.tree;
       for (const slug of slugs) {
@@ -67,7 +69,7 @@ describe("the route map", () => {
 
   it("highlights the carousel's item, or the section the phone is in", () => {
     expect(highlightedSection({ path: "menu", screen: carousel(1) })).toBe("about");
-    expect(highlightedSection({ path: "menu", screen: carousel(6) })).toBe("snake");
+    expect(highlightedSection({ path: "menu", screen: carousel(5) })).toBe("snake");
     expect(highlightedSection({ path: "menu/about/tambo", screen: list })).toBe("about");
     expect(highlightedSection({ path: "menu/games/snake", screen: list })).toBe("snake");
     expect(highlightedSection({ path: "standby", screen: standby })).toBeUndefined();

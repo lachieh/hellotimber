@@ -5,8 +5,8 @@ import {
   routeOfPhonePath,
   SECTION_PHONE_PATHS,
   SECTION_SLUGS,
-  sectionOfPhonePath,
   sectionOfRoute,
+  topLevelSectionOfPhonePath,
 } from "./routes";
 
 /**
@@ -71,7 +71,7 @@ export function connectPhoneToRouter(router: RouterPort, phone: Phone): () => vo
  * first screen: the section opened afresh (no typed digits, no paused game), then C.
  */
 function backToCarousel(phone: Phone): void {
-  const section = sectionOfPhonePath(phone.path);
+  const section = topLevelSectionOfPhonePath(phone.path);
   if (section === undefined) return;
   phone.navigate("menu");
   phone.navigate(`menu/${SECTION_SLUGS[section]}`);

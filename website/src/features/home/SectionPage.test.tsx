@@ -10,6 +10,7 @@ import type { ReactNode } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { expect, it } from "vite-plus/test";
 import { ABOUT } from "../../content/about";
+import { CONTACT } from "../../content/contact";
 import { EXPERIMENTS } from "../../content/experiments";
 import { SNAKE } from "../../content/snake";
 import { SectionPage } from "./SectionPage";
@@ -61,11 +62,19 @@ it("puts the experiment links in the HTML without starting the phone", async () 
   );
 });
 
+it("offers Chat as an entry on the Contact page before hydration", async () => {
+  const html = document.createElement("div");
+  html.innerHTML = await serverHtml(<SectionPage section={CONTACT} />);
+  const page = within(html);
+  expect(page.getByRole("heading", { level: 1 }).textContent).toBe("4 Contact");
+  expect(page.getByRole("link", { name: "Open Chat" }).getAttribute("href")).toBe("/contact/chat");
+});
+
 it("puts the controls beside a playable section, even before hydration", async () => {
   const html = document.createElement("div");
   html.innerHTML = await serverHtml(<SectionPage section={SNAKE} />);
   const page = within(html);
-  expect(page.getByRole("heading", { level: 1 }).textContent).toBe("6 Snake");
+  expect(page.getByRole("heading", { level: 1 }).textContent).toBe("5 Snake");
   const keys = within(page.getByLabelText("Keys"));
   expect(keys.getAllByRole("term").map((term) => term.textContent)).toContain("2 4 6 8");
   expect(keys.getAllByRole("definition").map((value) => value.textContent)).toContain(

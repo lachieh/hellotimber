@@ -17,7 +17,6 @@ import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as WorkRouteImport } from './routes/work'
 import { Route as HomeIndexRouteImport } from './routes/_home/index'
 import { Route as HomeAboutRouteImport } from './routes/_home/about'
-import { Route as HomeChatRouteImport } from './routes/_home/chat'
 import { Route as HomeContactRouteImport } from './routes/_home/contact'
 import { Route as HomeExperimentsRouteImport } from './routes/_home/experiments'
 import { Route as HomeSnakeRouteImport } from './routes/_home/snake'
@@ -27,6 +26,7 @@ import { Route as ExpIndexRouteImport } from './routes/exp/index'
 import { Route as ExpHellotimberWebsite2017RouteImport } from './routes/exp/hellotimber-website-2017'
 import { Route as ExpNokiaEmulatorRouteImport } from './routes/exp/nokia-emulator'
 import { Route as WritingSlugRouteImport } from './routes/writing/$slug'
+import { Route as HomeContactChatRouteImport } from './routes/_home/contact_.chat'
 
 const HomeRouteRoute = HomeRouteRouteImport.update({
   id: '/_home',
@@ -65,11 +65,6 @@ const HomeIndexRoute = HomeIndexRouteImport.update({
 const HomeAboutRoute = HomeAboutRouteImport.update({
   id: '/about',
   path: '/about',
-  getParentRoute: () => HomeRouteRoute,
-} as any)
-const HomeChatRoute = HomeChatRouteImport.update({
-  id: '/chat',
-  path: '/chat',
   getParentRoute: () => HomeRouteRoute,
 } as any)
 const HomeContactRoute = HomeContactRouteImport.update({
@@ -118,6 +113,11 @@ const WritingSlugRoute = WritingSlugRouteImport.update({
   path: '/writing/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const HomeContactChatRoute = HomeContactChatRouteImport.update({
+  id: '/contact_/chat',
+  path: '/contact/chat',
+  getParentRoute: () => HomeRouteRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof HomeIndexRoute
@@ -127,7 +127,6 @@ export interface FileRoutesByFullPath {
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/work': typeof WorkRoute
   '/about': typeof HomeAboutRoute
-  '/chat': typeof HomeChatRoute
   '/contact': typeof HomeContactRoute
   '/experiments': typeof HomeExperimentsRoute
   '/snake': typeof HomeSnakeRoute
@@ -137,6 +136,7 @@ export interface FileRoutesByFullPath {
   '/exp/nokia-emulator': typeof ExpNokiaEmulatorRoute
   '/writing/$slug': typeof WritingSlugRoute
   '/exp/': typeof ExpIndexRoute
+  '/contact/chat': typeof HomeContactChatRoute
 }
 export interface FileRoutesByTo {
   '/now': typeof NowRoute
@@ -144,7 +144,6 @@ export interface FileRoutesByTo {
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/work': typeof WorkRoute
   '/about': typeof HomeAboutRoute
-  '/chat': typeof HomeChatRoute
   '/contact': typeof HomeContactRoute
   '/experiments': typeof HomeExperimentsRoute
   '/snake': typeof HomeSnakeRoute
@@ -155,6 +154,7 @@ export interface FileRoutesByTo {
   '/writing/$slug': typeof WritingSlugRoute
   '/': typeof HomeIndexRoute
   '/exp': typeof ExpIndexRoute
+  '/contact/chat': typeof HomeContactChatRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -165,7 +165,6 @@ export interface FileRoutesById {
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/work': typeof WorkRoute
   '/_home/about': typeof HomeAboutRoute
-  '/_home/chat': typeof HomeChatRoute
   '/_home/contact': typeof HomeContactRoute
   '/_home/experiments': typeof HomeExperimentsRoute
   '/_home/snake': typeof HomeSnakeRoute
@@ -176,6 +175,7 @@ export interface FileRoutesById {
   '/writing/$slug': typeof WritingSlugRoute
   '/_home/': typeof HomeIndexRoute
   '/exp/': typeof ExpIndexRoute
+  '/_home/contact_/chat': typeof HomeContactChatRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -187,7 +187,6 @@ export interface FileRouteTypes {
     | '/sitemap.xml'
     | '/work'
     | '/about'
-    | '/chat'
     | '/contact'
     | '/experiments'
     | '/snake'
@@ -197,6 +196,7 @@ export interface FileRouteTypes {
     | '/exp/nokia-emulator'
     | '/writing/$slug'
     | '/exp/'
+    | '/contact/chat'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/now'
@@ -204,7 +204,6 @@ export interface FileRouteTypes {
     | '/sitemap.xml'
     | '/work'
     | '/about'
-    | '/chat'
     | '/contact'
     | '/experiments'
     | '/snake'
@@ -215,6 +214,7 @@ export interface FileRouteTypes {
     | '/writing/$slug'
     | '/'
     | '/exp'
+    | '/contact/chat'
   id:
     | '__root__'
     | '/_home'
@@ -224,7 +224,6 @@ export interface FileRouteTypes {
     | '/sitemap.xml'
     | '/work'
     | '/_home/about'
-    | '/_home/chat'
     | '/_home/contact'
     | '/_home/experiments'
     | '/_home/snake'
@@ -235,6 +234,7 @@ export interface FileRouteTypes {
     | '/writing/$slug'
     | '/_home/'
     | '/exp/'
+    | '/_home/contact_/chat'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -306,13 +306,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof HomeAboutRouteImport
       parentRoute: typeof HomeRouteRoute
     }
-    '/_home/chat': {
-      id: '/_home/chat'
-      path: '/chat'
-      fullPath: '/chat'
-      preLoaderRoute: typeof HomeChatRouteImport
-      parentRoute: typeof HomeRouteRoute
-    }
     '/_home/contact': {
       id: '/_home/contact'
       path: '/contact'
@@ -376,27 +369,34 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof WritingSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_home/contact_/chat': {
+      id: '/_home/contact_/chat'
+      path: '/contact/chat'
+      fullPath: '/contact/chat'
+      preLoaderRoute: typeof HomeContactChatRouteImport
+      parentRoute: typeof HomeRouteRoute
+    }
   }
 }
 
 interface HomeRouteRouteChildren {
   HomeAboutRoute: typeof HomeAboutRoute
-  HomeChatRoute: typeof HomeChatRoute
   HomeContactRoute: typeof HomeContactRoute
   HomeExperimentsRoute: typeof HomeExperimentsRoute
   HomeSnakeRoute: typeof HomeSnakeRoute
   HomeWritingRoute: typeof HomeWritingRoute
   HomeIndexRoute: typeof HomeIndexRoute
+  HomeContactChatRoute: typeof HomeContactChatRoute
 }
 
 const HomeRouteRouteChildren: HomeRouteRouteChildren = {
   HomeAboutRoute: HomeAboutRoute,
-  HomeChatRoute: HomeChatRoute,
   HomeContactRoute: HomeContactRoute,
   HomeExperimentsRoute: HomeExperimentsRoute,
   HomeSnakeRoute: HomeSnakeRoute,
   HomeWritingRoute: HomeWritingRoute,
   HomeIndexRoute: HomeIndexRoute,
+  HomeContactChatRoute: HomeContactChatRoute,
 }
 
 const HomeRouteRouteWithChildren = HomeRouteRoute._addFileChildren(

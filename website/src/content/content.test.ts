@@ -4,7 +4,8 @@ import { ROW_TEXT_WIDTH } from "@hellotimber/nokia-kit/ui/display/list-rows";
 import { STOCK_FONTS } from "@hellotimber/nokia-kit/ui/resources";
 import { textWidth } from "@hellotimber/phone-screen";
 import { describe, expect, it } from "vite-plus/test";
-import { SECTIONS } from "./sections";
+import { CHAT } from "./chat";
+import { ROUTED_SECTIONS, SECTIONS } from "./sections";
 import { readerPages } from "../features/phone/lcd";
 
 describe("section records", () => {
@@ -14,11 +15,17 @@ describe("section records", () => {
       "writing",
       "experiments",
       "contact",
-      "chat",
       "snake",
     ]);
-    for (const section of SECTIONS) {
-      expect(section.route).toBe(`/${section.id}`);
+    expect(SECTIONS.map((section) => section.route)).toEqual([
+      "/about",
+      "/writing",
+      "/experiments",
+      "/contact",
+      "/snake",
+    ]);
+    expect(CHAT.route).toBe("/contact/chat");
+    for (const section of ROUTED_SECTIONS) {
       expect(section.specs.length).toBeGreaterThanOrEqual(2);
       expect(section.specs.length).toBeLessThanOrEqual(4);
       expect(section.description.length).toBeLessThanOrEqual(160);

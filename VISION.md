@@ -8,7 +8,7 @@ connecting-hands animation — and drops to the standby screen. Every button wor
 Navigating the phone's menus with the NaviKey, C key, and scroll keys behaves like the
 year-2000 firmware. The homepage phone runs Lachlan Heywood's own firmware: the stock look,
 keys, sounds and navigation with his sections as the menu (About, Writing, Experiments,
-Contact, Chat, Games with Snake II and the extra games 2048 and Doom). The strict stock v6.39 firmware runs in the Nokia
+Contact with Chat, Games with Snake II and the extra games 2048 and Doom). The strict stock v6.39 firmware runs in the Nokia
 emulator experiment at `/exp/nokia-emulator` (plan 32).
 
 The phone and the browser URL are two views of one state: entering **About** on the phone
@@ -46,19 +46,20 @@ The homepage firmware (`website/src/features/phone/firmware.ts`) is a hand-writt
 `composeFirmware` over the stock handset; Chat and Snake II are the stock features remounted
 to their places. Each top-level item is one section and one route:
 
-| Menu | Item        | LCD                                                         | Route          | Page                                                     |
-| ---- | ----------- | ----------------------------------------------------------- | -------------- | -------------------------------------------------------- |
-| —    | Standby     | Operator `LACHLAN` and US Eastern time                      | `/`            | The spread of the highlighted item (an intro at standby) |
-| 1    | About       | Bio, jobs and projects; each opens reader pages             | `/about`       | Bio, jobs and projects with years and links              |
-| 2    | Writing     | A list of posts; Select opens `/writing/<slug>`             | `/writing`     | The post index                                           |
-| 3    | Experiments | A list of experiments; Select opens the demo                | `/experiments` | The Nokia 3310 emulator and the 2017 Hellotimber website |
-| 4    | Contact     | GitHub, LinkedIn, Bluesky, X (Select opens the link), Hours | `/contact`     | Links, the Chat number and hours                         |
-| 5    | Chat        | Stock Chat; personas answer over the SMS network port       | `/chat`        | Key guide beside the phone                               |
-| 6    | Games       | Stock Games with Snake II, then 2048 and Doom (plans 28, 34) | `/snake`       | Key guide beside the phone                               |
+| Menu | Item        | LCD                                                   | Route           | Page                                                     |
+| ---- | ----------- | ----------------------------------------------------- | --------------- | -------------------------------------------------------- |
+| —    | Standby     | Operator `LACHLAN` and US Eastern time                | `/`             | The spread of the highlighted item (an intro at standby) |
+| 1    | About       | Bio, jobs and projects; each opens reader pages       | `/about`        | Bio, jobs and projects with years and links              |
+| 2    | Writing     | A list of posts; Select opens `/writing/<slug>`       | `/writing`      | The post index                                           |
+| 3    | Experiments | A list of experiments; Select opens the demo          | `/experiments`  | The Nokia 3310 emulator and the 2017 Hellotimber website |
+| 4    | Contact     | GitHub, LinkedIn, Bluesky, X, Hours and Chat          | `/contact`      | Links, Chat and hours                                    |
+| 4-6  | Chat        | Stock Chat; personas answer over the SMS network port | `/contact/chat` | Key guide beside the phone                               |
+| 5    | Games       | Stock Games with Snake II, 2048, Doom                  | `/snake`        | Key guide beside the phone                               |
 
-The phone anywhere inside a section is on its route; standby and the carousel are `/`
-(`website/src/features/phone/routes.ts`). Old `/menu/...` URLs return 404 (D15).
-`/now` redirects to `/experiments`, and `/work` redirects to `/about`. The sitemap lists the routes above, then each published post.
+The phone follows the route of the section it is in (`website/src/features/phone/routes.ts`).
+Opening Chat from Contact goes to `/contact/chat` and backing out goes to `/contact`. Standby and
+the carousel are at `/`. Old `/menu/...` URLs return 404 (D15). The old URLs `/now` and `/work`
+redirect to `/experiments` and `/about`. The sitemap lists the routes above, then each published post.
 
 **Content (D14).** Each section is one typed record in `website/src/content/` (`about.ts`,
 `writing.ts`, `experiments.ts`, `contact.ts`, `chat.ts`, `snake.ts`; types in
@@ -70,8 +71,8 @@ posts. The homepage SIM carries only the three personas in its phone book, so Ch
 
 **Around the phone (D8, D9, D11, D12).** `website/src/features/home/view.ts` derives what the page shows
 from the route and the phone. The homepage shows the highlighted menu item's spread, with an
-intro at standby. Section pages show the phone beside the content. On `/chat` and `/snake` the
-content is a key guide. A contents column of plain links to every section is
+intro at standby. Section pages show the phone beside the content. On `/contact/chat` and `/snake` the
+content is a key guide. A contents column of plain links to each top-level section is
 always present and works without JavaScript. The page is set as a Braun product catalogue
 (`website/DESIGN.md`). The phone is the exhibit, and the index uses the phone's menu numbers.
 The phone keeps the homepage size as visitors move between the menu and section pages. On

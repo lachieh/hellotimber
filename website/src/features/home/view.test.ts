@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vite-plus/test";
-import { SECTIONS } from "../../content/sections";
+import { ROUTED_SECTIONS } from "../../content/sections";
 import { homeView } from "./view";
 
 describe("the homepage view", () => {
@@ -10,7 +10,7 @@ describe("the homepage view", () => {
   });
 
   it("docks the phone beside every section, whatever the phone highlights", () => {
-    for (const section of SECTIONS) {
+    for (const section of ROUTED_SECTIONS) {
       expect(homeView(section.route, "about")).toEqual({ kind: "docked", section });
     }
   });

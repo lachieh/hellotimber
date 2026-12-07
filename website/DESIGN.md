@@ -168,7 +168,7 @@ A three-column grid under a running head: **index** (11rem) | **exhibit** (the p
 **Views** (derived from the route and the phone, `features/home/view.ts`):
 
 - **spread** (`/`): index | phone at real size | the spread (max 32rem).
-- **docked** (all seven section routes): index | phone at the same size, sticky | section page (max 42rem; body 68ch). Chat and Snake show their key guides and details in the page body.
+- **docked** (the five top-level section routes and `/contact/chat`): index | phone at the same size, sticky | section page (max 42rem; body 68ch). Chat and Snake show their key guides and details in the page body.
 
 **Narrow screens (899px and below):** one column in this order: running head, Contents disclosure, phone, spread or section page, colophon. Section pages put a hairline below the full-size phone and its caption.
 
@@ -194,7 +194,7 @@ The name (Label, links home) over the index column and "Software Engineer, Atlan
 
 ### Exhibit and figure caption
 
-The phone's stage, then a caption under a hairline, as wide as the stage: on `/`, `/chat` and `/snake`, "**Fig. 1** Nokia 3310, front. 113 × 48 × 22 mm, 133 g. Shown at about actual size."; beside a page, "The phone at About. [C] goes back to the menu."
+The phone's stage, then a caption under a hairline, as wide as the stage: on `/`, "**Fig. 1** Nokia 3310, front. 113 × 48 × 22 mm, 133 g. Shown at about actual size."; beside a page, "The phone at About. [C] goes back to the menu."
 
 ### Spread
 

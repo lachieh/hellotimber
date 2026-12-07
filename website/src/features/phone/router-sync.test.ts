@@ -87,15 +87,34 @@ describe("connectPhoneToRouter", () => {
     expect(router.navigations).toEqual([]);
   });
 
-  it("opens Snake II for /snake and Chat for /chat", () => {
+  it("opens Snake II for /snake and Chat for /contact/chat", () => {
     const router = fakeRouter("/");
     const { phone } = homePhone();
     connect(router, phone);
     router.settle("/snake");
     expect(phone.path).toBe("menu/games/snake");
-    router.settle("/chat");
-    expect(phone.path).toBe("menu/chat");
+    router.settle("/contact/chat");
+    expect(phone.path).toBe("menu/contact/chat");
     expect(router.navigations).toEqual([]);
+  });
+
+  it("syncs Contact and Chat both ways, and returns home to the Contact carousel item", () => {
+    const router = fakeRouter("/contact/chat");
+    const { phone, press } = homePhone();
+    connect(router, phone);
+    expect(phone.path).toBe("menu/contact/chat");
+    press("c");
+    expect(phone.path).toBe("menu/contact");
+    expect(router.state.location.pathname).toBe("/contact");
+    press("navi");
+    expect(phone.path).toBe("menu/contact/chat");
+    expect(router.state.location.pathname).toBe("/contact/chat");
+    router.settle("/contact");
+    expect(phone.path).toBe("menu/contact");
+    router.settle("/contact/chat");
+    expect(phone.path).toBe("menu/contact/chat");
+    router.settle("/");
+    expect(carouselItem(phone)).toBe("Contact");
   });
 
   it("goes to a section's route when the phone enters it, and stays there inside it", () => {

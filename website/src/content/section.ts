@@ -3,7 +3,8 @@
 import type { ExternalLink, SiteLink } from "./links";
 
 export type SectionId = "about" | "writing" | "experiments" | "contact" | "chat" | "snake";
-export type SectionRoute = `/${SectionId}`;
+export type TopLevelSectionId = Exclude<SectionId, "chat">;
+export type SectionRoute = `/${TopLevelSectionId}` | "/contact/chat";
 
 /** A row of a spread's spec sheet. */
 export interface Spec {

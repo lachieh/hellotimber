@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vite-plus/test";
 import { sitePath } from "../../content/links";
-import { SECTIONS } from "../../content/sections";
+import { ROUTED_SECTIONS } from "../../content/sections";
 import { WRITING } from "../../content/writing";
 import { SITEMAP_PATHS, postHead } from "../../seo";
 import { renderFeed } from "./feed";
@@ -160,7 +160,7 @@ describe("feed, sitemap and head", () => {
   });
 
   it("lists every post in the sitemap after the sections", () => {
-    expect(SITEMAP_PATHS.slice(1 + SECTIONS.length)).toEqual(
+    expect(SITEMAP_PATHS.slice(1 + ROUTED_SECTIONS.length)).toEqual(
       POSTS.map((p) => `/writing/${p.slug}`),
     );
   });

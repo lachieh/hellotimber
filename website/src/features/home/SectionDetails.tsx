@@ -16,10 +16,15 @@ export function SectionHeading({
   section: Section;
   standfirstStyle?: StyleXStyles;
 }) {
+  const number = SECTIONS.findIndex((item) => item.id === section.id) + 1;
   return (
     <>
       <Display>
-        <span {...stylex.props(styles.number)}>{SECTIONS.indexOf(section) + 1}</span>{" "}
+        {number > 0 && (
+          <>
+            <span {...stylex.props(styles.number)}>{number}</span>{" "}
+          </>
+        )}
         {section.label}
       </Display>
       <Standfirst style={standfirstStyle}>{section.summary}</Standfirst>

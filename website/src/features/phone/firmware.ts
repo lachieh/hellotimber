@@ -12,11 +12,12 @@ import {
   type StockFeature,
   type StockTreeNode,
 } from "@hellotimber/nokia-os";
-import type { Lcd, LinkTarget, PageSection, SectionId } from "../../content/section";
+import { CHAT } from "../../content/chat";
+import { CONTACT } from "../../content/contact";
+import type { Lcd, LinkTarget, PageSection, TopLevelSectionId } from "../../content/section";
 import { SECTIONS } from "../../content/sections";
 import { HOME_ICONS } from "./icons";
 import { readerPages } from "./lcd";
-import { SECTION_SLUGS } from "./routes";
 
 /** Follows a link leaf: a URL off the site, or one of its pages. */
 export type OpenLink = (target: LinkTarget) => void;
@@ -64,7 +65,7 @@ function snakeGames(): StockFeature {
 
 /** A section's node: reader pages, or a rows list of readers and links. */
 function pageNode(section: PageSection, number: string): FirmwareNode {
-  const base = { number, slug: SECTION_SLUGS[section.id], label: section.label };
+  const base = { number, slug: section.id, label: section.label };
   const graphic = HOME_ICONS[section.id as keyof typeof HOME_ICONS];
   return {
     ...base,
@@ -91,7 +92,7 @@ function lcdNode(lcd: Lcd, number: string): Pick<StockTreeNode, "opens" | "child
 }
 
 /** The tree: one top-level item per section, in the sections' order. */
-function homeTree(): { tree: FirmwareNode[]; links: Record<string, LinkTarget> } {
+function homeTree(chat: FirmwareNode): { tree: FirmwareNode[]; links: Record<string, LinkTarget> } {
   const links: Record<string, LinkTarget> = {};
   const tree = SECTIONS.map((section, i): FirmwareNode => {
     const number = String(i + 1);
@@ -101,9 +102,11 @@ function homeTree(): { tree: FirmwareNode[]; links: Record<string, LinkTarget> }
           if (item.opens.kind !== "reader") links[`${number}-${j + 1}`] = item.opens;
         });
       }
-      return pageNode(section, number);
+      const page = pageNode(section, number);
+      return section.id === CONTACT.id
+        ? { ...page, children: [...(page.children ?? []), chat] }
+        : page;
     }
-    if (section.id === "chat") return renumber(stockNode(STOCK_CHAT), STOCK_CHAT, number);
     // Games with Snake II only.
     const games = stockNode(STOCK_GAMES);
     return renumber(
@@ -116,14 +119,19 @@ function homeTree(): { tree: FirmwareNode[]; links: Record<string, LinkTarget> }
 }
 
 /** The tree position of `section` (its top-level number). */
-export function sectionNumber(section: SectionId): string {
+function sectionNumber(section: TopLevelSectionId): string {
   return String(SECTIONS.findIndex((s) => s.id === section) + 1);
 }
 
 /** The homepage firmware; its link items call `open`. */
 export function homeFirmware(open: OpenLink): Firmware {
-  const { tree, links } = homeTree();
-  const chat = sectionNumber("chat");
+  const chatNumber = `${sectionNumber(CONTACT.id)}-${CONTACT.lcd.items.length + 1}`;
+  const chat = {
+    ...renumber(stockNode(STOCK_CHAT), STOCK_CHAT, chatNumber),
+    slug: CHAT.id,
+    label: CHAT.label,
+  };
+  const { tree, links } = homeTree(chat);
   const games = sectionNumber("snake");
   const linksFeature: StockFeature = {
     name: "home-links",
@@ -141,7 +149,7 @@ export function homeFirmware(open: OpenLink): Firmware {
     handset: STOCK_HANDSET,
     tree,
     features: [
-      remountFeature(stockFeature("chat"), STOCK_CHAT, chat),
+      remountFeature(stockFeature("chat"), STOCK_CHAT, chatNumber),
       remountFeature(snakeGames(), STOCK_GAMES, games),
       remountFeature(stockFeature("games-snake"), STOCK_GAMES, games),
       // The stock notes' timelines by text (`Done`): no node numbers to move.

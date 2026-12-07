@@ -1,11 +1,9 @@
 import { PROFILES } from "./links";
-import { PEOPLE } from "./people";
+import { CHAT, LACHLAN_NUMBER } from "./chat";
 import type { PageSection } from "./section";
 
 const LINKS = [PROFILES.github, PROFILES.linkedin, PROFILES.bluesky, PROFILES.x];
 const HOURS = "Generally reachable 9-5 ET; LinkedIn lands anytime.";
-/** Lachlan's persona number on the phone, spaced as it's read. */
-export const LACHLAN_NUMBER = PEOPLE[0].number.replace(/^(\d{4})(\d{3})(\d{3})$/, "$1 $2 $3");
 
 export const CONTACT = {
   kind: "page",
@@ -33,7 +31,16 @@ export const CONTACT = {
   },
   page: [
     { kind: "links", links: LINKS },
-    { kind: "text", text: `Or text Lachlan from Chat on the phone: ${LACHLAN_NUMBER}.` },
+    {
+      kind: "entries",
+      entries: [
+        {
+          title: CHAT.label,
+          body: `Text Lachlan from the phone at ${LACHLAN_NUMBER}.`,
+          link: { page: { to: CHAT.route }, label: "Open Chat" },
+        },
+      ],
+    },
     { kind: "text", text: `${HOURS} He's in Atlanta, on US Eastern time.` },
   ],
 } as const satisfies PageSection;
