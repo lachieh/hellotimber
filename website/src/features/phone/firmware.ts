@@ -14,7 +14,14 @@ import {
 } from "@hellotimber/nokia-os";
 import { CHAT } from "../../content/chat";
 import { CONTACT } from "../../content/contact";
-import type { Lcd, LinkTarget, PageSection, TopLevelSectionId } from "../../content/section";
+import { GAMES } from "../../content/games";
+import type {
+  GameId,
+  Lcd,
+  LinkTarget,
+  PageSection,
+  TopLevelSectionId,
+} from "../../content/section";
 import { SECTIONS } from "../../content/sections";
 import { HOME_ICONS } from "./icons";
 import { readerPages } from "./lcd";
@@ -63,6 +70,13 @@ function snakeGames(): StockFeature {
   };
 }
 
+const GAME_MOUNTS = {
+  snake: {
+    number: STOCK_SNAKE,
+    features: () => [snakeGames(), stockFeature("games-snake")],
+  },
+} satisfies Record<GameId, { number: string; features: () => StockFeature[] }>;
+
 /** A section's node: reader pages, or a rows list of readers and links. */
 function pageNode(section: PageSection, number: string): FirmwareNode {
   const base = { number, slug: section.id, label: section.label };
@@ -92,28 +106,23 @@ function lcdNode(lcd: Lcd, number: string): Pick<StockTreeNode, "opens" | "child
 }
 
 /** The tree: one top-level item per section, in the sections' order. */
-function homeTree(chat: FirmwareNode): { tree: FirmwareNode[]; links: Record<string, LinkTarget> } {
+function homeTree(
+  chat: FirmwareNode,
+  games: FirmwareNode,
+): { tree: FirmwareNode[]; links: Record<string, LinkTarget> } {
   const links: Record<string, LinkTarget> = {};
   const tree = SECTIONS.map((section, i): FirmwareNode => {
+    if (section.kind === "games") return games;
     const number = String(i + 1);
-    if (section.kind === "page") {
-      if (section.lcd.kind === "list") {
-        section.lcd.items.forEach((item, j) => {
-          if (item.opens.kind !== "reader") links[`${number}-${j + 1}`] = item.opens;
-        });
-      }
-      const page = pageNode(section, number);
-      return section.id === CONTACT.id
-        ? { ...page, children: [...(page.children ?? []), chat] }
-        : page;
+    if (section.lcd.kind === "list") {
+      section.lcd.items.forEach((item, j) => {
+        if (item.opens.kind !== "reader") links[`${number}-${j + 1}`] = item.opens;
+      });
     }
-    // Games with Snake II only.
-    const games = stockNode(STOCK_GAMES);
-    return renumber(
-      { ...games, children: games.children!.filter((node) => node.number === STOCK_SNAKE) },
-      STOCK_GAMES,
-      number,
-    );
+    const page = pageNode(section, number);
+    return section.id === CONTACT.id
+      ? { ...page, children: [...(page.children ?? []), chat] }
+      : page;
   });
   return { tree, links };
 }
@@ -131,8 +140,27 @@ export function homeFirmware(open: OpenLink): Firmware {
     slug: CHAT.id,
     label: CHAT.label,
   };
-  const { tree, links } = homeTree(chat);
-  const games = sectionNumber("snake");
+  const gamesNumber = sectionNumber(GAMES.id);
+  const gameFeatures: StockFeature[] = [];
+  const games = {
+    ...stockNode(STOCK_GAMES),
+    number: gamesNumber,
+    slug: GAMES.id,
+    label: GAMES.label,
+    children: GAMES.entries.map((game, i) => {
+      const mount = GAME_MOUNTS[game.id];
+      const number = `${gamesNumber}-${i + 1}`;
+      for (const feature of mount.features()) {
+        gameFeatures.push(remountFeature(feature, mount.number, number));
+      }
+      return {
+        ...renumber(stockNode(mount.number), mount.number, number),
+        slug: game.id,
+        label: game.label,
+      };
+    }),
+  };
+  const { tree, links } = homeTree(chat, games);
   const linksFeature: StockFeature = {
     name: "home-links",
     screens: Object.fromEntries(
@@ -150,8 +178,7 @@ export function homeFirmware(open: OpenLink): Firmware {
     tree,
     features: [
       remountFeature(stockFeature("chat"), STOCK_CHAT, chatNumber),
-      remountFeature(snakeGames(), STOCK_GAMES, games),
-      remountFeature(stockFeature("games-snake"), STOCK_GAMES, games),
+      ...gameFeatures,
       // The stock notes' timelines by text (`Done`): no node numbers to move.
       stockFeature("note-styles"),
       linksFeature,

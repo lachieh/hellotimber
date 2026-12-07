@@ -12,6 +12,7 @@ import { expect, it } from "vite-plus/test";
 import { ABOUT } from "../../content/about";
 import { CONTACT } from "../../content/contact";
 import { EXPERIMENTS } from "../../content/experiments";
+import { GAMES } from "../../content/games";
 import { SNAKE } from "../../content/snake";
 import { SectionPage } from "./SectionPage";
 
@@ -70,14 +71,25 @@ it("offers Chat as an entry on the Contact page before hydration", async () => {
   expect(page.getByRole("link", { name: "Open Chat" }).getAttribute("href")).toBe("/contact/chat");
 });
 
+it("links to Snake from Games before hydration", async () => {
+  const html = document.createElement("div");
+  html.innerHTML = await serverHtml(<SectionPage section={GAMES} />);
+  const page = within(html);
+  expect(page.getByRole("heading", { level: 1 }).textContent).toBe("5 Games");
+  const links = page.getAllByRole("link");
+  expect(links.map((link) => [link.textContent, link.getAttribute("href")])).toEqual([
+    ["Snake", "/games/snake"],
+  ]);
+});
+
 it("puts the controls beside a playable section, even before hydration", async () => {
   const html = document.createElement("div");
   html.innerHTML = await serverHtml(<SectionPage section={SNAKE} />);
   const page = within(html);
-  expect(page.getByRole("heading", { level: 1 }).textContent).toBe("5 Snake");
+  expect(page.getByRole("heading", { level: 1 }).textContent).toBe("Snake");
   const keys = within(page.getByLabelText("Keys"));
   expect(keys.getAllByRole("term").map((term) => term.textContent)).toContain("2 4 6 8");
   expect(keys.getAllByRole("definition").map((value) => value.textContent)).toContain(
-    "Snake II and 2048: up, left, right, down. Doom: walk and turn",
+    "Steer up, left, right, down",
   );
 });

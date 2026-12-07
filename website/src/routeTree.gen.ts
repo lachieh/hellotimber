@@ -14,12 +14,13 @@ import { Route as ExpRouteRouteImport } from './routes/exp/route'
 import { Route as NowRouteImport } from './routes/now'
 import { Route as RssDotxmlRouteImport } from './routes/rss[.]xml'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
+import { Route as SnakeRouteImport } from './routes/snake'
 import { Route as WorkRouteImport } from './routes/work'
 import { Route as HomeIndexRouteImport } from './routes/_home/index'
 import { Route as HomeAboutRouteImport } from './routes/_home/about'
 import { Route as HomeContactRouteImport } from './routes/_home/contact'
 import { Route as HomeExperimentsRouteImport } from './routes/_home/experiments'
-import { Route as HomeSnakeRouteImport } from './routes/_home/snake'
+import { Route as HomeGamesRouteImport } from './routes/_home/games'
 import { Route as HomeWritingRouteImport } from './routes/_home/writing'
 import { Route as ApiSmsRouteImport } from './routes/api/sms'
 import { Route as ExpIndexRouteImport } from './routes/exp/index'
@@ -27,6 +28,7 @@ import { Route as ExpHellotimberWebsite2017RouteImport } from './routes/exp/hell
 import { Route as ExpNokiaEmulatorRouteImport } from './routes/exp/nokia-emulator'
 import { Route as WritingSlugRouteImport } from './routes/writing/$slug'
 import { Route as HomeContactChatRouteImport } from './routes/_home/contact_.chat'
+import { Route as HomeGamesSnakeRouteImport } from './routes/_home/games_.snake'
 
 const HomeRouteRoute = HomeRouteRouteImport.update({
   id: '/_home',
@@ -50,6 +52,11 @@ const RssDotxmlRoute = RssDotxmlRouteImport.update({
 const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
   id: '/sitemap.xml',
   path: '/sitemap.xml',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SnakeRoute = SnakeRouteImport.update({
+  id: '/snake',
+  path: '/snake',
   getParentRoute: () => rootRouteImport,
 } as any)
 const WorkRoute = WorkRouteImport.update({
@@ -77,9 +84,9 @@ const HomeExperimentsRoute = HomeExperimentsRouteImport.update({
   path: '/experiments',
   getParentRoute: () => HomeRouteRoute,
 } as any)
-const HomeSnakeRoute = HomeSnakeRouteImport.update({
-  id: '/snake',
-  path: '/snake',
+const HomeGamesRoute = HomeGamesRouteImport.update({
+  id: '/games',
+  path: '/games',
   getParentRoute: () => HomeRouteRoute,
 } as any)
 const HomeWritingRoute = HomeWritingRouteImport.update({
@@ -118,6 +125,11 @@ const HomeContactChatRoute = HomeContactChatRouteImport.update({
   path: '/contact/chat',
   getParentRoute: () => HomeRouteRoute,
 } as any)
+const HomeGamesSnakeRoute = HomeGamesSnakeRouteImport.update({
+  id: '/games_/snake',
+  path: '/games/snake',
+  getParentRoute: () => HomeRouteRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof HomeIndexRoute
@@ -125,11 +137,12 @@ export interface FileRoutesByFullPath {
   '/now': typeof NowRoute
   '/rss.xml': typeof RssDotxmlRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/snake': typeof SnakeRoute
   '/work': typeof WorkRoute
   '/about': typeof HomeAboutRoute
   '/contact': typeof HomeContactRoute
   '/experiments': typeof HomeExperimentsRoute
-  '/snake': typeof HomeSnakeRoute
+  '/games': typeof HomeGamesRoute
   '/writing': typeof HomeWritingRoute
   '/api/sms': typeof ApiSmsRoute
   '/exp/hellotimber-website-2017': typeof ExpHellotimberWebsite2017Route
@@ -137,16 +150,18 @@ export interface FileRoutesByFullPath {
   '/writing/$slug': typeof WritingSlugRoute
   '/exp/': typeof ExpIndexRoute
   '/contact/chat': typeof HomeContactChatRoute
+  '/games/snake': typeof HomeGamesSnakeRoute
 }
 export interface FileRoutesByTo {
   '/now': typeof NowRoute
   '/rss.xml': typeof RssDotxmlRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/snake': typeof SnakeRoute
   '/work': typeof WorkRoute
   '/about': typeof HomeAboutRoute
   '/contact': typeof HomeContactRoute
   '/experiments': typeof HomeExperimentsRoute
-  '/snake': typeof HomeSnakeRoute
+  '/games': typeof HomeGamesRoute
   '/writing': typeof HomeWritingRoute
   '/api/sms': typeof ApiSmsRoute
   '/exp/hellotimber-website-2017': typeof ExpHellotimberWebsite2017Route
@@ -155,6 +170,7 @@ export interface FileRoutesByTo {
   '/': typeof HomeIndexRoute
   '/exp': typeof ExpIndexRoute
   '/contact/chat': typeof HomeContactChatRoute
+  '/games/snake': typeof HomeGamesSnakeRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -163,11 +179,12 @@ export interface FileRoutesById {
   '/now': typeof NowRoute
   '/rss.xml': typeof RssDotxmlRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/snake': typeof SnakeRoute
   '/work': typeof WorkRoute
   '/_home/about': typeof HomeAboutRoute
   '/_home/contact': typeof HomeContactRoute
   '/_home/experiments': typeof HomeExperimentsRoute
-  '/_home/snake': typeof HomeSnakeRoute
+  '/_home/games': typeof HomeGamesRoute
   '/_home/writing': typeof HomeWritingRoute
   '/api/sms': typeof ApiSmsRoute
   '/exp/hellotimber-website-2017': typeof ExpHellotimberWebsite2017Route
@@ -176,6 +193,7 @@ export interface FileRoutesById {
   '/_home/': typeof HomeIndexRoute
   '/exp/': typeof ExpIndexRoute
   '/_home/contact_/chat': typeof HomeContactChatRoute
+  '/_home/games_/snake': typeof HomeGamesSnakeRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -185,11 +203,12 @@ export interface FileRouteTypes {
     | '/now'
     | '/rss.xml'
     | '/sitemap.xml'
+    | '/snake'
     | '/work'
     | '/about'
     | '/contact'
     | '/experiments'
-    | '/snake'
+    | '/games'
     | '/writing'
     | '/api/sms'
     | '/exp/hellotimber-website-2017'
@@ -197,16 +216,18 @@ export interface FileRouteTypes {
     | '/writing/$slug'
     | '/exp/'
     | '/contact/chat'
+    | '/games/snake'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/now'
     | '/rss.xml'
     | '/sitemap.xml'
+    | '/snake'
     | '/work'
     | '/about'
     | '/contact'
     | '/experiments'
-    | '/snake'
+    | '/games'
     | '/writing'
     | '/api/sms'
     | '/exp/hellotimber-website-2017'
@@ -215,6 +236,7 @@ export interface FileRouteTypes {
     | '/'
     | '/exp'
     | '/contact/chat'
+    | '/games/snake'
   id:
     | '__root__'
     | '/_home'
@@ -222,11 +244,12 @@ export interface FileRouteTypes {
     | '/now'
     | '/rss.xml'
     | '/sitemap.xml'
+    | '/snake'
     | '/work'
     | '/_home/about'
     | '/_home/contact'
     | '/_home/experiments'
-    | '/_home/snake'
+    | '/_home/games'
     | '/_home/writing'
     | '/api/sms'
     | '/exp/hellotimber-website-2017'
@@ -235,6 +258,7 @@ export interface FileRouteTypes {
     | '/_home/'
     | '/exp/'
     | '/_home/contact_/chat'
+    | '/_home/games_/snake'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -243,6 +267,7 @@ export interface RootRouteChildren {
   NowRoute: typeof NowRoute
   RssDotxmlRoute: typeof RssDotxmlRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
+  SnakeRoute: typeof SnakeRoute
   WorkRoute: typeof WorkRoute
   ApiSmsRoute: typeof ApiSmsRoute
   WritingSlugRoute: typeof WritingSlugRoute
@@ -285,6 +310,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SitemapDotxmlRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/snake': {
+      id: '/snake'
+      path: '/snake'
+      fullPath: '/snake'
+      preLoaderRoute: typeof SnakeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/work': {
       id: '/work'
       path: '/work'
@@ -320,11 +352,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof HomeExperimentsRouteImport
       parentRoute: typeof HomeRouteRoute
     }
-    '/_home/snake': {
-      id: '/_home/snake'
-      path: '/snake'
-      fullPath: '/snake'
-      preLoaderRoute: typeof HomeSnakeRouteImport
+    '/_home/games': {
+      id: '/_home/games'
+      path: '/games'
+      fullPath: '/games'
+      preLoaderRoute: typeof HomeGamesRouteImport
       parentRoute: typeof HomeRouteRoute
     }
     '/_home/writing': {
@@ -376,6 +408,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof HomeContactChatRouteImport
       parentRoute: typeof HomeRouteRoute
     }
+    '/_home/games_/snake': {
+      id: '/_home/games_/snake'
+      path: '/games/snake'
+      fullPath: '/games/snake'
+      preLoaderRoute: typeof HomeGamesSnakeRouteImport
+      parentRoute: typeof HomeRouteRoute
+    }
   }
 }
 
@@ -383,20 +422,22 @@ interface HomeRouteRouteChildren {
   HomeAboutRoute: typeof HomeAboutRoute
   HomeContactRoute: typeof HomeContactRoute
   HomeExperimentsRoute: typeof HomeExperimentsRoute
-  HomeSnakeRoute: typeof HomeSnakeRoute
+  HomeGamesRoute: typeof HomeGamesRoute
   HomeWritingRoute: typeof HomeWritingRoute
   HomeIndexRoute: typeof HomeIndexRoute
   HomeContactChatRoute: typeof HomeContactChatRoute
+  HomeGamesSnakeRoute: typeof HomeGamesSnakeRoute
 }
 
 const HomeRouteRouteChildren: HomeRouteRouteChildren = {
   HomeAboutRoute: HomeAboutRoute,
   HomeContactRoute: HomeContactRoute,
   HomeExperimentsRoute: HomeExperimentsRoute,
-  HomeSnakeRoute: HomeSnakeRoute,
+  HomeGamesRoute: HomeGamesRoute,
   HomeWritingRoute: HomeWritingRoute,
   HomeIndexRoute: HomeIndexRoute,
   HomeContactChatRoute: HomeContactChatRoute,
+  HomeGamesSnakeRoute: HomeGamesSnakeRoute,
 }
 
 const HomeRouteRouteWithChildren = HomeRouteRoute._addFileChildren(
@@ -425,6 +466,7 @@ const rootRouteChildren: RootRouteChildren = {
   NowRoute: NowRoute,
   RssDotxmlRoute: RssDotxmlRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
+  SnakeRoute: SnakeRoute,
   WorkRoute: WorkRoute,
   ApiSmsRoute: ApiSmsRoute,
   WritingSlugRoute: WritingSlugRoute,

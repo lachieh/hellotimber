@@ -7,6 +7,7 @@ import { Suspense, useEffect, useState } from "react";
 import { ScreenMirror } from "../../components/phone/ScreenMirror";
 import PhoneSlot from "../phone/PhoneSlot";
 import { getHomeRuntime } from "../phone/home-runtime";
+import { SECTIONS } from "../../content/sections";
 import type { HomeView } from "./view";
 
 const styles = stylex.create({
@@ -109,6 +110,10 @@ function LiveScreen() {
 }
 
 export function PhoneExhibit({ view }: { view: HomeView | undefined }) {
+  const parent =
+    view?.kind === "docked"
+      ? SECTIONS.find(({ route }) => view.section.route.startsWith(`${route}/`))
+      : undefined;
   return (
     <section
       aria-label="The phone"
@@ -126,7 +131,7 @@ export function PhoneExhibit({ view }: { view: HomeView | undefined }) {
         {view?.kind === "docked" ? (
           <p {...stylex.props(styles.captionText)}>
             The phone at {view.section.label}. <Kbd style={styles.key}>C</Kbd> goes back to{" "}
-            {view.section.id === "chat" ? "Contact" : "the menu"}.
+            {parent?.label ?? "the menu"}.
           </p>
         ) : (
           <p {...stylex.props(styles.captionText)}>

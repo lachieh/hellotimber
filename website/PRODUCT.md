@@ -40,12 +40,13 @@ against emulator captures of the real firmware.
 ## Capabilities and Constraints
 
 - Routes: `/` (the phone and the spread of the highlighted menu item), `/about`,
-  `/writing`, `/experiments`, `/contact` and `/snake` (section pages with the phone docked
-  beside their content). Contact links to Chat at `/contact/chat`. Chat and Snake show a key
-  guide. Entering a section on the phone changes the URL, and a deep link opens the phone
-  at that section. Back from Chat returns to Contact. Back from a top-level section returns
-  to `/` with the carousel on that item. Old `/menu/...` URLs return 404. `/work` redirects to
-  `/about`.
+  `/writing`, `/experiments`, `/contact` and `/games` (section pages with the phone docked
+  beside their content). Contact links to Chat at `/contact/chat`, and Games links to Snake
+  at `/games/snake`. Chat and Snake show a key guide. Entering a section on the phone changes
+  the URL, and a deep link opens the phone there. Back from Chat returns to Contact. Back
+  from Snake returns to Games. Back from a top-level section returns to `/` with the carousel
+  on that item. Old `/menu/...` URLs return 404. `/work` redirects to `/about` and `/snake`
+  redirects to `/games/snake`.
 - Each section is one content record (`website/src/content/`): the LCD's short form and the
   page's long form, so they can't drift apart.
 - A contents column of plain links to each top-level section is always present, keyboard-first and

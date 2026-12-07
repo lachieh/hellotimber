@@ -87,15 +87,25 @@ describe("connectPhoneToRouter", () => {
     expect(router.navigations).toEqual([]);
   });
 
-  it("opens Snake II for /snake and Chat for /contact/chat", () => {
-    const router = fakeRouter("/");
-    const { phone } = homePhone();
+  it("syncs Games and Snake both ways", () => {
+    const router = fakeRouter("/games/snake");
+    const { phone, press, wait } = homePhone();
     connect(router, phone);
-    router.settle("/snake");
+    wait(3000);
     expect(phone.path).toBe("menu/games/snake");
-    router.settle("/contact/chat");
-    expect(phone.path).toBe("menu/contact/chat");
     expect(router.navigations).toEqual([]);
+    press("c");
+    expect(phone.path).toBe("menu/games");
+    expect(router.state.location.pathname).toBe("/games");
+    press("navi");
+    expect(phone.path).toBe("menu/games/snake");
+    expect(router.state.location.pathname).toBe("/games/snake");
+    router.settle("/games");
+    expect(phone.path).toBe("menu/games");
+    router.settle("/games/snake");
+    expect(phone.path).toBe("menu/games/snake");
+    router.settle("/");
+    expect(carouselItem(phone)).toBe("Games");
   });
 
   it("syncs Contact and Chat both ways, and returns home to the Contact carousel item", () => {

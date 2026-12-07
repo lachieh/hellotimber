@@ -26,7 +26,8 @@ describe("seo", () => {
       "/experiments",
       "/contact",
       "/contact/chat",
-      "/snake",
+      "/games",
+      "/games/snake",
       ...POSTS.map((post) => `/writing/${post.slug}`),
     ]);
   });

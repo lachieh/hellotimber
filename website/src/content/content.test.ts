@@ -5,6 +5,7 @@ import { STOCK_FONTS } from "@hellotimber/nokia-kit/ui/resources";
 import { textWidth } from "@hellotimber/phone-screen";
 import { describe, expect, it } from "vite-plus/test";
 import { CHAT } from "./chat";
+import type { Section } from "./section";
 import { ROUTED_SECTIONS, SECTIONS } from "./sections";
 import { readerPages } from "../features/phone/lcd";
 
@@ -15,15 +16,16 @@ describe("section records", () => {
       "writing",
       "experiments",
       "contact",
-      "snake",
+      "games",
     ]);
     expect(SECTIONS.map((section) => section.route)).toEqual([
       "/about",
       "/writing",
       "/experiments",
       "/contact",
-      "/snake",
+      "/games",
     ]);
+    expect(ROUTED_SECTIONS.find(({ id }) => id === "snake")?.route).toBe("/games/snake");
     expect(CHAT.route).toBe("/contact/chat");
     for (const section of ROUTED_SECTIONS) {
       expect(section.specs.length).toBeGreaterThanOrEqual(2);
@@ -33,9 +35,16 @@ describe("section records", () => {
   });
 
   it("fit their LCD forms on the stock LCD", () => {
-    for (const section of SECTIONS) {
+    const topLevelSections: readonly Section[] = SECTIONS;
+    for (const section of topLevelSections) {
       expect(missingStockGlyphs(section.label, "large")).toEqual([]);
       expect(textWidth(STOCK_FONTS.large, section.label)).toBeLessThanOrEqual(CAROUSEL_TITLE_WIDTH);
+      if (section.kind === "games") {
+        for (const game of section.entries) {
+          expect(missingStockGlyphs(game.label, "small")).toEqual([]);
+          expect(textWidth(STOCK_FONTS.small, game.label)).toBeLessThanOrEqual(ROW_TEXT_WIDTH);
+        }
+      }
       if (section.kind !== "page") continue;
       const { lcd } = section;
       if (lcd.kind === "reader") {

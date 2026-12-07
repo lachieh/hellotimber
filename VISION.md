@@ -13,7 +13,7 @@ emulator experiment at `/exp/nokia-emulator` (plan 32).
 
 The phone and the browser URL are two views of one state: entering **About** on the phone
 takes the browser to `/about`, where the page shows the bio and projects and the phone docks beside it;
-loading `/snake` opens the phone at Snake II. Deep links work, the back button works, and
+loading `/games/snake` opens Snake under Games. Deep links work, the back button works, and
 every section is a real, crawlable HTML page that works without the phone or JavaScript.
 
 **The bit only lands if the phone is convincing.** Authenticity — pixel layout, menu
@@ -54,24 +54,26 @@ to their places. Each top-level item is one section and one route:
 | 3    | Experiments | A list of experiments; Select opens the demo          | `/experiments`  | The Nokia 3310 emulator and the 2017 Hellotimber website |
 | 4    | Contact     | GitHub, LinkedIn, Bluesky, X, Hours and Chat          | `/contact`      | Links, Chat and hours                                    |
 | 4-6  | Chat        | Stock Chat; personas answer over the SMS network port | `/contact/chat` | Key guide beside the phone                               |
-| 5    | Games       | Stock Games with Snake II, 2048, Doom                  | `/snake`        | Key guide beside the phone                               |
+| 5    | Games       | A list of games                                       | `/games`        | Game links                                               |
+| 5-1  | Snake       | Stock Snake II                                        | `/games/snake`  | Key guide beside the phone                               |
 
 The phone follows the route of the section it is in (`website/src/features/phone/routes.ts`).
-Opening Chat from Contact goes to `/contact/chat` and backing out goes to `/contact`. Standby and
-the carousel are at `/`. Old `/menu/...` URLs return 404 (D15). The old URLs `/now` and `/work`
-redirect to `/experiments` and `/about`. The sitemap lists the routes above, then each published post.
+Opening Chat or Snake goes to its nested route. Backing out returns to Contact or Games.
+Standby and the carousel are at `/`. Old `/menu/...` URLs return 404 (D15). The old URLs
+`/now`, `/work`, and `/snake` redirect to `/experiments`, `/about`, and `/games/snake`,
+respectively. The sitemap lists the routes above, then each published post.
 
 **Content (D14).** Each section is one typed record in `website/src/content/` (`about.ts`,
-`writing.ts`, `experiments.ts`, `contact.ts`, `chat.ts`, `snake.ts`; types in
+`writing.ts`, `experiments.ts`, `contact.ts`, `chat.ts`, `games.ts`, `snake.ts`; types in
 `section.ts`): a name, a one-line summary, two to four spec rows for the spread, an `lcd`
 short form (reader text or a list of readers and links, checked against the stock fonts) and a
 `page` long form (paragraphs, entries, lists, links). The phone and the page read the same
 record, so they can't drift apart. Writing's record (`content/writing.ts`) is built from the
-posts. The homepage SIM carries only the three personas in its phone book, so Chat's Search finds them.
+posts. Games uses its entries for both the LCD list and the page's links. The homepage SIM carries only the three personas in its phone book, so Chat's Search finds them.
 
 **Around the phone (D8, D9, D11, D12).** `website/src/features/home/view.ts` derives what the page shows
 from the route and the phone. The homepage shows the highlighted menu item's spread, with an
-intro at standby. Section pages show the phone beside the content. On `/contact/chat` and `/snake` the
+intro at standby. Section pages show the phone beside the content. On `/contact/chat` and `/games/snake` the
 content is a key guide. A contents column of plain links to each top-level section is
 always present and works without JavaScript. The page is set as a Braun product catalogue
 (`website/DESIGN.md`). The phone is the exhibit, and the index uses the phone's menu numbers.

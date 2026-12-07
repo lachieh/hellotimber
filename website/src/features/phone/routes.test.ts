@@ -6,8 +6,7 @@ import {
   highlightedSection,
   onRoute,
   routeOfPhonePath,
-  SECTION_PHONE_PATHS,
-  SECTION_SLUGS,
+  phonePathOfSection,
   sectionOfRoute,
 } from "./routes";
 
@@ -19,7 +18,7 @@ const list = { kind: "list" } as unknown as ScreenModel;
 describe("the route map", () => {
   it("maps each section's route to its phone path and back", () => {
     for (const section of ROUTED_SECTIONS) {
-      const path = SECTION_PHONE_PATHS[section.id];
+      const path = phonePathOfSection(section.id);
       expect(sectionOfRoute(section.route)).toBe(section.id);
       expect(routeOfPhonePath(path)).toBe(section.route);
       expect(routeOfPhonePath(`${path}/deeper/still`)).toBe(section.route);
@@ -37,6 +36,7 @@ describe("the route map", () => {
     for (const path of [
       "/work",
       "/chat",
+      "/snake",
       "/menu",
       "/menu/games/snake",
       "/exp/nokia-emulator",
@@ -53,11 +53,9 @@ describe("the route map", () => {
 
   it("agrees with the firmware's tree", () => {
     const firmware = homeFirmware(() => {});
-    expect(firmware.tree.map((node) => node.slug)).toEqual(
-      SECTIONS.map((section) => SECTION_SLUGS[section.id]),
-    );
+    expect(firmware.tree.map((node) => node.slug)).toEqual(SECTIONS.map((section) => section.id));
     for (const section of ROUTED_SECTIONS) {
-      const slugs = SECTION_PHONE_PATHS[section.id].split("/").slice(1);
+      const slugs = phonePathOfSection(section.id).split("/").slice(1);
       let nodes = firmware.tree;
       for (const slug of slugs) {
         const node = nodes.find((n) => n.slug === slug);
@@ -69,9 +67,9 @@ describe("the route map", () => {
 
   it("highlights the carousel's item, or the section the phone is in", () => {
     expect(highlightedSection({ path: "menu", screen: carousel(1) })).toBe("about");
-    expect(highlightedSection({ path: "menu", screen: carousel(5) })).toBe("snake");
+    expect(highlightedSection({ path: "menu", screen: carousel(5) })).toBe("games");
     expect(highlightedSection({ path: "menu/about/tambo", screen: list })).toBe("about");
-    expect(highlightedSection({ path: "menu/games/snake", screen: list })).toBe("snake");
+    expect(highlightedSection({ path: "menu/games/snake", screen: list })).toBe("games");
     expect(highlightedSection({ path: "standby", screen: standby })).toBeUndefined();
     expect(highlightedSection(undefined)).toBeUndefined();
   });

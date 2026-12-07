@@ -8,7 +8,7 @@ import {
   EntryBody,
 } from "../../components/DatedEntries";
 import { Kbd } from "../../components/Kbd";
-import { PageLink, TextLink } from "../../components/Link";
+import { PageLink, RouteLink, TextLink } from "../../components/Link";
 import { RuledList, RuledItem } from "../../components/RuledList";
 import { SpecSheet, Spec } from "../../components/SpecSheet";
 import { color, media } from "../../tokens.stylex";
@@ -100,9 +100,17 @@ export function SectionPage({ section }: { section: Section }) {
     <article {...stylex.props(styles.page)}>
       <SectionHeading section={section} />
       <div {...stylex.props(styles.body)}>
-        {section.kind === "page" ? (
-          section.page.map((block, i) => <Block key={i} block={block} />)
-        ) : (
+        {section.kind === "page" && section.page.map((block, i) => <Block key={i} block={block} />)}
+        {section.kind === "games" && (
+          <RuledList style={styles.table}>
+            {section.entries.map((game) => (
+              <RuledItem key={game.id}>
+                <RouteLink to={game.route}>{game.label}</RouteLink>
+              </RuledItem>
+            ))}
+          </RuledList>
+        )}
+        {section.kind === "phone" && (
           <>
             <SpecSheet label="Keys" style={styles.table}>
               {section.guide.map((key) => (

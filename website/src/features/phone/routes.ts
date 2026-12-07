@@ -1,27 +1,13 @@
-// The homepage's URL ⇄ phone map (plan 32 D9, D11). Chat has its own route inside Contact.
+// The homepage's URL ⇄ phone map (plan 32 D9, D11). Nested pages match their own menu paths.
 // Standby and the carousel use `/`. The router bridge (`router-sync.ts`) uses this map.
 import type { ScreenModel } from "@hellotimber/phone-core";
 import type { SectionId, SectionRoute, TopLevelSectionId } from "../../content/section";
 import { ROUTED_SECTIONS, SECTIONS, sectionById } from "../../content/sections";
 
-/** A section's top-level item: its slug in the tree (Snake lives in Games). */
-export const SECTION_SLUGS: Readonly<Record<TopLevelSectionId, string>> = {
-  about: "about",
-  writing: "writing",
-  experiments: "experiments",
-  contact: "contact",
-  snake: "games",
-};
-
 /** Where landing on a section's route opens the phone. */
-export const SECTION_PHONE_PATHS: Readonly<Record<SectionId, string>> = {
-  about: "menu/about",
-  writing: "menu/writing",
-  experiments: "menu/experiments",
-  contact: "menu/contact",
-  chat: "menu/contact/chat",
-  snake: "menu/games/snake",
-};
+export function phonePathOfSection(id: SectionId): string {
+  return `menu${sectionById(id).route}`;
+}
 
 /** `/about/` → `/about`; `/` stays. */
 function canonical(pathname: string): string {
@@ -38,7 +24,7 @@ export function sectionOfRoute(pathname: string): SectionId | "home" | undefined
 
 /** The section whose top-level item has `slug`. */
 function sectionOfSlug(slug: string): TopLevelSectionId | undefined {
-  return SECTIONS.find((section) => SECTION_SLUGS[section.id] === slug)?.id;
+  return SECTIONS.find((section) => section.id === slug)?.id;
 }
 
 /** The section at carousel position `menuNumber` (1-based). */
@@ -68,12 +54,17 @@ export function highlightedSection(phone: PhoneState | undefined): SectionId | u
   return topLevelSectionOfPhonePath(phone.path);
 }
 
+// Children follow their parent in menu order. Match them first.
+const deepestSectionsFirst = [...ROUTED_SECTIONS].reverse();
+
 /** The route of phone path `path`: its section's, else `/` (standby, the carousel). */
 export function routeOfPhonePath(path: string): "/" | SectionRoute {
-  const chat = SECTION_PHONE_PATHS.chat;
-  if (path === chat || path.startsWith(`${chat}/`)) return sectionById("chat").route;
-  const section = topLevelSectionOfPhonePath(path);
-  return section === undefined ? "/" : sectionById(section).route;
+  return (
+    deepestSectionsFirst.find(({ route }) => {
+      const menuPath = `menu${route}`;
+      return path === menuPath || path.startsWith(`${menuPath}/`);
+    })?.route ?? "/"
+  );
 }
 
 /** Whether `pathname` is the route of phone path `path`. */

@@ -3,8 +3,7 @@ import type { SectionRoute } from "../../content/section";
 import {
   onRoute,
   routeOfPhonePath,
-  SECTION_PHONE_PATHS,
-  SECTION_SLUGS,
+  phonePathOfSection,
   sectionOfRoute,
   topLevelSectionOfPhonePath,
 } from "./routes";
@@ -41,7 +40,7 @@ export function connectPhoneToRouter(router: RouterPort, phone: Phone): () => vo
     echo = true;
     try {
       if (route === "home") backToCarousel(phone);
-      else phone.navigate(SECTION_PHONE_PATHS[route]);
+      else phone.navigate(phonePathOfSection(route));
     } finally {
       echo = false;
     }
@@ -74,6 +73,6 @@ function backToCarousel(phone: Phone): void {
   const section = topLevelSectionOfPhonePath(phone.path);
   if (section === undefined) return;
   phone.navigate("menu");
-  phone.navigate(`menu/${SECTION_SLUGS[section]}`);
+  phone.navigate(phonePathOfSection(section));
   phone.pressKey("c");
 }

@@ -177,12 +177,23 @@ describe("the homepage firmware", () => {
   });
 
   it("plays Snake II from Games", () => {
-    const { phone, press, text, wait } = boot();
-    phone.navigate("menu/games/snake");
-    wait(3000);
+    const { phone, press, text } = boot();
+    press("navi");
+    press("up");
+    expect(carousel(phone.screen)).toBe("5 Games");
+    press("navi");
+    expect(phone.path).toBe("menu/games");
+    expect(text()).toContain("Snake");
+    press("navi", 3000);
+    expect(phone.path).toBe("menu/games/snake");
     press("navi", 3000);
     expect(text()).toBe("Snake II, score 0");
     expect(phone.path).toBe("menu/games/snake/new-game");
+    press("c");
+    expect(phone.path).toBe("menu/games/snake");
+    press("c");
+    expect(phone.path).toBe("menu/games");
+    expect(text()).toContain("Snake");
   });
 });
 

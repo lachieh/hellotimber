@@ -35,11 +35,11 @@ src/
 ├── routes/              one file per URL: its loader, head() and the page, composed from the folders below
 │   ├── __root.tsx       the document: <html>, global.css, the not-found page
 │   ├── _home/           route.tsx is the layout that keeps the handset mounted while its <Outlet />
-│   │                    changes: /, /about, /writing, /experiments, /contact, /contact/chat, /snake
+│   │                    changes: /, /about, /writing, /experiments, /contact, /contact/chat, /games, /games/snake
 │   ├── exp/             route.tsx is the instrument frame around /exp/nokia-emulator and
 │   │                    /exp/hellotimber-website-2017
 │   ├── writing/$slug.tsx
-│   └── now.tsx, work.tsx, api/sms.ts, rss[.]xml.ts, sitemap[.]xml.ts
+│   └── now.tsx, work.tsx, snake.tsx, api/sms.ts, rss[.]xml.ts, sitemap[.]xml.ts
 ├── features/
 │   ├── home/            the portfolio page around the phone: layout, contents, exhibit, section pages
 │   ├── experiments/     nokia-emulator/, website-2017/
@@ -177,7 +177,7 @@ No deployment is performed by the plans. After approval to merge and deploy:
    the site lists Snake II and 2048 only (plan 34 Task 7).
 4. Build from `main` using the existing Nitro/Vercel integration (`website/vite.config.ts`);
    do not add a `vercel.json`. Verify the project's environment settings before release.
-5. Smoke-test standby, each section route, a Contact link, Contact → Chat, Snake II, a deep link and
+5. Smoke-test standby, each section route, a Contact link, Contact → Chat, Games → Snake, a deep link and
    mobile after deployment.
 
 The homepage phone's EEPROM and persona history persist under `hellotimber.home/…`, the

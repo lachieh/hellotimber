@@ -2,9 +2,10 @@
 // section's HTML page read, so the two can't drift apart.
 import type { ExternalLink, SiteLink } from "./links";
 
-export type SectionId = "about" | "writing" | "experiments" | "contact" | "chat" | "snake";
-export type TopLevelSectionId = Exclude<SectionId, "chat">;
-export type SectionRoute = `/${TopLevelSectionId}` | "/contact/chat";
+export type TopLevelSectionId = "about" | "writing" | "experiments" | "contact" | "games";
+export type GameId = "snake";
+export type SectionId = TopLevelSectionId | "chat" | GameId;
+export type SectionRoute = `/${TopLevelSectionId}` | "/contact/chat" | `/games/${GameId}`;
 
 /** A row of a spread's spec sheet. */
 export interface Spec {
@@ -78,4 +79,16 @@ export interface PhoneSection extends SectionBase {
   readonly guide: readonly Spec[];
 }
 
-export type Section = PageSection | PhoneSection;
+export interface GameSection extends PhoneSection {
+  readonly id: GameId;
+  readonly route: `/games/${GameId}`;
+}
+
+export interface GamesSection extends SectionBase {
+  readonly kind: "games";
+  readonly id: "games";
+  readonly route: "/games";
+  readonly entries: readonly GameSection[];
+}
+
+export type Section = PageSection | PhoneSection | GamesSection;
