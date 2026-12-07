@@ -86,7 +86,7 @@ catalogs:
       version: 4.0.1
     ses:
       specifier: ^2.3.0
-      version: 2.3.1
+      version: 2.3.0
     shiki:
       specifier: ^4.0.0
       version: 4.6.0
@@ -101,7 +101,7 @@ catalogs:
       version: 0.1.24
     watr:
       specifier: ^5.11.0
-      version: 5.13.8
+      version: 5.13.4
 
 overrides:
   vite: npm:@voidzero-dev/vite-plus-core@0.1.24
@@ -193,7 +193,7 @@ importers:
         version: 0.1.24(@edge-runtime/vm@3.2.0)(@types/node@24.19.2)(esbuild@0.27.0)(jiti@2.7.0)(jsdom@28.1.0)(tsx@4.21.0)(typescript@5.9.3)(vite@8.0.16(@types/node@24.19.2)(esbuild@0.27.0)(jiti@2.7.0)(tsx@4.21.0))
       watr:
         specifier: 'catalog:'
-        version: 5.13.8
+        version: 5.13.4
 
   packages/nokia-games-sandbox:
     dependencies:
@@ -202,7 +202,7 @@ importers:
         version: link:../nokia-games-sdk
       ses:
         specifier: 'catalog:'
-        version: 2.3.1
+        version: 2.3.0
     devDependencies:
       '@types/node':
         specifier: 'catalog:'
@@ -227,7 +227,7 @@ importers:
         version: 0.1.24(@edge-runtime/vm@3.2.0)(@types/node@24.19.2)(esbuild@0.27.0)(jiti@2.7.0)(jsdom@28.1.0)(tsx@4.21.0)(typescript@5.9.3)(vite@8.0.16(@types/node@24.19.2)(esbuild@0.27.0)(jiti@2.7.0)(tsx@4.21.0))
       watr:
         specifier: 'catalog:'
-        version: 5.13.8
+        version: 5.13.4
 
   packages/nokia-kit:
     dependencies:
@@ -4627,8 +4627,8 @@ packages:
     resolution: {integrity: sha512-UeEzHwAK+yl0YLbsvROV1t5yMYEwZZ0CfKYxDvUgS2fO9Vxdf8djqVIB+OuVpuawRNPqw68LE1Du/GMsW2ZPqA==}
     engines: {node: '>=10'}
 
-  ses@2.3.1:
-    resolution: {integrity: sha512-nUAMbnq4fKq8F8eqtZSZ7VZZ6Hl36Y+N0pCb/XCEPGCVM6a0DDqBcvFJcSuC7pDdHZt7AvgDP8tCPTsvuGqmRw==}
+  ses@2.3.0:
+    resolution: {integrity: sha512-qd3iWzDqGKllI2FmExKsWLrJwt+6COWb8jUdzaCn8Cq5OTeoXdQ62Gn/xLy0GWLORC3du6yBAVe/V0B0dLVKew==}
 
   setprototypeof@1.1.1:
     resolution: {integrity: sha512-JvdAWfbXeIGaZ9cILp38HntZSFSo3mWg6xGcJJsd+d4aRMOqauag1C63dJfDw7OaMYwEbHMOxEZ1lqVRYP2OAw==}
@@ -5163,8 +5163,8 @@ packages:
     resolution: {integrity: sha512-o8qghlI8NZHU1lLPrpi2+Uq7abh4GGPpYANlalzWxyWteJOCsr/P+oPBA49TOLu5FTZO4d3F9MnWJfiMo4BkmA==}
     engines: {node: '>=18'}
 
-  watr@5.13.8:
-    resolution: {integrity: sha512-tAxf1z/fbI82fPGX5yvYraRjFsOTxak75Ap/zT4Y1rKM1DfOOamB24jUxd7imUuFgLjFhrNmDv9ykxes57O3uA==}
+  watr@5.13.4:
+    resolution: {integrity: sha512-BIR2FYI5gF1FAAxgVlesrnDnkdk6qJoPuX0GuJ96hT2JhuDlhMgtHA/RE/w/0RlY9fQBWq0IZFD7+JqcFpHC5w==}
     hasBin: true
 
   web-vitals@0.2.4:
@@ -9763,7 +9763,7 @@ snapshots:
 
   seroval@1.6.9: {}
 
-  ses@2.3.1:
+  ses@2.3.0:
     dependencies:
       '@endo/cache-map': 1.1.0
       '@endo/env-options': 1.1.11
@@ -10371,7 +10371,7 @@ snapshots:
     dependencies:
       xml-name-validator: 5.0.0
 
-  watr@5.13.8: {}
+  watr@5.13.4: {}
 
   web-vitals@0.2.4: {}
 
