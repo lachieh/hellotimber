@@ -44,6 +44,6 @@ it("puts the controls beside a playable section, even before hydration", async (
   const keys = within(page.getByLabelText("Keys"));
   expect(keys.getAllByRole("term").map((term) => term.textContent)).toContain("2 4 6 8");
   expect(keys.getAllByRole("definition").map((value) => value.textContent)).toContain(
-    "Steer up, left, right, down",
+    "Snake II and 2048: up, left, right, down. Doom: walk and turn",
   );
 });
