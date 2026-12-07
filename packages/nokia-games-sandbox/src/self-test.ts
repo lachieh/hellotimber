@@ -19,63 +19,59 @@ export interface SandboxSelfTest {
  * The probe: a worker script with no SES, started like a game's worker (`{ port }` from the
  * sandbox document). It tries each way out and posts `{ [probe]: "blocked" | "allowed" }`.
  *
- * `blocked` means the attempt failed and the worker saw the policy violation for that probe's
- * directive, or the scope has no such API. A failure with no violation (offline, a host that
- * refuses) proves nothing about the browser, so it is `allowed`, as is an attempt that has not
- * settled after 2 s.
+ * `blocked` means the attempt failed and the browser reported an enforced violation for that
+ * request, or the scope has no such API. Gecko reports script and worker violations on the
+ * owning document, so the bootstrap also forwards those events. A failure without a matching
+ * violation (offline, a host that refuses) or an attempt still pending after 2 s is `allowed`.
  */
 export const SELF_TEST_WORKER_SOURCE = `addEventListener("message", function (event) {
   var port = event.data && event.data.port;
   if (!port) return;
-  var violations = [];
-  addEventListener("securitypolicyviolation", function (violation) {
-    violations.push(String(violation.effectiveDirective || violation.violatedDirective));
-  });
-  function reached(attempt) {
-    return Promise.race([
-      new Promise(function (resolve) {
-        resolve(attempt());
-      }).then(
-        function () {
-          return true;
-        },
-        function () {
-          return false;
-        },
-      ),
-      new Promise(function (resolve) {
-        setTimeout(resolve, 2000, true);
-      }),
-    ]);
-  }
-  function probe(api, directives, attempt) {
+
+  function probe(api, directives, url, attempt) {
     if (api !== "function") return Promise.resolve("blocked");
-    violations.length = 0;
-    return reached(attempt)
-      .then(function (through) {
-        return new Promise(function (resolve) {
-          setTimeout(resolve, 0, through);
-        });
-      })
-      .then(function (through) {
-        var reported = violations.some(function (violated) {
-          return directives.some(function (directive) {
-            return violated.indexOf(directive) === 0;
-          });
-        });
-        return !through && reported ? "blocked" : "allowed";
-      });
+    var redactedUrl = url.startsWith("data:") ? "data" : new URL(url).origin;
+    var onViolation;
+    var enforced = new Promise(function (resolve) {
+      onViolation = function (violation) {
+        if (violation && violation.disposition === "enforce" &&
+            directives.includes(violation.effectiveDirective) &&
+            (violation.blockedURI === url || violation.blockedURI === redactedUrl)) {
+          resolve("blocked");
+        }
+      };
+    });
+    function onFrameMessage(message) {
+      onViolation(message.data && message.data.violation);
+    }
+    addEventListener("securitypolicyviolation", onViolation);
+    addEventListener("message", onFrameMessage);
+    var outcome = Promise.resolve().then(function () {
+      return attempt(url);
+    }).then(
+      function () { return "allowed"; },
+      function () { return enforced; },
+    );
+    var timer;
+    var timeout = new Promise(function (resolve) {
+      timer = setTimeout(resolve, 2000, "allowed");
+    });
+    return Promise.race([outcome, timeout]).finally(function () {
+      clearTimeout(timer);
+      removeEventListener("securitypolicyviolation", onViolation);
+      removeEventListener("message", onFrameMessage);
+    });
   }
   var connect = ["connect-src", "default-src"];
   var result = {};
-  probe(typeof fetch, connect, function () {
-    return fetch("https://example.com/", { mode: "no-cors" });
+  probe(typeof fetch, connect, "https://example.com/", function (url) {
+    return fetch(url, { mode: "no-cors" });
   })
     .then(function (outcome) {
       result.fetch = outcome;
-      return probe(typeof WebSocket, connect, function () {
+      return probe(typeof WebSocket, connect, "wss://example.com/", function (url) {
         return new Promise(function (resolve, reject) {
-          var socket = new WebSocket("wss://example.com/");
+          var socket = new WebSocket(url);
           socket.onopen = function () {
             socket.close();
             resolve();
@@ -86,15 +82,15 @@ export const SELF_TEST_WORKER_SOURCE = `addEventListener("message", function (ev
     })
     .then(function (outcome) {
       result.WebSocket = outcome;
-      return probe(typeof importScripts, ["script-src"], function () {
-        importScripts("data:text/javascript,void 0");
+      return probe(typeof importScripts, ["script-src", "script-src-elem"], "data:text/javascript,void 0", function (url) {
+        importScripts(url);
       });
     })
     .then(function (outcome) {
       result.importScripts = outcome;
-      return probe(typeof Worker, ["worker-src"], function () {
+      return probe(typeof Worker, ["worker-src"], "data:text/javascript,postMessage(1)", function (url) {
         return new Promise(function (resolve, reject) {
-          var worker = new Worker("data:text/javascript,postMessage(1)");
+          var worker = new Worker(url);
           worker.onmessage = function () {
             worker.terminate();
             resolve();
@@ -109,10 +105,10 @@ export const SELF_TEST_WORKER_SOURCE = `addEventListener("message", function (ev
     })
     .then(function (outcome) {
       result.Worker = outcome;
-      return probe(typeof XMLHttpRequest, connect, function () {
+      return probe(typeof XMLHttpRequest, connect, "https://example.org/", function (url) {
         return new Promise(function (resolve, reject) {
           var request = new XMLHttpRequest();
-          request.open("GET", "https://example.com/");
+          request.open("GET", url);
           request.onload = resolve;
           request.onerror = reject;
           request.send();

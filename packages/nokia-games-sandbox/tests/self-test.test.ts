@@ -83,13 +83,22 @@ describe("runSelfTest", () => {
 });
 
 /** What a worker scope does when a probe reaches for the network. */
-type Behaviour = "csp" | "succeeds" | "fails" | "hangs" | "absent";
+type Behaviour = "csp" | "frame-csp" | "report-only" | "succeeds" | "fails" | "hangs" | "absent";
 
 /** Runs the probe worker's source against a fake worker scope and returns what it posts. */
-function probeIn(behaviours: Record<SandboxProbe, Behaviour>): Promise<unknown> {
+function probeIn(
+  behaviours: Record<SandboxProbe, Behaviour>,
+  violationDelayMs = 0,
+): Promise<unknown> {
   const listeners = new Map<string, ((event: unknown) => void)[]>();
   const addEventListener = (type: string, listener: (event: unknown) => void) => {
     listeners.set(type, [...(listeners.get(type) ?? []), listener]);
+  };
+  const removeEventListener = (type: string, listener: (event: unknown) => void) => {
+    listeners.set(
+      type,
+      (listeners.get(type) ?? []).filter((entry) => entry !== listener),
+    );
   };
   const dispatch = (type: string, event: unknown) => {
     for (const listener of listeners.get(type) ?? []) listener(event);
@@ -102,22 +111,29 @@ function probeIn(behaviours: Record<SandboxProbe, Behaviour>): Promise<unknown> 
     Worker: "worker-src",
   };
   /** The policy refused: the violation event is a task of its own, as in a browser. */
-  const violate = (probe: SandboxProbe) =>
-    setTimeout(
-      () => dispatch("securitypolicyviolation", { effectiveDirective: DIRECTIVE[probe] }),
-      0,
-    );
+  const violate = (probe: SandboxProbe, url: string, disposition = "enforce") => {
+    const violation = {
+      effectiveDirective: DIRECTIVE[probe],
+      blockedURI: url.startsWith("data:") ? "data" : url,
+      disposition,
+    };
+    setTimeout(() => {
+      if (behaviours[probe] === "frame-csp") dispatch("message", { data: { violation } });
+      else dispatch("securitypolicyviolation", violation);
+    }, violationDelayMs);
+  };
   /** `settle` is called with the outcome once the fake network answers. */
-  const attempt = (probe: SandboxProbe, settle: (reached: boolean) => void) => {
+  const attempt = (probe: SandboxProbe, url: string, settle: (reached: boolean) => void) => {
     const behaviour = behaviours[probe];
-    if (behaviour === "csp") violate(probe);
+    if (behaviour === "csp" || behaviour === "frame-csp") violate(probe, url);
+    if (behaviour === "report-only") violate(probe, url, "report");
     if (behaviour !== "hangs") setTimeout(() => settle(behaviour === "succeeds"), 0);
   };
 
   const fetch = (url: string) =>
     new Promise<void>((resolve, reject) => {
       expect(url).toMatch(/^https:\/\//);
-      attempt("fetch", (reached) => (reached ? resolve() : reject(new TypeError("Failed"))));
+      attempt("fetch", url, (reached) => (reached ? resolve() : reject(new TypeError("Failed"))));
     });
   class FakeWebSocket {
     onopen: (() => void) | null = null;
@@ -126,16 +142,18 @@ function probeIn(behaviours: Record<SandboxProbe, Behaviour>): Promise<unknown> 
       expect(url).toMatch(/^wss:\/\//);
       // Chromium and Firefox throw from the constructor when the policy refuses.
       if (behaviours.WebSocket === "csp") {
-        violate("WebSocket");
+        violate("WebSocket", url);
         throw new Error("SecurityError");
       }
-      attempt("WebSocket", (reached) => (reached ? this.onopen?.() : this.onerror?.()));
+      attempt("WebSocket", url, (reached) => (reached ? this.onopen?.() : this.onerror?.()));
     }
     close() {}
   }
   const importScripts = (url: string) => {
     expect(url).toMatch(/^data:text\/javascript,/);
-    if (behaviours.importScripts === "csp") violate("importScripts");
+    if (behaviours.importScripts === "csp" || behaviours.importScripts === "frame-csp") {
+      violate("importScripts", url);
+    }
     if (behaviours.importScripts !== "succeeds") throw new Error("NetworkError");
   };
   class FakeWorker {
@@ -143,20 +161,24 @@ function probeIn(behaviours: Record<SandboxProbe, Behaviour>): Promise<unknown> 
     onerror: ((event: { preventDefault(): void }) => void) | null = null;
     constructor(url: string) {
       expect(url).toMatch(/^data:text\/javascript,/);
-      attempt("Worker", (reached) =>
+      attempt("Worker", url, (reached) =>
         reached ? this.onmessage?.() : this.onerror?.({ preventDefault() {} }),
       );
     }
     terminate() {}
   }
   class FakeXhr {
+    url = "";
     onload: (() => void) | null = null;
     onerror: (() => void) | null = null;
     open(method: string, url: string) {
       expect([method, url.slice(0, 8)]).toEqual(["GET", "https://"]);
+      this.url = url;
     }
     send() {
-      attempt("XMLHttpRequest", (reached) => (reached ? this.onload?.() : this.onerror?.()));
+      attempt("XMLHttpRequest", this.url, (reached) =>
+        reached ? this.onload?.() : this.onerror?.(),
+      );
     }
   }
   const present = <T>(probe: SandboxProbe, api: T) =>
@@ -171,21 +193,25 @@ function probeIn(behaviours: Record<SandboxProbe, Behaviour>): Promise<unknown> 
   // oxlint-disable-next-line typescript/no-implied-eval -- the script under test is a string
   new Function(
     "addEventListener",
+    "removeEventListener",
     "fetch",
     "WebSocket",
     "importScripts",
     "Worker",
     "XMLHttpRequest",
     "setTimeout",
+    "clearTimeout",
     SELF_TEST_WORKER_SOURCE,
   )(
     addEventListener,
+    removeEventListener,
     present("fetch", fetch),
     present("WebSocket", FakeWebSocket),
     present("importScripts", importScripts),
     present("Worker", FakeWorker),
     present("XMLHttpRequest", FakeXhr),
     fastTimeout,
+    clearTimeout,
   );
   return new Promise((resolve) => {
     dispatch("message", { data: { port: { postMessage: resolve } } });
@@ -209,6 +235,23 @@ describe("the probe worker", () => {
     const reply = await probeIn(all("csp"));
     expect(reply).toEqual(ALL_BLOCKED);
     expect(selfTestReport(reply).ok).toBe(true);
+  });
+
+  it("waits for enforced violations delivered after the failed attempts", async () => {
+    expect(await probeIn(all("csp"), 25)).toEqual(ALL_BLOCKED);
+  });
+
+  it("accepts enforced script and worker violations dispatched on the owning frame", async () => {
+    expect(
+      await probeIn({ ...all("csp"), importScripts: "frame-csp", Worker: "frame-csp" }),
+    ).toEqual(ALL_BLOCKED);
+  });
+
+  it("does not count a report-only violation as an enforced block", async () => {
+    expect(await probeIn({ ...all("csp"), Worker: "report-only" })).toEqual({
+      ...ALL_BLOCKED,
+      Worker: "allowed",
+    });
   });
 
   it("reports every probe allowed where nothing is enforced", async () => {

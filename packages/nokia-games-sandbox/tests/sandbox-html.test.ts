@@ -48,7 +48,7 @@ describe("SANDBOX_HTML", () => {
 /** Runs the bootstrap against a fake frame; nothing here needs a DOM. */
 function frame() {
   const parent = {};
-  const listeners: ((event: unknown) => void)[] = [];
+  const listeners = new Map<string, Set<(event: unknown) => void>>();
   const revoked: string[] = [];
   const blobs = new Map<string, { parts: unknown[]; options: unknown }>();
   class FakeBlob {
@@ -82,24 +82,36 @@ function frame() {
     },
   };
   // oxlint-disable-next-line typescript/no-implied-eval -- the script under test is a string
-  new Function("addEventListener", "parent", "Blob", "Worker", "URL", bootstrapScript())(
+  new Function(
+    "addEventListener",
+    "removeEventListener",
+    "parent",
+    "Blob",
+    "Worker",
+    "URL",
+    bootstrapScript(),
+  )(
     (type: string, listener: (event: unknown) => void) => {
-      expect(type).toBe("message");
-      listeners.push(listener);
+      const registered = listeners.get(type) ?? new Set();
+      registered.add(listener);
+      listeners.set(type, registered);
     },
+    (type: string, listener: (event: unknown) => void) => listeners.get(type)?.delete(listener),
     parent,
     FakeBlob,
     FakeWorker,
     url,
   );
+  function dispatch(type: string, event: unknown) {
+    for (const listener of listeners.get(type) ?? []) listener(event);
+  }
   return {
     parent,
     workers: FakeWorker.made,
     blobs,
     revoked,
-    send: (event: unknown) => {
-      for (const listener of listeners) listener(event);
-    },
+    send: (event: unknown) => dispatch("message", event),
+    violate: (event: unknown) => dispatch("securitypolicyviolation", event),
   };
 }
 
@@ -142,6 +154,35 @@ describe("the bootstrap script", () => {
     send({ source: parent, data: { source: "1", port: {} } });
     expect(workers).toEqual([]);
     port1.close();
+  });
+
+  it("forwards only trusted document violations to the probe until it stops", async () => {
+    const { parent, workers, send, violate } = frame();
+    const probe = new MessageChannel();
+    const game = new MessageChannel();
+    const halt = new MessageChannel();
+    send({
+      source: parent,
+      data: { source: "probe", port: probe.port1, stop: halt.port2, observePolicy: true },
+    });
+    send({ source: parent, data: { source: "game", port: game.port1 } });
+    const violation = {
+      effectiveDirective: "worker-src",
+      blockedURI: "data",
+      disposition: "enforce",
+    };
+    violate({ ...violation, isTrusted: false });
+    violate({ ...violation, isTrusted: true });
+    expect(workers[0]!.posted.slice(1)).toEqual([{ message: { violation }, transfer: undefined }]);
+    expect(workers[1]!.posted).toHaveLength(1);
+
+    halt.port1.postMessage(null);
+    await expect.poll(() => workers[0]!.terminated).toBe(true);
+    violate({ ...violation, isTrusted: true });
+    expect(workers[0]!.posted).toHaveLength(2);
+    for (const port of [probe.port1, probe.port2, game.port1, game.port2, halt.port1, halt.port2]) {
+      port.close();
+    }
   });
 
   it("terminates the worker and revokes its blob on a message to the stop port", async () => {

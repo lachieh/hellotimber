@@ -15,16 +15,27 @@ const BOOTSTRAP = `addEventListener("message", function (event) {
   var url = URL.createObjectURL(new Blob([data.source], { type: "text/javascript" }));
   var worker = new Worker(url);
   worker.postMessage({ port: data.port }, [data.port]);
-  if (data.stop instanceof MessagePort)
+  if (data.stop instanceof MessagePort) {
+    function reportViolation(violation) {
+      if (!violation.isTrusted) return;
+      worker.postMessage({ violation: {
+        effectiveDirective: violation.effectiveDirective,
+        blockedURI: violation.blockedURI,
+        disposition: violation.disposition
+      } });
+    }
+    if (data.observePolicy === true) addEventListener("securitypolicyviolation", reportViolation);
     data.stop.onmessage = function () {
+      removeEventListener("securitypolicyviolation", reportViolation);
       worker.terminate();
       URL.revokeObjectURL(url);
     };
+  }
 });`;
 
 /** The sandbox document's policy. A host serving `SANDBOX_HTML` itself may also send it as a header. */
 export const SANDBOX_CSP =
-  "default-src 'none'; script-src 'sha256-oPPaWDE6MMTofIwe4XDA+5j21GRvt114+rqGS6d/YMw=' 'unsafe-eval' 'wasm-unsafe-eval'; worker-src blob:";
+  "default-src 'none'; script-src 'sha256-vfq0YAVeMYaKtMdSoUBc67DCcBNW4rTjlIymABohvg4=' 'unsafe-eval' 'wasm-unsafe-eval'; worker-src blob:";
 
 /** The sandbox document, for `<iframe sandbox="allow-scripts" srcdoc>` or a served copy. */
 export const SANDBOX_HTML = `<!doctype html>

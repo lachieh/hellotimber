@@ -90,13 +90,13 @@ export function createGameSandbox(options: GameSandboxOptions = {}): GameSandbox
   const ending = new Set<() => void>();
   let tested: Promise<SandboxSelfTest> | undefined;
 
-  function startWorker(source: string): SandboxWorker {
+  function startWorker(source: string, observePolicy = false): SandboxWorker {
     const target = frame.contentWindow;
     if (disposed || target === null) throw new Error(DISPOSED);
     const channel = new MessageChannel();
     const stop = new MessageChannel();
     // The document's origin is opaque, so no target origin can name it.
-    target.postMessage({ source, port: channel.port2, stop: stop.port2 }, "*", [
+    target.postMessage({ source, port: channel.port2, stop: stop.port2, observePolicy }, "*", [
       channel.port2,
       stop.port2,
     ]);
@@ -113,7 +113,7 @@ export function createGameSandbox(options: GameSandboxOptions = {}): GameSandbox
   function selfTest(): Promise<SandboxSelfTest> {
     tested ??= loaded.then(() =>
       runSelfTest((source) => {
-        const worker = startWorker(source);
+        const worker = startWorker(source, true);
         const reply = new Promise<unknown>((resolve) => {
           worker.port.onmessage = (event) => resolve(event.data);
         });
