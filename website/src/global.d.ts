@@ -6,3 +6,9 @@ declare const __SITE_DEVTOOLS__: boolean;
 
 /** The StyleX dev runtime: refetches the generated CSS when a component's styles change. */
 declare module "virtual:stylex:runtime";
+
+/** The game packages built in this checkout (`localGamePackages`), as URLs. */
+declare module "virtual:local-game-packages" {
+  const urls: readonly string[];
+  export default urls;
+}

@@ -40,11 +40,10 @@ export function openLink(target: LinkTarget): void {
 
 type RuntimeConfig = Parameters<typeof startPhoneRuntime>[0];
 
-function createRuntime([english, games]: [RuntimeConfig["english"], RuntimeConfig["games"]]) {
+function createRuntime(english: RuntimeConfig["english"]) {
   const storage = scopedStorage(hostStorage(), HOME_STORAGE_PREFIX);
   return startPhoneRuntime({
     english,
-    games,
     firmware: homeFirmware(openLink),
     carrier: "LACHLAN",
     storage,
@@ -60,10 +59,21 @@ let runtime: PhoneRuntime | undefined;
 let loading: Promise<PhoneRuntime> | undefined;
 export function loadHomeRuntime(): Promise<PhoneRuntime> {
   if (typeof window === "undefined") throw new Error("Phone runtime is client-only");
-  // Games load beside the dictionary, and only for as long (`loadSiteGames` bounds it).
-  return (loading ??= Promise.all([loadEnglishT9(), loadSiteGames()])
+  // The games load once the phone runs, when the page is idle, and join its Games menu as each
+  // arrives (Doom's package is megabytes; plan 34 Task 7).
+  return (loading ??= loadEnglishT9()
     .then(createRuntime)
-    .then((ready) => (runtime = ready)));
+    .then((ready) => {
+      runtime = ready;
+      whenIdle(() => void loadSiteGames((game) => ready.phone.addGames([game])));
+      return ready;
+    }));
+}
+/** Runs `task` when the page is idle (within 2 s), or soon where the browser cannot say. */
+function whenIdle(task: () => void): void {
+  if (typeof window.requestIdleCallback === "function") {
+    window.requestIdleCallback(task, { timeout: 2000 });
+  } else window.setTimeout(task, 200);
 }
 /** The loaded runtime; suspends (throws its loading promise) until it has loaded. */
 export function getHomeRuntime(): PhoneRuntime {

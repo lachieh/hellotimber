@@ -39,8 +39,10 @@ vi.mock("@hellotimber/phone-screen", async (original) => ({
     render() {},
   }),
 }));
-const { siteGames } = vi.hoisted(() => ({ siteGames: [] as unknown[] }));
-vi.mock("./games", () => ({ loadSiteGames: async () => siteGames }));
+const { loadSiteGames } = vi.hoisted(() => ({
+  loadSiteGames: vi.fn(async (_add: (game: unknown) => void) => {}),
+}));
+vi.mock("./games", () => ({ loadSiteGames }));
 vi.mock("./stock-sound", () => ({
   WebAudioSound: class {
     muted = false;
@@ -51,11 +53,13 @@ vi.mock("./stock-sound", () => ({
 }));
 afterEach(() => vi.unstubAllGlobals());
 
-it("creates one homepage runtime on its own EEPROM, with the personas' SIM and reduced-motion boot", async () => {
+it("creates one homepage runtime on its own EEPROM, with the personas' SIM and reduced-motion boot, then adds the site's games to it when idle", async () => {
   vi.stubGlobal("__BUILD_HASH__", "test");
   vi.stubGlobal("requestAnimationFrame", vi.fn());
   vi.stubGlobal("fetch", vi.fn());
   vi.stubGlobal("matchMedia", () => ({ matches: true }));
+  const idle: (() => void)[] = [];
+  vi.stubGlobal("requestIdleCallback", (task: () => void) => idle.push(task));
   localStorage.setItem("nokia-os/settings", "an older visit's stock EEPROM");
   const runtime = await loadHomeRuntime();
   expect(await loadHomeRuntime()).toBe(runtime);
@@ -67,8 +71,16 @@ it("creates one homepage runtime on its own EEPROM, with the personas' SIM and r
     boot: "skip",
     imei: expect.stringMatching(/^35\d{13}$/),
     t9: { english: expect.anything() },
-    games: siteGames,
   });
+  expect(configs[0]).not.toHaveProperty("games");
+  // The phone runs before any game loads; then they load once, each added to the running phone.
+  expect(loadSiteGames).not.toHaveBeenCalled();
+  idle.forEach((task) => task());
+  expect(loadSiteGames).toHaveBeenCalledOnce();
+  const addGames = vi.spyOn(runtime.phone, "addGames").mockImplementation(() => {});
+  const game = { manifest: { id: "2048" } };
+  loadSiteGames.mock.calls[0]![0](game);
+  expect(addGames).toHaveBeenCalledWith([game]);
   // The site's own mute setting and the older visit's key aside, everything is the phone's.
   const keys = Object.keys(localStorage).filter(
     (key) => key !== "nokia-os/settings" && key !== "hellotimber.settings",

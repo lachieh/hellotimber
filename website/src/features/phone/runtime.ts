@@ -16,9 +16,10 @@ import { WebAudioSound } from "./stock-sound";
 
 /**
  * What a host chooses about its phone; the runtime supplies sound, lights and the boot. Without a
- * `firmware` the phone runs the stock v6.39 firmware.
+ * `firmware` the phone runs the stock v6.39 firmware. Extra games are added to the running phone
+ * (`phone.addGames`), so none waits for them.
  */
-export type RuntimeConfig = Omit<StockPhoneConfig, "sound" | "lights" | "boot" | "t9"> & {
+export type RuntimeConfig = Omit<StockPhoneConfig, "sound" | "lights" | "boot" | "t9" | "games"> & {
   english: T9Dictionary | undefined;
   firmware?: Firmware;
 };
@@ -46,9 +47,10 @@ export async function startPhoneRuntime({ english, firmware, ...config }: Runtim
       },
     },
   };
-  const create = (config: StockPhoneConfig) =>
-    firmware === undefined ? createStockPhone(config) : createFirmwarePhone(firmware, config);
-  const phone = createWithGames(create, phoneConfig);
+  const phone =
+    firmware === undefined
+      ? createStockPhone(phoneConfig)
+      : createFirmwarePhone(firmware, phoneConfig);
   const renderer = createScreenRenderer({
     paint: firmware === undefined ? paintStockScreen : firmwarePainter(firmware),
   });
@@ -97,20 +99,6 @@ export async function startPhoneRuntime({ english, firmware, ...config }: Runtim
   };
 }
 export type PhoneRuntime = Awaited<ReturnType<typeof startPhoneRuntime>>;
-
-/**
- * The phone `config` makes; where its extra games make the phone refuse it (an id another Games
- * entry has), the phone without them. A game, which may come from anywhere, never stops the phone.
- */
-function createWithGames<T>(create: (config: StockPhoneConfig) => T, config: StockPhoneConfig): T {
-  if (!config.games?.length) return create(config);
-  try {
-    return create(config);
-  } catch (error) {
-    console.warn(`Games left out: ${error instanceof Error ? error.message : String(error)}`);
-    return create({ ...config, games: [] });
-  }
-}
 
 /** The English T9 dictionary, or none where its chunk fails to load. */
 export function loadEnglishT9(): Promise<T9Dictionary | undefined> {

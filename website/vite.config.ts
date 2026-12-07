@@ -4,6 +4,7 @@ import { tanstackStart } from "@tanstack/react-start/plugin/vite";
 import viteReact from "@vitejs/plugin-react";
 import { nitro } from "nitro/vite";
 import { defineConfig, type Plugin } from "vite-plus";
+import { localGamePackages } from "./src/features/phone/build/local-games.ts";
 import { contributionHistory } from "./src/posts/how-i-built-a-nokia-3310/contributions/build.ts";
 import { writingFrontmatter, writingMdx } from "./src/features/writing/build/mdx-plugins.ts";
 
@@ -57,6 +58,15 @@ const config = defineConfig(async ({ command, isPreview }) => {
         cssInjectionTarget: (file) => /(^|\/)global-[\w-]+\.css$/.test(file),
       }),
       contributionHistory(),
+      // Doom (plan 34, GPL) reaches the site only as its built package file, fetched at run time.
+      localGamePackages([
+        {
+          file: fileURLToPath(
+            new URL("../packages/nokia-doom/dist/doom.nokia-game.json", import.meta.url),
+          ),
+          build: "vp run @hellotimber/nokia-doom#build",
+        },
+      ]),
       writingFrontmatter(),
       writingMdx({
         cacheFile: fileURLToPath(
