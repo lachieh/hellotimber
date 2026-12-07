@@ -51,6 +51,8 @@ the package is linked into a workspace).
   the picked element (selector, text, HTML, where in it the click landed). An element's `source`
   is its `data-tsd-source` attribute, which `@tanstack/devtools-vite` adds; without it the note
   still records the selector.
+- `onFeedback(line)`, if given, is called with each line once it is written, so the dev server can
+  tell whoever acts on the inbox without them watching the file.
 - The review reads suggestions from `editorial-suggestions.json` beside the inbox and keeps
   decisions in `editorial-decisions.json`. Approving one rewrites `source`.
 

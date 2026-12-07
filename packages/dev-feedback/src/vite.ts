@@ -42,6 +42,7 @@ export function feedbackInbox({
   inbox,
   source,
   inspect,
+  onFeedback,
 }: {
   /** The JSONL file notes are appended to; the review's files sit beside it. */
   inbox: string;
@@ -49,6 +50,8 @@ export function feedbackInbox({
   source: string;
   /** Checks an edited `source` before it is written (`mdxInspector`). */
   inspect: InspectMdx;
+  /** Called with each note's inbox line once it is written, to tell whoever acts on the inbox. */
+  onFeedback?: (line: string) => void;
 }): Plugin {
   return {
     name: "hellotimber:feedback-inbox",
@@ -86,7 +89,9 @@ export function feedbackInbox({
           void recordFeedback(body, inbox, new Date()).then((result) => {
             res.statusCode = result.ok ? 204 : 400;
             res.end(result.ok ? undefined : result.error);
-            if (result.ok) server.config.logger.info(`feedback → ${inbox}`, { timestamp: true });
+            if (!result.ok) return;
+            server.config.logger.info(`feedback → ${inbox}`, { timestamp: true });
+            onFeedback?.(result.line);
           });
         });
       });

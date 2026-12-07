@@ -12,11 +12,23 @@ const config = defineConfig(async ({ command, isPreview }) => {
   const development = command === "serve" && !isPreview && !process.env.VITEST;
   const developmentPlugins: Plugin[] = [];
   if (development) {
-    const [{ devtools }, { feedbackInbox }, { inspectEditorialMdx }] = await Promise.all([
+    const [
+      { devtools },
+      { feedbackInbox },
+      { inspectEditorialMdx },
+      { feedbackThreadFrom, sendFeedback },
+    ] = await Promise.all([
       import("@tanstack/devtools-vite"),
       import("@hellotimber/dev-feedback/vite"),
       import("./src/dev/editorial-mdx.ts"),
+      import("./src/dev/feedback-thread.ts"),
     ]);
+    const thread = feedbackThreadFrom(process.env);
+    console.info(
+      thread
+        ? `feedback notes go to T3 thread ${thread.thread} (FEEDBACK_THREAD=off to stop)`
+        : "feedback notes go to .feedback/inbox.jsonl only (set FEEDBACK_THREAD to a T3 thread id)",
+    );
     developmentPlugins.push(
       ...devtools(),
       feedbackInbox({
@@ -25,6 +37,9 @@ const config = defineConfig(async ({ command, isPreview }) => {
           new URL("src/posts/how-i-built-a-nokia-3310/post.mdx", import.meta.url),
         ),
         inspect: inspectEditorialMdx,
+        onFeedback: thread
+          ? (line) => sendFeedback(thread, line, (message) => console.info(message))
+          : undefined,
       }),
     );
   }
