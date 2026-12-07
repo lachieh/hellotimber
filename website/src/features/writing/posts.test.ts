@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vite-plus/test";
 import { sitePath } from "../../content/links";
+import { SECTIONS } from "../../content/sections";
 import { WRITING } from "../../content/writing";
 import { SITEMAP_PATHS, postHead } from "../../seo";
 import { renderFeed } from "./feed";
@@ -159,7 +160,9 @@ describe("feed, sitemap and head", () => {
   });
 
   it("lists every post in the sitemap after the sections", () => {
-    expect(SITEMAP_PATHS.slice(8)).toEqual(POSTS.map((p) => `/writing/${p.slug}`));
+    expect(SITEMAP_PATHS.slice(1 + SECTIONS.length)).toEqual(
+      POSTS.map((p) => `/writing/${p.slug}`),
+    );
   });
 
   it("gives a post a canonical URL and an article's Open Graph", () => {

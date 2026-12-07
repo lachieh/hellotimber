@@ -104,11 +104,11 @@ describe("connectPhoneToRouter", () => {
     connect(router, phone);
     press("navi");
     expect(router.navigations).toEqual([]);
+    press("navi");
+    expect(router.navigations).toEqual([{ to: "/about", replace: false }]);
     press("down");
     press("navi");
-    expect(router.navigations).toEqual([{ to: "/work", replace: false }]);
-    press("navi");
-    expect(phone.path).toBe("menu/work/tambo");
+    expect(phone.path).toBe("menu/about/tambo");
     expect(router.navigations).toHaveLength(1);
   });
 
@@ -122,19 +122,20 @@ describe("connectPhoneToRouter", () => {
   });
 
   it("puts the carousel on the section's item when the URL goes back to /", () => {
-    const router = fakeRouter("/work");
+    const router = fakeRouter("/about");
     const { phone, press } = homePhone();
     connect(router, phone);
+    press("down");
     press("navi");
-    expect(phone.path).toBe("menu/work/tambo");
+    expect(phone.path).toBe("menu/about/tambo");
     router.settle("/");
     expect(phone.path).toBe("menu");
-    expect(carouselItem(phone)).toBe("Work");
+    expect(carouselItem(phone)).toBe("About");
     expect(router.navigations).toEqual([]);
   });
 
   it("replaces the entry when the phone drops to standby", () => {
-    const router = fakeRouter("/work");
+    const router = fakeRouter("/about");
     const { phone, wait } = homePhone();
     connect(router, phone);
     phone.send({ type: "down", key: "c" });

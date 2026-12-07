@@ -8,7 +8,6 @@ import { SECTIONS } from "../../content/sections";
 /** A section's top-level item: its slug in the tree (Snake lives in Games). */
 export const SECTION_SLUGS: Readonly<Record<SectionId, string>> = {
   about: "about",
-  work: "work",
   writing: "writing",
   experiments: "experiments",
   contact: "contact",
@@ -19,7 +18,6 @@ export const SECTION_SLUGS: Readonly<Record<SectionId, string>> = {
 /** Where landing on a section's route opens the phone. */
 export const SECTION_PHONE_PATHS: Readonly<Record<SectionId, string>> = {
   about: "menu/about",
-  work: "menu/work",
   writing: "menu/writing",
   experiments: "menu/experiments",
   contact: "menu/contact",
@@ -50,7 +48,7 @@ export function sectionOfMenuNumber(menuNumber: number): SectionId | undefined {
   return SECTIONS[menuNumber - 1]?.id;
 }
 
-/** The section the phone path `path` is inside (`menu/work/tambo` → work). */
+/** The section the phone path `path` is inside (`menu/about/tambo` → about). */
 export function sectionOfPhonePath(path: string): SectionId | undefined {
   const [root, slug] = path.split("/");
   return root === "menu" && slug !== undefined ? sectionOfSlug(slug) : undefined;

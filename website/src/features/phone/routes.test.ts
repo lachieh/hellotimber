@@ -33,14 +33,20 @@ describe("the route map", () => {
   });
 
   it("knows no other route, the old /menu ones included", () => {
-    for (const path of ["/menu", "/menu/games/snake", "/exp/nokia-emulator", "/writing/x"]) {
+    for (const path of [
+      "/work",
+      "/menu",
+      "/menu/games/snake",
+      "/exp/nokia-emulator",
+      "/writing/x",
+    ]) {
       expect(sectionOfRoute(path)).toBeUndefined();
     }
   });
 
   it("ignores a trailing slash", () => {
-    expect(onRoute("/work/", "menu/work/tambo")).toBe(true);
-    expect(onRoute("/", "menu/work")).toBe(false);
+    expect(onRoute("/about/", "menu/about/tambo")).toBe(true);
+    expect(onRoute("/", "menu/about")).toBe(false);
   });
 
   it("agrees with the firmware's tree", () => {
@@ -61,8 +67,8 @@ describe("the route map", () => {
 
   it("highlights the carousel's item, or the section the phone is in", () => {
     expect(highlightedSection({ path: "menu", screen: carousel(1) })).toBe("about");
-    expect(highlightedSection({ path: "menu", screen: carousel(7) })).toBe("snake");
-    expect(highlightedSection({ path: "menu/work/tambo", screen: list })).toBe("work");
+    expect(highlightedSection({ path: "menu", screen: carousel(6) })).toBe("snake");
+    expect(highlightedSection({ path: "menu/about/tambo", screen: list })).toBe("about");
     expect(highlightedSection({ path: "menu/games/snake", screen: list })).toBe("snake");
     expect(highlightedSection({ path: "standby", screen: standby })).toBeUndefined();
     expect(highlightedSection(undefined)).toBeUndefined();

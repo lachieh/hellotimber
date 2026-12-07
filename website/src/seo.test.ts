@@ -22,7 +22,6 @@ describe("seo", () => {
     expect(SITEMAP_PATHS).toEqual([
       "/",
       "/about",
-      "/work",
       "/writing",
       "/experiments",
       "/contact",

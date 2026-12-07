@@ -35,11 +35,11 @@ src/
 ├── routes/              one file per URL: its loader, head() and the page, composed from the folders below
 │   ├── __root.tsx       the document: <html>, global.css, the not-found page
 │   ├── _home/           route.tsx is the layout that keeps the handset mounted while its <Outlet />
-│   │                    changes: /, /about, /work, /writing, /experiments, /contact, /chat, /snake
+│   │                    changes: /, /about, /writing, /experiments, /contact, /chat, /snake
 │   ├── exp/             route.tsx is the instrument frame around /exp/nokia-emulator and
 │   │                    /exp/hellotimber-website-2017
 │   ├── writing/$slug.tsx
-│   └── now.tsx, api/sms.ts, rss[.]xml.ts, sitemap[.]xml.ts
+│   └── now.tsx, work.tsx, api/sms.ts, rss[.]xml.ts, sitemap[.]xml.ts
 ├── features/
 │   ├── home/            the portfolio page around the phone: layout, contents, exhibit, section pages
 │   ├── experiments/     nokia-emulator/, website-2017/
@@ -92,7 +92,7 @@ A test sits beside the file it tests (`view.ts`, `view.test.ts`).
    that share state get it from a provider their root renders (`<CatalogueMain>` tells a
    `<Display>` inside it to align with the row; `<Figure>` catches its body's errors), so callers
    never thread handles or flags through props.
-4. **No route factory, no page builder.** Eight section routes that look alike are eight short
+4. **No route factory, no page builder.** Section routes are short
    files that each compose `<SectionPage>`.
 5. **A link to a page of the site goes through the router.** `RouteLink` for a route written in
    the code; `PageLink` for a post or experiment a content record names (a `SiteLink` in

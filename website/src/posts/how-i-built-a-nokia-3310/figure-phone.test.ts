@@ -14,32 +14,30 @@ import {
 
 describe("the StateMachine's tree", () => {
   const source = [
-    { number: "1", slug: "about", label: "About" },
     {
-      number: "2",
-      slug: "work",
-      label: "Work",
+      number: "1",
+      slug: "about",
+      label: "About",
       children: [
         {
-          number: "2-1",
+          number: "1-1",
           slug: "tambo",
           label: "tambo",
-          children: [{ number: "2-1-1", slug: "x", label: "X" }],
+          children: [{ number: "1-1-1", slug: "x", label: "X" }],
         },
       ],
     },
-    { number: "3", slug: "call-register", label: "Call\nregister" },
+    { number: "2", slug: "call-register", label: "Call\nregister" },
   ];
 
   it("is the firmware's tree as phone paths, cut to a depth", () => {
     const tree = machineTree(source, 2);
     expect(tree.map((n) => [n.path, n.label, n.number])).toEqual([
       ["menu/about", "About", "1"],
-      ["menu/work", "Work", "2"],
-      ["menu/call-register", "Call register", "3"],
+      ["menu/call-register", "Call register", "2"],
     ]);
-    expect(tree[1]!.children.map((n) => n.path)).toEqual(["menu/work/tambo"]);
-    expect(tree[1]!.children[0]!.children).toEqual([]);
+    expect(tree[0]!.children.map((n) => n.path)).toEqual(["menu/about/tambo"]);
+    expect(tree[0]!.children[0]!.children).toEqual([]);
   });
 
   it("follows a real phone: standby, the carousel's item, a list's selected row, a screen", () => {
@@ -49,19 +47,23 @@ describe("the StateMachine's tree", () => {
     expect(focus()).toBe("standby");
     pressFor(figure, "navi", 100);
     expect(focus()).toBe("menu/about");
-    pressFor(figure, "down", 100);
-    expect(focus()).toBe("menu/work");
     pressFor(figure, "navi", 100);
-    expect(focus()).toBe("menu/work/tambo");
+    expect(focus()).toBe("menu/about/bio");
     pressFor(figure, "down", 100);
-    expect(focus()).toBe("menu/work/cosmonic");
+    expect(focus()).toBe("menu/about/tambo");
+    pressFor(figure, "down", 100);
+    expect(focus()).toBe("menu/about/cosmonic");
     pressFor(figure, "navi", 100);
-    expect(figure.phone.path).toBe("menu/work/cosmonic");
-    expect(focus()).toBe("menu/work/cosmonic");
+    expect(figure.phone.path).toBe("menu/about/cosmonic");
+    expect(focus()).toBe("menu/about/cosmonic");
   });
 
   it("marks a path and the states above it", () => {
-    expect(pathAndAncestors("menu/work/tambo")).toEqual(["menu", "menu/work", "menu/work/tambo"]);
+    expect(pathAndAncestors("menu/about/tambo")).toEqual([
+      "menu",
+      "menu/about",
+      "menu/about/tambo",
+    ]);
   });
 });
 

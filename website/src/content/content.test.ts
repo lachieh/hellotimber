@@ -11,7 +11,6 @@ describe("section records", () => {
   it("cover each section once, routed by id", () => {
     expect(SECTIONS.map((s) => s.id)).toEqual([
       "about",
-      "work",
       "writing",
       "experiments",
       "contact",

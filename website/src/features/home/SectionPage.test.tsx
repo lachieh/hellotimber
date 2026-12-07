@@ -9,6 +9,7 @@ import {
 import type { ReactNode } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { expect, it } from "vite-plus/test";
+import { ABOUT } from "../../content/about";
 import { EXPERIMENTS } from "../../content/experiments";
 import { SNAKE } from "../../content/snake";
 import { SectionPage } from "./SectionPage";
@@ -23,11 +24,35 @@ async function serverHtml(node: ReactNode): Promise<string> {
   return renderToStaticMarkup(<RouterProvider router={router} />);
 }
 
+it("renders the bio, career and projects together on About", async () => {
+  const html = document.createElement("div");
+  html.innerHTML = await serverHtml(<SectionPage section={ABOUT} />);
+  const page = within(html);
+  expect(page.getByRole("heading", { level: 1 }).textContent).toBe("1 About");
+  expect(page.getByText(/Hi, I'm Lachlan/)).toBeDefined();
+  for (const title of [
+    "tambo",
+    "Cosmonic",
+    "Real Theory",
+    "Open source",
+    "herdr-plugin-cmux",
+    "hellotimber",
+  ]) {
+    expect(page.getByText(title, { exact: true })).toBeDefined();
+  }
+  expect(page.getByRole("link", { name: "tambo-ai/tambo" }).getAttribute("href")).toBe(
+    "https://github.com/tambo-ai/tambo",
+  );
+  expect(page.getByRole("link", { name: "lachieh/hellotimber" }).getAttribute("href")).toBe(
+    "https://github.com/lachieh/hellotimber",
+  );
+});
+
 it("puts the experiment links in the HTML without starting the phone", async () => {
   const html = document.createElement("div");
   html.innerHTML = await serverHtml(<SectionPage section={EXPERIMENTS} />);
   const page = within(html);
-  expect(page.getByRole("heading", { level: 1 }).textContent).toBe("4 Experiments");
+  expect(page.getByRole("heading", { level: 1 }).textContent).toBe("3 Experiments");
   expect(page.getByRole("link", { name: "Open the emulator" }).getAttribute("href")).toBe(
     "/exp/nokia-emulator",
   );
@@ -40,7 +65,7 @@ it("puts the controls beside a playable section, even before hydration", async (
   const html = document.createElement("div");
   html.innerHTML = await serverHtml(<SectionPage section={SNAKE} />);
   const page = within(html);
-  expect(page.getByRole("heading", { level: 1 }).textContent).toBe("7 Snake");
+  expect(page.getByRole("heading", { level: 1 }).textContent).toBe("6 Snake");
   const keys = within(page.getByLabelText("Keys"));
   expect(keys.getAllByRole("term").map((term) => term.textContent)).toContain("2 4 6 8");
   expect(keys.getAllByRole("definition").map((value) => value.textContent)).toContain(

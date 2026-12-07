@@ -58,18 +58,17 @@ describe("the homepage firmware", () => {
     const { phone, press } = boot();
     press("navi");
     const seen = [carousel(phone.screen)];
-    for (let i = 0; i < 7; i++) {
+    for (let i = 0; i < 6; i++) {
       press("down");
       seen.push(carousel(phone.screen));
     }
     expect(seen).toEqual([
       "1 About",
-      "2 Work",
-      "3 Writing",
-      "4 Experiments",
-      "5 Contact",
-      "6 Chat",
-      "7 Games",
+      "2 Writing",
+      "3 Experiments",
+      "4 Contact",
+      "5 Chat",
+      "6 Games",
       "1 About",
     ]);
   });
@@ -77,7 +76,7 @@ describe("the homepage firmware", () => {
   it("paints every carousel item with its graphic", () => {
     const { press, lcd } = boot();
     press("navi");
-    for (let i = 0; i < 7; i++) {
+    for (let i = 0; i < 6; i++) {
       const fb = lcd();
       let lit = 0;
       for (let y = 23; y < 37; y++) for (let x = 0; x < 84; x++) lit += fb.getPixel(x, y) ? 1 : 0;
@@ -86,32 +85,34 @@ describe("the homepage firmware", () => {
     }
   });
 
-  it("reads About as reader pages", () => {
+  it("opens the bio from About", () => {
     const { phone, press, text } = boot();
     press("navi");
     press("navi");
     expect(phone.path).toBe("menu/about");
+    expect(text()).toContain("Bio");
+    press("navi");
+    expect(phone.path).toBe("menu/about/bio");
     expect(text()).toMatch(/^Lachlan Heywood\. Aussie software .*\[More\]$/);
   });
 
-  it("lists Work and reads an entry", () => {
+  it("reads a career entry from About", () => {
     const { phone, press, text } = boot();
     press("navi");
-    press("down");
     press("navi");
-    expect(phone.path).toBe("menu/work");
+    expect(phone.path).toBe("menu/about");
+    press("down");
     expect(text()).toContain("tambo");
     press("navi");
-    expect(phone.path).toBe("menu/work/tambo");
+    expect(phone.path).toBe("menu/about/tambo");
     expect(text()).toContain("tambo, 2025-now.");
     press("c");
-    expect(phone.path).toBe("menu/work");
+    expect(phone.path).toBe("menu/about");
   });
 
   it("lists Writing's posts; Select opens the post's page and the list stays", () => {
     const { phone, press, text, open } = boot();
     press("navi");
-    press("down");
     press("down");
     press("navi");
     expect(text()).toContain(POSTS[0]!.row);
@@ -126,7 +127,7 @@ describe("the homepage firmware", () => {
   it("opens both experiments from the phone's menu", () => {
     const { phone, press, text, open } = boot();
     press("navi");
-    for (let i = 0; i < 3; i++) press("down");
+    for (let i = 0; i < 2; i++) press("down");
     press("navi");
     expect(phone.path).toBe("menu/experiments");
     expect(text()).toContain("Nokia 3310");
@@ -162,7 +163,7 @@ describe("the homepage firmware", () => {
     phone.navigate("menu/chat");
     expect(text()).toBe("Phone number: [Search]");
     press("c");
-    expect(carousel(phone.screen)).toBe("6 Chat");
+    expect(carousel(phone.screen)).toBe("5 Chat");
     press("navi");
     press("navi");
     expect(text()).toContain("Lachlan");

@@ -2,7 +2,7 @@
 // section's HTML page read, so the two can't drift apart.
 import type { ExternalLink, SiteLink } from "./links";
 
-export type SectionId = "about" | "work" | "writing" | "experiments" | "contact" | "chat" | "snake";
+export type SectionId = "about" | "writing" | "experiments" | "contact" | "chat" | "snake";
 export type SectionRoute = `/${SectionId}`;
 
 /** A row of a spread's spec sheet. */
