@@ -1,0 +1,13 @@
+diff --git a/dist/_build/vite.dev.mjs b/dist/_build/vite.dev.mjs
+index 472be3bfa5a0c8e675fc20f086df62ea833c9543..27edc687c85d2809e0f2e22352b125817057520e 100644
+--- a/dist/_build/vite.dev.mjs
++++ b/dist/_build/vite.dev.mjs
+@@ -9,7 +9,7 @@ import { NodeRequest, sendNodeResponse } from "srvx/node";
+ import "node:http";
+ import { DevEnvironment } from "vite";
+ import { createViteHotChannel } from "env-runner/vite";
+-const ASSET_EXT_RE = /^(?:[jt]sx?|mjs|cjs|css|s[ac]ss|less|styl|vue|svelte|astro|mdx?|map|wasm|png|jpe?g|gif|svg|webp|avif|ico|bmp|woff2?|ttf|otf|eot|mp[34]|webm|wav|ogg|m4a)$/i;
++const ASSET_EXT_RE = /^(?:[jt]sx?|mjs|cjs|css|s[ac]ss|less|styl|vue|svelte|astro|mdx?|map|wasm|glb|png|jpe?g|gif|svg|webp|avif|ico|bmp|woff2?|ttf|otf|eot|mp[34]|webm|wav|ogg|m4a)$/i;
+ function createFetchableDevEnvironment(name, config, devServer, entry, opts) {
+ 	return new FetchableDevEnvironment(name, config, {
+ 		hot: true,

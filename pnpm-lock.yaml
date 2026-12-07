@@ -109,6 +109,7 @@ overrides:
 
 patchedDependencies:
   '@react-three/fiber@9.6.1': 9e79167448f341acfb00d38bde2af4ab693d2c0b905159971080817bf6f31ff2
+  nitro@3.0.260610-beta: 415f2258262f781996bf8cc3cb2a50142d82cce5404f3763037636824c70ac3d
 
 importers:
 
@@ -418,7 +419,7 @@ importers:
         version: 0.545.0(react@19.2.7)
       nitro:
         specifier: 'catalog:'
-        version: 3.0.260610-beta(@vercel/blob@2.4.0)(@voidzero-dev/vite-plus-core@0.1.24(@types/node@22.19.21)(esbuild@0.27.0)(jiti@2.7.0)(tsx@4.21.0)(typescript@6.0.3))(chokidar@5.0.0)(jiti@2.7.0)(lru-cache@11.5.1)(rollup@4.62.0)
+        version: 3.0.260610-beta(patch_hash=415f2258262f781996bf8cc3cb2a50142d82cce5404f3763037636824c70ac3d)(@vercel/blob@2.4.0)(@voidzero-dev/vite-plus-core@0.1.24(@types/node@22.19.21)(esbuild@0.27.0)(jiti@2.7.0)(tsx@4.21.0)(typescript@6.0.3))(chokidar@5.0.0)(jiti@2.7.0)(lru-cache@11.5.1)(rollup@4.62.0)
       react:
         specifier: ^19.2.0
         version: 19.2.7
@@ -9006,7 +9007,7 @@ snapshots:
 
   nf3@0.3.17: {}
 
-  nitro@3.0.260610-beta(@vercel/blob@2.4.0)(@voidzero-dev/vite-plus-core@0.1.24(@types/node@22.19.21)(esbuild@0.27.0)(jiti@2.7.0)(tsx@4.21.0)(typescript@6.0.3))(chokidar@5.0.0)(jiti@2.7.0)(lru-cache@11.5.1)(rollup@4.62.0):
+  nitro@3.0.260610-beta(patch_hash=415f2258262f781996bf8cc3cb2a50142d82cce5404f3763037636824c70ac3d)(@vercel/blob@2.4.0)(@voidzero-dev/vite-plus-core@0.1.24(@types/node@22.19.21)(esbuild@0.27.0)(jiti@2.7.0)(tsx@4.21.0)(typescript@6.0.3))(chokidar@5.0.0)(jiti@2.7.0)(lru-cache@11.5.1)(rollup@4.62.0):
     dependencies:
       consola: 3.4.2
       crossws: 0.4.6(srvx@0.11.16)

@@ -71,3 +71,4 @@ minimumReleaseAgeExclude:
   - "@anthropic-ai/sdk@0.109.1"
 patchedDependencies:
   "@react-three/fiber@9.6.1": patches/@react-three__fiber@9.6.1.patch
+  nitro@3.0.260610-beta: patches/nitro@3.0.260610-beta.patch
