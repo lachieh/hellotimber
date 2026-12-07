@@ -3,6 +3,7 @@ import type { Phone, PhoneKey } from "@hellotimber/phone-core";
 import { homeFirmware } from "./firmware";
 import { describe, expect, it } from "vite-plus/test";
 import { connectPhoneToRouter, type RouterPort } from "./router-sync";
+import { highlightedSection } from "./routes";
 
 // ── minimal fake router: subscribe/navigate/state, navigations recorded ──
 interface ResolvedEvent {
@@ -104,11 +105,9 @@ describe("connectPhoneToRouter", () => {
     expect(phone.path).toBe("menu/games");
     router.settle("/games/snake");
     expect(phone.path).toBe("menu/games/snake");
-    router.settle("/");
-    expect(carouselItem(phone)).toBe("Games");
   });
 
-  it("syncs Contact and Chat both ways, and returns home to the Contact carousel item", () => {
+  it("syncs Contact and Chat both ways", () => {
     const router = fakeRouter("/contact/chat");
     const { phone, press } = homePhone();
     connect(router, phone);
@@ -123,8 +122,6 @@ describe("connectPhoneToRouter", () => {
     expect(phone.path).toBe("menu/contact");
     router.settle("/contact/chat");
     expect(phone.path).toBe("menu/contact/chat");
-    router.settle("/");
-    expect(carouselItem(phone)).toBe("Contact");
   });
 
   it("goes to a section's route when the phone enters it, and stays there inside it", () => {
@@ -150,28 +147,34 @@ describe("connectPhoneToRouter", () => {
     expect(carouselItem(phone)).toBe("About");
   });
 
-  it("puts the carousel on the section's item when the URL goes back to /", () => {
-    const router = fakeRouter("/about");
-    const { phone, press } = homePhone();
-    connect(router, phone);
-    press("down");
-    press("navi");
-    expect(phone.path).toBe("menu/about/tambo");
-    router.settle("/");
-    expect(phone.path).toBe("menu");
-    expect(carouselItem(phone)).toBe("About");
-    expect(router.navigations).toEqual([]);
-  });
+  it.each(["/writing", "/contact/chat", "/games/snake"])(
+    "returns the phone to standby when the URL goes from %s to /",
+    (section) => {
+      const router = fakeRouter(section);
+      const { phone, press } = homePhone();
+      connect(router, phone);
+      expect(phone.path).toBe(`menu${section}`);
+      router.settle("/");
+      expect(highlightedSection(phone)).toBeUndefined();
+      expect(phone.screen.kind).toBe("standby");
+      press("navi");
+      expect(carouselItem(phone)).toBe("About");
+      expect(router.navigations).toEqual([]);
+    },
+  );
 
   it("replaces the entry when the phone drops to standby", () => {
-    const router = fakeRouter("/about");
-    const { phone, wait } = homePhone();
+    const router = fakeRouter("/writing");
+    const { phone, press, wait } = homePhone();
     connect(router, phone);
     phone.send({ type: "down", key: "c" });
     wait(2000);
     phone.send({ type: "up", key: "c" });
     wait(100);
     expect(phone.path).toBe("standby");
+    expect(highlightedSection(phone)).toBeUndefined();
+    press("navi");
+    expect(carouselItem(phone)).toBe("About");
     expect(router.navigations).toEqual([{ to: "/", replace: true }]);
   });
 

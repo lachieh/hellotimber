@@ -1,12 +1,6 @@
 import type { Phone } from "@hellotimber/phone-core";
 import type { SectionRoute } from "../../content/section";
-import {
-  onRoute,
-  routeOfPhonePath,
-  phonePathOfSection,
-  sectionOfRoute,
-  topLevelSectionOfPhonePath,
-} from "./routes";
+import { onRoute, phonePathOfSection, routeOfPhonePath, sectionOfRoute } from "./routes";
 
 /**
  * What the bridge needs of the site's router. The registered router has to fit it where the bridge
@@ -26,21 +20,20 @@ export interface RouterPort {
 
 /**
  * Two-way URL ⇄ phone sync for the homepage (plan 32 D9): entering a section on the phone goes to
- * its route, leaving it for the carousel goes to `/`; landing on a route opens the phone there.
- * Loop safety: each direction does nothing while the URL and the phone already agree
- * (`onRoute`), and a flag swallows the path changes a URL-driven move makes. Returns a disconnect
- * function.
+ * its route. A web navigation home returns the phone to standby. Short C takes the phone
+ * to the carousel, which also lives at `/`. The echo flag swallows URL-driven path changes.
  */
 export function connectPhoneToRouter(router: RouterPort, phone: Phone): () => void {
   let echo = false;
 
   const align = (pathname: string) => {
     const route = sectionOfRoute(pathname);
-    if (route === undefined || onRoute(pathname, phone.path)) return;
+    if (route === undefined) return;
+    // Short C has already opened the carousel by the time its navigation to / resolves.
+    if (route === "home" ? phone.path === "menu" : onRoute(pathname, phone.path)) return;
     echo = true;
     try {
-      if (route === "home") backToCarousel(phone);
-      else phone.navigate(phonePathOfSection(route));
+      phone.navigate(route === "home" ? "standby" : phonePathOfSection(route));
     } finally {
       echo = false;
     }
@@ -63,16 +56,4 @@ export function connectPhoneToRouter(router: RouterPort, phone: Phone): () => vo
     unsubRouter();
     unsubPhone();
   };
-}
-
-/**
- * Leaves the section the phone is in for the carousel on its item, as C does from the section's
- * first screen: the section opened afresh (no typed digits, no paused game), then C.
- */
-function backToCarousel(phone: Phone): void {
-  const section = topLevelSectionOfPhonePath(phone.path);
-  if (section === undefined) return;
-  phone.navigate("menu");
-  phone.navigate(phonePathOfSection(section));
-  phone.pressKey("c");
 }

@@ -1355,12 +1355,12 @@ dependency on `@hellotimber/snake`; the standalone package remains available.
   the router's `<ClientOnly>` + `lazy()` (SSR renders the contents column and the page; the
   canvas hydrates in). Route changes between `/` and the section routes never remount it.
 - **URL → phone** (`features/phone/router-sync.ts`): landing on a section's route navigates the phone to
-  its node (`menu/about`, `menu/games/snake`); a deep link sets the boot's target path. Going
-  back to `/` from inside a section puts the carousel on that section's item.
-- **Phone → URL:** on `pathchange`, the route of the phone's section; standby replaces the
-  history entry instead of pushing one.
-- **Echo suppression:** each direction does nothing while URL and phone already agree, and a
-  flag swallows the path changes a URL-driven move makes.
+  its node (`menu/about`, `menu/games/snake`). A deep link sets the boot's target path. Web
+  navigation from a section to `/` returns the phone to standby.
+- **Phone → URL:** on `pathchange`, the route follows the phone's section. A short C press
+  from a top-level section returns to its carousel item at `/`. Standby replaces the history entry.
+- **Echo suppression:** the carousel stays open when the phone brings the URL to `/`. A flag
+  swallows the path changes a URL-driven move makes.
 - Contact's link items open in a new tab from the key press; Writing's post items navigate
   through the router.
 - Keyboard input (arrows/enter/backspace/digits) maps to phone keys for desktop users;
