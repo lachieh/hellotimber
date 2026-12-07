@@ -6,8 +6,9 @@ nokia-os does, and which parts of it reuse stock screens that goldens do assert.
 
 ## The Games menu
 
-Hosts opt in through `StockPhoneConfig.games`. Extra games appear after Pairs II in the order
-supplied. Snake II through Pairs II keep 8-1 through 8-4; extras take 8-5 onward. Settings stays
+Hosts opt in through `StockPhoneConfig.games`, or add games to a running phone with
+`StockPhone.addGames`, which appends them as if they had been given at creation. Extra games appear
+after Pairs II in the order supplied. Snake II through Pairs II keep 8-1 through 8-4; extras take 8-5 onward. Settings stays
 at 8-6 with zero or one extra game (the first fills the firmware's hidden 8-5), then takes
 8-(5+n) for n ≥ 2. Slugs, including `menu/games/settings`, stay unchanged. Without extras the
 menu is the stock one and every golden passes unchanged.

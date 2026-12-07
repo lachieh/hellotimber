@@ -2046,13 +2046,20 @@ ran the 2048 (JS) and Dot (Wasm) packages, and a hostile package's script saw `f
 `postMessage`, `setTimeout`, `WebSocket` and `importScripts` undefined, `Date.now` and
 `Math.random` throwing, and the `Function` constructor escape throwing.
 
+**Games join the running phone (2026-12-07, plan 34 Task 7).** This supersedes the wait above:
+the phone no longer waits for its games and `SITE_GAMES_WAIT_MS` is gone. `StockPhone.addGames`
+(nokia-os) appends extra games to a running phone, over phone-core's `Phone.replaceMenu`; the site
+creates its phone without games and, once it runs and the page is idle, `loadSiteGames` installs
+every package together and adds each in list order. Doom (6.2 MB) is the list's second URL, served
+as a hashed file when it has been built (plan 34). The first LCD text appears after the same time
+with Doom listed or not (median 1683 against 1690 ms over ten loads).
+
 **What is left for loading games from a URL** (no discovery, submission or listing):
 
 1. **Where a URL comes from.** Today `SITE_GAME_URLS` is a constant. A visitor-supplied URL
    needs a UI (or a `?game=` link) and somewhere to keep it (the demo's `games-store.ts` keeps
-   packages in `localStorage`; the site would scope it like the phone's storage). The phone takes
-   `games` only when it is created, so adding one means recreating the homepage runtime, or a
-   `StockPhoneConfig` that can add games to a running phone (a nokia-os contract change).
+   packages in `localStorage`; the site would scope it like the phone's storage). A running phone
+   takes a game with `addGames` (plan 34 Task 7); it cannot remove one yet.
 2. **Trust and labelling.** A game can draw a fake stock screen (D7). A foreign game should be
    marked as such in its menu or splash, and the site should say whose it is (its URL's origin).
 3. **CORS.** The page fetches the package; a host must send `Access-Control-Allow-Origin`. A

@@ -62,6 +62,18 @@ phone: Navi (Menu), `8` (Games), ▼ to `DOOM`, Navi. After the title, **New gam
 keyboard's digits (below) or the on-screen keypad; Escape or Enter pauses the game and **Continue**
 resumes it at the next key. **Factory settings** in the demo turns the phone's sounds on.
 
+## On the website
+
+The homepage phone lists `DOOM` in Games after 2048 when the package has been built in the
+checkout: the website serves `dist/doom.nokia-game.json` as a hashed file and installs it in the
+same sandbox as any other game, after the phone has started (plan 34 Task 7). It imports none of
+this package. Build it, then build or run the website:
+
+```sh
+mise exec -- vp run @hellotimber/nokia-doom#build
+mise exec -- vp run website#dev        # or website#build
+```
+
 ## Use
 
 A host loads the package with the SDK and plays it like any other game:

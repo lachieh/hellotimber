@@ -161,6 +161,9 @@ No deployment is performed by the plans. After approval to merge and deploy:
 2. Set `ANTHROPIC_API_KEY` in the Vercel project for live persona replies. Without it, SMS and
    Chat use the recorded canned responses. A live-model reply still needs an environment check.
 3. Set `BUILD_HASH` to the deployed revision when building, for a stable per-build IMEI.
+   For Doom on the homepage phone, build its package first (`mise install` for zig, then
+   `vp run @hellotimber/nokia-doom#build`, which fetches the engine and the shareware WAD).
+   Without it the build warns and the site lists Snake II and 2048 only (plan 34 Task 7).
 4. Build from `main` using the existing Nitro/Vercel integration (`website/vite.config.ts`);
    do not add a `vercel.json`. Verify the project's environment settings before release.
 5. Smoke-test standby, each section route, a Contact link, Chat, Snake II, a deep link and

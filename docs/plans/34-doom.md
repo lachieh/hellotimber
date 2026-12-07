@@ -9,7 +9,7 @@ sandbox and the demo's Games panel).
 **Ground truth:** the Doom engine source (GPL) and the shareware `doom1.wad`. Nothing here is stock
 3310 firmware, so there are no captures and no goldens under `packages/nokia-os/goldens/`. The
 game's own goldens are SDK replays (plan 28 D11), compared exactly.
-**Status:** in progress (2026-11-10).
+**Status:** done (2026-12-07).
 
 ## Goal
 
@@ -638,6 +638,122 @@ sandbox as built).
 - The pause is the shell's menu: after Continue the frame stands until a key, and that key is
   delivered to the game (tried with `4`: the view turned), so resuming with `5` should fire.
 
+**Decided (2026-12-07)**, each as recommended:
+
+- **The catch-up bound is the shell's.** nokia-os's shell moves a session's time at most
+  `SESSION_STEP_MAX_MS` (1000 ms) in one tick (plan 28, "On the website"), so every host is safe
+  and the gap is not played, as while suspended. At 13 to 16 ms per second caught up, Doom's
+  worst reply after a stall is about 16 ms, against the 1000 ms watchdog. The demo's own 1 s
+  bound per animation frame stays: it also keeps the phone's other clocks still.
+- **Keypad tones sound on game keys.** The real firmware beeps for every key of Snake II's play
+  (`sound/game/snake-keys`, `docs/specs/stock/extra-games.md`), and an extra game follows it. No
+  manifest flag: a player who minds turns Keypad tones off. Reverse with an SDK manifest flag for
+  silent keys, which no stock game has.
+- **The key that resumes reaches the game.** Snake II's rule (plan 23 C8, plan 28 open question
+  4): the frame stands until a key, and that key plays. Resuming with `5` fires. Checked again on
+  the website (Task 7): after Continue the LCD was the same 1.5 s later, and `4` turned the view.
+
 ### Task 7 - Closeout
 
-- [ ] Status `done` here and in the index; VISION.md mentions Doom among the extra games.
+- [x] Status `done` here and in the index; VISION.md mentions Doom among the extra games.
+- [x] The three questions Task 6 left open, decided (above, under Task 6).
+- [x] Doom on the website, through the list of package URLs 2048 uses (added 2026-12-07).
+
+**Recorded (2026-12-07).**
+
+**The build in a fresh checkout.** The 85 tests skipped in the 2048 thread were skipped only
+because `dist/` was empty. `mise install` (zig 0.15.2) and `vp run @hellotimber/nokia-doom#build`
+fetched doomgeneric at the pinned commit and the WAD (from the first mirror), checked both and
+compiled 90 units in 15.9 s. The module is 4,621,927 bytes, the package 6,163,964, and the
+committed splash and replay needed no change. Then `vp run @hellotimber/nokia-doom#test`: 108
+passed, none skipped. CI (`vp run ready`) has no zig and still skips them (D5).
+
+**Startup: games join the running phone.** The phone took games only when it was created, so the
+site waited up to 4 s for every package and dropped a slower one. Doom's 6.2 MB would have held the
+phone back or been dropped. Now:
+
+- `Phone.replaceMenu(menu)` (phone-core): a menu may replace the phone's if every path of the
+  current one is still in it. The phone stays where it is: a level keeps its selected and top
+  entries, the carousel its slot, a running application its session. Otherwise it throws and
+  nothing changes.
+- `StockPhone.addGames(games)` (nokia-os, the smallest contract change): appends extra games to
+  Games, with the checks `StockPhoneConfig.games` makes. It rebuilds the Games slot alone and swaps
+  it in, so a game in play plays on. A firmware with a Games level now always has the games shell
+  and the `sdk-games` record, so a phone created without games can take them later.
+- The website creates the phone without games. Once it runs, at the page's next idle moment
+  (`requestIdleCallback`, 2 s at most), `loadSiteGames` fetches and installs every package at once
+  and adds each in list order as soon as it and the ones before it have loaded or failed. The
+  phone's own checks replace the site's, and `SITE_GAMES_WAIT_MS` is gone. A big package delays
+  only the games listed after it, and Doom is last.
+
+**Serving.** The website imports no Doom code and does not depend on the package (D1). A build
+plugin, `website/src/features/phone/build/local-games.ts`, serves
+`packages/nokia-doom/dist/doom.nokia-game.json` as a hashed asset (`?url`) when it has been built,
+and leaves it out with a build warning when it has not, so the site builds without zig. Decided:
+
+- **One file, as built.** The package is served as the SDK reads it. Compression closes most of
+  base64's cost: 6.16 MB raw, 2.45 MB gzip, 2.03 MB brotli, against 1.91 MB for the bare module
+  gzipped. A smaller form (a binary package, or the module beside its manifest) would change the
+  SDK's package format for one game; it stays a plan 28 follow-up.
+- **Cached for good.** The name holds the content's hash, and the response is
+  `cache-control: public, max-age=31536000, immutable` (Nitro's static assets), so a visitor
+  downloads it once. Vercel compresses JSON at its edge; the local Nitro server does not (it sent
+  6,164,264 bytes in the measurements below).
+- **The WAD's terms.** id's licence for the shareware episode lets anyone copy it to give to
+  others, free of charge and unmodified, and John Carmack confirmed in 1999 that "the DOOM
+  shareware wad is freely distributable"
+  ([the text Debian ships](https://launchpad.net/ubuntu/trusty/+source/doom-wad-shareware/+copyright)).
+  The site gives it away free, its bytes unchanged inside the module (D3, checked by SHA-256 at
+  build), with the licence notes in the package's README. The remaining question is the README's:
+  the WAD travels inside a GPL module, in a form id did not supply. It stands for the separate
+  release (D1) and does not stop the site.
+- **Production needs the build.** Vercel's build has no zig. Until the deployment builds Doom
+  first (`mise install`, then `vp run @hellotimber/nokia-doom#build` before the website's build,
+  which fetches the WAD from a mirror) or receives the file, production lists Snake II and 2048
+  only. `website/README.md` lists the step.
+
+**Measured** (agent-browser 0.34.0, headless Chromium, Apple M1, the production build served by
+its Nitro server on localhost, a fresh browser each load, so the cache is empty):
+
+| What                                                           | n   | min  | median | max  |
+| -------------------------------------------------------------- | --- | ---- | ------ | ---- |
+| navigation to the first LCD text, Doom in the list, ms         | 10  | 1646 | 1683   | 1854 |
+| the same, a build without Doom's package, ms                   | 10  | 1667 | 1690   | 1890 |
+| navigation to Doom's package downloaded (6.16 MB, no gzip), ms | 15  | 1229 | 1708   | 1865 |
+
+The first text is the boot's `Switching on`; it does not wait for any game. Doom's install (parse
+and a load in the sandbox worker) was 110 ms in Task 6. On a slower connection, the 2.0 to 2.5 MB
+take what they take, and the boot animation hides most of it: only a visitor who reaches Games
+first sees DOOM join the list.
+
+**Played on the production build** (agent-browser with its own session, keys as events on the
+page, the LCD read through the `[role=status]` mirror and cropped from 3× screenshots):
+
+1. `/snake`, C: Games lists `Snake II`, `2048`, `DOOM` (Menu 7).
+2. DOOM: the title, then its menu; New game: E1M1 with `+100` and `50`.
+3. `2` held with a strafe, `6`: the view moved and turned. `5` held 1.5 s: ammunition 50 to 46.
+4. C: `Continue` heads the menu. Continue: the frame stood (two captures 1.5 s apart, equal).
+   `4`: the game resumed and the view turned.
+5. Level 5 (OK keeps the suspended game), New game, the replay's route into the computer room
+   with fire: health 7, then death; `Game over: TOP SCORE: 1`, and the menu back on New game
+   without Continue.
+6. 2048: New game and six moves: score 20, tiles merged.
+
+No console warning in any load.
+
+**Deviations.**
+
+- phone-core gained `Phone.replaceMenu`, which plan 34 did not foresee. It is generic (a menu
+  that gains entries) and the smallest seam that lets nokia-os rebuild one level.
+- The Snake page's copy (`website/src/content/snake.ts`) names 2048 and Doom, and its guide gives
+  Doom's keys beside Snake II's.
+
+**Known gaps.**
+
+- Production does not build Doom yet (above); compression at Vercel's edge is not measured.
+- Every first visit to the homepage downloads Doom's 2 MB (brotli) in the background, played or
+  not. Fetching it only when Games opens needs the manifest before the module: a package format
+  change (plan 28).
+- Firefox, Safari and phones: unmeasured, as in Task 6.
+- A game joining while its level is on screen is covered by tests (phone-core, nokia-os); in the
+  browser runs Doom had joined before Games opened.
