@@ -99,7 +99,7 @@ use `"catalog:"` specifiers where a catalog entry exists.
 
    ```
    website ──▶ nokia-os, nokia-kit, phone-services, phone-core (types/router bridge), phone-screen (renderer), phone-3d,
-               dev-feedback (dev server only)
+               nokia-games-sandbox, nokia-games (its built package files only, as URLs), dev-feedback (dev server only)
    nokia-os ──▶ nokia-kit, phone-services, phone-core, phone-screen, nokia-games-sdk
    nokia-kit ──▶ phone-services, phone-core, phone-screen   (runtime: kernel/menu model/Timeline; LCD toolkit)
    phone-services ──▶ (no internal deps)

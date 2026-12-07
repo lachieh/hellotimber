@@ -436,7 +436,8 @@ existing golden passes unchanged through the SDK path.
 `wabt` (5.6 MB Emscripten build) was rejected for size. If pnpm's minimum release age refuses the
 newest `watr`, pin the newest version it accepts; do not add an exclusion.
 
-**D18 - phone-core and the website do not change.** The shell uses existing seams (`intro`,
+**D18 - phone-core and the website do not change.** (Superseded for the website on 2026-12-07:
+see "On the website".) The shell uses existing seams (`intro`,
 `shown`, `opening`, `exit({ select, row })`, `onKeyDown`). The diff of `website/`, `packages/phone-core/`, `packages/phone-screen/` and `packages/snake/`
 since the commit before Task 1 is empty at the end.
 
@@ -2006,6 +2007,63 @@ sandbox's README say that neither exists. No constant, validator or test of eith
    ticked and unticking the box when a stored package has the id.
 5. Open questions 4 to 9, 11 and 15 to 17 below stay provisional as written.
 
+## On the website (2026-12-07)
+
+After the rebase onto `main` (plan 32's website in `website/src/features/`), the homepage phone
+plays 2048. This supersedes D18 for the website and the "Portfolio integration" follow-up below.
+The aim it serves (Lachlan, 2026-12-07): game packages will be loaded from anywhere, client side,
+from wherever their authors host them, so the site treats 2048 as a third-party game.
+
+**What landed.**
+
+- `website/src/features/phone/games.ts`: `SITE_GAME_URLS` lists `nokia-game 1` package URLs.
+  `loadSiteGames` fetches each (`credentials: "omit"`), installs it with `createGameSandbox` (a
+  lazily loaded chunk: the SES shim and the worker), and keeps those that pass
+  `validateStockGame`, with ids not yet taken. A package that fails is left out with a console
+  warning; one not ready within `SITE_GAMES_WAIT_MS` (4 s) is left out too. The homepage runtime
+  loads the games beside the T9 dictionary and passes them as `games`; the firmware's Games level
+  lists them after Snake II, so 2048 is `menu/games/2048`, on the `/snake` route.
+- 2048 reaches the site only as a package: `@hellotimber/nokia-games` exports
+  `./examples/*.nokia-game.json`, and the website imports `2048.nokia-game.json?url`, a hashed
+  static asset. The website imports no 2048 code and runs none in the page. New edge:
+  `website ──▶ nokia-games-sandbox, nokia-games (package files only)` (AGENTS.md).
+- `startPhoneRuntime` creates the phone without its games when the phone refuses them, so a
+  game never stops the phone.
+- The shell bounds the session time one tick brings to `SESSION_STEP_MAX_MS` (1000 ms): Open
+  for Lachlan 1 below, decided as recommended before the site hosts user games. A hidden tab's gap
+  no longer trips the watchdog; the game is not being played during it, as when suspended.
+- The menu refuses an extra game whose id is the slug of an entry Games already has (`snake`,
+  `settings`, …), naming the game: two entries would share one path. Before, nothing checked it.
+- The stock emulator (`/exp/nokia-emulator`) and the post's figures pass no games: they stay the
+  strict stock phone.
+
+**Verified in headless Chromium (agent-browser), on the production build.** Games lists Snake II
+and 2048; New game, moves (score and top score rise), Navi/C and Continue work. The iframe is
+`sandbox="allow-scripts"`, and the site's self-test blocks all five probes. Self-test plus install
+take about 60 ms once the chunk is cached; the first LCD text appears about 1.6 s after
+navigation. From a second origin (`127.0.0.1:3118`, CORS `*`), the site's sandbox installed and
+ran the 2048 (JS) and Dot (Wasm) packages, and a hostile package's script saw `fetch`, `self`,
+`postMessage`, `setTimeout`, `WebSocket` and `importScripts` undefined, `Date.now` and
+`Math.random` throwing, and the `Function` constructor escape throwing.
+
+**What is left for loading games from a URL** (no discovery, submission or listing):
+
+1. **Where a URL comes from.** Today `SITE_GAME_URLS` is a constant. A visitor-supplied URL
+   needs a UI (or a `?game=` link) and somewhere to keep it (the demo's `games-store.ts` keeps
+   packages in `localStorage`; the site would scope it like the phone's storage). The phone takes
+   `games` only when it is created, so adding one means recreating the homepage runtime, or a
+   `StockPhoneConfig` that can add games to a running phone (a nokia-os contract change).
+2. **Trust and labelling.** A game can draw a fake stock screen (D7). A foreign game should be
+   marked as such in its menu or splash, and the site should say whose it is (its URL's origin).
+3. **CORS.** The page fetches the package; a host must send `Access-Control-Allow-Origin`. A
+   proxy would avoid that but would make the site fetch for strangers; not recommended.
+4. **CSP.** The site sends no CSP today, so the `srcdoc` iframe works. If the site adds one
+   without `'unsafe-eval'`, serve `SANDBOX_HTML` as a file and pass `src` (sandbox README).
+5. **Ids and scores.** Two hosts may publish the same id; scores and saves are keyed by id in the
+   phone's EEPROM. A foreign game's id should be namespaced by its origin before the store sees it.
+6. **Unverified browsers.** Firefox and Safari (F11) are still unverified; where the self-test
+   fails, `loadSiteGames` leaves every game out and the phone runs without them.
+
 ## Follow-ups
 
 - **Plan 24:** reuse `levelPage`, the generic Top score and game-over sources, and record
@@ -2015,8 +2073,8 @@ sandbox's README say that neither exists. No constant, validator or test of eith
   records, and every `game/snake/*` golden passing unchanged through the SDK path under the
   fidelity standard.
 - **Nested game menus** (Pairs II-style Time trial / Puzzle) as a `submenu` item.
-- **Portfolio integration (unsequenced):** the website passes `games` and hosts the sandbox
-  (with `src` if its CSP forbids `'unsafe-eval'`).
+- **Portfolio integration:** done 2026-12-07 ("On the website"); loading games from a visitor's
+  URL is what is left there.
 - **Pre-warmed workers** if Task 11's start time exceeds the budget.
 
 ## Open questions for Lachlan

@@ -108,7 +108,9 @@ website (TanStack Start, router bridge, content, host adapters)
   │     └── phone-screen (LCD toolkit)
   ├── phone-core (types and router bridge)
   ├── phone-screen (canvas renderer)
-  └── phone-3d (R3F model)
+  ├── phone-3d (R3F model)
+  ├── nokia-games-sandbox (runs game packages fetched by URL; plan 28)
+  └── nokia-games (2048's built package file, served as a URL; no code)
 
 nokia-kit ──▶ phone-services, phone-core, phone-screen
 nokia-games ──▶ nokia-games-sdk
