@@ -287,6 +287,14 @@ export interface Phone {
   tick(nowMs: number): void; // drives timers/animations
   navigate(path: string): void; // external (router) control
   /**
+   * Puts `menu` in place of the phone's menu, for a menu that gains entries while the phone runs
+   * (games installed after it started). Every path of the current menu must be one of `menu`'s,
+   * else it throws and nothing changes. The phone stays where it is: a level keeps its selected
+   * entry, the carousel its slot, a running application its session; the screen shows the new
+   * entries at once.
+   */
+  replaceMenu(menu: PhoneMenu): void;
+  /**
    * Standby-scoped notice ("1 message received"): standby renders it; C clears it. Navi navigates
    * to `path` (default: clears), or (plan 18) runs `open` as a standby application: empty stack,
    * path stays `standby`, `menuIndicator()` has no segments, `exit()` returns to standby

@@ -14,6 +14,7 @@ import type {
   ListEntry,
   MenuEntry,
   MenuEntryVisitor,
+  PhoneMenu,
   ReaderEntry,
 } from "./menu";
 import { normalizePath, parsePath, resolveIds } from "./paths";
@@ -2309,6 +2310,86 @@ function nonNegativeInteger(name: string, value: number | undefined, fallback: n
   return value;
 }
 
+/**
+ * Phone.replaceMenu: `menu` takes the place of the phone's menu. Every path of the current menu
+ * must be one of `menu`'s (it may only gain entries), else it throws and nothing changes. What the
+ * phone holds (its levels, a running application, a held mode, a shortcut) moves to the new
+ * menu's entry at the same path, so the phone stays where it is: a level keeps its selected and
+ * top entries, the carousel its slot, an application its session.
+ */
+function replaceMenu<Metadata>(m: Machine<Metadata>, menu: PhoneMenu<Metadata>): void {
+  const old = m.config.menu;
+  const moved = new Map<MenuEntry<Metadata>, MenuEntry<Metadata>>();
+  for (const path of old.paths()) {
+    if (path === "menu") continue;
+    const chain = menu.resolve(path);
+    if (chain === null) {
+      throw new Error(`The new menu has no "${path}": a menu may only gain entries.`);
+    }
+    moved.set(old.resolve(path)!.at(-1)!, chain.at(-1)!);
+  }
+  const to = <E extends MenuEntry<Metadata>>(entry: E): E => moved.get(entry) as E;
+  const frame = (f: NavFrame<Metadata>): NavFrame<Metadata> => {
+    switch (f.kind) {
+      case "carousel": {
+        const entry = to(old.entries[f.index]!.entry);
+        return { ...f, index: menu.entries.findIndex((slot) => slot.entry === entry) };
+      }
+      case "submenu": {
+        const entry = to(f.entry);
+        const all = entry.children.entries;
+        const selected = all.indexOf(to(f.entry.children.entries[f.selected]!));
+        const top = f.windowTop === undefined ? undefined : f.entry.shownChildren()[f.windowTop];
+        return {
+          ...f,
+          entry,
+          selected,
+          windowTop: top === undefined ? f.windowTop : entry.shownChildren().indexOf(to(top)),
+          shownKey: shownKeyOf(entry),
+        };
+      }
+      default:
+        return { ...f, entry: to(f.entry) } as NavFrame<Metadata>;
+    }
+  };
+  const activation = (a: AppActivation<Metadata>): AppActivation<Metadata> => {
+    const origin = a.origin;
+    a.stack = a.stack.map(frame);
+    if (origin.kind === "entry") a.origin = { kind: "entry", entry: to(origin.entry) };
+    if (origin.kind === "interruption") {
+      a.origin = {
+        ...origin,
+        held: {
+          ...origin.held,
+          mode: mode(origin.held.mode),
+          shortcut: shortcut(origin.held.shortcut),
+        },
+      };
+    }
+    return a;
+  };
+  function mode<M extends Mode<Metadata>>(md: M): M {
+    if (md.kind === "nav") return { ...md, stack: md.stack.map(frame) };
+    if (md.kind === "app") return { ...md, activation: activation(md.activation) };
+    return md;
+  }
+  function shortcut(s: Shortcut<Metadata> | null): Shortcut<Metadata> | null {
+    if (s === null) return null;
+    if (s.kind === "digits") {
+      return {
+        ...s,
+        entries: s.entries.map(to),
+        nextLevel: s.nextLevel.map(({ entry, number }) => ({ entry: to(entry), number })),
+      };
+    }
+    return s.pending === null ? s : { ...s, pending: { ...s.pending, entry: to(s.pending.entry) } };
+  }
+  m.mode = mode(m.mode);
+  m.shortcut = shortcut(m.shortcut);
+  m.config = { ...m.config, menu };
+  m.dirty = true;
+}
+
 export function createPhone<Metadata = unknown>(config: PhoneConfig<Metadata>): Phone {
   const bootMs = resolveBootMs(config);
   const shortcutWindowMs = nonNegativeInteger(
@@ -2366,6 +2447,9 @@ export function createPhone<Metadata = unknown>(config: PhoneConfig<Metadata>): 
     },
     navigate(path: string): void {
       run(m, () => handleNavigate(m, path));
+    },
+    replaceMenu(menu: PhoneMenu): void {
+      run(m, () => replaceMenu(m, menu as PhoneMenu<Metadata>));
     },
     setNotice(notice: Notice | null): void {
       if (notice !== null && notice.path !== undefined && notice.open !== undefined) {

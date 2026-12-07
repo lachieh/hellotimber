@@ -38,6 +38,9 @@ unsubscribe();
 - `navigate()` to the current path is a strict no-op and emits no `pathchange` —
   safe for router bridges with echo suppression. Unknown paths fall back to
   `standby`. Navigating while off boots the phone and lands on the target.
+- `replaceMenu(menu)` swaps in a menu that only gains entries (every current path must
+  still resolve, else it throws and nothing changes). The phone stays where it is: a level
+  keeps its selected entry, the carousel its slot, a running application its session.
 - Menu entries carry explicit slugs and one-based order. Each top-level slot also requires
   a graphic; optional generic metadata remains opaque to phone-core. An order is the entry's
   menu number and any level may skip one (a hidden entry keeps its number): a list model then
