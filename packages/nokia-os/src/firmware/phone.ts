@@ -20,7 +20,14 @@ import type { StockCueSink } from "@hellotimber/nokia-kit/system/cues";
 import { createMemoryStorage, StockEeprom, type EepromRecord, type StockStorage } from "./eeprom";
 import { composerOf } from "./features/composer";
 import { invalidShortcut } from "./leaves";
-import { firmwareMenu, STOCK_SHORTCUT_WINDOW_MS, stockMessaging, stockServices } from "./menu";
+import {
+  firmwareMenu,
+  hasGamesLevel,
+  STOCK_SHORTCUT_WINDOW_MS,
+  stockMessaging,
+  stockServices,
+  withExtraGames,
+} from "./menu";
 import type { Firmware } from "./firmware";
 import { firmwareRecords } from "./records";
 import { STOCK_FIRMWARE } from "./stock";
@@ -169,8 +176,18 @@ export interface StockPhoneInternals {
   readonly firmware?: Firmware;
 }
 
+/** A stock phone, which can take extra games while it runs. */
+export interface StockPhone extends Phone {
+  /**
+   * Plan 28/34: appends `games` to Games after the extra games it has, on the screen it shows
+   * now (a game installed after the phone started). Throws as `StockPhoneConfig.games` does, and
+   * on a firmware without a Games menu, and then nothing changes. A game in play plays on.
+   */
+  addGames(games: readonly GameModule[]): void;
+}
+
 /** A phone-core phone running the stock v6.39 firmware. It starts powered off. */
-export function createStockPhone(config: StockPhoneConfig): Phone {
+export function createStockPhone(config: StockPhoneConfig): StockPhone {
   return createStockPhoneWith(config);
 }
 
@@ -179,7 +196,7 @@ export function createStockPhone(config: StockPhoneConfig): Phone {
  * features' screens and settings, with the stock handset around it (boot, standby, calls, lights,
  * sound). It starts powered off.
  */
-export function createFirmwarePhone(firmware: Firmware, config: StockPhoneConfig): Phone {
+export function createFirmwarePhone(firmware: Firmware, config: StockPhoneConfig): StockPhone {
   return createStockPhoneWith(config, { firmware });
 }
 
@@ -221,7 +238,7 @@ function stockCarrier(carrier: StockPhoneConfig["carrier"]): StockPhoneConfig["c
 export function createStockPhoneWith(
   config: StockPhoneConfig,
   internals: StockPhoneInternals = {},
-): Phone {
+): StockPhone {
   const carrier = stockCarrier(config.carrier);
   const simCard = normaliseSim(config.sim ?? STOCK_DEFAULT_SIM);
   const sim = simCard.id;
@@ -229,17 +246,19 @@ export function createStockPhoneWith(
   const imei = config.imei === undefined ? undefined : checkImei(config.imei);
   const preload = checkPreload(config.preload);
   // Plan 28 D12: every extra game must be drawable by the stock screens around it.
-  const extraGames = config.games ?? [];
+  let extraGames = config.games ?? [];
   const gameProblems = stockGameProblems(extraGames.map((module) => module.manifest));
   if (gameProblems.length > 0) throw new Error(gameProblems.join(" "));
   const { clock, date } = config;
   const firmware = internals.firmware ?? STOCK_FIRMWARE;
+  // Extra games join a Games level, at creation or later (`addGames`).
+  const takesGames = hasGamesLevel(firmware);
   const storage = config.storage ?? createMemoryStorage();
   const records = firmwareRecords(firmware);
   // The games' record is the Games feature's; a firmware composed without it still keeps scores.
   const eeprom = new StockEeprom(
     storage,
-    extraGames.length === 0 || records.includes(SDK_GAMES_RECORD as EepromRecord<unknown>)
+    !takesGames || records.includes(SDK_GAMES_RECORD as EepromRecord<unknown>)
       ? records
       : [...records, SDK_GAMES_RECORD as EepromRecord<unknown>],
   );
@@ -291,17 +310,16 @@ export function createStockPhoneWith(
   // of the day and the kernel time (`internals.seed` overrides it, as for Snake II); a session
   // with no frame yet keeps the screen the kernel last showed, the game menu.
   let kernelScreen: ScreenModel | undefined;
-  const shell =
-    extraGames.length === 0
-      ? undefined
-      : createSdkShell({
-          eeprom,
-          games,
-          seed: () =>
-            internals.seed ??
-            mixSeed(gameSeed(ports.clock?.(), ports.date?.()) ?? 0, Math.floor(now) >>> 0),
-          screen: () => (kernelScreen === undefined ? undefined : packedScreen(kernelScreen)),
-        });
+  const shell = !takesGames
+    ? undefined
+    : createSdkShell({
+        eeprom,
+        games,
+        seed: () =>
+          internals.seed ??
+          mixSeed(gameSeed(ports.clock?.(), ports.date?.()) ?? 0, Math.floor(now) >>> 0),
+        screen: () => (kernelScreen === undefined ? undefined : packedScreen(kernelScreen)),
+      });
   const network = config.network ?? createSyntheticNetwork();
   const messaging = stockMessaging(eeprom, settings, simCard, network);
   messaging.connect();
@@ -352,12 +370,16 @@ export function createStockPhoneWith(
   const reminders = phoneReminders(services);
   registerTelephone(eeprom, telephone, power);
   let keyguardCall: PhoneApplication | undefined;
+  if (shell === undefined && extraGames.length > 0) {
+    throw new Error("This firmware has no Games menu for extra games.");
+  }
+  let menu = firmwareMenu(
+    menuServices,
+    simCard,
+    shell === undefined || extraGames.length === 0 ? undefined : { modules: extraGames, shell },
+  );
   const phone: Phone = createPhone({
-    menu: firmwareMenu(
-      menuServices,
-      simCard,
-      shell === undefined ? undefined : { modules: extraGames, shell },
-    ),
+    menu,
     // Plan 18 D11: the envelope while Inbox holds unread messages, blinking while every slot is
     // used (`sms/full-arrival`: 480 ms steps; its phase is UNVERIFIED). Plan 17 D6: the silent
     // icon while the active profile's Incoming call alert is Off. Plan 21 D10: the alarm, timer
@@ -632,7 +654,7 @@ export function createStockPhoneWith(
     const screen = phone.screen;
     return screen.kind === "standby" ? screen.notice?.text : undefined;
   }
-  const wrapper: Phone = {
+  const wrapper: StockPhone = {
     send,
     pressKey(key, holdMs = 0) {
       send({ type: "down", key });
@@ -659,6 +681,20 @@ export function createStockPhoneWith(
     navigate(path) {
       phone.navigate(path);
       publish();
+    },
+    replaceMenu(next) {
+      phone.replaceMenu(next);
+      menu = next;
+      publish();
+    },
+    addGames(games) {
+      if (games.length === 0) return;
+      const modules = [...extraGames, ...games];
+      const problems = stockGameProblems(modules.map((module) => module.manifest));
+      if (problems.length > 0) throw new Error(problems.join(" "));
+      if (shell === undefined) throw new Error("This firmware has no Games menu for extra games.");
+      wrapper.replaceMenu(withExtraGames(menu, menuServices, { modules, shell }));
+      extraGames = modules;
     },
     setNotice(notice) {
       phone.setNotice(notice);

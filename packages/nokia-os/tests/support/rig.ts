@@ -1,11 +1,15 @@
 // A stock phone driven on a virtual clock, for acceptance scenarios against timeline goldens
 // (plan 13 "Scenario harness and coverage guard").
-import type { Phone, PhoneKey, ScreenModel } from "@hellotimber/phone-core";
+import type { PhoneKey, ScreenModel } from "@hellotimber/phone-core";
 import { Framebuffer } from "@hellotimber/phone-screen";
 import { WELCOME_NOTE_KEY } from "@hellotimber/nokia-kit/system/boot";
 import { PHONE_SECURITY_KEY } from "@hellotimber/nokia-kit/system/security";
 import { StockEeprom } from "../../src/firmware/eeprom";
-import { createStockPhoneWith, type StockPhoneInternals } from "../../src/firmware/phone";
+import {
+  createStockPhoneWith,
+  type StockPhone,
+  type StockPhoneInternals,
+} from "../../src/firmware/phone";
 import { createStockSettings } from "../../src/firmware/settings";
 import {
   createMemoryStorage,
@@ -19,7 +23,7 @@ import type { RecordedFrame, RecordedTimeline } from "./golden.ts";
 import { T9_FIXTURE } from "./t9-fixture.ts";
 
 export interface Rig {
-  readonly phone: Phone;
+  readonly phone: StockPhone;
   /** Virtual time in ms; the phone has seen tick(now). */
   readonly now: number;
   /** Every sound event the phone has emitted (plan 16), also passed on to `config.sound`. */

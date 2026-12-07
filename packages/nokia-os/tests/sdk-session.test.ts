@@ -1183,3 +1183,72 @@ describe("StockPhoneConfig.games", () => {
     expect(second.fixture.starts[0]!.topScore).toBe(5);
   });
 });
+
+describe("StockPhone.addGames", () => {
+  /** A phone created without games, at the Games level. */
+  function bare(): Rig {
+    const rig = createRig({ carrier: "Orange F", boot: "skip" }, { seed: SEED });
+    rig.press("power", 1000);
+    rig.advance(1000);
+    rig.phone.navigate("menu/games");
+    rig.advance(100);
+    return rig;
+  }
+
+  it("lists games added to a running phone on the screen it shows, numbered as if given at creation", () => {
+    const rig = bare();
+    rig.press("up");
+    expect(menu(rig).items[menu(rig).selected]).toBe("Settings");
+
+    rig.phone.addGames([fixtureGame().module]);
+    expect(menu(rig).items).toEqual([
+      "Snake II",
+      "Space impact",
+      "Bantumi",
+      "Pairs II",
+      "Probe",
+      "Settings",
+    ]);
+    expect(menu(rig).items[menu(rig).selected]).toBe("Settings");
+
+    rig.phone.addGames([fixtureGame(PLAIN_MANIFEST).module]);
+    expect(menu(rig).items.slice(4)).toEqual(["Probe", "Plain", "Settings"]);
+    expect(menu(rig).itemOrders).toBeUndefined();
+    rig.phone.navigate("menu/games/plain");
+    rig.advance(1000);
+    expect(rig.phone.path).toBe("menu/games/plain");
+  });
+
+  it("plays an added game, and keeps a game in play when another is added", () => {
+    const g = gameRig();
+    g.open();
+    g.rig.advance(250);
+    const before = g.fixture.calls.length;
+
+    g.rig.phone.addGames([fixtureGame(PLAIN_MANIFEST).module]);
+    g.rig.advance(250);
+
+    expect(g.fixture.starts).toHaveLength(1);
+    expect(g.spy.disposed).toBe(0);
+    expect(g.fixture.calls.length).toBeGreaterThan(before);
+    expect(g.rig.phone.path).toBe("menu/games/probe/new-game");
+    g.rig.press("navi");
+    expect(g.rig.phone.path).toBe("menu/games/probe");
+    expect(menu(g.rig).items[0]).toBe("Continue");
+    g.rig.press("c");
+    expect(menu(g.rig).items.slice(4)).toEqual(["Probe", "Plain", "Settings"]);
+  });
+
+  it("refuses what the phone could not take at creation, and changes nothing", () => {
+    const rig = bare();
+    rig.phone.addGames([fixtureGame().module]);
+    const before = menu(rig).items;
+    expect(() =>
+      rig.phone.addGames([fixtureGame({ ...PLAIN_MANIFEST, name: "Pl☃in" }).module]),
+    ).toThrow('Game "plain": name "Pl☃in" has characters the stock small font lacks: "☃".');
+    expect(() => rig.phone.addGames([fixtureGame().module])).toThrow(
+      'Game "probe": its id is given twice.',
+    );
+    expect(menu(rig).items).toEqual(before);
+  });
+});

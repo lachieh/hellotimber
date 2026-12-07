@@ -24,7 +24,7 @@ export type { StockFeature } from "./firmware/features/feature";
 export type { StockTreeNode } from "./firmware/generated/stock-tree";
 export { createMemoryStorage, STOCK_STORAGE_PREFIX } from "./firmware/eeprom";
 export type { StockStorage } from "./firmware/eeprom";
-export type { StockPhoneConfig } from "./firmware/phone";
+export type { StockPhone, StockPhoneConfig } from "./firmware/phone";
 export type { StockSoundEvent, StockSoundPort } from "@hellotimber/nokia-kit/ui/sound/port";
 export type { StockLightEvent, StockLightsPort } from "@hellotimber/nokia-kit/system/lights";
 export { stockMenu, stockMenuFor } from "./firmware/menu";

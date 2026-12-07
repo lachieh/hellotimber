@@ -25,7 +25,7 @@ import {
 import type { StockServices } from "./features/feature";
 import { createStockGames, type StockGames } from "./features/games";
 import type { StockTreeNode } from "./generated/stock-tree";
-import type { Firmware } from "./firmware";
+import type { Firmware, FirmwareNode } from "./firmware";
 import { LeafBinder, type LeafPlace } from "./leaves";
 import { createMemoryStorage, StockEeprom } from "./eeprom";
 import type { StockPorts } from "@hellotimber/nokia-kit/system/ports";
@@ -271,14 +271,46 @@ export function firmwareMenu(
   sim?: NormalisedSimCard,
   games?: ExtraGames,
 ): PhoneMenu {
-  if (
-    games !== undefined &&
-    games.modules.length > 0 &&
-    !services.firmware.tree.some((node) => node.slug === GAMES_SLUG)
-  ) {
+  if (games !== undefined && games.modules.length > 0 && !hasGamesLevel(services.firmware)) {
     throw new Error("This firmware has no Games menu for extra games.");
   }
-  const builder: Builder = {
+  const builder = builderOf(services, games);
+  const { tree, simServices } = services.firmware;
+  const entries = tree.map((node, i) => topLevelEntry(node, i, builder));
+  // Plan 30 D5: a SIM with a toolkit adds SIM services (stock: Menu 14) after the last item.
+  const toolkit = sim?.toolkit;
+  return new PhoneMenu(
+    toolkit === undefined || simServices === undefined
+      ? entries
+      : [...entries, simServicesEntry(toolkit, services, simServices)],
+  );
+}
+
+/** Whether `firmware` has the Games level extra games join (plan 28 D3). */
+export function hasGamesLevel(firmware: Firmware): boolean {
+  return firmware.tree.some((node) => node.slug === GAMES_SLUG);
+}
+
+/**
+ * `menu` (a `firmwareMenu` of `services`) with its Games level rebuilt for `games`, for games
+ * added to a running phone: every other top-level entry is the same object. Throws as
+ * `firmwareMenu` does.
+ */
+export function withExtraGames(
+  menu: PhoneMenu,
+  services: StockServices,
+  games: ExtraGames,
+): PhoneMenu {
+  const at = services.firmware.tree.findIndex((node) => node.slug === GAMES_SLUG);
+  if (at < 0) throw new Error("This firmware has no Games menu for extra games.");
+  const slot = topLevelEntry(services.firmware.tree[at]!, at, builderOf(services, games));
+  return new PhoneMenu(
+    menu.entries.map((entry) => (entry.entry.slug.value === GAMES_SLUG ? slot : entry)),
+  );
+}
+
+function builderOf(services: StockServices, games: ExtraGames | undefined): Builder {
+  return {
     firmware: services.firmware,
     ports: services.ports,
     settings: services.settings,
@@ -286,22 +318,15 @@ export function firmwareMenu(
     leaves: new LeafBinder(services),
     ...(games === undefined ? {} : { games }),
   };
-  const { tree, simServices } = services.firmware;
-  const entries = tree.map(
-    (node, i) =>
-      new TopLevelEntry(
-        entryOf([node], i, builder),
-        node.graphic === undefined
-          ? stockMenuGraphic(node.slug)
-          : new MenuGraphic(node.slug, node.graphic.timeline),
-      ),
-  );
-  // Plan 30 D5: a SIM with a toolkit adds SIM services (stock: Menu 14) after the last item.
-  const toolkit = sim?.toolkit;
-  return new PhoneMenu(
-    toolkit === undefined || simServices === undefined
-      ? entries
-      : [...entries, simServicesEntry(toolkit, services, simServices)],
+}
+
+/** A top-level node's carousel slot, with its own graphic or its slug's stock icon. */
+function topLevelEntry(node: FirmwareNode, index: number, builder: Builder): TopLevelEntry {
+  return new TopLevelEntry(
+    entryOf([node], index, builder),
+    node.graphic === undefined
+      ? stockMenuGraphic(node.slug)
+      : new MenuGraphic(node.slug, node.graphic.timeline),
   );
 }
 
