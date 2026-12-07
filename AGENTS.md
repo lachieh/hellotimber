@@ -18,8 +18,9 @@ This repo is **hellotimber**: Lachlan Heywood's portfolio website, built around 
 working Nokia 3310 rendered in three.js. The homepage phone runs Lachlan's own firmware (the
 stock look and behaviour with his sections as the menu); each top-level item is one route
 (`/about`, `/writing`, `/experiments`, `/contact`, `/games`) whose page and LCD read
-the same content record. Chat lives under Contact at `/contact/chat` and Snake lives under
-Games at `/games/snake`. The strict stock v6.39 firmware runs at `/exp/nokia-emulator`.
+the same content record. Chat lives under Contact at `/contact/chat`. Games contains Snake
+at `/games/snake` and 2048 at `/games/2048`. The strict stock v6.39 firmware runs at
+`/exp/nokia-emulator`.
 
 **Read these before writing any code:**
 

@@ -3,7 +3,8 @@ import { readFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { createStockPhone } from "@hellotimber/nokia-os";
 import { afterEach, expect, it, vi } from "vite-plus/test";
-import { loadSiteGames, SITE_GAME_URLS, type GameSource } from "./games";
+import { GAME_2048 } from "../../content/2048";
+import { loadSiteGames, SITE_PACKAGES, type GameSource } from "./games";
 
 type GameModule = Awaited<ReturnType<GameSource["install"]>>;
 
@@ -49,14 +50,23 @@ function gamesMenu(add: (phone: ReturnType<typeof createStockPhone>) => Promise<
 
 afterEach(() => vi.restoreAllMocks());
 
-it("lists 2048 first, and Doom after it only where its package was built", () => {
-  expect(SITE_GAME_URLS[0]).toMatch(/2048\.nokia-game.*\.json$/);
-  expect(SITE_GAME_URLS.slice(1).every((url) => /doom\.nokia-game.*\.json$/.test(url))).toBe(true);
+/** Packages at `urls` that name no game, as a locally built package does. */
+const at = (...urls: string[]) => urls.map((packageUrl) => ({ packageUrl }));
+
+it("lists the Games section's 2048 first, and Doom after it only where its package was built", () => {
+  const [first, ...local] = SITE_PACKAGES;
+  expect(first).toMatchObject({ id: "2048", label: "2048" });
+  expect(first?.packageUrl).toMatch(/2048\.nokia-game.*\.json$/);
+  expect(
+    local.every(
+      ({ id, packageUrl }) => id === undefined && /doom\.nokia-game.*\.json$/.test(packageUrl),
+    ),
+  ).toBe(true);
 });
 
 it("adds 2048 from the package the site serves to the running phone", async () => {
   const items = await gamesMenu((phone) =>
-    loadSiteGames((game) => phone.addGames([game]), ["/2048"], source({ "/2048": PACKAGE_2048 })),
+    loadSiteGames((game) => phone.addGames([game]), at("/2048"), source({ "/2048": PACKAGE_2048 })),
   );
   expect(items.slice(4)).toEqual(["2048", "Settings"]);
 });
@@ -68,7 +78,7 @@ it("leaves out a game that does not fetch or that the phone refuses, and a taken
   const items = await gamesMenu((phone) =>
     loadSiteGames(
       (game) => phone.addGames([game]),
-      ["/missing", "/wide", "/a", "/b"],
+      at("/missing", "/wide", "/a", "/b"),
       source({ "/wide": JSON.stringify(unshowable), "/a": withId("twin"), "/b": withId("twin") }),
     ),
   );
@@ -86,11 +96,34 @@ it("adds each game in list order as soon as the games before it are settled", as
   const added: string[] = [];
   const loading = loadSiteGames(
     (game) => added.push(game.manifest.id),
-    ["/small", "/big", "/after"],
+    at("/small", "/big", "/after"),
     source({ "/small": withId("small"), "/big": big, "/after": withId("after") }),
   );
   await vi.waitFor(() => expect(added).toEqual(["small"]));
   arrive(withId("big"));
   await loading;
   expect(added).toEqual(["small", "big", "after"]);
+});
+
+it("leaves out a section entry's package that holds a different game", async () => {
+  const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
+  const entry = (packageUrl: string) => ({ ...GAME_2048, packageUrl });
+  const wrongName = JSON.parse(PACKAGE_2048) as { manifest: { name: string } };
+  wrongName.manifest.name = "Other";
+  const items = await gamesMenu((phone) =>
+    loadSiteGames(
+      (game) => phone.addGames([game]),
+      [entry("/wrong-id"), entry("/wrong-name"), entry("/2048")],
+      source({
+        "/wrong-id": withId("other"),
+        "/wrong-name": JSON.stringify(wrongName),
+        "/2048": PACKAGE_2048,
+      }),
+    ),
+  );
+  expect(items.slice(4)).toEqual(["2048", "Settings"]);
+  expect(warn.mock.calls.map(([message]) => String(message))).toEqual([
+    'Game /wrong-id left out: Expected game "2048" with label "2048".',
+    'Game /wrong-name left out: Expected game "2048" with label "2048".',
+  ]);
 });

@@ -168,7 +168,7 @@ A three-column grid under a running head: **index** (11rem) | **exhibit** (the p
 **Views** (derived from the route and the phone, `features/home/view.ts`):
 
 - **spread** (`/`): index | phone at real size | the spread (max 32rem).
-- **docked** (the five top-level section routes, `/contact/chat`, and `/games/snake`): index | phone at the same size, sticky | section page (max 42rem; body 68ch). Chat and Snake show their key guides and details in the page body.
+- **docked** (the five top-level section routes, `/contact/chat`, `/games/snake`, and `/games/2048`): index | phone at the same size, sticky | section page (max 42rem; body 68ch). Chat and the individual games show their key guides and details in the page body.
 
 **Narrow screens (899px and below):** one column in this order: running head, Contents disclosure, phone, spread or section page, colophon. Section pages put a hairline below the full-size phone and its caption.
 

@@ -71,7 +71,7 @@ it("offers Chat as an entry on the Contact page before hydration", async () => {
   expect(page.getByRole("link", { name: "Open Chat" }).getAttribute("href")).toBe("/contact/chat");
 });
 
-it("links to Snake from Games before hydration", async () => {
+it("links to Snake and 2048 from Games before hydration", async () => {
   const html = document.createElement("div");
   html.innerHTML = await serverHtml(<SectionPage section={GAMES} />);
   const page = within(html);
@@ -79,6 +79,7 @@ it("links to Snake from Games before hydration", async () => {
   const links = page.getAllByRole("link");
   expect(links.map((link) => [link.textContent, link.getAttribute("href")])).toEqual([
     ["Snake", "/games/snake"],
+    ["2048", "/games/2048"],
   ]);
 });
 

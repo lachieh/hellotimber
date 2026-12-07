@@ -8,12 +8,12 @@ connecting-hands animation — and drops to the standby screen. Every button wor
 Navigating the phone's menus with the NaviKey, C key, and scroll keys behaves like the
 year-2000 firmware. The homepage phone runs Lachlan Heywood's own firmware: the stock look,
 keys, sounds and navigation with his sections as the menu (About, Writing, Experiments,
-Contact with Chat, Games with Snake II and the extra games 2048 and Doom). The strict stock v6.39 firmware runs in the Nokia
+Contact with Chat, Games with Snake II, 2048 and Doom). The strict stock v6.39 firmware runs in the Nokia
 emulator experiment at `/exp/nokia-emulator` (plan 32).
 
 The phone and the browser URL are two views of one state: entering **About** on the phone
 takes the browser to `/about`, where the page shows the bio and projects and the phone docks beside it;
-loading `/games/snake` opens Snake under Games. Deep links work, the back button works, and
+loading `/games/2048` opens 2048 under Games. Deep links work, the back button works, and
 every section is a real, crawlable HTML page that works without the phone or JavaScript.
 
 **The bit only lands if the phone is convincing.** Authenticity — pixel layout, menu
@@ -56,25 +56,30 @@ to their places. Each top-level item is one section and one route:
 | 4-6  | Chat        | Stock Chat; personas answer over the SMS network port | `/contact/chat` | Key guide beside the phone                               |
 | 5    | Games       | A list of games                                       | `/games`        | Game links                                               |
 | 5-1  | Snake       | Stock Snake II                                        | `/games/snake`  | Key guide beside the phone                               |
+| 5-2  | 2048        | Slide and merge matching tiles                        | `/games/2048`   | Key guide beside the phone                               |
+| 5-3  | Doom        | Doom, where its package was built (plan 34)           | —               | No page yet                                              |
 
 The phone follows the route of the section it is in (`website/src/features/phone/routes.ts`).
-Opening Chat or Snake goes to its nested route. Backing out returns to Contact or Games.
+Opening Chat or a game goes to its nested route. Backing out returns to Contact or Games.
 Standby and the carousel are at `/`. Old `/menu/...` URLs return 404 (D15). The old URLs
 `/now`, `/work`, and `/snake` redirect to `/experiments`, `/about`, and `/games/snake`,
 respectively. The sitemap lists the routes above, then each published post.
 
 **Content (D14).** Each section is one typed record in `website/src/content/` (`about.ts`,
-`writing.ts`, `experiments.ts`, `contact.ts`, `chat.ts`, `games.ts`, `snake.ts`; types in
+`writing.ts`, `experiments.ts`, `contact.ts`, `chat.ts`, `games.ts`, `snake.ts`, `2048.ts`; types in
 `section.ts`): a name, a one-line summary, two to four spec rows for the spread, an `lcd`
 short form (reader text or a list of readers and links, checked against the stock fonts) and a
 `page` long form (paragraphs, entries, lists, links). The phone and the page read the same
 record, so they can't drift apart. Writing's record (`content/writing.ts`) is built from the
-posts. Games uses its entries for both the LCD list and the page's links. The homepage SIM carries only the three personas in its phone book, so Chat's Search finds them.
+posts. Games uses its entries for the page's links and the LCD list. Packaged entries carry
+their download URLs. The phone lists a packaged game once it loads in the sandbox, and the HTML
+page lists every entry. The homepage SIM carries only the three personas in its phone book, so
+Chat's Search finds them.
 
 **Around the phone (D8, D9, D11, D12).** `website/src/features/home/view.ts` derives what the page shows
 from the route and the phone. The homepage shows the highlighted menu item's spread, with an
-intro at standby. Section pages show the phone beside the content. On `/contact/chat` and `/games/snake` the
-content is a key guide. A contents column of plain links to each top-level section is
+intro at standby. Section pages show the phone beside the content. The Chat and individual
+game pages show a key guide. A contents column of plain links to each top-level section is
 always present and works without JavaScript. The page is set as a Braun product catalogue
 (`website/DESIGN.md`). The phone is the exhibit, and the index uses the phone's menu numbers.
 The phone keeps the homepage size as visitors move between the menu and section pages. On

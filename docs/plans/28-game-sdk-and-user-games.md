@@ -2016,13 +2016,14 @@ from wherever their authors host them, so the site treats 2048 as a third-party 
 
 **What landed.**
 
-- `website/src/features/phone/games.ts`: `SITE_GAME_URLS` lists `nokia-game 1` package URLs.
-  `loadSiteGames` fetches each (`credentials: "omit"`), installs it with `createGameSandbox` (a
+- `website/src/content/games.ts` lists the games in menu order. Each packaged game record
+  supplies a `nokia-game 1` package URL. `loadSiteGames` fetches each (`credentials: "omit"`), installs it with `createGameSandbox` (a
   lazily loaded chunk: the SES shim and the worker), and keeps those that pass
-  `validateStockGame`, with ids not yet taken. A package that fails is left out with a console
+  `validateStockGame` and match the content record’s ID and label, with ids not yet taken. A package that fails is left out with a console
   warning; one not ready within `SITE_GAMES_WAIT_MS` (4 s) is left out too. The homepage runtime
   loads the games beside the T9 dictionary and passes them as `games`; the firmware's Games level
-  lists them after Snake II, so 2048 is `menu/games/2048`, on the `/snake` route.
+  lists them after Snake II, so 2048 is `menu/games/2048`, on the `/games/2048` route.
+  The server-rendered Games page lists every entry from the content record.
 - 2048 reaches the site only as a package: `@hellotimber/nokia-games` exports
   `./examples/*.nokia-game.json`, and the website imports `2048.nokia-game.json?url`, a hashed
   static asset. The website imports no 2048 code and runs none in the page. New edge:
@@ -2056,7 +2057,7 @@ with Doom listed or not (median 1683 against 1690 ms over ten loads).
 
 **What is left for loading games from a URL** (no discovery, submission or listing):
 
-1. **Where a URL comes from.** Today `SITE_GAME_URLS` is a constant. A visitor-supplied URL
+1. **Where a URL comes from.** Today the Games content record supplies the URLs. A visitor-supplied URL
    needs a UI (or a `?game=` link) and somewhere to keep it (the demo's `games-store.ts` keeps
    packages in `localStorage`; the site would scope it like the phone's storage). A running phone
    takes a game with `addGames` (plan 34 Task 7); it cannot remove one yet.

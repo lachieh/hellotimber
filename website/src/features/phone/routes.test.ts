@@ -55,6 +55,8 @@ describe("the route map", () => {
     const firmware = homeFirmware(() => {});
     expect(firmware.tree.map((node) => node.slug)).toEqual(SECTIONS.map((section) => section.id));
     for (const section of ROUTED_SECTIONS) {
+      // Packaged games are appended when createFirmwarePhone receives the installed modules.
+      if ("packageUrl" in section) continue;
       const slugs = phonePathOfSection(section.id).split("/").slice(1);
       let nodes = firmware.tree;
       for (const slug of slugs) {

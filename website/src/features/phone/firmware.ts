@@ -15,13 +15,7 @@ import {
 import { CHAT } from "../../content/chat";
 import { CONTACT } from "../../content/contact";
 import { GAMES } from "../../content/games";
-import type {
-  GameId,
-  Lcd,
-  LinkTarget,
-  PageSection,
-  TopLevelSectionId,
-} from "../../content/section";
+import type { Lcd, LinkTarget, PageSection, TopLevelSectionId } from "../../content/section";
 import { SECTIONS } from "../../content/sections";
 import { HOME_ICONS } from "./icons";
 import { readerPages } from "./lcd";
@@ -69,13 +63,6 @@ function snakeGames(): StockFeature {
     widgets: { noteEnds: { [`${STOCK_SNAKE}-4`]: topScore } },
   };
 }
-
-const GAME_MOUNTS = {
-  snake: {
-    number: STOCK_SNAKE,
-    features: () => [snakeGames(), stockFeature("games-snake")],
-  },
-} satisfies Record<GameId, { number: string; features: () => StockFeature[] }>;
 
 /** A section's node: reader pages, or a rows list of readers and links. */
 function pageNode(section: PageSection, number: string): FirmwareNode {
@@ -141,24 +128,20 @@ export function homeFirmware(open: OpenLink): Firmware {
     label: CHAT.label,
   };
   const gamesNumber = sectionNumber(GAMES.id);
-  const gameFeatures: StockFeature[] = [];
+  const [snake] = GAMES.entries;
+  const snakeNumber = `${gamesNumber}-1`;
   const games = {
     ...stockNode(STOCK_GAMES),
     number: gamesNumber,
     slug: GAMES.id,
     label: GAMES.label,
-    children: GAMES.entries.map((game, i) => {
-      const mount = GAME_MOUNTS[game.id];
-      const number = `${gamesNumber}-${i + 1}`;
-      for (const feature of mount.features()) {
-        gameFeatures.push(remountFeature(feature, mount.number, number));
-      }
-      return {
-        ...renumber(stockNode(mount.number), mount.number, number),
-        slug: game.id,
-        label: game.label,
-      };
-    }),
+    children: [
+      {
+        ...renumber(stockNode(STOCK_SNAKE), STOCK_SNAKE, snakeNumber),
+        slug: snake.id,
+        label: snake.label,
+      },
+    ],
   };
   const { tree, links } = homeTree(chat, games);
   const linksFeature: StockFeature = {
@@ -178,7 +161,8 @@ export function homeFirmware(open: OpenLink): Firmware {
     tree,
     features: [
       remountFeature(stockFeature("chat"), STOCK_CHAT, chatNumber),
-      ...gameFeatures,
+      remountFeature(snakeGames(), STOCK_SNAKE, snakeNumber),
+      remountFeature(stockFeature("games-snake"), STOCK_SNAKE, snakeNumber),
       // The stock notes' timelines by text (`Done`): no node numbers to move.
       stockFeature("note-styles"),
       linksFeature,

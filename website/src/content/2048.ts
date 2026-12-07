@@ -1,0 +1,21 @@
+import packageUrl from "@hellotimber/nokia-games/examples/2048.nokia-game.json?url";
+import type { PackagedGameSection } from "./section";
+
+export const GAME_2048 = {
+  kind: "phone",
+  id: "2048",
+  label: "2048",
+  route: "/games/2048",
+  packageUrl,
+  summary: "Slide and merge matching tiles to make a 2048 tile.",
+  description: "Play 2048 on the Nokia 3310 with a 4×4 or 3×3 board.",
+  specs: [
+    { label: "Game", value: "2048" },
+    { label: "Boards", value: "4×4 or 3×3" },
+  ],
+  guide: [
+    { label: "Select", value: "New game: the middle key (Enter)" },
+    { label: "2 4 6 8", value: "Slide tiles up, left, right, down" },
+    { label: "C", value: "Pause and back (Esc or Backspace)" },
+  ],
+} as const satisfies PackagedGameSection;

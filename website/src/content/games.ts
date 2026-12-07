@@ -1,7 +1,11 @@
-import type { GamesSection } from "./section";
+import { GAME_2048 } from "./2048";
+import type { GamesSection, PackagedGameSection } from "./section";
 import { SNAKE } from "./snake";
 
-const ENTRIES = [SNAKE] as const;
+const ENTRIES = [SNAKE, GAME_2048] as const satisfies readonly [
+  typeof SNAKE,
+  ...PackagedGameSection[],
+];
 
 export const GAMES = {
   kind: "games",
