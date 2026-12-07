@@ -450,6 +450,14 @@ describe("the Games level (D3)", () => {
     expect(list(phone).menuIndicator?.segments).toEqual([8, 7]);
   });
 
+  it("refuses an extra game whose id is the slug of an entry the Games level already has", () => {
+    for (const id of ["snake", "settings"]) {
+      expect(() => menuRig([fixtureGame({ ...PLAIN_MANIFEST, id }).module]), id).toThrow(
+        `Game "${id}": its id is the slug of an entry Games already has.`,
+      );
+    }
+  });
+
   it("refuses extra games on a firmware without a Games menu", () => {
     const eeprom = new StockEeprom(createMemoryStorage());
     const services = stockServices({}, undefined, createStockGames(), undefined, undefined, eeprom);

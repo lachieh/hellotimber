@@ -147,6 +147,12 @@ function entryOf(
   if (extras !== undefined && lead !== undefined) {
     throw new Error(`${node.number}: a level with a lead entry takes no extra games.`);
   }
+  // An id is the game's slug (its path): one a stock entry has would make two entries one path.
+  for (const { manifest } of extras?.modules ?? []) {
+    if (treeChildren.some((child) => child.slug === manifest.id)) {
+      throw new Error(`Game "${manifest.id}": its id is the slug of an entry Games already has.`);
+    }
+  }
   const settingsAt = treeChildren.findIndex((c) => c.slug === GAMES_SETTINGS_SLUG);
   const extrasAt = extras === undefined ? -1 : settingsAt < 0 ? treeChildren.length : settingsAt;
   const firstExtra = extrasAt <= 0 ? 1 : orderOf(treeChildren[extrasAt - 1]!) + 1;

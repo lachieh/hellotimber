@@ -54,6 +54,14 @@ const GAME_KEYS: ReadonlySet<string> = new Set([
   "9",
 ]);
 
+/**
+ * The most session time one tick brings (plan 28 open question 1). A host that stopped ticking
+ * (a hidden tab) was not being played, so the session time stands for the rest of the gap, as it
+ * does while a game is suspended; one call then never has to catch up more than a second, well
+ * inside `WATCHDOG_MS.play`.
+ */
+export const SESSION_STEP_MAX_MS = 1000;
+
 /** The LCD before a game has drawn, where the host gives no screen to keep. */
 const BLANK_FRAME = new Uint8Array(GAME_FRAME_BYTES);
 
@@ -224,7 +232,7 @@ class SdkSessionWidget implements Widget {
       return;
     }
     if (!this.#waiting) {
-      this.#elapsedMs += dtMs;
+      this.#elapsedMs += Math.min(dtMs, SESSION_STEP_MAX_MS);
       // A sleeping game costs this comparison; a due wake runs at its own time (the session's).
       const wake = this.#session?.wake() ?? null;
       if (wake !== null && wake <= this.#time) {

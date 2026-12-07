@@ -27,7 +27,7 @@ import { timelineById } from "@hellotimber/nokia-kit/ui/timelines";
 import { note } from "@hellotimber/nokia-kit/ui/widgets/note";
 import { describe, expect, it } from "vite-plus/test";
 import { StockEeprom } from "../src/firmware/eeprom";
-import { createSdkShell, GAME_ERROR_LINES } from "../src/games/sdk/session";
+import { createSdkShell, GAME_ERROR_LINES, SESSION_STEP_MAX_MS } from "../src/games/sdk/session";
 import {
   createMemoryStorage,
   createStockPhone,
@@ -273,6 +273,18 @@ describe("the session widget (D4, D6)", () => {
     // The next wake is still due at 300, not a period after the late tick.
     g.rig.advance(50, 50);
     expect(g.fixture.calls.at(-1)).toEqual({ call: "update", at: 300 });
+  });
+
+  it("moves the session time at most SESSION_STEP_MAX_MS in one tick (a host that stopped ticking)", () => {
+    const g = gameRig();
+    g.open();
+    // A hidden tab: no tick for a minute, then one.
+    g.rig.advance(60_000, 60_000);
+    expect(g.spy.advances).toEqual([SESSION_STEP_MAX_MS]);
+    expect(g.fixture.calls.at(-1)).toEqual({ call: "update", at: SESSION_STEP_MAX_MS });
+    // Play goes on from there at the kernel's pace.
+    g.rig.advance(100, 100);
+    expect(g.fixture.calls.at(-1)).toEqual({ call: "update", at: SESSION_STEP_MAX_MS + 100 });
   });
 
   it("does not call a sleeping game, however many ticks pass", () => {
