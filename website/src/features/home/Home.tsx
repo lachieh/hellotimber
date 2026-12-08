@@ -1,12 +1,8 @@
 import * as stylex from "@stylexjs/stylex";
 import type { ReactNode } from "react";
-import { Catalogue, CatalogueMain, Masthead } from "../../components/Catalogue";
-import { Contents, ContentsMenu } from "../../components/Contents";
-import { TextLink } from "../../components/Link";
-import { SoundSwitch } from "../../components/SoundSwitch";
-import { REPOSITORIES } from "../../content/links";
-import { updateSettings, useSettings } from "../../settings";
-import { color, media, page } from "../../tokens.stylex";
+import { CatalogueMain } from "../../components/Catalogue";
+import { SiteCatalogue } from "../../components/SiteCatalogue";
+import { media, page } from "../../tokens.stylex";
 import { PhoneExhibit } from "./PhoneExhibit";
 import type { HomeView } from "./view";
 import { HomeViewContext } from "./view-context";
@@ -33,50 +29,15 @@ const styles = stylex.create({
       [media.narrow]: '"head" "exhibit" "main" "colophon"',
     },
   },
-  colophon: {
-    gridArea: "colophon",
-    position: "relative",
-    zIndex: 2,
-    display: "grid",
-    gap: "0.75rem",
-    justifyItems: "start",
-    marginTop: { default: "3rem", [media.narrow]: "2.5rem" },
-    paddingTop: "0.75rem",
-    borderTopWidth: 1,
-    borderTopStyle: "solid",
-    borderTopColor: color.hairline,
-    fontSize: page.label,
-    lineHeight: 1.35,
-  },
-  links: { display: "grid", gap: "0.375rem" },
 });
-
-function Colophon() {
-  const { muted } = useSettings();
-  return (
-    <footer {...stylex.props(styles.colophon)}>
-      <SoundSwitch checked={!muted} onChange={() => updateSettings({ muted: !muted })} />
-      <ul {...stylex.props(styles.links)}>
-        <li>
-          <TextLink href={REPOSITORIES.source.href}>Source</TextLink>
-        </li>
-      </ul>
-    </footer>
-  );
-}
 
 export function Home({ view, children }: { view: HomeView | undefined; children: ReactNode }) {
   return (
-    <Catalogue style={styles.home}>
-      <Masthead>
-        <ContentsMenu />
-      </Masthead>
-      <Contents />
+    <SiteCatalogue style={styles.home}>
       <PhoneExhibit view={view} />
       <CatalogueMain>
         <HomeViewContext.Provider value={view}>{children}</HomeViewContext.Provider>
       </CatalogueMain>
-      <Colophon />
-    </Catalogue>
+    </SiteCatalogue>
   );
 }

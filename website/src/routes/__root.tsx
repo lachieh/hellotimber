@@ -1,7 +1,7 @@
 import * as stylex from "@stylexjs/stylex";
 import { ClientOnly, HeadContent, Scripts, createRootRoute } from "@tanstack/react-router";
 import { lazy, Suspense, useEffect } from "react";
-import { RouteLink } from "../components/Link";
+import { RouteNotFound } from "../components/RouteError";
 import { site } from "../content/site";
 import { RETURN_VISIT_SCRIPT } from "../features/phone/return-visit";
 import { personJsonLd } from "../seo";
@@ -51,7 +51,7 @@ export const Route = createRootRoute({
     ],
   }),
   shellComponent: RootDocument,
-  notFoundComponent: NotFound,
+  notFoundComponent: RouteNotFound,
 });
 
 const styles = stylex.create({
@@ -76,32 +76,7 @@ const styles = stylex.create({
     caretColor: color.signal,
     scrollbarColor: `${color.hairline} ${color.paper}`,
   },
-  notFound: {
-    maxWidth: "40rem",
-    marginBlock: "4rem",
-    marginInline: "auto",
-    paddingInline: "1.5rem",
-  },
-  notFoundTitle: {
-    marginBottom: "1rem",
-    fontSize: "2rem",
-    fontWeight: 600,
-    letterSpacing: "-0.015em",
-  },
 });
-
-/** Any URL that isn't a page (plan 32 D15: the old `/menu/...` ones too, with no redirects). */
-function NotFound() {
-  return (
-    <main {...stylex.props(styles.notFound)}>
-      <h1 {...stylex.props(styles.notFoundTitle)}>Not found</h1>
-      <p>There's no page here.</p>
-      <p>
-        <RouteLink to="/">Back to the phone</RouteLink>
-      </p>
-    </main>
-  );
-}
 
 /** In dev, StyleX's CSS is refetched as components change (a build has it in global.css). */
 function useStyleXHotReload() {
