@@ -46,7 +46,11 @@ export const SELF_TEST_WORKER_SOURCE = `addEventListener("message", function (ev
     }
     addEventListener("securitypolicyviolation", onViolation);
     addEventListener("message", onFrameMessage);
-    var outcome = Promise.resolve().then(function () {
+    // Gecko can hang when the next probe starts in the microtask that follows a CSP event.
+    // Start each attempt in a new task so the browser can finish dispatching the previous event.
+    var outcome = new Promise(function (resolve) {
+      setTimeout(resolve, 0);
+    }).then(function () {
       return attempt(url);
     }).then(
       function () { return "allowed"; },
