@@ -1,7 +1,7 @@
 import * as stylex from "@stylexjs/stylex";
 import { useRouter, type ErrorComponentProps } from "@tanstack/react-router";
-import { use, type ReactNode } from "react";
-import { media, page } from "../tokens.stylex";
+import { use, useId, useState, type ReactNode } from "react";
+import { color, ease, media, page } from "../tokens.stylex";
 import { CatalogueMain, CatalogueMainContext } from "./Catalogue";
 import { Display, Standfirst } from "./Display";
 import { focus } from "./focus";
@@ -41,12 +41,27 @@ const styles = stylex.create({
     touchAction: "manipulation",
     opacity: { default: 1, ":active": 0.6 },
   },
+  detailToggle: {
+    padding: 0,
+    borderWidth: 0,
+    backgroundColor: "transparent",
+    color: "inherit",
+    font: "inherit",
+    cursor: "pointer",
+    textDecorationLine: "underline",
+    textDecorationThickness: "1px",
+    textDecorationColor: {
+      default: `color-mix(in oklch, ${color.ink} 35%, transparent)`,
+      ":hover": color.ink,
+    },
+    textUnderlineOffset: "0.22em",
+    transitionProperty: "text-decoration-color",
+    transitionDuration: "150ms",
+    transitionTimingFunction: ease.out,
+  },
   detail: {
     maxWidth: "100%",
     paddingTop: "0.75rem",
-    borderTopWidth: 1,
-    borderTopStyle: "solid",
-    borderTopColor: "currentColor",
     fontFamily: 'ui-monospace, "SF Mono", Menlo, monospace',
     fontSize: page.label,
     lineHeight: 1.5,
@@ -61,11 +76,31 @@ const styles = stylex.create({
  */
 export function RouteError({ error }: ErrorComponentProps) {
   const router = useRouter();
+  const detailId = useId();
+  const [expanded, setExpanded] = useState(false);
   return (
     <ErrorPage>
       <div role="alert" {...stylex.props(styles.error)}>
         <Display>Something broke</Display>
-        <Standfirst>This page hit an error and couldn't finish.</Standfirst>
+        <Standfirst>
+          This page hit an error
+          {import.meta.env.DEV && (
+            <>
+              {" ("}
+              <button
+                type="button"
+                aria-expanded={expanded}
+                aria-controls={detailId}
+                onClick={() => setExpanded((open) => !open)}
+                {...stylex.props(focus.ring, styles.detailToggle)}
+              >
+                see the error
+              </button>
+              {")"}
+            </>
+          )}{" "}
+          and couldn't finish.
+        </Standfirst>
         <div {...stylex.props(styles.actions)}>
           <button
             type="button"
@@ -74,10 +109,10 @@ export function RouteError({ error }: ErrorComponentProps) {
           >
             Try again
           </button>
-          <RouteLink to="/">Back to the phone</RouteLink>
+          <RouteLink to="/">Back</RouteLink>
         </div>
         {import.meta.env.DEV && (
-          <pre {...stylex.props(styles.detail)}>
+          <pre id={detailId} hidden={!expanded} {...stylex.props(styles.detail)}>
             {error instanceof Error ? error.message : String(error)}
           </pre>
         )}

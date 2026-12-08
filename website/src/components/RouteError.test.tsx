@@ -10,7 +10,7 @@ import {
 } from "@tanstack/react-router";
 import { act } from "react";
 import { createRoot, type Root } from "react-dom/client";
-import { afterEach, expect, it } from "vite-plus/test";
+import { afterEach, expect, it, vi } from "vite-plus/test";
 import { CatalogueMain } from "./Catalogue";
 import { SiteCatalogue } from "./SiteCatalogue";
 import { RouteError } from "./RouteError";
@@ -22,11 +22,17 @@ let root: Root;
 afterEach(() => {
   act(() => root.unmount());
   host.remove();
+  vi.unstubAllEnvs();
 });
 
-it.each([false, true])(
-  "renders and retries a route error (inside layout: %s)",
-  async (insideLayout) => {
+it.each([
+  { insideLayout: false, dev: true },
+  { insideLayout: true, dev: true },
+  { insideLayout: true, dev: false },
+])(
+  "renders and retries a route error (inside layout: $insideLayout, dev: $dev)",
+  async ({ insideLayout, dev }) => {
+    vi.stubEnv("DEV", dev);
     let failing = true;
     const rootRoute = createRootRoute({ component: insideLayout ? CatalogueLayout : Outlet });
     const pageRoute = createRoute({
@@ -55,9 +61,25 @@ it.each([false, true])(
     expect(page.getAllByRole("navigation", { name: "Contents" })).toHaveLength(2);
     expect(page.getByRole("contentinfo")).toBeDefined();
     const alert = within(within(page.getByRole("main")).getByRole("alert"));
-    expect(alert.getByText("The loader failed")).toBeDefined();
+    if (dev) {
+      const detail = alert.getByText("The loader failed");
+      expect(detail.closest("[hidden]")).toBe(detail);
+      const toggle = alert.getByRole("button", { name: "see the error" });
+      expect(toggle.getAttribute("aria-expanded")).toBe("false");
+      expect(toggle.getAttribute("aria-controls")).toBe(detail.id);
+      act(() => toggle.click());
+      expect(toggle.getAttribute("aria-expanded")).toBe("true");
+      expect(detail.closest("[hidden]")).toBeNull();
+      act(() => toggle.click());
+      expect(toggle.getAttribute("aria-expanded")).toBe("false");
+      expect(detail.closest("[hidden]")).toBe(detail);
+    } else {
+      expect(alert.getByText("This page hit an error and couldn't finish.")).toBeDefined();
+      expect(alert.queryByRole("button", { name: "see the error" })).toBeNull();
+      expect(alert.queryByText("The loader failed")).toBeNull();
+    }
     expect(alert.getByRole("heading", { level: 1 }).textContent).toBe("Something broke");
-    expect(alert.getByRole("link", { name: "Back to the phone" }).getAttribute("href")).toBe("/");
+    expect(alert.getByRole("link", { name: "Back" }).getAttribute("href")).toBe("/");
     expect(page.queryByText("The page")).toBeNull();
 
     failing = false;
