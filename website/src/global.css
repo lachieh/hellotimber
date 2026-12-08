@@ -29,6 +29,22 @@
     U+A720-A7FF;
 }
 
+/* CHIMERA's vector font (AV Hershey Simplex, CC0), for /exp/scatman-chimera: its renderer writes
+   the words at the mouths in it. */
+@font-face {
+  font-family: "Hershey";
+  src: url("/exp/scatman-chimera/fonts/AVHersheySimplexLight.otf") format("opentype");
+  font-weight: 100 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Hershey";
+  src: url("/exp/scatman-chimera/fonts/AVHersheySimplexMedium.otf") format("opentype");
+  font-weight: 401 900;
+  font-display: swap;
+}
+
 /* Ink on paper, inverted (tokens.stylex.ts `color.ink`, `color.paper`). */
 ::selection {
   background: oklch(21% 0.004 95);

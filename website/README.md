@@ -43,7 +43,7 @@ src/
 │   └── now.tsx, work.tsx, snake.tsx, api/sms.ts, rss[.]xml.ts, sitemap[.]xml.ts
 ├── features/
 │   ├── home/            the portfolio page around the phone: layout, contents, exhibit, section pages
-│   ├── experiments/     nokia-emulator/, website-2017/
+│   ├── experiments/     nokia-emulator/, website-2017/, scatman/, scatman-chimera/
 │   ├── phone/           the handset: runtime, storage, sound and reveal, plus the homepage's
 │   │                    firmware, 3D slot, URL sync and SMS replies
 │   └── writing/         the post pipeline: index, frontmatter, feed, reading layout

@@ -1,36 +1,29 @@
 import { ClientOnly, createFileRoute } from "@tanstack/react-router";
 import { lazy, Suspense } from "react";
-import { ExpFrame } from "../../exp/ExpFrame";
+import { ExpFrame, ExperimentLoading } from "../../components/ExperimentFrame";
 import { pageHead } from "../../seo";
 
 /** The display and its data load after the frame, in their own chunk. */
-const ScatmanChimera = lazy(() => import("../../exp/scatman-chimera/ScatmanChimera"));
+const ScatmanChimera = lazy(
+  () => import("../../features/experiments/scatman-chimera/ScatmanChimera"),
+);
 
-const DESCRIPTION =
+const description =
   "A music video sung entirely by a physical model of the voice: eight simulated singers, each on the 3D head that moved to make its sound.";
 
-export const Route = createFileRoute("/exp/scatman-chimera")({
-  head: () => ({
-    ...pageHead({ section: "Scatman, for eight voices", description: DESCRIPTION }),
-    links: [
-      { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" as const },
-      {
-        rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap",
-      },
-    ],
-  }),
-  component: ScatmanChimeraRoute,
-});
+const experiment = { title: "Scatman", subtitle: "for eight simulated voices" };
 
-function ScatmanChimeraRoute() {
-  return (
-    <ExpFrame title="Scatman" subtitle="for eight simulated voices">
-      <ClientOnly fallback={<p className="exp-loading">Loading the band…</p>}>
-        <Suspense fallback={<p className="exp-loading">Loading the band…</p>}>
+const loading = <ExperimentLoading>Loading the band…</ExperimentLoading>;
+
+export const Route = createFileRoute("/exp/scatman-chimera")({
+  head: () => pageHead({ section: "Scatman, for eight voices", description }),
+  component: () => (
+    <ExpFrame {...experiment}>
+      <ClientOnly fallback={loading}>
+        <Suspense fallback={loading}>
           <ScatmanChimera />
         </Suspense>
       </ClientOnly>
     </ExpFrame>
-  );
-}
+  ),
+});

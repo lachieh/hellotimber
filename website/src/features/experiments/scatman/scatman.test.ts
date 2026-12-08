@@ -3,10 +3,10 @@ import { COMPOSER_LIMIT, parseTokens, toneMs, toneProgram } from "@hellotimber/n
 import { missingStockGlyphs } from "@hellotimber/nokia-kit/ui/resources";
 import { Framebuffer } from "@hellotimber/phone-screen";
 import { describe, expect, it } from "vite-plus/test";
-import { CAST, cueAt, CUES, framing, SHOTS } from "../src/exp/scatman/cast";
-import { lcdArt, paintComposer, paintCreature, paintFace } from "../src/exp/scatman/lcd";
-import { planHash, PRE_ROLL_S, SYNC_CLICK_S } from "../src/exp/scatman/score/render";
-import { RIFF_NOTATION, RIFF_NOTES, RIFF_S, RIFF_TEMPO } from "../src/exp/scatman/score/riff";
+import { CAST, cueAt, CUES, framing, SHOTS } from "./cast";
+import { lcdArt, paintComposer, paintCreature, paintFace } from "./lcd";
+import { planHash, PRE_ROLL_S, SYNC_CLICK_S } from "./score/render";
+import { RIFF_NOTATION, RIFF_NOTES, RIFF_S, RIFF_TEMPO } from "./score/riff";
 import {
   at,
   BAR_S,
@@ -18,9 +18,9 @@ import {
   riffPlays,
   sectionAt,
   SOLOS,
-} from "../src/exp/scatman/score/score";
-import { Tracks } from "../src/exp/scatman/tracks";
-import { songStart } from "../src/exp/scatman/transport";
+} from "./score/score";
+import { Tracks } from "./tracks";
+import { songStart } from "./transport";
 
 describe("the riff", () => {
   const tokens = parseTokens(RIFF_NOTATION);
@@ -121,7 +121,7 @@ describe("the score", () => {
 
 describe("the rendered audio", () => {
   const render = JSON.parse(
-    readFileSync(new URL("../public/exp/scatman/render.json", import.meta.url), "utf8"),
+    readFileSync(new URL("../../../../public/exp/scatman/render.json", import.meta.url), "utf8"),
   ) as {
     plan: string;
     master: number;

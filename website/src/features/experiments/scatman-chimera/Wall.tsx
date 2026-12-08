@@ -8,10 +8,12 @@
 //
 // This module reaches CHIMERA's engine at import (its catalogue): load it only once
 // `initChimera` has resolved.
+import * as stylex from "@stylexjs/stylex";
 import { useEffect, useRef, useState } from "react";
 import * as THREE from "three";
 import { mouthWords } from "./chimera/ui/mouthWords.ts";
 import { label, labelWidth } from "./chimera/ui/render/vector.ts";
+import { instrument } from "../../../tokens.stylex";
 import { CAST, cueAt } from "./cast";
 import { pointerOver } from "./pointer";
 import { Singer } from "./singer";
@@ -207,6 +209,26 @@ function plainWall(): boolean {
 }
 /** A plain wall draws at most this many pixels across. */
 const PLAIN_WIDTH_PX = 1440;
+
+const styles = stylex.create({
+  // A 16:9 picture, as large as the frame it stands in lets it be.
+  wall: {
+    position: "absolute",
+    top: "50%",
+    left: "50%",
+    width: "min(100cqw, 100cqh * 16 / 9)",
+    height: "auto",
+    aspectRatio: "16 / 9",
+    transform: "translate(-50%, -50%)",
+  },
+  failed: {
+    display: "grid",
+    placeItems: "center",
+    height: "100%",
+    margin: 0,
+    color: instrument.text2,
+  },
+});
 
 /** The band on the wall. */
 export default function Wall({ song, staging }: { song: Song; staging: Staging }) {
@@ -734,11 +756,12 @@ export default function Wall({ song, staging }: { song: Song; staging: Staging }
     };
   }, [song]);
 
-  if (failed) return <p className="chim-wall__failed">The wall needs WebGL.</p>;
+  if (failed) return <p {...stylex.props(styles.failed)}>The wall needs WebGL.</p>;
   return (
     <canvas
       ref={canvasRef}
-      className="chim-wall"
+      {...stylex.props(styles.wall)}
+      data-wall=""
       role="img"
       aria-label="The band on a wall of overlapping panels: faces, mouths and throats, cut on the bar"
     />

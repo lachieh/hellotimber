@@ -195,16 +195,16 @@ plan 13) is gitignored and **never committed**; nothing from `$REF/extracted` is
 ## Rendered audio (the Scatman experiments)
 
 `/exp/scatman` (twelve 3310s) and `/exp/scatman-chimera` (eight of CHIMERA's own 3D heads) play
-audio rendered from their scores (`website/src/exp/scatman/score/`,
-`website/src/exp/scatman-chimera/score.ts`). The score is the source: after changing one, rerun
+audio rendered from their scores (`website/src/features/experiments/scatman/score/`,
+`website/src/features/experiments/scatman-chimera/score.ts`). The score is the source: after changing one, rerun
 `mise exec -- vp run website#scatman-render` or `website#scatman-chimera-render` (needs `cargo`
 and `ffmpeg` on PATH; a minute or two) and commit what it writes under
-`website/public/exp/<experiment>/`. `website/tests/scatman.test.ts` and
-`scatman-chimera.test.ts` fail while that audio is older than its score, or out of tune or out of
+`website/public/exp/<experiment>/`. The test beside each (`scatman.test.ts`,
+`scatman-chimera.test.ts`) fails while that audio is older than its score, or out of tune or out of
 time against it. In `/exp/scatman` the phone's riff is not in the audio: the page plays it live
 from `score/riff.ts`, which the test holds to the firmware's Composer program.
 
-`website/src/exp/scatman-chimera/chimera/` is CHIMERA's own head renderer and engine facade,
+`website/src/features/experiments/scatman-chimera/chimera/` is CHIMERA's own head renderer and engine facade,
 copied at a pinned commit (its README lists the commit, how its `chimera.wasm` is built, and the
 two changed lines). It is not ours to restyle: the formatter and linter skip it.
 

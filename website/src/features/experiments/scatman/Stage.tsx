@@ -1,3 +1,4 @@
+import * as stylex from "@stylexjs/stylex";
 import { Nokia3310 } from "@hellotimber/phone-3d";
 import type { Nokia3310Key } from "@hellotimber/phone-3d";
 import { Framebuffer } from "@hellotimber/phone-screen";
@@ -240,11 +241,13 @@ function Camera({ song }: { song: Song }) {
   return null;
 }
 
+const styles = stylex.create({ canvas: { position: "absolute", inset: 0 } });
+
 /** The band on its stage: twelve phones, the lights and the camera, all following `song`. */
 export function Stage({ song }: { song: Song }) {
   return (
     <Canvas
-      className="scat-stage__canvas"
+      {...stylex.props(styles.canvas)}
       dpr={[1, 2]}
       camera={{ fov: FOV, near: 1, far: 400, position: [0, 9, 80] }}
       gl={{ antialias: true, alpha: true }}

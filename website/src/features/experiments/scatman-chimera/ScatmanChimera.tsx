@@ -1,3 +1,4 @@
+import * as stylex from "@stylexjs/stylex";
 import { Pause, Play } from "lucide-react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { ComponentType } from "react";
@@ -10,7 +11,8 @@ import type { Song, Staging } from "./song";
 import { FOLLOW, LAYOUTS } from "./storyboard";
 import type { TeleFile } from "./tele";
 import { Transport } from "./transport";
-import "./scatman-chimera.css";
+import { instrumentStyles } from "../../../components/controls/instrument";
+import { instrument, instrumentFont } from "../../../tokens.stylex";
 
 const FILES = "/exp/scatman-chimera";
 
@@ -27,6 +29,171 @@ const HOLDS: Readonly<Record<Visual, readonly { readonly id: string; readonly na
   wall: LAYOUTS,
   heads: GROUPS,
 };
+
+/** CHIMERA's own vector-display palette: blue for structure, amber for sound. */
+const BLUE = "#4fb6f2";
+const BLUE_DIM = "rgba(79, 182, 242, 0.16)";
+const AMBER = "#ffb340";
+const AMBER_DIM = "rgba(255, 179, 64, 0.14)";
+
+// The display, a transport under it, the layouts when asked for, and the band's switches: the
+// experiments' instrument panel in CHIMERA's colours.
+const styles = stylex.create({
+  page: {
+    display: "grid",
+    gridTemplateRows: "minmax(0, 1fr)",
+    gridAutoRows: "auto",
+    height: "100%",
+    minHeight: 0,
+    accentColor: BLUE,
+  },
+  stage: { position: "relative", minHeight: 0, backgroundColor: "#000" },
+  // What a video of the display would hold: the whole stage.
+  frame: { position: "absolute", inset: 0, containerType: "size" },
+  start: {
+    position: "absolute",
+    inset: 0,
+    display: "grid",
+    placeContent: "center",
+    justifyItems: "center",
+    gap: 14,
+    padding: 24,
+    backgroundColor: "rgba(0, 0, 0, 0.6)",
+    textAlign: "center",
+  },
+  startButton: {
+    display: "inline-flex",
+    alignItems: "center",
+    gap: 10,
+    paddingBlock: 12,
+    paddingInline: 22,
+    borderWidth: 1,
+    borderStyle: "solid",
+    borderColor: BLUE,
+    borderRadius: 4,
+    backgroundColor: { default: BLUE_DIM, ":hover": "rgba(79, 182, 242, 0.26)" },
+    color: BLUE,
+    fontFamily: instrumentFont.sans,
+    fontSize: 14,
+    fontWeight: 500,
+    lineHeight: 1,
+    cursor: "pointer",
+  },
+  startButtonWaiting: {
+    borderColor: instrument.lineStrong,
+    backgroundColor: BLUE_DIM,
+    color: instrument.text2,
+    cursor: "default",
+  },
+  startNote: {
+    maxWidth: "46ch",
+    margin: 0,
+    color: instrument.text2,
+    fontSize: 13,
+    lineHeight: 1.5,
+  },
+  bar: {
+    display: "flex",
+    alignItems: "center",
+    gap: 12,
+    paddingBlock: 8,
+    paddingInline: 14,
+    borderTopWidth: 1,
+    borderTopStyle: "solid",
+    borderTopColor: instrument.line,
+    backgroundColor: instrument.surface,
+  },
+  play: {
+    display: "grid",
+    placeItems: "center",
+    flexGrow: 0,
+    flexShrink: 0,
+    width: 28,
+    height: 28,
+    padding: 0,
+    borderWidth: 1,
+    borderStyle: "solid",
+    borderColor: instrument.lineStrong,
+    borderRadius: 4,
+    backgroundColor: instrument.surface2,
+    color: instrument.text,
+    cursor: "pointer",
+  },
+  playWaiting: { color: instrument.text3, cursor: "default" },
+  scrub: { flexGrow: 1, flexShrink: 1, flexBasis: "0%", minWidth: 0 },
+  visual: { display: "flex", flexGrow: 0, flexShrink: 0, gap: 4 },
+  // A choice on the bar: a visual, the layouts' switch, a layout.
+  choice: {
+    flexGrow: 0,
+    flexShrink: 0,
+    height: 28,
+    paddingBlock: 0,
+    paddingInline: 8,
+    borderWidth: 1,
+    borderStyle: "solid",
+    borderColor: instrument.lineStrong,
+    borderRadius: 4,
+    backgroundColor: instrument.surface2,
+    color: instrument.text2,
+    fontFamily: instrumentFont.mono,
+    fontSize: 11,
+    fontWeight: 500,
+    lineHeight: 1,
+    cursor: "pointer",
+  },
+  chosen: { borderColor: BLUE, backgroundColor: BLUE_DIM, color: BLUE },
+  open: { borderColor: instrument.text2, color: instrument.text },
+  // The layouts a listener may hold the display on.
+  layouts: {
+    display: "flex",
+    flexWrap: "wrap",
+    gap: 4,
+    paddingBlock: 8,
+    paddingInline: 14,
+    borderTopWidth: 1,
+    borderTopStyle: "solid",
+    borderTopColor: instrument.line,
+    backgroundColor: instrument.surface,
+  },
+  cast: {
+    display: "flex",
+    flexWrap: "wrap",
+    rowGap: 4,
+    columnGap: 6,
+    margin: 0,
+    paddingTop: 8,
+    paddingInline: 14,
+    paddingBottom: 10,
+    borderTopWidth: 1,
+    borderTopStyle: "solid",
+    borderTopColor: instrument.line,
+    backgroundColor: instrument.bg,
+    listStyleType: "none",
+  },
+  performer: {
+    display: "flex",
+    gap: 6,
+    paddingBlock: 3,
+    paddingInline: 8,
+    borderWidth: 1,
+    borderStyle: "solid",
+    borderColor: { default: instrument.line, ":hover": instrument.lineStrong },
+    borderRadius: 3,
+    backgroundColor: "transparent",
+    color: instrument.text2,
+    fontFamily: "inherit",
+    fontSize: "inherit",
+    lineHeight: "inherit",
+    cursor: "pointer",
+    transitionProperty: "color, border-color, background-color",
+    transitionDuration: "120ms",
+  },
+  // A performer switched off.
+  off: { borderStyle: "dashed", color: instrument.text3, textDecorationLine: "line-through" },
+  sounding: { borderColor: AMBER, backgroundColor: AMBER_DIM, color: instrument.text },
+  plays: { color: instrument.text3 },
+  playsSounding: { color: AMBER },
+});
 
 type Loading = "idle" | "loading" | "ready" | "failed";
 
@@ -153,23 +320,27 @@ export default function ScatmanChimera() {
   const Display = displays?.[visual];
 
   return (
-    <div className="chim">
-      <div className="chim-stage">
-        <div className="chim-frame">
+    <div {...stylex.props(styles.page)}>
+      <div {...stylex.props(styles.stage)}>
+        <div {...stylex.props(styles.frame)}>
           {Display !== undefined && <Display song={song} staging={staging} />}
         </div>
         {!playing && time === 0 && (
-          <div className="chim-start">
+          <div {...stylex.props(styles.start)}>
             <button
               type="button"
-              className="chim-start__button"
+              {...stylex.props(
+                instrumentStyles.focus,
+                styles.startButton,
+                waiting && styles.startButtonWaiting,
+              )}
               onClick={() => void toggle()}
               disabled={waiting}
             >
               <Play size={18} strokeWidth={1.5} aria-hidden="true" />
               {loading === "loading" ? "Loading the band…" : "Play"}
             </button>
-            <p className="chim-start__note">
+            <p {...stylex.props(styles.startNote)}>
               {loading === "failed"
                 ? "The band didn't load. Reload to try again."
                 : "Eight voices, no instruments. Every sound is air moving through a modelled throat, and each head moves as the engine moved it to sing."}
@@ -177,10 +348,10 @@ export default function ScatmanChimera() {
           </div>
         )}
       </div>
-      <div className="chim-bar">
+      <div {...stylex.props(styles.bar)}>
         <button
           type="button"
-          className="chim-bar__play"
+          {...stylex.props(instrumentStyles.focus, styles.play, waiting && styles.playWaiting)}
           onClick={() => void toggle()}
           aria-label={label}
           disabled={waiting}
@@ -192,7 +363,7 @@ export default function ScatmanChimera() {
           )}
         </button>
         <input
-          className="chim-bar__scrub"
+          {...stylex.props(instrumentStyles.focus, styles.scrub)}
           type="range"
           min={0}
           max={DURATION_S}
@@ -205,12 +376,16 @@ export default function ScatmanChimera() {
             setTime(Number(event.target.value));
           }}
         />
-        <div className="chim-bar__visual" role="group" aria-label="Visual">
+        <div {...stylex.props(styles.visual)} role="group" aria-label="Visual">
           {VISUALS.map(([id, name]) => (
             <button
               key={id}
               type="button"
-              className="chim-bar__format"
+              {...stylex.props(
+                instrumentStyles.focus,
+                styles.choice,
+                visual === id && styles.chosen,
+              )}
               aria-pressed={visual === id}
               onClick={() => setVisual(id)}
             >
@@ -220,7 +395,7 @@ export default function ScatmanChimera() {
         </div>
         <button
           type="button"
-          className="chim-bar__format"
+          {...stylex.props(instrumentStyles.focus, styles.choice, choosing && styles.open)}
           aria-expanded={choosing}
           aria-controls="chim-view"
           onClick={() => setChoosing(!choosing)}
@@ -229,12 +404,16 @@ export default function ScatmanChimera() {
         </button>
       </div>
       {choosing && (
-        <div id="chim-view" className="chim-view" role="group" aria-label="Layout">
+        <div id="chim-view" {...stylex.props(styles.layouts)} role="group" aria-label="Layout">
           {[{ id: FOLLOW, name: "Song" }, ...HOLDS[visual]].map((layout) => (
             <button
               key={layout.id}
               type="button"
-              className="chim-bar__format"
+              {...stylex.props(
+                instrumentStyles.focus,
+                styles.choice,
+                held[visual] === layout.id && styles.chosen,
+              )}
               aria-pressed={held[visual] === layout.id}
               onClick={() => setHeld({ ...held, [visual]: layout.id })}
             >
@@ -243,21 +422,29 @@ export default function ScatmanChimera() {
           ))}
         </div>
       )}
-      <ul className="chim-cast" aria-label="The band: switch a performer off or on">
+      <ul {...stylex.props(styles.cast)} aria-label="The band: switch a performer off or on">
         {CAST.map((performer) => {
           const on = !off.split(" ").includes(performer.id);
+          const sounds = on && lit.includes(performer.id);
           return (
             <li key={performer.id}>
               <button
                 type="button"
-                className="chim-cast__performer"
+                {...stylex.props(
+                  instrumentStyles.focus,
+                  styles.performer,
+                  !on && styles.off,
+                  sounds && styles.sounding,
+                )}
                 data-performer={performer.id}
-                data-sounding={on && lit.includes(performer.id) ? "" : undefined}
+                data-sounding={sounds ? "" : undefined}
                 aria-pressed={on}
                 onClick={() => setVoice(performer.id, !on)}
               >
-                <span className="chim-cast__name">{performer.name}</span>
-                <span className="chim-cast__plays">{performer.plays}</span>
+                <span>{performer.name}</span>
+                <span {...stylex.props(styles.plays, sounds && styles.playsSounding)}>
+                  {performer.plays}
+                </span>
               </button>
             </li>
           );

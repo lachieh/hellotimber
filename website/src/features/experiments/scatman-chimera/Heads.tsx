@@ -3,8 +3,10 @@
 //
 // This module reaches CHIMERA's engine at import (its catalogue): load it only once
 // `initChimera` has resolved.
+import * as stylex from "@stylexjs/stylex";
 import { useEffect, useRef, useState } from "react";
 import * as THREE from "three";
+import { instrument, instrumentFont } from "../../../tokens.stylex";
 import { V } from "./chimera/ui/colors.ts";
 import { mouthWords } from "./chimera/ui/mouthWords.ts";
 import { Glow } from "./chimera/ui/render/vector.ts";
@@ -22,6 +24,46 @@ const NARROW_PANE = 0.8;
 const HAT_ROOM = 1.14;
 /** With more heads than this on the display, each draws every other frame. */
 const FULL_RATE_HEADS = 4;
+
+/** The band's display narrower than this (px) names each head without saying what it sings. */
+const NARROW = "@container (max-width: 640px)";
+
+const styles = stylex.create({
+  heads: { position: "absolute", inset: 0, containerType: "inline-size" },
+  head: { position: "absolute" },
+  offstage: { display: "none" },
+  /** A head's box on the display, in percent of it. */
+  cell: (x: number, y: number, width: number, height: number) => ({
+    left: `${x}%`,
+    top: `${y}%`,
+    width: `${width}%`,
+    height: `${height}%`,
+  }),
+  fill: { display: "block", width: "100%", height: "100%" },
+  // In CHIMERA's vector font (global.css), as its renderer writes the words at the mouths.
+  label: {
+    position: "absolute",
+    top: 10,
+    left: 12,
+    margin: 0,
+    color: "#4fb6f2",
+    fontFamily: `"Hershey", ${instrumentFont.mono}`,
+    fontSize: { default: 15, [NARROW]: 12 },
+    fontWeight: 500,
+    lineHeight: 1,
+    letterSpacing: "0.14em",
+    textTransform: "uppercase",
+  },
+  name: { color: "#eef6f8" },
+  plays: { display: { default: null, [NARROW]: "none" } },
+  failed: {
+    display: "grid",
+    placeItems: "center",
+    height: "100%",
+    margin: 0,
+    color: instrument.text2,
+  },
+});
 
 /** One singer's head in its pane. `facing` is the side of the display it looks towards. */
 function Head({
@@ -137,11 +179,16 @@ function Head({
   }, [performer, song]);
 
   return (
-    <div ref={wrapRef} className="chim-head__view">
+    <div ref={wrapRef} {...stylex.props(styles.fill)}>
       {failed ? (
-        <p className="chim-head__failed">This head needs WebGL.</p>
+        <p {...stylex.props(styles.failed)}>This head needs WebGL.</p>
       ) : (
-        <canvas ref={canvasRef} role="img" aria-label={`${performer.name}, ${performer.plays}`} />
+        <canvas
+          ref={canvasRef}
+          {...stylex.props(styles.fill)}
+          role="img"
+          aria-label={`${performer.name}, ${performer.plays}`}
+        />
       )}
     </div>
   );
@@ -178,25 +225,26 @@ export default function Heads({ song, staging }: { song: Song; staging: Staging 
   );
   const stride = cells.size > FULL_RATE_HEADS ? 2 : 1;
   return (
-    <div ref={stage} className="chim-heads">
+    <div ref={stage} {...stylex.props(styles.heads)}>
       {CAST.map((performer) => {
         const cell = cells.get(performer.id);
-        const style =
+        const place =
           cell === undefined
-            ? { display: "none" }
-            : {
-                left: `${cell.x * 100}%`,
-                top: `${cell.y * 100}%`,
-                width: `${cell.width * 100}%`,
-                height: `${cell.height * 100}%`,
-              };
+            ? styles.offstage
+            : styles.cell(cell.x * 100, cell.y * 100, cell.width * 100, cell.height * 100);
         // A head looks into the display: those right of its middle face left.
         const facing = cell !== undefined && cell.x + cell.width / 2 > 0.51 ? -1 : 1;
         return (
-          <div key={performer.id} className="chim-head" style={style} data-head={performer.id}>
+          <div
+            key={performer.id}
+            {...stylex.props(styles.head, place)}
+            data-head={performer.id}
+            data-shown={cell === undefined ? undefined : ""}
+          >
             <Head performer={performer} song={song} facing={facing} stride={stride} />
-            <p className="chim-head__label">
-              <span>{performer.name}</span> <span>{performer.plays}</span>
+            <p {...stylex.props(styles.label)}>
+              <span {...stylex.props(styles.name)}>{performer.name}</span>{" "}
+              <span {...stylex.props(styles.plays)}>{performer.plays}</span>
             </p>
           </div>
         );

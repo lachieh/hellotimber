@@ -19,7 +19,7 @@ import {
   PRE_ROLL_S,
   SYNC_CLICK_S,
   TRACK_CHANNELS,
-} from "../../src/exp/scatman/score/render.ts";
+} from "../../src/features/experiments/scatman/score/render.ts";
 import {
   at,
   DURATION_S,
@@ -28,7 +28,7 @@ import {
   PLAN,
   riffPlays,
   SOLOS,
-} from "../../src/exp/scatman/score/score.ts";
+} from "../../src/features/experiments/scatman/score/score.ts";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "../../..");
 const BAND = join(ROOT, "tools/chimera-band");

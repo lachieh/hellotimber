@@ -26,6 +26,8 @@ import { Route as ApiSmsRouteImport } from './routes/api/sms'
 import { Route as ExpIndexRouteImport } from './routes/exp/index'
 import { Route as ExpHellotimberWebsite2017RouteImport } from './routes/exp/hellotimber-website-2017'
 import { Route as ExpNokiaEmulatorRouteImport } from './routes/exp/nokia-emulator'
+import { Route as ExpScatmanRouteImport } from './routes/exp/scatman'
+import { Route as ExpScatmanChimeraRouteImport } from './routes/exp/scatman-chimera'
 import { Route as WritingSlugRouteImport } from './routes/writing/$slug'
 import { Route as HomeContactChatRouteImport } from './routes/_home/contact_.chat'
 import { Route as HomeGames2048RouteImport } from './routes/_home/games_.2048'
@@ -117,6 +119,16 @@ const ExpNokiaEmulatorRoute = ExpNokiaEmulatorRouteImport.update({
   path: '/nokia-emulator',
   getParentRoute: () => ExpRouteRoute,
 } as any)
+const ExpScatmanRoute = ExpScatmanRouteImport.update({
+  id: '/scatman',
+  path: '/scatman',
+  getParentRoute: () => ExpRouteRoute,
+} as any)
+const ExpScatmanChimeraRoute = ExpScatmanChimeraRouteImport.update({
+  id: '/scatman-chimera',
+  path: '/scatman-chimera',
+  getParentRoute: () => ExpRouteRoute,
+} as any)
 const WritingSlugRoute = WritingSlugRouteImport.update({
   id: '/writing/$slug',
   path: '/writing/$slug',
@@ -159,6 +171,8 @@ export interface FileRoutesByFullPath {
   '/api/sms': typeof ApiSmsRoute
   '/exp/hellotimber-website-2017': typeof ExpHellotimberWebsite2017Route
   '/exp/nokia-emulator': typeof ExpNokiaEmulatorRoute
+  '/exp/scatman': typeof ExpScatmanRoute
+  '/exp/scatman-chimera': typeof ExpScatmanChimeraRoute
   '/writing/$slug': typeof WritingSlugRoute
   '/exp/': typeof ExpIndexRoute
   '/contact/chat': typeof HomeContactChatRoute
@@ -180,6 +194,8 @@ export interface FileRoutesByTo {
   '/api/sms': typeof ApiSmsRoute
   '/exp/hellotimber-website-2017': typeof ExpHellotimberWebsite2017Route
   '/exp/nokia-emulator': typeof ExpNokiaEmulatorRoute
+  '/exp/scatman': typeof ExpScatmanRoute
+  '/exp/scatman-chimera': typeof ExpScatmanChimeraRoute
   '/writing/$slug': typeof WritingSlugRoute
   '/': typeof HomeIndexRoute
   '/exp': typeof ExpIndexRoute
@@ -205,6 +221,8 @@ export interface FileRoutesById {
   '/api/sms': typeof ApiSmsRoute
   '/exp/hellotimber-website-2017': typeof ExpHellotimberWebsite2017Route
   '/exp/nokia-emulator': typeof ExpNokiaEmulatorRoute
+  '/exp/scatman': typeof ExpScatmanRoute
+  '/exp/scatman-chimera': typeof ExpScatmanChimeraRoute
   '/writing/$slug': typeof WritingSlugRoute
   '/_home/': typeof HomeIndexRoute
   '/exp/': typeof ExpIndexRoute
@@ -231,6 +249,8 @@ export interface FileRouteTypes {
     | '/api/sms'
     | '/exp/hellotimber-website-2017'
     | '/exp/nokia-emulator'
+    | '/exp/scatman'
+    | '/exp/scatman-chimera'
     | '/writing/$slug'
     | '/exp/'
     | '/contact/chat'
@@ -252,6 +272,8 @@ export interface FileRouteTypes {
     | '/api/sms'
     | '/exp/hellotimber-website-2017'
     | '/exp/nokia-emulator'
+    | '/exp/scatman'
+    | '/exp/scatman-chimera'
     | '/writing/$slug'
     | '/'
     | '/exp'
@@ -276,6 +298,8 @@ export interface FileRouteTypes {
     | '/api/sms'
     | '/exp/hellotimber-website-2017'
     | '/exp/nokia-emulator'
+    | '/exp/scatman'
+    | '/exp/scatman-chimera'
     | '/writing/$slug'
     | '/_home/'
     | '/exp/'
@@ -418,6 +442,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ExpNokiaEmulatorRouteImport
       parentRoute: typeof ExpRouteRoute
     }
+    '/exp/scatman': {
+      id: '/exp/scatman'
+      path: '/scatman'
+      fullPath: '/exp/scatman'
+      preLoaderRoute: typeof ExpScatmanRouteImport
+      parentRoute: typeof ExpRouteRoute
+    }
+    '/exp/scatman-chimera': {
+      id: '/exp/scatman-chimera'
+      path: '/scatman-chimera'
+      fullPath: '/exp/scatman-chimera'
+      preLoaderRoute: typeof ExpScatmanChimeraRouteImport
+      parentRoute: typeof ExpRouteRoute
+    }
     '/writing/$slug': {
       id: '/writing/$slug'
       path: '/writing/$slug'
@@ -489,12 +527,16 @@ const HomeRouteRouteWithChildren = HomeRouteRoute._addFileChildren(
 interface ExpRouteRouteChildren {
   ExpHellotimberWebsite2017Route: typeof ExpHellotimberWebsite2017Route
   ExpNokiaEmulatorRoute: typeof ExpNokiaEmulatorRoute
+  ExpScatmanRoute: typeof ExpScatmanRoute
+  ExpScatmanChimeraRoute: typeof ExpScatmanChimeraRoute
   ExpIndexRoute: typeof ExpIndexRoute
 }
 
 const ExpRouteRouteChildren: ExpRouteRouteChildren = {
   ExpHellotimberWebsite2017Route: ExpHellotimberWebsite2017Route,
   ExpNokiaEmulatorRoute: ExpNokiaEmulatorRoute,
+  ExpScatmanRoute: ExpScatmanRoute,
+  ExpScatmanChimeraRoute: ExpScatmanChimeraRoute,
   ExpIndexRoute: ExpIndexRoute,
 }
 

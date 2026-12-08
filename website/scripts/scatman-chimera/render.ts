@@ -14,8 +14,14 @@ import { execFileSync } from "node:child_process";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { planHash, TRACK_CHANNELS } from "../../src/exp/scatman-chimera/plan.ts";
-import { at, DURATION_S, MIX, PLAN, SOLOS } from "../../src/exp/scatman-chimera/score.ts";
+import { planHash, TRACK_CHANNELS } from "../../src/features/experiments/scatman-chimera/plan.ts";
+import {
+  at,
+  DURATION_S,
+  MIX,
+  PLAN,
+  SOLOS,
+} from "../../src/features/experiments/scatman-chimera/score.ts";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "../../..");
 const BAND = join(ROOT, "tools/chimera-band");

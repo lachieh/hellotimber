@@ -1,18 +1,8 @@
 import { readFileSync, statSync } from "node:fs";
 import { describe, expect, it } from "vite-plus/test";
-import {
-  BILLING,
-  bopping,
-  CAST,
-  cueAt,
-  GROUPS,
-  headsAt,
-  layout,
-  SHOTS,
-  shownAt,
-} from "../src/exp/scatman-chimera/cast";
-import { Tracks } from "../src/exp/scatman-chimera/data";
-import { planHash } from "../src/exp/scatman-chimera/plan";
+import { BILLING, bopping, CAST, cueAt, GROUPS, headsAt, layout, SHOTS, shownAt } from "./cast";
+import { Tracks } from "./data";
+import { planHash } from "./plan";
 import {
   at,
   BAR_S,
@@ -25,7 +15,7 @@ import {
   sectionAt,
   SECTIONS,
   SOLOS,
-} from "../src/exp/scatman-chimera/score";
+} from "./score";
 import {
   cutAt,
   FOLLOW,
@@ -35,12 +25,12 @@ import {
   SHOTS as WALL_SHOTS,
   singersIn,
   WALLS,
-} from "../src/exp/scatman-chimera/storyboard";
-import { TeleTrack } from "../src/exp/scatman-chimera/tele";
-import type { TeleFile } from "../src/exp/scatman-chimera/tele";
+} from "./storyboard";
+import { TeleTrack } from "./tele";
+import type { TeleFile } from "./tele";
 
 const file = (name: string) =>
-  readFileSync(new URL(`../public/exp/scatman-chimera/${name}`, import.meta.url), "utf8");
+  readFileSync(new URL(`../../../../public/exp/scatman-chimera/${name}`, import.meta.url), "utf8");
 
 /** The bar a section starts on. */
 const barOf = (id: string) => SECTIONS.find((section) => section.id === id)!.bar;
@@ -172,7 +162,10 @@ describe("the rendered audio", () => {
 
   it("has a stem for every part, as long as the song, for the page to play together", () => {
     for (const part of PARTS) {
-      const stem = new URL(`../public/exp/scatman-chimera/stems/${part.id}.mp3`, import.meta.url);
+      const stem = new URL(
+        `../../../../public/exp/scatman-chimera/stems/${part.id}.mp3`,
+        import.meta.url,
+      );
       // 96 kbit/s, mono: 12 kB a second.
       expect(statSync(stem).size / 12000, part.id).toBeCloseTo(DURATION_S, 0);
     }

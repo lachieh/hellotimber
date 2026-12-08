@@ -54,6 +54,12 @@
     "image": "https://opengraph.githubassets.com/90b80a812730c1d9cb64bc1e16df1dc230f4d1f478bb20f06090accf5f1047b5/IlyaSemenov/wikipedia-word-frequency",
     "site": "GitHub"
   },
+  "https://github.com/jamesondh/chimera-vocal-synth": {
+    "title": "GitHub - jamesondh/chimera-vocal-synth: the ultimate vocal synthesizer - sing, speak, beatbox, and more",
+    "description": "the ultimate vocal synthesizer - sing, speak, beatbox, and more - jamesondh/chimera-vocal-synth",
+    "image": "https://opengraph.githubassets.com/eff3e9a022f5c86f17845808a137ebab7bc880e9fdd5647f4a615f396eb76e8c/jamesondh/chimera-vocal-synth",
+    "site": "GitHub"
+  },
   "https://github.com/lachieh/dotfiles": {
     "title": "GitHub - lachieh/dotfiles: My config files. Managed with chezmoi.",
     "description": "My config files. Managed with chezmoi. Contribute to lachieh/dotfiles development by creating an account on GitHub.",
