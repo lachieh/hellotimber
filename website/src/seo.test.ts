@@ -1,6 +1,8 @@
-import { describe, expect, it } from "vite-plus/test";
+import { describe, expect, it, vi } from "vite-plus/test";
 import { pageHead, personJsonLd, SITEMAP_PATHS } from "./seo";
 import { POSTS } from "./features/writing/posts";
+
+vi.mock("virtual:local-game-packages", () => ({ default: [] }));
 
 describe("seo", () => {
   it("builds a titled head with description meta", () => {

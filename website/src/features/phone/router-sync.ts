@@ -1,5 +1,5 @@
 import type { Phone } from "@hellotimber/phone-core";
-import type { SectionRoute } from "../../content/section";
+import type { SectionId, SectionRoute } from "../../content/section";
 import { onRoute, phonePathOfSection, routeOfPhonePath, sectionOfRoute } from "./routes";
 
 /**
@@ -23,14 +23,23 @@ export interface RouterPort {
  * its route. A web navigation home returns the phone to standby. Short C takes the phone
  * to the carousel, which also lives at `/`. The echo flag swallows URL-driven path changes.
  */
-export function connectPhoneToRouter(router: RouterPort, phone: Phone): () => void {
+export function connectPhoneToRouter(
+  router: RouterPort,
+  phone: Phone,
+  waitForGame?: (id: SectionId) => Promise<boolean> | undefined,
+): () => void {
   let echo = false;
+  let alignment = 0;
 
-  const align = (pathname: string) => {
+  const align = async (pathname: string) => {
+    const request = ++alignment;
     const route = sectionOfRoute(pathname);
     if (route === undefined) return;
     // Short C has already opened the carousel by the time its navigation to / resolves.
     if (route === "home" ? phone.path === "menu" : onRoute(pathname, phone.path)) return;
+    // Packaged games join the running phone asynchronously. Only the current URL may open one.
+    const installed = route === "home" ? undefined : waitForGame?.(route);
+    if (installed && (!(await installed) || request !== alignment)) return;
     echo = true;
     try {
       phone.navigate(route === "home" ? "standby" : phonePathOfSection(route));
@@ -40,7 +49,7 @@ export function connectPhoneToRouter(router: RouterPort, phone: Phone): () => vo
   };
 
   const unsubRouter = router.subscribe("onResolved", ({ toLocation, pathChanged }) => {
-    if (pathChanged) align(toLocation.pathname);
+    if (pathChanged) void align(toLocation.pathname);
   });
 
   const unsubPhone = phone.on("pathchange", (path) => {
@@ -50,9 +59,10 @@ export function connectPhoneToRouter(router: RouterPort, phone: Phone): () => vo
   });
 
   // The URL wins on load: a deep link opens the phone there (booting it first).
-  align(router.state.location.pathname);
+  void align(router.state.location.pathname);
 
   return () => {
+    alignment++;
     unsubRouter();
     unsubPhone();
   };

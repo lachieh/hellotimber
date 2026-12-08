@@ -8,11 +8,10 @@ import {
 } from "@tanstack/react-router";
 import type { ReactNode } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
-import { expect, it } from "vite-plus/test";
+import { afterEach, expect, it, vi } from "vite-plus/test";
 import { ABOUT } from "../../content/about";
 import { CONTACT } from "../../content/contact";
 import { EXPERIMENTS } from "../../content/experiments";
-import { GAMES } from "../../content/games";
 import { SNAKE } from "../../content/snake";
 import { SectionPage } from "./SectionPage";
 
@@ -71,17 +70,45 @@ it("offers Chat as an entry on the Contact page before hydration", async () => {
   expect(page.getByRole("link", { name: "Open Chat" }).getAttribute("href")).toBe("/contact/chat");
 });
 
-it("links to Snake and 2048 from Games before hydration", async () => {
-  const html = document.createElement("div");
-  html.innerHTML = await serverHtml(<SectionPage section={GAMES} />);
-  const page = within(html);
-  expect(page.getByRole("heading", { level: 1 }).textContent).toBe("5 Games");
-  const links = page.getAllByRole("link");
-  expect(links.map((link) => [link.textContent, link.getAttribute("href")])).toEqual([
-    ["Snake", "/games/snake"],
-    ["2048", "/games/2048"],
-  ]);
-});
+afterEach(() => vi.doUnmock("virtual:local-game-packages"));
+
+it.each([true, false])(
+  "lists and routes Doom only when its package exists (%s)",
+  async (present) => {
+    vi.resetModules();
+    vi.doMock("virtual:local-game-packages", () => ({
+      default: present ? ["/assets/doom.nokia-game-abc123.json"] : [],
+    }));
+    const [{ GAMES }, { routeTree }, { SITEMAP_PATHS }, { sectionOfRoute, routeOfPhonePath }] =
+      await Promise.all([
+        import("../../content/games"),
+        import("../../routeTree.gen"),
+        import("../../seo"),
+        import("../phone/routes"),
+      ]);
+
+    const html = document.createElement("div");
+    html.innerHTML = await serverHtml(<SectionPage section={GAMES} />);
+    const page = within(html);
+    expect(page.getByRole("heading", { level: 1 }).textContent).toBe("5 Games");
+    expect(page.getAllByRole("link").map((link) => link.getAttribute("href"))).toEqual([
+      "/games/snake",
+      "/games/2048",
+      ...(present ? ["/games/doom"] : []),
+    ]);
+    expect(SITEMAP_PATHS.includes("/games/doom")).toBe(present);
+    expect(sectionOfRoute("/games/doom")).toBe(present ? "doom" : undefined);
+    expect(routeOfPhonePath("menu/games/doom")).toBe(present ? "/games/doom" : "/games");
+
+    const router = createRouter({
+      routeTree,
+      history: createMemoryHistory({ initialEntries: ["/games/doom"] }),
+    });
+    await router.load();
+    html.innerHTML = renderToStaticMarkup(<RouterProvider router={router} />);
+    expect(page.getByRole("heading", { name: present ? "DOOM" : "Not found" })).toBeDefined();
+  },
+);
 
 it("puts the controls beside a playable section, even before hydration", async () => {
   const html = document.createElement("div");

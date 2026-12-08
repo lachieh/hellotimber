@@ -2,7 +2,7 @@ import { useRouter } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import type { SectionId } from "../../content/section";
 import { connectPhoneToRouter } from "./router-sync";
-import { loadHomeRuntime, onSiteLink } from "./home-runtime";
+import { loadHomeRuntime, onSiteLink, waitForHomeGame } from "./home-runtime";
 import { highlightedSection } from "./routes";
 
 /** The section the phone has highlighted (`highlightedSection`); undefined until it has loaded. */
@@ -32,7 +32,7 @@ export function useRouterSync(): void {
     let mounted = true;
     void loadHomeRuntime().then(({ phone }) => {
       if (!mounted) return;
-      const unsync = connectPhoneToRouter(router, phone);
+      const unsync = connectPhoneToRouter(router, phone, waitForHomeGame);
       const unlink = onSiteLink(
         (page) =>
           void ("params" in page

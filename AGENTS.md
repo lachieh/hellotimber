@@ -19,7 +19,7 @@ working Nokia 3310 rendered in three.js. The homepage phone runs Lachlan's own f
 stock look and behaviour with his sections as the menu); each top-level item is one route
 (`/about`, `/writing`, `/experiments`, `/contact`, `/games`) whose page and LCD read
 the same content record. Chat lives under Contact at `/contact/chat`. Games contains Snake
-at `/games/snake` and 2048 at `/games/2048`. The strict stock v6.39 firmware runs at
+at `/games/snake`, 2048 at `/games/2048`, and Doom at `/games/doom` when its package is available. The strict stock v6.39 firmware runs at
 `/exp/nokia-emulator`.
 
 **Read these before writing any code:**

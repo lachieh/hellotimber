@@ -57,7 +57,7 @@ to their places. Each top-level item is one section and one route:
 | 5    | Games       | A list of games                                       | `/games`        | Game links                                               |
 | 5-1  | Snake       | Stock Snake II                                        | `/games/snake`  | Key guide beside the phone                               |
 | 5-2  | 2048        | Slide and merge matching tiles                        | `/games/2048`   | Key guide beside the phone                               |
-| 5-3  | Doom        | Doom, where its package was built (plan 34)           | —               | No page yet                                              |
+| 5-3  | Doom        | Doom, where its package was built (plan 34)           | `/games/doom`   | Doom shareware episode and key guide                     |
 
 The phone follows the route of the section it is in (`website/src/features/phone/routes.ts`).
 Opening Chat or a game goes to its nested route. Backing out returns to Contact or Games.

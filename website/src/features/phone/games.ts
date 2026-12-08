@@ -1,12 +1,5 @@
-// The games the homepage phone lists after Snake II (plan 28). Every one is a `nokia-game 1`
-// package fetched from a URL and run in the game sandbox, first-party or not: the site knows a
-// game only by its package, so a game hosted anywhere (with CORS) is one more URL here. The Games
-// section's packaged entries (2048, a built file of @hellotimber/nokia-games) come first. Doom
-// (plan 34) is a package built in this checkout, served as a file when it has been built
-// (`localGamePackages`).
 import type { GameSandbox } from "@hellotimber/nokia-games-sandbox";
 import type { StockPhone } from "@hellotimber/nokia-os";
-import localGameUrls from "virtual:local-game-packages";
 import { GAMES } from "../../content/games";
 import type { PackagedGameSection } from "../../content/section";
 
@@ -14,7 +7,7 @@ type GameModule = Parameters<StockPhone["addGames"]>[0][number];
 
 /**
  * A package the phone installs. A Games section entry also names the game its package must hold,
- * so its page and the phone's menu agree; a local package has no page.
+ * so its page and the phone's menu agree.
  */
 export type SitePackage = Pick<PackagedGameSection, "packageUrl"> &
   Partial<Pick<PackagedGameSection, "id" | "label">>;
@@ -22,10 +15,7 @@ export type SitePackage = Pick<PackagedGameSection, "packageUrl"> &
 const [, ...packagedGames] = GAMES.entries;
 
 /** The packages the homepage phone installs, in menu order. */
-export const SITE_PACKAGES: readonly SitePackage[] = [
-  ...packagedGames,
-  ...localGameUrls.map((packageUrl) => ({ packageUrl })),
-];
+export const SITE_PACKAGES = packagedGames;
 
 /** What installing a package takes: fetching it, and the sandbox that runs it. */
 export interface GameSource {
