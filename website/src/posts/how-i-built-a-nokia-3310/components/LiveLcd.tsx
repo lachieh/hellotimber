@@ -1,11 +1,11 @@
 import type { StyleXStyles } from "@stylexjs/stylex";
 import type { ReactNode } from "react";
 import type { FigureFirmware } from "./figure-phone";
-import { Figure } from "../../components/Figure";
-import { Keypad } from "../../components/phone/Keypad";
-import { LcdScreen } from "../../components/phone/Lcd";
+import { Figure } from "../../../components/Figure";
+import { Keypad } from "../../../components/phone/Keypad";
+import { LcdScreen } from "../../../components/phone/Lcd";
 import { FigurePhoneProvider, useFigurePhoneContext } from "./use-figure-phone";
-import { PhoneFrame } from "../../components/phone/PhoneFrame";
+import { PhoneFrame } from "../../../components/phone/PhoneFrame";
 
 function LiveLcdBody({
   firmware = "home",

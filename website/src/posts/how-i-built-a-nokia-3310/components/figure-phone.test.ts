@@ -2,7 +2,7 @@ import { englishT9 } from "@hellotimber/nokia-kit/t9-english";
 import { Framebuffer } from "@hellotimber/phone-screen";
 import { describe, expect, it } from "vite-plus/test";
 import { createFigurePhone, pressFor } from "./figure-phone";
-import { POSTS } from "../../features/writing/posts";
+import { POSTS } from "../../../features/writing/posts";
 import {
   focusPath,
   machineTree,

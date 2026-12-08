@@ -1,11 +1,11 @@
 import type { StyleXStyles } from "@stylexjs/stylex";
 import * as stylex from "@stylexjs/stylex";
 import { useEffect, useMemo, useState, type ReactNode } from "react";
-import { Gallery, GalleryItem } from "../../components/Gallery";
+import { Gallery, GalleryItem } from "../../../components/Gallery";
 import { COMPARISONS, difference, goldenPixels } from "./manual-vs-golden";
-import { Choices, Choice } from "../../components/Choices";
-import { Figure, flushFigureBody } from "../../components/Figure";
-import { PixelLcd } from "../../components/phone/Lcd";
+import { Choices, Choice } from "../../../components/Choices";
+import { Figure, flushFigureBody } from "../../../components/Figure";
+import { PixelLcd } from "../../../components/phone/Lcd";
 
 /**
  * A screen as it was recreated from screenshots (August), beside the same screen captured from the real

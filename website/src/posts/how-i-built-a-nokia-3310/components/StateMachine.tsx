@@ -1,14 +1,14 @@
 import type { StyleXStyles } from "@stylexjs/stylex";
 import * as stylex from "@stylexjs/stylex";
-import { color, page } from "../../tokens.stylex";
+import { color, page } from "../../../tokens.stylex";
 import type { ReactNode } from "react";
 import type { FigureFirmware } from "./figure-phone";
 import { focusPath, pathAndAncestors, type MachineNode } from "./machine";
-import { Figure } from "../../components/Figure";
-import { Keypad } from "../../components/phone/Keypad";
-import { LcdScreen } from "../../components/phone/Lcd";
+import { Figure } from "../../../components/Figure";
+import { Keypad } from "../../../components/phone/Keypad";
+import { LcdScreen } from "../../../components/phone/Lcd";
 import { FigurePhoneProvider, useFigurePhoneContext } from "./use-figure-phone";
-import { PhoneFrame, PhoneExplanation } from "../../components/phone/PhoneFrame";
+import { PhoneFrame, PhoneExplanation } from "../../../components/phone/PhoneFrame";
 
 const styles = stylex.create({
   tree: { fontSize: page.label, lineHeight: 1.35 },

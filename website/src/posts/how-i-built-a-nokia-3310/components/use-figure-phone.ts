@@ -13,8 +13,8 @@ import {
 } from "react";
 import type { FigureFirmware, FigurePhone } from "./figure-phone";
 
-import { PhoneContext, type PhoneHandle } from "../../components/phone/phone-handle";
-import { lcdCanvasClassName } from "../../components/phone/Lcd";
+import { PhoneContext, type PhoneHandle } from "../../../components/phone/phone-handle";
+import { lcdCanvasClassName } from "../../../components/phone/Lcd";
 
 export interface FigurePhoneHandle extends PhoneHandle {
   /** Where the figure's frame is: the hook watches it to load and to pause off screen. */
@@ -74,7 +74,7 @@ export function useFigurePhone({
     let cancelled = false;
     setStatus("loading");
     const english = t9
-      ? import("../../features/phone/runtime").then(({ loadEnglishT9 }) => loadEnglishT9())
+      ? import("../../../features/phone/runtime").then(({ loadEnglishT9 }) => loadEnglishT9())
       : Promise.resolve(undefined);
     Promise.all([import("./figure-phone"), import("@hellotimber/phone-screen"), english])
       .then(([{ createFigurePhone }, { createScreenRenderer }, dictionary]) => {

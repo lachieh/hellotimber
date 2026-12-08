@@ -13,8 +13,8 @@ import {
 } from "@hellotimber/nokia-os";
 import type { Phone, PhoneKey } from "@hellotimber/phone-core";
 import type { ScreenPainter } from "@hellotimber/phone-screen";
-import { homeFirmware } from "../../features/phone/firmware";
-import { HOME_SIM } from "../../features/phone/home-runtime";
+import { homeFirmware } from "../../../features/phone/firmware";
+import { HOME_SIM } from "../../../features/phone/home-runtime";
 import { machineTree, type MachineNode } from "./machine";
 
 export type FigureFirmware = "home" | "stock";

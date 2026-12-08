@@ -1,15 +1,15 @@
 import type { StyleXStyles } from "@stylexjs/stylex";
 import * as stylex from "@stylexjs/stylex";
-import { color, font, page } from "../../tokens.stylex";
-import { Kbd } from "../../components/Kbd";
+import { color, font, page } from "../../../tokens.stylex";
+import { Kbd } from "../../../components/Kbd";
 import { useEffect, useMemo, useReducer, useState, type ReactNode } from "react";
 import type { FigureFirmware } from "./figure-phone";
 import { parseKeys, replay, REPLAY_START, type ReplayAction } from "./machine";
-import { Figure, FigureButton } from "../../components/Figure";
-import { LcdScreen } from "../../components/phone/Lcd";
-import { keyName } from "../../components/phone/keyboard";
+import { Figure, FigureButton } from "../../../components/Figure";
+import { LcdScreen } from "../../../components/phone/Lcd";
+import { keyName } from "../../../components/phone/keyboard";
 import { FigurePhoneProvider, useFigurePhoneContext } from "./use-figure-phone";
-import { PhoneFrame, PhoneExplanation } from "../../components/phone/PhoneFrame";
+import { PhoneFrame, PhoneExplanation } from "../../../components/phone/PhoneFrame";
 
 const styles = stylex.create({
   side: { display: "grid", gap: "1rem", alignContent: "start" },

@@ -24,12 +24,12 @@ import {
   type Playback,
   type SourceMap,
 } from "./goldens";
-import { Choices, Choice } from "../../components/Choices";
-import { Figure, FigureButton } from "../../components/Figure";
-import { color, media, page } from "../../tokens.stylex";
-import { focus } from "../../components/focus";
-import { VisuallyHidden } from "../../components/VisuallyHidden";
-import { PixelLcd } from "../../components/phone/Lcd";
+import { Choices, Choice } from "../../../components/Choices";
+import { Figure, FigureButton } from "../../../components/Figure";
+import { color, media, page } from "../../../tokens.stylex";
+import { focus } from "../../../components/focus";
+import { VisuallyHidden } from "../../../components/VisuallyHidden";
+import { PixelLcd } from "../../../components/phone/Lcd";
 
 const styles = stylex.create({
   // Wide enough that "Play", "Pause" and "Play again" don't move what's beside it.

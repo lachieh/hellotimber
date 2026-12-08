@@ -1,15 +1,15 @@
 import * as stylex from "@stylexjs/stylex";
 import { Nokia3310Sketch } from "@hellotimber/phone-3d/sketch";
 import { lazy, Suspense, useEffect, useRef, useState, type ReactNode } from "react";
-import { StageBoundary } from "../../components/phone/StageBoundary";
-import { hasWebGL } from "../../features/phone/webgl";
-import { REVEAL_MS, revealAt } from "../../features/phone/reveal";
-import { DESK_FIT } from "../../features/phone/stage-frame";
-import { media } from "../../tokens.stylex";
-import { focus } from "../../components/focus";
-import { VisuallyHidden } from "../../components/VisuallyHidden";
-import { SpecSheet, Spec } from "../../components/SpecSheet";
-import { Figure, FigureButton, FigureNote } from "../../components/Figure";
+import { StageBoundary } from "../../../components/phone/StageBoundary";
+import { hasWebGL } from "../../../features/phone/webgl";
+import { REVEAL_MS, revealAt } from "../../../features/phone/reveal";
+import { DESK_FIT } from "../../../features/phone/stage-frame";
+import { media } from "../../../tokens.stylex";
+import { focus } from "../../../components/focus";
+import { VisuallyHidden } from "../../../components/VisuallyHidden";
+import { SpecSheet, Spec } from "../../../components/SpecSheet";
+import { Figure, FigureButton, FigureNote } from "../../../components/Figure";
 
 const styles = stylex.create({
   body: { overflow: "clip" },

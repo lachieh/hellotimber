@@ -1,17 +1,17 @@
 import { useEffect, useId, useMemo, useRef, useState, type ReactNode } from "react";
-import { useContributionHistory } from "./contributions/history";
+import { useContributionHistory } from "../contributions/history";
 import {
   contributionNumber as number,
   contributionPlot,
   monthLabel,
   PLOT_HEIGHT,
 } from "./commit-history-plot";
-import { Figure } from "../../components/Figure";
+import { Figure } from "../../../components/Figure";
 import * as stylex from "@stylexjs/stylex";
-import { color, font } from "../../tokens.stylex";
-import { focus } from "../../components/focus";
-import { TextLink } from "../../components/Link";
-import { VisuallyHidden } from "../../components/VisuallyHidden";
+import { color, font } from "../../../tokens.stylex";
+import { focus } from "../../../components/focus";
+import { TextLink } from "../../../components/Link";
+import { VisuallyHidden } from "../../../components/VisuallyHidden";
 
 const styles = stylex.create({
   chart: { width: "100%", minWidth: 0, fontVariantNumeric: "tabular-nums" },
