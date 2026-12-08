@@ -3,7 +3,7 @@ import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vite-plus/test";
 import { MODEL_VERSIONS } from "./model-history";
 
-const fileOf = (url: string) => fileURLToPath(new URL(`../../..${url}`, import.meta.url));
+const fileOf = (url: string) => fileURLToPath(new URL(`../../../..${url}`, import.meta.url));
 
 describe("ModelHistory's versions", () => {
   it("each has a GLB beside the post, in date order, with distinct ids", () => {

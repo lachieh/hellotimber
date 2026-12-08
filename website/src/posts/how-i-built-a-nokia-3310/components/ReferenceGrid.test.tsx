@@ -13,7 +13,7 @@ describe("ReferenceGrid", () => {
       expect(reference.width).toBeGreaterThan(0);
       expect(reference.height).toBeGreaterThan(0);
       for (const path of [reference.thumbnail, reference.src]) {
-        const file = readFileSync(new URL(`../../..${path}`, import.meta.url));
+        const file = readFileSync(new URL(`../../../..${path}`, import.meta.url));
         expect(file.toString("ascii", 0, 4)).toBe("RIFF");
         expect(file.toString("ascii", 8, 12)).toBe("WEBP");
         bytes += file.byteLength;

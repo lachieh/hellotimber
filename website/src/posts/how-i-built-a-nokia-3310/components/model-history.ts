@@ -11,14 +11,14 @@ export interface ModelVersion {
   readonly commit: string;
 }
 
-const FILES = import.meta.glob<string>("./models/*.glb", {
+const FILES = import.meta.glob<string>("../models/*.glb", {
   eager: true,
   query: "?url",
   import: "default",
 });
 
 function at(file: string): string {
-  const url = FILES[`./models/${file}.glb`];
+  const url = FILES[`../models/${file}.glb`];
   if (url === undefined) throw new Error(`models/${file}.glb is missing.`);
   return url;
 }

@@ -8,7 +8,7 @@ import { getContributions } from "../contributions/functions";
 import { history as fixture } from "../contributions/fixtures/contribution-history";
 import type { ContributionHistory } from "../contributions/data";
 
-vi.mock("./contributions/functions", () => ({ getContributions: vi.fn() }));
+vi.mock("../contributions/functions", () => ({ getContributions: vi.fn() }));
 vi.mock("virtual:contribution-history", async () => {
   const { history } = await import("../contributions/fixtures/contribution-history");
   return {
