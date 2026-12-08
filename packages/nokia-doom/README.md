@@ -64,14 +64,25 @@ resumes it at the next key. **Factory settings** in the demo turns the phone's s
 
 ## On the website
 
-The homepage phone lists `DOOM` in Games after 2048 when the package has been built in the
-checkout: the website serves `dist/doom.nokia-game.json` as a hashed file and installs it in the
-same sandbox as any other game, after the phone has started (plan 34 Task 7). It imports none of
-this package. Build it, then build or run the website:
+The homepage phone lists `DOOM` in Games after 2048 when the checkout has the package: the
+website serves `dist/doom.nokia-game.json` as a hashed file and installs it in the same sandbox as
+any other game, after the phone has started (plan 34 Task 7). It imports none of this package.
+Build it, then build or run the website:
 
 ```sh
 mise exec -- vp run @hellotimber/nokia-doom#build
 mise exec -- vp run website#dev        # or website#build
+```
+
+Without zig, `fetch` downloads the package instead. The package is built once per change to its
+inputs, not per checkout: CI publishes it as the GitHub release `nokia-doom-<hash>`, the hash
+being of everything its bytes follow from (`scripts/release.ts`), and `fetch` takes the release
+of this checkout's hash and checks it with the SDK. The website's `build` script runs it first, so
+a deployment needs no zig. It leaves a package already in `dist/` alone.
+
+```sh
+node packages/nokia-doom/scripts/release.ts tag      # this checkout's release
+mise exec -- vp run @hellotimber/nokia-doom#fetch
 ```
 
 ## Use

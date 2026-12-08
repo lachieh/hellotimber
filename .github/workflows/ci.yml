@@ -1,7 +1,7 @@
 name: CI
 on:
   push:
-    branches: [master]
+    branches: [main]
   pull_request:
 jobs:
   ready:
@@ -13,3 +13,55 @@ jobs:
           install: true # installs tools from .config/mise.toml (node + vite-plus)
       - run: mise exec -- vp install
       - run: mise exec -- vp run ready
+
+  # Doom's package is one wasm32 module whose bytes follow from its inputs alone, so it is built
+  # once per change to them and published as a release named by their hash. The website's build
+  # downloads the release of the checkout it builds (`nokia-doom#fetch`) and needs no zig. Pull
+  # requests publish too, so the release is there before the merge deploys.
+  doom-package:
+    runs-on: ubuntu-latest
+    # A fork's pull request gets no token that can publish.
+    if: github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      # A pull request's own commit, not its merge preview: the release's source stays a commit
+      # on a branch.
+      COMMIT: ${{ github.event.pull_request.head.sha || github.sha }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.COMMIT }}
+      - uses: jdx/mise-action@v3
+        with:
+          install: true # zig, pinned for the build
+      - run: mise exec -- vp install
+      - name: Release tag of this checkout's inputs
+        id: release
+        run: |
+          tag="$(mise exec -- node packages/nokia-doom/scripts/release.ts tag)"
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+          if gh release view "$tag" --json assets --jq '.assets[].name' 2> /dev/null \
+            | grep -qx doom.nokia-game.json; then
+            echo "published=true" >> "$GITHUB_OUTPUT"
+          fi
+      - if: steps.release.outputs.published != 'true'
+        run: mise exec -- vp run @hellotimber/nokia-doom#build
+      - if: steps.release.outputs.published != 'true'
+        name: The committed splash is the build's
+        run: git diff --exit-code -- packages/nokia-doom/src/splash.generated.ts
+      - if: steps.release.outputs.published != 'true'
+        run: mise exec -- vp run @hellotimber/nokia-doom#test
+      - if: steps.release.outputs.published != 'true'
+        name: Publish
+        env:
+          TAG: ${{ steps.release.outputs.tag }}
+          SOURCE: ${{ github.server_url }}/${{ github.repository }}/tree/${{ env.COMMIT }}/packages/nokia-doom
+        run: |
+          notes="Doom's nokia-game 1 package, built from ${SOURCE}, whose build script fetches the engine (doomgeneric, at the commit it pins). GPL-2.0-or-later; that is its source. It holds the shareware DOOM1.WAD (version 1.9), unmodified and given away free."
+          if ! gh release view "$TAG" > /dev/null 2>&1; then
+            gh release create "$TAG" --target "$COMMIT" --title "$TAG" --notes "$notes" --latest=false \
+              || gh release view "$TAG" > /dev/null # another run made it first
+          fi
+          gh release upload "$TAG" packages/nokia-doom/dist/doom.nokia-game.json --clobber

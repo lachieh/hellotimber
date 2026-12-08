@@ -10,6 +10,7 @@ export default defineConfig({
     // cache does not see, and `measure` is a timing.
     tasks: {
       build: { command: "node scripts/build.ts", cache: false },
+      fetch: { command: "node scripts/release.ts fetch", cache: false },
       frames: { command: "node scripts/frames.ts", cache: false },
       measure: { command: "node scripts/measure.ts", cache: false },
       replay: { command: "node scripts/replay.ts", cache: false },

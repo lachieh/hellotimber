@@ -666,7 +666,9 @@ because `dist/` was empty. `mise install` (zig 0.15.2) and `vp run @hellotimber/
 fetched doomgeneric at the pinned commit and the WAD (from the first mirror), checked both and
 compiled 90 units in 15.9 s. The module is 4,621,927 bytes, the package 6,163,964, and the
 committed splash and replay needed no change. Then `vp run @hellotimber/nokia-doom#test`: 108
-passed, none skipped. CI (`vp run ready`) has no zig and still skips them (D5).
+passed, none skipped. (This record first said CI has no zig. It has: `jdx/mise-action`
+installs every tool of `.config/mise.toml`. But `ci.yml` ran on pushes to `master`, which this
+repository does not have, so it had never run; it now runs on `main`.)
 
 **Startup: games join the running phone.** The phone took games only when it was created, so the
 site waited up to 4 s for every package and dropped a slower one. Doom's 6.2 MB would have held the
@@ -707,10 +709,22 @@ and leaves it out with a build warning when it has not, so the site builds witho
   build), with the licence notes in the package's README. The remaining question is the README's:
   the WAD travels inside a GPL module, in a form id did not supply. It stands for the separate
   release (D1) and does not stop the site.
-- **Production needs the build.** Vercel's build has no zig. Until the deployment builds Doom
-  first (`mise install`, then `vp run @hellotimber/nokia-doom#build` before the website's build,
-  which fetches the WAD from a mirror) or receives the file, production lists Snake II and 2048
-  only. `website/README.md` lists the step.
+- **Built once, in CI; downloaded by the deployment.** Vercel builds the site from Git without
+  zig. The package needs no build per deployment: it is one wasm32 module whose bytes follow only
+  from its inputs (build.ts and its pins of zig, the engine and the WAD; `platform/`; `src/`; the
+  SDK), as the D11 record shows. So `scripts/release.ts` names those inputs by a hash, and CI's
+  `doom-package` job, on a pull request from this repository or a push to `main`, builds and tests
+  the package when no release `nokia-doom-<hash>` holds it yet, checks the committed splash is the
+  build's, and publishes it there (not marked latest; the notes link the commit's source, the GPL
+  terms and the WAD's). The website's `build` script first runs `nokia-doom#fetch`, which
+  downloads the release of the checkout it builds and checks it with the SDK and against this
+  checkout's manifest. A package already in `dist/` (a local build) wins. A missing release or a
+  failed check is a warning, and the site builds without Doom. Rejected: building with zig in
+  Vercel's build (the toolchain, the engine and the WAD fetched from their hosts on every
+  deployment), and deploying from CI with `vercel deploy --prebuilt` (a token in CI and a second
+  way to deploy). Because pull requests publish, the release exists before a merge deploys; a
+  merge whose Doom inputs differ from its branch's (both changed them) deploys without Doom until
+  the push's job publishes and the site is deployed again.
 
 **Measured** (agent-browser 0.34.0, headless Chromium, Apple M1, the production build served by
 its Nitro server on localhost, a fresh browser each load, so the cache is empty):
@@ -750,7 +764,10 @@ No console warning in any load.
 
 **Known gaps.**
 
-- Production does not build Doom yet (above); compression at Vercel's edge is not measured.
+- The release path is untested on GitHub and Vercel: nothing is pushed, so no release exists, and
+  the first `doom-package` run publishes the first. That Vercel's build runs the `build` script
+  (and so `fetch`) is assumed; the project's settings were not readable here. Compression at
+  Vercel's edge is not measured.
 - Every first visit to the homepage downloads Doom's 2 MB (brotli) in the background, played or
   not. Fetching it only when Games opens needs the manifest before the module: a package format
   change (plan 28).

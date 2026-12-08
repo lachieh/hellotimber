@@ -64,7 +64,7 @@ const config = defineConfig(async ({ command, isPreview }) => {
           file: fileURLToPath(
             new URL("../packages/nokia-doom/dist/doom.nokia-game.json", import.meta.url),
           ),
-          build: "vp run @hellotimber/nokia-doom#build",
+          build: "vp run @hellotimber/nokia-doom#fetch, or #build with zig",
         },
       ]),
       writingFrontmatter(),
