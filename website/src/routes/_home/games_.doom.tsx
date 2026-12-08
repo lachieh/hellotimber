@@ -1,0 +1,17 @@
+import { createFileRoute, notFound } from "@tanstack/react-router";
+import { DOOM } from "../../content/doom";
+import { SectionPage } from "../../features/home/SectionPage";
+import { sectionHead } from "../../features/home/head";
+
+export const Route = createFileRoute("/_home/games_/doom")({
+  loader: () => {
+    if (!DOOM) throw notFound();
+    return DOOM;
+  },
+  head: ({ loaderData }) => (loaderData ? sectionHead(loaderData) : {}),
+  component: DoomPage,
+});
+
+function DoomPage() {
+  return <SectionPage section={Route.useLoaderData()} />;
+}

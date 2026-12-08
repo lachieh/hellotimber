@@ -50,18 +50,16 @@ function gamesMenu(add: (phone: ReturnType<typeof createStockPhone>) => Promise<
 
 afterEach(() => vi.restoreAllMocks());
 
-/** Packages at `urls` that name no game, as a locally built package does. */
+vi.mock("virtual:local-game-packages", () => ({ default: ["/doom.nokia-game.json"] }));
+
+/** Test packages at `urls` that name no game. */
 const at = (...urls: string[]) => urls.map((packageUrl) => ({ packageUrl }));
 
-it("lists the Games section's 2048 first, and Doom after it only where its package was built", () => {
-  const [first, ...local] = SITE_PACKAGES;
-  expect(first).toMatchObject({ id: "2048", label: "2048" });
-  expect(first?.packageUrl).toMatch(/2048\.nokia-game.*\.json$/);
-  expect(
-    local.every(
-      ({ id, packageUrl }) => id === undefined && /doom\.nokia-game.*\.json$/.test(packageUrl),
-    ),
-  ).toBe(true);
+it("installs the packaged Games entries in phone menu order", () => {
+  expect(SITE_PACKAGES).toMatchObject([
+    { id: "2048", label: "2048" },
+    { id: "doom", label: "DOOM", packageUrl: "/doom.nokia-game.json" },
+  ]);
 });
 
 it("adds 2048 from the package the site serves to the running phone", async () => {

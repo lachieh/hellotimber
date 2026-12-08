@@ -7,6 +7,7 @@ import {
   loadHomeRuntime,
   onSiteLink,
   openLink,
+  waitForHomeGame,
 } from "./home-runtime";
 const { configs, firmwares, audioStart } = vi.hoisted(() => ({
   configs: [] as unknown[],
@@ -42,7 +43,7 @@ vi.mock("@hellotimber/phone-screen", async (original) => ({
 const { loadSiteGames } = vi.hoisted(() => ({
   loadSiteGames: vi.fn(async (_add: (game: unknown) => void) => {}),
 }));
-vi.mock("./games", () => ({ loadSiteGames }));
+vi.mock("./games", () => ({ loadSiteGames, SITE_PACKAGES: [{ id: "2048" }] }));
 vi.mock("./stock-sound", () => ({
   WebAudioSound: class {
     muted = false;
@@ -81,6 +82,7 @@ it("creates one homepage runtime on its own EEPROM, with the personas' SIM and r
   const game = { manifest: { id: "2048" } };
   loadSiteGames.mock.calls[0]![0](game);
   expect(addGames).toHaveBeenCalledWith([game]);
+  await expect(waitForHomeGame("2048")).resolves.toBe(true);
   // The site's own mute setting and the older visit's key aside, everything is the phone's.
   const keys = Object.keys(localStorage).filter(
     (key) => key !== "nokia-os/settings" && key !== "hellotimber.settings",

@@ -3,7 +3,7 @@
 import type { ExternalLink, SiteLink } from "./links";
 
 export type TopLevelSectionId = "about" | "writing" | "experiments" | "contact" | "games";
-export type GameId = "snake" | "2048";
+export type GameId = "snake" | "2048" | "doom";
 export type SectionId = TopLevelSectionId | "chat" | GameId;
 export type SectionRoute = `/${TopLevelSectionId}` | "/contact/chat" | `/games/${GameId}`;
 

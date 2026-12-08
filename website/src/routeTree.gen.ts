@@ -29,6 +29,7 @@ import { Route as ExpNokiaEmulatorRouteImport } from './routes/exp/nokia-emulato
 import { Route as WritingSlugRouteImport } from './routes/writing/$slug'
 import { Route as HomeContactChatRouteImport } from './routes/_home/contact_.chat'
 import { Route as HomeGames2048RouteImport } from './routes/_home/games_.2048'
+import { Route as HomeGamesDoomRouteImport } from './routes/_home/games_.doom'
 import { Route as HomeGamesSnakeRouteImport } from './routes/_home/games_.snake'
 
 const HomeRouteRoute = HomeRouteRouteImport.update({
@@ -131,6 +132,11 @@ const HomeGames2048Route = HomeGames2048RouteImport.update({
   path: '/games/2048',
   getParentRoute: () => HomeRouteRoute,
 } as any)
+const HomeGamesDoomRoute = HomeGamesDoomRouteImport.update({
+  id: '/games_/doom',
+  path: '/games/doom',
+  getParentRoute: () => HomeRouteRoute,
+} as any)
 const HomeGamesSnakeRoute = HomeGamesSnakeRouteImport.update({
   id: '/games_/snake',
   path: '/games/snake',
@@ -157,6 +163,7 @@ export interface FileRoutesByFullPath {
   '/exp/': typeof ExpIndexRoute
   '/contact/chat': typeof HomeContactChatRoute
   '/games/2048': typeof HomeGames2048Route
+  '/games/doom': typeof HomeGamesDoomRoute
   '/games/snake': typeof HomeGamesSnakeRoute
 }
 export interface FileRoutesByTo {
@@ -178,6 +185,7 @@ export interface FileRoutesByTo {
   '/exp': typeof ExpIndexRoute
   '/contact/chat': typeof HomeContactChatRoute
   '/games/2048': typeof HomeGames2048Route
+  '/games/doom': typeof HomeGamesDoomRoute
   '/games/snake': typeof HomeGamesSnakeRoute
 }
 export interface FileRoutesById {
@@ -202,6 +210,7 @@ export interface FileRoutesById {
   '/exp/': typeof ExpIndexRoute
   '/_home/contact_/chat': typeof HomeContactChatRoute
   '/_home/games_/2048': typeof HomeGames2048Route
+  '/_home/games_/doom': typeof HomeGamesDoomRoute
   '/_home/games_/snake': typeof HomeGamesSnakeRoute
 }
 export interface FileRouteTypes {
@@ -226,6 +235,7 @@ export interface FileRouteTypes {
     | '/exp/'
     | '/contact/chat'
     | '/games/2048'
+    | '/games/doom'
     | '/games/snake'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -247,6 +257,7 @@ export interface FileRouteTypes {
     | '/exp'
     | '/contact/chat'
     | '/games/2048'
+    | '/games/doom'
     | '/games/snake'
   id:
     | '__root__'
@@ -270,6 +281,7 @@ export interface FileRouteTypes {
     | '/exp/'
     | '/_home/contact_/chat'
     | '/_home/games_/2048'
+    | '/_home/games_/doom'
     | '/_home/games_/snake'
   fileRoutesById: FileRoutesById
 }
@@ -427,6 +439,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof HomeGames2048RouteImport
       parentRoute: typeof HomeRouteRoute
     }
+    '/_home/games_/doom': {
+      id: '/_home/games_/doom'
+      path: '/games/doom'
+      fullPath: '/games/doom'
+      preLoaderRoute: typeof HomeGamesDoomRouteImport
+      parentRoute: typeof HomeRouteRoute
+    }
     '/_home/games_/snake': {
       id: '/_home/games_/snake'
       path: '/games/snake'
@@ -446,6 +465,7 @@ interface HomeRouteRouteChildren {
   HomeIndexRoute: typeof HomeIndexRoute
   HomeContactChatRoute: typeof HomeContactChatRoute
   HomeGames2048Route: typeof HomeGames2048Route
+  HomeGamesDoomRoute: typeof HomeGamesDoomRoute
   HomeGamesSnakeRoute: typeof HomeGamesSnakeRoute
 }
 
@@ -458,6 +478,7 @@ const HomeRouteRouteChildren: HomeRouteRouteChildren = {
   HomeIndexRoute: HomeIndexRoute,
   HomeContactChatRoute: HomeContactChatRoute,
   HomeGames2048Route: HomeGames2048Route,
+  HomeGamesDoomRoute: HomeGamesDoomRoute,
   HomeGamesSnakeRoute: HomeGamesSnakeRoute,
 }
 

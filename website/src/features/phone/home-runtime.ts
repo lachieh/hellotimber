@@ -2,14 +2,14 @@
 // EEPROM (so stock-firmware state an older visit left in localStorage can't reach it).
 import { sitePath, type SiteLink } from "../../content/links";
 import { PEOPLE } from "../../content/people";
-import type { LinkTarget } from "../../content/section";
+import type { LinkTarget, SectionId } from "../../content/section";
 import { hostClock, hostDate } from "./host-clock";
 import { imeiForHash } from "./imei";
 import { createPortfolioNetwork } from "./network";
 import { loadEnglishT9, startPhoneRuntime, type PhoneRuntime } from "./runtime";
 import { hostStorage, scopedStorage } from "./storage";
 import { homeFirmware } from "./firmware";
-import { loadSiteGames } from "./games";
+import { loadSiteGames, SITE_PACKAGES } from "./games";
 
 export const HOME_STORAGE_PREFIX = "hellotimber.home/";
 
@@ -55,6 +55,23 @@ function createRuntime(english: RuntimeConfig["english"]) {
   });
 }
 
+const gameInstalls = new Map<
+  string,
+  { promise: Promise<boolean>; resolve(installed: boolean): void }
+>(
+  SITE_PACKAGES.map(({ id }) => {
+    let resolve!: (installed: boolean) => void;
+    const promise = new Promise<boolean>((done) => {
+      resolve = done;
+    });
+    return [id, { promise, resolve }] as const;
+  }),
+);
+
+export function waitForHomeGame(id: SectionId): Promise<boolean> | undefined {
+  return gameInstalls.get(id)?.promise;
+}
+
 let runtime: PhoneRuntime | undefined;
 let loading: Promise<PhoneRuntime> | undefined;
 export function loadHomeRuntime(): Promise<PhoneRuntime> {
@@ -65,7 +82,14 @@ export function loadHomeRuntime(): Promise<PhoneRuntime> {
     .then(createRuntime)
     .then((ready) => {
       runtime = ready;
-      whenIdle(() => void loadSiteGames((game) => ready.phone.addGames([game])));
+      whenIdle(() => {
+        void loadSiteGames((game) => {
+          ready.phone.addGames([game]);
+          gameInstalls.get(game.manifest.id)?.resolve(true);
+        }).then(() => {
+          for (const install of gameInstalls.values()) install.resolve(false);
+        });
+      });
       return ready;
     }));
 }

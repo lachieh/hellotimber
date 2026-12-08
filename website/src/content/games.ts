@@ -1,8 +1,9 @@
 import { GAME_2048 } from "./2048";
+import { DOOM } from "./doom";
 import type { GamesSection, PackagedGameSection } from "./section";
 import { SNAKE } from "./snake";
 
-const ENTRIES = [SNAKE, GAME_2048] as const satisfies readonly [
+const ENTRIES = [SNAKE, GAME_2048, ...(DOOM ? [DOOM] : [])] as const satisfies readonly [
   typeof SNAKE,
   ...PackagedGameSection[],
 ];
