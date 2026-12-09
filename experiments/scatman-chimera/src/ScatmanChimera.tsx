@@ -11,10 +11,32 @@ import type { Song, Staging } from "./song";
 import { FOLLOW, LAYOUTS } from "./storyboard";
 import type { TeleFile } from "./tele";
 import { Transport } from "./transport";
-import { instrumentStyles } from "../../../components/controls/instrument";
-import { instrument, instrumentFont } from "../../../tokens.stylex";
+import { instrumentStyles } from "@hellotimber/instrument-ui/controls/instrument";
+import { instrument, instrumentFont } from "@hellotimber/instrument-ui/tokens.stylex";
 
-const FILES = "/exp/scatman-chimera";
+import "./fonts.css";
+import tracksUrl from "../assets/tracks.json?url";
+import teleUrl from "../assets/tele.json?url";
+import wasmUrl from "../assets/chimera.wasm?url";
+import bassUrl from "../assets/stems/bass.mp3?url";
+import choir1Url from "../assets/stems/choir1.mp3?url";
+import choir2Url from "../assets/stems/choir2.mp3?url";
+import choir3Url from "../assets/stems/choir3.mp3?url";
+import drumsUrl from "../assets/stems/drums.mp3?url";
+import hatsUrl from "../assets/stems/hats.mp3?url";
+import leadUrl from "../assets/stems/lead.mp3?url";
+import riffUrl from "../assets/stems/riff.mp3?url";
+
+const stemUrls: Readonly<Record<string, string>> = {
+  bass: bassUrl,
+  choir1: choir1Url,
+  choir2: choir2Url,
+  choir3: choir3Url,
+  drums: drumsUrl,
+  hats: hatsUrl,
+  lead: leadUrl,
+  riff: riffUrl,
+};
 
 /** The band's two looks: the record's video restaged as a wall of silver panels, and CHIMERA's
  *  own, a head to a pane on a dark screen. */
@@ -255,9 +277,9 @@ export default function ScatmanChimera() {
   useEffect(() => {
     let live = true;
     void Promise.all([
-      fetch(`${FILES}/tracks.json`).then((r) => r.json() as Promise<TracksFile>),
-      fetch(`${FILES}/tele.json`).then((r) => r.json() as Promise<TeleFile>),
-      initChimera(`${FILES}/chimera.wasm`),
+      fetch(tracksUrl).then((r) => r.json() as Promise<TracksFile>),
+      fetch(teleUrl).then((r) => r.json() as Promise<TeleFile>),
+      initChimera(wasmUrl),
     ])
       .then(async ([tracks, tele]) => {
         const [wall, heads] = await Promise.all([import("./Wall"), import("./Heads")]);
@@ -292,7 +314,7 @@ export default function ScatmanChimera() {
     try {
       const loaded = await Transport.load(
         CAST.map((performer) => performer.id),
-        (id) => `${FILES}/stems/${id}.mp3`,
+        (id) => stemUrls[id]!,
       );
       for (const id of silenced.current) loaded.voice(id, false);
       transport.current = loaded;

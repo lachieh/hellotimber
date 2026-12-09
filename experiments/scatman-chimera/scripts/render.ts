@@ -1,11 +1,11 @@
 // Render the all-CHIMERA Scatman's audio from its score:
 //
-//   mise exec -- vp run website#scatman-chimera-render
+//   mise exec -- vp run @hellotimber/experiment-scatman-chimera#render
 //
 // 1. writes the score's plan and runs tools/chimera-band on it (needs `cargo`): one WAV stem per
 //    performer, their tracks, their telemetry and a report of what was sung;
 // 2. mixes the stems (score.ts `MIX`) and encodes them (needs `ffmpeg`);
-// 3. writes website/public/exp/scatman-chimera/: `mix.mp3`, `stems/<part>.mp3`,
+// 3. writes assets/: `mix.mp3`, `stems/<part>.mp3`,
 //    `solo/<name>.mp3`, `tracks.json`,
 //    `tele.json` and `render.json`.
 //
@@ -14,19 +14,13 @@ import { execFileSync } from "node:child_process";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { planHash, TRACK_CHANNELS } from "../../src/features/experiments/scatman-chimera/plan.ts";
-import {
-  at,
-  DURATION_S,
-  MIX,
-  PLAN,
-  SOLOS,
-} from "../../src/features/experiments/scatman-chimera/score.ts";
+import { planHash, TRACK_CHANNELS } from "../src/plan.ts";
+import { at, DURATION_S, MIX, PLAN, SOLOS } from "../src/score.ts";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "../../..");
 const BAND = join(ROOT, "tools/chimera-band");
 const WORK = join(BAND, "target/render-chimera");
-const OUT = join(ROOT, "website/public/exp/scatman-chimera");
+const OUT = fileURLToPath(new URL("../assets", import.meta.url));
 const FS = 48000;
 
 mkdirSync(WORK, { recursive: true });

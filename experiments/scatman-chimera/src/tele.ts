@@ -1,4 +1,4 @@
-// Each voice's recorded telemetry (public/exp/scatman-chimera/tele.json, from tools/chimera-band),
+// Each voice's recorded telemetry (assets/tele.json, from tools/chimera-band),
 // replayed as the messages CHIMERA's live engine posts, so its 3D head moves and lights exactly
 // as the engine did for the sound.
 import type { TelemetryMessage } from "./chimera/worklet/protocol.ts";

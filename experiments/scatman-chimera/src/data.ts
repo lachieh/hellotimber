@@ -1,4 +1,4 @@
-// What the stem renderer recorded of the performers' levels (public/exp/scatman-chimera/
+// What the stem renderer recorded of the performers' levels (assets/
 // tracks.json): how loud each one is, per frame.
 
 interface TrackData {

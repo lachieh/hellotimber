@@ -5,13 +5,13 @@ by Jameson Hodge, copied at commit `186b75a1a8cf22017f68cd8acac8015d29cbf437` (t
 `tools/chimera-band` renders with). MIT: see `LICENSE`.
 
 The paths under this folder are CHIMERA's own under its `src/`, so the files import each other
-unchanged. `website/public/exp/scatman-chimera/chimera.wasm` is its engine built from the same
+unchanged. `experiments/scatman-chimera/assets/chimera.wasm` is its engine built from the same
 commit:
 
 ```sh
 rustup target add wasm32-unknown-unknown   # once
 cargo build -p chimera-wasm --release --target wasm32-unknown-unknown
-cp target/wasm32-unknown-unknown/release/chimera_wasm.wasm <here>/../../../../public/exp/scatman-chimera/chimera.wasm
+cp target/wasm32-unknown-unknown/release/chimera_wasm.wasm <here>/../../assets/chimera.wasm
 ```
 
 These files are not ours to restyle: the repo's formatter and linter skip this folder

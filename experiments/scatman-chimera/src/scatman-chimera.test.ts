@@ -29,8 +29,7 @@ import {
 import { TeleTrack } from "./tele";
 import type { TeleFile } from "./tele";
 
-const file = (name: string) =>
-  readFileSync(new URL(`../../../../public/exp/scatman-chimera/${name}`, import.meta.url), "utf8");
+const file = (name: string) => readFileSync(new URL(`../assets/${name}`, import.meta.url), "utf8");
 
 /** The bar a section starts on. */
 const barOf = (id: string) => SECTIONS.find((section) => section.id === id)!.bar;
@@ -156,16 +155,13 @@ describe("the rendered audio", () => {
     }[];
   };
 
-  it("was rendered from this score (rerun `vp run website#scatman-chimera-render` if not)", () => {
+  it("was rendered from this score (rerun `vp run @hellotimber/experiment-scatman-chimera#render` if not)", () => {
     expect(render.plan).toBe(planHash(JSON.stringify(PLAN)));
   });
 
   it("has a stem for every part, as long as the song, for the page to play together", () => {
     for (const part of PARTS) {
-      const stem = new URL(
-        `../../../../public/exp/scatman-chimera/stems/${part.id}.mp3`,
-        import.meta.url,
-      );
+      const stem = new URL(`../assets/stems/${part.id}.mp3`, import.meta.url);
       // 96 kbit/s, mono: 12 kB a second.
       expect(statSync(stem).size / 12000, part.id).toBeCloseTo(DURATION_S, 0);
     }

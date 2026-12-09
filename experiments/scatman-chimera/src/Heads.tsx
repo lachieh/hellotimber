@@ -6,7 +6,7 @@
 import * as stylex from "@stylexjs/stylex";
 import { useEffect, useRef, useState } from "react";
 import * as THREE from "three";
-import { instrument, instrumentFont } from "../../../tokens.stylex";
+import { instrument, instrumentFont } from "@hellotimber/instrument-ui/tokens.stylex";
 import { V } from "./chimera/ui/colors.ts";
 import { mouthWords } from "./chimera/ui/mouthWords.ts";
 import { Glow } from "./chimera/ui/render/vector.ts";
@@ -40,7 +40,7 @@ const styles = stylex.create({
     height: `${height}%`,
   }),
   fill: { display: "block", width: "100%", height: "100%" },
-  // In CHIMERA's vector font (global.css), as its renderer writes the words at the mouths.
+  // In CHIMERA's vector font (fonts.css), as its renderer writes the words at the mouths.
   label: {
     position: "absolute",
     top: 10,
