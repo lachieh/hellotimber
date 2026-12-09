@@ -51,7 +51,7 @@ Each plan is self-contained: an agent assigned a task needs only `AGENTS.md`,
 | 33  | [Dev editorial review](./33-dev-editorial-review.md)                                           | Dev feedback picker review for the Nokia 3310 post                                                     | 32 (Phase 4)                   | done                                        |
 | 34  | [Website structure](./34-website-structure.md)                                                 | Website structure by owner; every stylesheet moved to StyleX                                           | 32, 33                         | done                                        |
 | 34  | [Doom on the 3310](./34-doom.md)                                                               | the Doom engine and shareware episode as a Wasm game package (GPL, `@hellotimber/nokia-doom`)          | 28                             | done                                        |
-| 35  | [Experiments as packages](./35-experiment-packages.md)                                         | each experiment a workspace package with a typed `createExperimentRoute`; discovered from website deps | 34                             | in progress                                 |
+| 35  | [Experiments as packages](./35-experiment-packages.md)                                         | each experiment a workspace package with a typed `createExperimentRoute`; discovered from website deps | 34                             | done                                        |
 
 Plans 01–04 are parallel-safe: no shared files, no cross-package imports at runtime
 (02 imports types from 01, which exist from 01's first task). Plan 09 is parallel-safe
