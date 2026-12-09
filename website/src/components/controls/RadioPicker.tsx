@@ -25,9 +25,6 @@ const styles = stylex.create({
     gap: "0.375rem",
     minHeight: "2.75rem",
     paddingInline: "0.5rem",
-    borderTopWidth: 1,
-    borderTopStyle: "solid",
-    borderTopColor: color.hairline,
     color: { default: color.ink2, ":hover": color.ink },
     fontSize: page.label,
     whiteSpace: "nowrap",
@@ -39,9 +36,7 @@ const styles = stylex.create({
     },
   },
   selected: {
-    borderTopColor: color.ink,
     color: color.ink,
-    fontWeight: 650,
     "::before": { backgroundColor: color.signal },
   },
   radio: {
