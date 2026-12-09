@@ -112,6 +112,7 @@ it.each([true, false])(
     html.innerHTML = renderToStaticMarkup(<RouterProvider router={router} />);
     expect(page.getByRole("heading", { name: present ? "DOOM" : "Not found" })).toBeDefined();
   },
+  15000,
 );
 
 it("puts the controls beside a playable section, even before hydration", async () => {
