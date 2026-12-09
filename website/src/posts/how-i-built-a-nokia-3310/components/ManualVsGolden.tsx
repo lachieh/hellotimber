@@ -3,7 +3,7 @@ import * as stylex from "@stylexjs/stylex";
 import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { COMPARISONS, difference, goldenPixels } from "./manual-vs-golden";
 import { Choices, Choice } from "../../../components/Choices";
-import { Slider } from "../../../components/controls/Slider";
+import { RadioOption, RadioPicker } from "../../../components/controls/RadioPicker";
 import { Figure } from "../../../components/Figure";
 import { PixelLcd } from "../../../components/phone/Lcd";
 
@@ -16,8 +16,7 @@ const views = ["Recreated", "Difference", "Captured"] as const;
 
 function ManualVsGoldenBody() {
   const [choice, setChoice] = useState(COMPARISONS[0]!.id);
-  const [viewIndex, setViewIndex] = useState(views.indexOf("Difference"));
-  const view = views[viewIndex] ?? "Difference";
+  const [view, setView] = useState<(typeof views)[number]>("Difference");
   const [loaded, setLoaded] = useState<{ id: string; pixels: Uint8Array } | null>(null);
   const [failed, setFailed] = useState(false);
   const picked = COMPARISONS.find((candidate) => candidate.id === choice)!;
@@ -60,7 +59,6 @@ function ManualVsGoldenBody() {
           </Choice>
         ))}
       </Choices>
-      <Slider label="View" value={viewIndex} stopLabels={views} onChange={setViewIndex} />
       <PixelLcd
         key={view === "Recreated" ? "recreated" : choice}
         pixels={view === "Recreated" ? picked.manual : golden}
@@ -69,6 +67,13 @@ function ManualVsGoldenBody() {
         status={view === "Recreated" ? null : status}
         style={styles.lcd}
       />
+      <RadioPicker label="View">
+        {views.map((option) => (
+          <RadioOption key={option} checked={view === option} onChoose={() => setView(option)}>
+            {option}
+          </RadioOption>
+        ))}
+      </RadioPicker>
     </div>
   );
 }

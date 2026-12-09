@@ -19,30 +19,44 @@ it("shows the difference first and switches the single LCD between versions", as
 
   try {
     await act(async () => root.render(<ManualVsGolden caption="Screen comparison" />));
-    const view = figure.getByRole("slider", { name: "View" });
-    expect(view.getAttribute("aria-valuetext")).toBe("Difference");
+    const view = figure.getByRole("group", { name: "View" });
+    const picker = within(view);
+    const lcd = figure.getByRole("img");
+    const caption = figure.getByText("Screen comparison");
+    expect(lcd.compareDocumentPosition(view)).toBe(Node.DOCUMENT_POSITION_FOLLOWING);
+    expect(view.compareDocumentPosition(caption)).toBe(Node.DOCUMENT_POSITION_FOLLOWING);
+    expect(picker.getAllByRole("radio")).toEqual([
+      picker.getByRole("radio", { name: "Recreated" }),
+      picker.getByRole("radio", { name: "Difference", checked: true }),
+      picker.getByRole("radio", { name: "Captured" }),
+    ]);
     expect(figure.getByRole("img").getAttribute("aria-label")).toBe(
       "Difference between the recreated and captured screens",
     );
 
-    await act(async () => fireEvent.change(view, { target: { value: "0" } }));
-    expect(view.getAttribute("aria-valuetext")).toBe("Recreated");
+    await act(async () => fireEvent.click(picker.getByRole("radio", { name: "Recreated" })));
+    expect(picker.getByRole("radio", { checked: true })).toBe(
+      picker.getByRole("radio", { name: "Recreated" }),
+    );
     expect(figure.getByRole("img").getAttribute("aria-label")).toBe(
       "Messages menu, recreated from screenshots",
     );
 
-    await act(async () => fireEvent.change(view, { target: { value: "2" } }));
-    expect(view.getAttribute("aria-valuetext")).toBe("Captured");
+    await act(async () => fireEvent.click(picker.getByRole("radio", { name: "Captured" })));
+    expect(picker.getByRole("radio", { checked: true })).toBe(
+      picker.getByRole("radio", { name: "Captured" }),
+    );
     expect(figure.getByRole("img").getAttribute("aria-label")).toBe(
       "Messages menu, captured from the v6.39 firmware",
     );
 
     await act(async () => fireEvent.click(figure.getByRole("radio", { name: "Standby" })));
-    expect(view.getAttribute("aria-valuetext")).toBe("Captured");
+    expect(picker.getByRole("radio", { checked: true })).toBe(
+      picker.getByRole("radio", { name: "Captured" }),
+    );
     expect(figure.getByRole("img").getAttribute("aria-label")).toBe(
       "Standby, captured from the v6.39 firmware",
     );
-    expect(figure.getByText("Screen comparison")).toBeTruthy();
   } finally {
     await act(async () => root.unmount());
     vi.unstubAllGlobals();

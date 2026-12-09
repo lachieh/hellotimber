@@ -1,6 +1,6 @@
 import type { StyleXStyles } from "@stylexjs/stylex";
 import * as stylex from "@stylexjs/stylex";
-import { color, instrument, page } from "../../tokens.stylex";
+import { instrument } from "../../tokens.stylex";
 import { instrumentStyles } from "./instrument";
 import { useId } from "react";
 import { Unit, numberStyle } from "./Readout";
@@ -81,34 +81,6 @@ const styles = stylex.create({
     outlineColor: { default: null, ":focus-visible": "currentColor" },
     opacity: { default: null, ":disabled": 0.5 },
   },
-  discreteLabel: {
-    color: color.ink2,
-    fontSize: page.label,
-  },
-  discreteInput: {
-    height: "44px",
-    outlineStyle: { default: null, ":focus-visible": "solid" },
-    outlineWidth: { default: null, ":focus-visible": 2 },
-    outlineColor: { default: null, ":focus-visible": color.ink },
-    "::-webkit-slider-runnable-track": {
-      backgroundImage: `linear-gradient(90deg, ${instrument.signal} var(--fill), #050606 var(--fill))`,
-    },
-  },
-  stops: {
-    gridColumn: "1 / -1",
-    display: "flex",
-  },
-  stop: {
-    flexBasis: 0,
-    flexGrow: 1,
-    color: color.ink2,
-    fontSize: page.label,
-    textAlign: { default: "center", ":first-child": "left", ":last-child": "right" },
-  },
-  selectedStop: {
-    color: color.ink,
-    fontWeight: 650,
-  },
   warningTrack: {
     "::-webkit-slider-runnable-track": {
       backgroundImage: `repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.12) 0 1px, transparent 1px 10%), linear-gradient(90deg, ${instrument.amber} var(--fill), #050606 var(--fill))`,
@@ -116,45 +88,29 @@ const styles = stylex.create({
   },
 });
 
-export type RangeProps = {
+export interface RangeProps {
   style?: StyleXStyles;
   label: string;
   value: number;
-  onChange: (value: number) => void;
-  /** The drag or key press that set the value has ended. */
-  onCommit?: () => void;
-  disabled?: boolean;
-} & (NumericRange | LabelledRange);
-
-interface NumericRange {
-  stopLabels?: never;
   min: number;
   max: number;
   step?: number;
   /** The value as shown (units included in `unit`). */
   format?: (value: number) => string;
   unit?: string;
+  onChange: (value: number) => void;
+  /** The drag or key press that set the value has ended. */
+  onCommit?: () => void;
   warn?: boolean;
-}
-
-interface LabelledRange {
-  /** Labels in order, with values starting at zero. */
-  stopLabels: readonly [string, string, ...string[]];
-  min?: never;
-  max?: never;
-  step?: never;
-  format?: never;
-  unit?: never;
-  warn?: never;
+  disabled?: boolean;
 }
 
 /** A grooved slider over a native range input (keyboard and assistive tech for free). */
 export function Slider({
   label,
   value,
-  stopLabels,
-  min = 0,
-  max = stopLabels ? stopLabels.length - 1 : 0,
+  min,
+  max,
   step = 1,
   format = String,
   unit,
@@ -165,36 +121,28 @@ export function Slider({
   style,
 }: RangeProps) {
   const id = useId();
-  const valueText = stopLabels?.[value] ?? format(value);
   const fill = ((value - min) / (max - min)) * 100;
   return (
     <div {...stylex.props(instrumentStyles.element, styles.slider, instrumentStyles.motion, style)}>
       <label
         htmlFor={id}
-        {...stylex.props(
-          instrumentStyles.element,
-          styles.label,
-          instrumentStyles.motion,
-          stopLabels && styles.discreteLabel,
-        )}
+        {...stylex.props(instrumentStyles.element, styles.label, instrumentStyles.motion)}
       >
         {label}
       </label>
-      {!stopLabels && (
-        <output
-          htmlFor={id}
-          {...stylex.props(
-            instrumentStyles.element,
-            styles.output,
-            warn && styles.warn,
-            numberStyle,
-            instrumentStyles.motion,
-          )}
-        >
-          {valueText}
-          {unit !== undefined && <Unit>{unit}</Unit>}
-        </output>
-      )}
+      <output
+        htmlFor={id}
+        {...stylex.props(
+          instrumentStyles.element,
+          styles.output,
+          warn && styles.warn,
+          numberStyle,
+          instrumentStyles.motion,
+        )}
+      >
+        {format(value)}
+        {unit !== undefined && <Unit>{unit}</Unit>}
+      </output>
       <input
         id={id}
         type="range"
@@ -203,7 +151,7 @@ export function Slider({
         step={step}
         value={value}
         disabled={disabled}
-        aria-valuetext={`${valueText}${unit === undefined ? "" : ` ${unit}`}`}
+        aria-valuetext={`${format(value)}${unit === undefined ? "" : ` ${unit}`}`}
         onChange={(event) => onChange(Number(event.currentTarget.value))}
         onPointerUp={onCommit}
         onKeyUp={onCommit}
@@ -211,21 +159,11 @@ export function Slider({
           instrumentStyles.element,
           instrumentStyles.focus,
           styles.input,
-          stopLabels && styles.discreteInput,
           warn && styles.warningTrack,
           styles.fill(`${fill}%`),
           instrumentStyles.motion,
         )}
       />
-      {stopLabels && (
-        <div aria-hidden="true" {...stylex.props(styles.stops)}>
-          {stopLabels.map((stop, index) => (
-            <span key={stop} {...stylex.props(styles.stop, value === index && styles.selectedStop)}>
-              {stop}
-            </span>
-          ))}
-        </div>
-      )}
     </div>
   );
 }
