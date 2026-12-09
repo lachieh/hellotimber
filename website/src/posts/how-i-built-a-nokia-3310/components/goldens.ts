@@ -15,13 +15,6 @@ const text = (module: Promise<{ default: string }>) => module.then((loaded) => l
 
 export const GOLDEN_CHOICES: readonly GoldenChoice[] = [
   {
-    id: "boot/power-on",
-    label: "Boot animation",
-    frames: 12,
-    durationMs: 10105,
-    load: () => text(import("@hellotimber/nokia-os/goldens/boot/power-on.lcd.txt?raw")),
-  },
-  {
     id: "game/snake/pause-reenter",
     label: "Snake loading",
     frames: 8,
@@ -34,6 +27,13 @@ export const GOLDEN_CHOICES: readonly GoldenChoice[] = [
     frames: 20,
     durationMs: 11735,
     load: () => text(import("@hellotimber/nokia-os/goldens/game/snake/maze-1.lcd.txt?raw")),
+  },
+  {
+    id: "boot/power-on",
+    label: "Boot animation",
+    frames: 12,
+    durationMs: 10105,
+    load: () => text(import("@hellotimber/nokia-os/goldens/boot/power-on.lcd.txt?raw")),
   },
   {
     id: "calls/dial-call",
