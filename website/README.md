@@ -3,7 +3,7 @@
 The TanStack Start app composes the homepage firmware (`src/features/phone/firmware.ts`), the section
 content records (`src/content/`), the canvas renderer and the 3D handset. The phone stage lives
 once in `src/routes/_home/route.tsx`; each section's page is server-rendered, crawlable and
-screen-reader reachable. The stock firmware runs in the emulator at `/exp/nokia-emulator`.
+screen-reader reachable. The stock firmware runs in the emulator at `/experiments/nokia-emulator`.
 
 Run from the monorepo root with mise Node 22:
 

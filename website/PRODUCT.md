@@ -68,7 +68,7 @@ against emulator captures of the real firmware.
   the contents as the catalogue's index, the phone as the exhibit with its figure caption, the
   spread or page beside it, and a colophon with the sound switch, the emulator and the source.
   It is light only. On narrow screens a section page docks the phone as a strip above it.
-- The stock v6.39 firmware runs only at `/exp/nokia-emulator`, with its inspector, world and
+- The stock v6.39 firmware runs only at `/experiments/nokia-emulator`, with its inspector, world and
   stage controls.
 
 ## Brand Commitments

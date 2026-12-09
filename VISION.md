@@ -63,8 +63,7 @@ The phone follows the route of the section it is in (`website/src/features/phone
 Opening Chat or a game goes to its nested route. Backing out returns to Contact or Games.
 Standby and the carousel are at `/`. Old `/menu/...` URLs return 404 (D15).
 
-Each listed experiment opens at `/experiments/<slug>`. Legacy `/exp/*` URLs redirect to
-the corresponding experiment path.
+Each listed experiment opens at `/experiments/<slug>`.
 
 `/now`, `/work`, and `/snake` redirect to `/experiments`, `/about`, and `/games/snake`,
 respectively. The sitemap lists the routes above, then each published post.

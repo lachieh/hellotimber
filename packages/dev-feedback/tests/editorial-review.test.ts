@@ -50,7 +50,7 @@ it("persists edits, approves and rejects independently, and retains unrelated so
   const second = { ...proposal, id: "two", before: "Leave this.", after: "Remove this." };
   const { paths, store } = await fixture(before + "\n\n" + second.before, [proposal, second]);
   const original = await first(store);
-  const replacement = "Read about the [Nokia](/exp/nokia-emulator).";
+  const replacement = "Read about the [Nokia](/experiments/nokia-emulator).";
   await store.decide({ ...original, action: "edit", replacement });
   expect(await readFile(paths.source, "utf8")).toBe(header + before + "\n\n" + second.before);
 

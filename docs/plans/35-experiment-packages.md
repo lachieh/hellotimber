@@ -79,7 +79,8 @@ adapts its history to the experiment router. The matcher has unit tests and the 
   route matches → `notFound()`; head/meta from the metadata; the mount host gives `render` its
   element, signal and a router implemented on TanStack's history (back/forward update `match` and
   notify subscribers). Navigating to another experiment unmounts the first.
-- `/exp/*` redirects to `/experiments/*`; the old routes and their `content/links.ts` entries go.
+- The old `/exp/*` routes and their `content/links.ts` entries go. They were never published, so
+  nothing redirects them.
 
 ## Migration
 
@@ -102,5 +103,5 @@ packages through the registry only), VISION.md's section→route map, `website/R
 
 - `vp check`, `vp run -r test` (website may need `--maxWorkers 2`) and `vp run website#build` pass.
 - In a browser on the dev server: /experiments lists all four; each opens and cleans up when left;
-  a declared sub-route works with back/forward and an undeclared one 404s; an `/exp/*` link
-  redirects; the phone's Experiments list shows all four and opens them.
+  a declared sub-route works with back/forward and an undeclared one 404s;
+  the phone's Experiments list shows all four and opens them.

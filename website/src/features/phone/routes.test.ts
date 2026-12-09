@@ -33,15 +33,7 @@ describe("the route map", () => {
   });
 
   it("knows no other route, the old /menu ones included", () => {
-    for (const path of [
-      "/work",
-      "/chat",
-      "/snake",
-      "/menu",
-      "/menu/games/snake",
-      "/exp/nokia-emulator",
-      "/writing/x",
-    ]) {
+    for (const path of ["/work", "/chat", "/snake", "/menu", "/menu/games/snake", "/writing/x"]) {
       expect(sectionOfRoute(path)).toBeUndefined();
     }
   });

@@ -22,7 +22,6 @@ import { Route as HomeExperimentsRouteImport } from './routes/_home/experiments'
 import { Route as HomeGamesRouteImport } from './routes/_home/games'
 import { Route as HomeWritingRouteImport } from './routes/_home/writing'
 import { Route as ApiSmsRouteImport } from './routes/api/sms'
-import { Route as ExpSplatRouteImport } from './routes/exp.$'
 import { Route as WritingSlugRouteImport } from './routes/writing/$slug'
 import { Route as HomeContactChatRouteImport } from './routes/_home/contact_.chat'
 import { Route as HomeGames2048RouteImport } from './routes/_home/games_.2048'
@@ -94,11 +93,6 @@ const ApiSmsRoute = ApiSmsRouteImport.update({
   path: '/api/sms',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ExpSplatRoute = ExpSplatRouteImport.update({
-  id: '/exp/$',
-  path: '/exp/$',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const WritingSlugRoute = WritingSlugRouteImport.update({
   id: '/writing/$slug',
   path: '/writing/$slug',
@@ -144,7 +138,6 @@ export interface FileRoutesByFullPath {
   '/games': typeof HomeGamesRoute
   '/writing': typeof HomeWritingRoute
   '/api/sms': typeof ApiSmsRoute
-  '/exp/$': typeof ExpSplatRoute
   '/writing/$slug': typeof WritingSlugRoute
   '/contact/chat': typeof HomeContactChatRoute
   '/games/2048': typeof HomeGames2048Route
@@ -164,7 +157,6 @@ export interface FileRoutesByTo {
   '/games': typeof HomeGamesRoute
   '/writing': typeof HomeWritingRoute
   '/api/sms': typeof ApiSmsRoute
-  '/exp/$': typeof ExpSplatRoute
   '/writing/$slug': typeof WritingSlugRoute
   '/': typeof HomeIndexRoute
   '/contact/chat': typeof HomeContactChatRoute
@@ -187,7 +179,6 @@ export interface FileRoutesById {
   '/_home/games': typeof HomeGamesRoute
   '/_home/writing': typeof HomeWritingRoute
   '/api/sms': typeof ApiSmsRoute
-  '/exp/$': typeof ExpSplatRoute
   '/writing/$slug': typeof WritingSlugRoute
   '/_home/': typeof HomeIndexRoute
   '/_home/contact_/chat': typeof HomeContactChatRoute
@@ -211,7 +202,6 @@ export interface FileRouteTypes {
     | '/games'
     | '/writing'
     | '/api/sms'
-    | '/exp/$'
     | '/writing/$slug'
     | '/contact/chat'
     | '/games/2048'
@@ -231,7 +221,6 @@ export interface FileRouteTypes {
     | '/games'
     | '/writing'
     | '/api/sms'
-    | '/exp/$'
     | '/writing/$slug'
     | '/'
     | '/contact/chat'
@@ -253,7 +242,6 @@ export interface FileRouteTypes {
     | '/_home/games'
     | '/_home/writing'
     | '/api/sms'
-    | '/exp/$'
     | '/writing/$slug'
     | '/_home/'
     | '/_home/contact_/chat'
@@ -271,7 +259,6 @@ export interface RootRouteChildren {
   SnakeRoute: typeof SnakeRoute
   WorkRoute: typeof WorkRoute
   ApiSmsRoute: typeof ApiSmsRoute
-  ExpSplatRoute: typeof ExpSplatRoute
   WritingSlugRoute: typeof WritingSlugRoute
   ExperimentsExperimentSlugSplatRoute: typeof ExperimentsExperimentSlugSplatRoute
 }
@@ -369,13 +356,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiSmsRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/exp/$': {
-      id: '/exp/$'
-      path: '/exp/$'
-      fullPath: '/exp/$'
-      preLoaderRoute: typeof ExpSplatRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/writing/$slug': {
       id: '/writing/$slug'
       path: '/writing/$slug'
@@ -459,7 +439,6 @@ const rootRouteChildren: RootRouteChildren = {
   SnakeRoute: SnakeRoute,
   WorkRoute: WorkRoute,
   ApiSmsRoute: ApiSmsRoute,
-  ExpSplatRoute: ExpSplatRoute,
   WritingSlugRoute: WritingSlugRoute,
   ExperimentsExperimentSlugSplatRoute: ExperimentsExperimentSlugSplatRoute,
 }

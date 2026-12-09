@@ -16,6 +16,6 @@ describe("the homepage view", () => {
   });
 
   it("has no view off the phone's routes", () => {
-    expect(homeView("/exp/nokia-emulator", "about")).toBeUndefined();
+    expect(homeView("/not-a-route", "about")).toBeUndefined();
   });
 });
