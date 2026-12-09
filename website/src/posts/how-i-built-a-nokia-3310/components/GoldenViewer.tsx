@@ -33,25 +33,35 @@ import { PixelLcd } from "../../../components/phone/Lcd";
 
 const styles = stylex.create({
   // Wide enough that "Play", "Pause" and "Play again" don't move what's beside it.
-  play: { minWidth: "6.5rem" },
+  play: {
+    minWidth: "6.5rem",
+    minHeight: { default: "2.5rem", [media.narrow]: "2.75rem" },
+  },
   golden: { display: "grid", gridTemplateColumns: "minmax(0, 1fr)", gap: "1rem" },
   stage: {
     display: "grid",
-    gridTemplateColumns: { default: "minmax(0, 1fr) 13rem", [media.narrow]: "minmax(0, 1fr)" },
+    gridTemplateColumns: { default: "13rem minmax(0, 1fr)", [media.narrow]: "minmax(0, 1fr)" },
     gap: "1rem 1.5rem",
   },
   screen: {
     display: "grid",
     alignContent: "start",
     gap: "0.5rem",
-    order: { default: null, [media.narrow]: -1 },
+    gridTemplateColumns: {
+      default: "minmax(0, 1fr)",
+      [media.narrow]: "minmax(0, 1fr) minmax(0, 1fr)",
+    },
+    columnGap: { default: null, [media.narrow]: "1rem" },
+    alignItems: { default: null, [media.narrow]: "center" },
   },
   pane: { marginTop: 0 },
+  controls: { display: "grid", gap: "0.5rem" },
   transport: {
     display: "flex",
     alignItems: "center",
     justifyContent: "space-between",
-    gap: "1rem",
+    flexDirection: { default: "row", [media.narrow]: "column" },
+    gap: { default: "1rem", [media.narrow]: "0.25rem" },
   },
   frame: {
     textAlign: "right",
@@ -61,7 +71,7 @@ const styles = stylex.create({
   },
   track: {
     position: "relative",
-    height: "1.75rem",
+    height: { default: "1.75rem", [media.narrow]: "2.75rem" },
     marginBlock: "0.375rem",
     marginInline: 0,
     touchAction: "none",
@@ -394,13 +404,6 @@ function GoldenViewerBody() {
             : `${picked.label}: ${recordingDetail(picked)}.`}
       </VisuallyHidden>
       <div {...stylex.props(styles.stage)}>
-        <SourcePane
-          source={showing?.source ?? null}
-          image={frame?.image ?? null}
-          frame={frame?.frame ?? null}
-          label={file}
-          status={status}
-        />
         <div {...stylex.props(styles.screen)}>
           <PixelLcd
             paneStyle={styles.pane}
@@ -410,29 +413,38 @@ function GoldenViewerBody() {
             }
             status={status}
           />
-          <div {...stylex.props(styles.transport)}>
-            <FigureButton
-              style={styles.play}
-              disabled={playback === null}
-              onClick={() => setPlaying((now) => !now)}
-            >
-              {playing ? "Pause" : ms >= durationMs && durationMs > 0 ? "Play again" : "Play"}
-            </FigureButton>
-            <p {...stylex.props(styles.frame)}>
-              {playback !== null && frame !== null
-                ? `Frame ${playback.frames.indexOf(frame) + 1} of ${playback.frames.length}`
-                : ""}
-            </p>
+          <div {...stylex.props(styles.controls)}>
+            <div {...stylex.props(styles.transport)}>
+              <FigureButton
+                style={styles.play}
+                disabled={playback === null}
+                onClick={() => setPlaying((now) => !now)}
+              >
+                {playing ? "Pause" : ms >= durationMs && durationMs > 0 ? "Play again" : "Play"}
+              </FigureButton>
+              <p {...stylex.props(styles.frame)}>
+                {playback !== null && frame !== null
+                  ? `Frame ${playback.frames.indexOf(frame) + 1} of ${playback.frames.length}`
+                  : ""}
+              </p>
+            </div>
+            <FrameTrack
+              playback={playback}
+              ms={ms}
+              onSeek={(next) => {
+                setPlaying(false);
+                setMs(next);
+              }}
+            />
           </div>
-          <FrameTrack
-            playback={playback}
-            ms={ms}
-            onSeek={(next) => {
-              setPlaying(false);
-              setMs(next);
-            }}
-          />
         </div>
+        <SourcePane
+          source={showing?.source ?? null}
+          image={frame?.image ?? null}
+          frame={frame?.frame ?? null}
+          label={file}
+          status={status}
+        />
       </div>
     </div>
   );
