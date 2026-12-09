@@ -1,0 +1,31 @@
+{
+  "name": "@hellotimber/experiment-hellotimber-website-2017",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./package.json": "./package.json"
+  },
+  "scripts": {
+    "test": "vp test run"
+  },
+  "dependencies": {
+    "@hellotimber/experiments": "workspace:*",
+    "@hellotimber/instrument-ui": "workspace:*",
+    "@stylexjs/stylex": "catalog:",
+    "lucide-react": "^0.545.0"
+  },
+  "devDependencies": {
+    "@types/react": "catalog:",
+    "react": "catalog:",
+    "typescript": "catalog:",
+    "vite-plus": "catalog:"
+  },
+  "peerDependencies": {
+    "react": "catalog:"
+  },
+  "hellotimber": {
+    "experiment": true
+  }
+}

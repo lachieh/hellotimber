@@ -1,16 +1,17 @@
 import * as stylex from "@stylexjs/stylex";
-import { instrument } from "../../../tokens.stylex";
-import { instrumentStyles } from "../../../components/controls/instrument";
-import { NumberText } from "../../../components/controls/Readout";
-import { Dock, Panel, PanelBar, PanelBody } from "../../../components/controls/Dock";
-import { Field, FieldInput } from "../../../components/controls/Field";
-import { Hint } from "../../../components/controls/Hint";
-import { IconButton } from "../../../components/controls/Button";
+import { instrument } from "@hellotimber/instrument-ui/tokens.stylex";
+import { instrumentStyles } from "@hellotimber/instrument-ui/controls/instrument";
+import { NumberText } from "@hellotimber/instrument-ui/controls/Readout";
+import { Dock, Panel, PanelBar, PanelBody } from "@hellotimber/instrument-ui/controls/Dock";
+import { Field, FieldInput } from "@hellotimber/instrument-ui/controls/Field";
+import { Hint } from "@hellotimber/instrument-ui/controls/Hint";
+import { IconButton } from "@hellotimber/instrument-ui/controls/Button";
 import { PanelRightClose, PanelRightOpen, RotateCcw, SlidersHorizontal } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
-import { Icon } from "../../../components/controls/Icon";
-import { Section } from "../../../components/controls/Section";
-import { Slider } from "../../../components/controls/Slider";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { Icon } from "@hellotimber/instrument-ui/controls/Icon";
+import { Section } from "@hellotimber/instrument-ui/controls/Section";
+import { Slider } from "@hellotimber/instrument-ui/controls/Slider";
+import type { ExperimentRouter } from "@hellotimber/experiments";
 import { createCanvas2017 } from "./canvas";
 import { DEFAULT_2017, type Settings2017 } from "./model";
 
@@ -61,9 +62,9 @@ const styles = stylex.create({
   },
 });
 
-export function Website2017() {
+export function Website2017({ router }: { router: ExperimentRouter<"/" | "/canvas"> }) {
   const [settings, setSettings] = useState<Settings2017>({ ...DEFAULT_2017 });
-  const [panel, setPanel] = useState(true);
+  const panel = useSyncExternalStore(router.subscribe, () => router.match.route === "/");
   const [open, setOpen] = useState({ circles: true, pointer: true, palette: true, text: true });
   const canvas = useRef<HTMLCanvasElement>(null);
   const scene = useRef<ReturnType<typeof createCanvas2017>>(undefined);
@@ -101,7 +102,7 @@ export function Website2017() {
             aria-label={panel ? "Hide controls" : "Show controls"}
             aria-expanded={panel}
             aria-controls="website-2017-controls"
-            onClick={() => setPanel(!panel)}
+            onClick={() => router.navigate({ to: panel ? "/canvas" : "/" })}
           >
             <Icon icon={panel ? PanelRightClose : PanelRightOpen} />
           </IconButton>
