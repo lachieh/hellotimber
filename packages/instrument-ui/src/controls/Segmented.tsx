@@ -1,6 +1,6 @@
 import type { StyleXStyles } from "@stylexjs/stylex";
 import * as stylex from "@stylexjs/stylex";
-import { instrument, instrumentFont } from "../../tokens.stylex";
+import { instrument, instrumentFont } from "../tokens.stylex";
 import { instrumentStyles } from "./instrument";
 import { useId, useRef, type KeyboardEvent } from "react";
 

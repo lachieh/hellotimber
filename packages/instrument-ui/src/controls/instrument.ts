@@ -1,5 +1,5 @@
 import * as stylex from "@stylexjs/stylex";
-import { instrument, media } from "../../tokens.stylex";
+import { instrument, media } from "../tokens.stylex";
 
 export const instrumentStyles = stylex.create({
   element: { scrollbarWidth: "thin", scrollbarColor: `${instrument.lineStrong} transparent` },

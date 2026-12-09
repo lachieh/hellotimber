@@ -11,7 +11,7 @@ import {
 } from "@hellotimber/nokia-os";
 import type { PhoneKey, ScreenModel } from "@hellotimber/phone-core";
 import { createScreenRenderer } from "@hellotimber/phone-screen";
-import { getSettings, subscribeSettings } from "../../settings";
+import { getSettings, subscribeSettings } from "./settings";
 import { WebAudioSound } from "./stock-sound";
 
 /**

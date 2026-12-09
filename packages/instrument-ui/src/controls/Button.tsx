@@ -1,6 +1,6 @@
 import * as stylex from "@stylexjs/stylex";
 import type { StyleXStyles } from "@stylexjs/stylex";
-import { instrument, instrumentFont } from "../../tokens.stylex";
+import { instrument, instrumentFont } from "../tokens.stylex";
 import { instrumentStyles } from "./instrument";
 import type { ComponentProps, ReactNode } from "react";
 

@@ -1,5 +1,5 @@
 import * as stylex from "@stylexjs/stylex";
-import { instrument } from "../../tokens.stylex";
+import { instrument } from "../tokens.stylex";
 import { instrumentStyles } from "./instrument";
 import { useId, useRef, type KeyboardEvent, type PointerEvent } from "react";
 import type { RangeProps } from "./Slider";
