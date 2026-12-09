@@ -1,6 +1,8 @@
 packages:
   - website
   - packages/*
+  - experiments/*
+  - "!experiments/font-secret-mask"
 
 catalogMode: prefer
 
@@ -35,6 +37,7 @@ catalog:
   # whose router-core differs from react-start's, and react-start's `server` route option then
   # fails to type-check. Back to `latest` with react-start.
   "@tanstack/react-router": 1.170.46
+  "@tanstack/router-core": 1.171.39
   "@tanstack/react-router-devtools": 1.167.4
   "@tanstack/react-router-ssr-query": latest
   # Pinned to 1.169.5 (2026-12): 1.170.0 brings @tanstack/start-plugin-core 1.173.0, whose Vitest
