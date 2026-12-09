@@ -37,24 +37,22 @@ src/
 │   ├── _home/           route.tsx is the layout that keeps the handset mounted while its <Outlet />
 │   │                    changes: /, /about, /writing, /experiments, /contact, /contact/chat,
 │   │                    /games, /games/snake, /games/2048
-│   ├── exp/             route.tsx is the instrument frame around /exp/nokia-emulator and
-│   │                    /experiments/hellotimber-website-2017
+│   ├── experiments.$experimentSlug.$.tsx   shared experiment detail route
+│   ├── exp.$.tsx        redirects legacy experiment URLs
 │   ├── writing/$slug.tsx
 │   └── now.tsx, work.tsx, snake.tsx, api/sms.ts, rss[.]xml.ts, sitemap[.]xml.ts
 ├── features/
 │   ├── home/            the portfolio page around the phone: layout, contents, exhibit, section pages
 │   ├── experiments/     dependency discovery, registry and mount host
-│   ├── phone/           the handset: runtime, storage, sound and reveal, plus the homepage's
-│   │                    firmware, 3D slot, URL sync and SMS replies
+│   ├── phone/           homepage firmware, 3D slot, URL sync and SMS replies
 │   └── writing/         the post pipeline: index, frontmatter, feed, reading layout
 │       └── build/       the MDX compiler's plugins, run by Vite
 ├── posts/<slug>/        post.mdx and everything only that post uses: figures, data, images, models
 ├── dev/                 the dev server's tools: TanStack devtools and @hellotimber/dev-feedback, wired to the site
 ├── components/          every reusable UI element, styled with StyleX
-│   ├── phone/           the LCD and keypad outside the 3D handset, and the keyboard map
-│   └── controls/        instrument controls: knob, slider, toggle, readout
+│   ├── phone/           the LCD and keypad outside the 3D handset
+│   └── controls/        controls specific to the website
 ├── content/             the section records, read by both the LCD and the HTML page
-├── tokens.stylex.ts     colour, type, motion and breakpoints
 └── global.css           font files and the element reset: the only stylesheet
 ```
 
@@ -72,9 +70,10 @@ A test sits beside the file it tests (`view.ts`, `view.test.ts`).
 - **How a piece of UI looks:** its component. Shared ones are in `src/components/`; one a single
   feature uses is in that feature's folder.
 - **The homepage phone's menu or behaviour:** `src/features/phone/firmware.ts`. In that folder,
-  `runtime.ts` starts any phone (the emulator's too) and `home-runtime.ts` is the homepage's own.
+  `home-runtime.ts` starts the homepage phone with `@hellotimber/browser-phone/runtime`.
 - **A post:** `src/posts/<slug>/post.mdx`. A figure only that post uses sits beside it and
-  the post imports it. Tags a post doesn't import (`<Gallery>`, `<Screenshot>`, `<TLDR>`, links,
+  the post imports it. Shared StyleX tokens and instrument controls live in
+  `@hellotimber/instrument-ui`. Tags a post doesn't import (`<Gallery>`, `<Screenshot>`, `<TLDR>`, links,
   headings) come from `src/features/writing/mdx-components.ts`.
 - **A new post:** a new folder under `src/posts/` with a `post.mdx`. Its folder name is its slug.
 - **An experiment:** add a marked workspace package from `../experiments/` to this app’s dependencies.

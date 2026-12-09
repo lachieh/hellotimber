@@ -61,7 +61,8 @@ to their places. Each top-level item is one section and one route:
 
 The phone follows the route of the section it is in (`website/src/features/phone/routes.ts`).
 Opening Chat or a game goes to its nested route. Backing out returns to Contact or Games.
-Standby and the carousel are at `/`. Old `/menu/...` URLs return 404 (D15). The old URLs
+Standby and the carousel are at `/`. Old `/menu/...` URLs return 404 (D15).
+
 Each listed experiment opens at `/experiments/<slug>`. Legacy `/exp/*` URLs redirect to
 the corresponding experiment path.
 
@@ -105,8 +106,10 @@ directly by him; Recruiter Rachel and Y2K Support are fictional personas.
 
 ## Architecture
 
-A Vite+ (`vp`) pnpm monorepo. Workspaces: `website`, `packages/*`. Hard rule: packages
-are independent and reusable; **`website/` owns production composition; package demos may compose siblings through devDependencies**.
+A Vite+ (`vp`) pnpm monorepo with members in `website`, `packages/*` and `experiments/*`.
+The font secret mask prototype runs outside the workspace. The packages are independent and
+reusable. The website composes them in production, and package demos may compose siblings
+through devDependencies.
 
 ```
 website (TanStack Start, router bridge, content, host adapters)
