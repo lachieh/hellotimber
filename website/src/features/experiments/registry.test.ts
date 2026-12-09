@@ -6,8 +6,9 @@ const experiment = {
   row: "Gallery",
   summary: "Panels",
   description: "Panels on the wall",
+  datetime: "2026-12-09",
   render() {},
-};
+} as const;
 
 it("uses the package suffix unless the definition supplies a slug", () => {
   const registry = registerExperiments([
