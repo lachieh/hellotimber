@@ -67,6 +67,25 @@ describe("sound sequencer", () => {
     expect(events).toEqual([tone(10, 900), tone(155, null)]);
   });
 
+  it("silences a note at a boundary that rounds down on the host clock", () => {
+    const { events, sequencer } = recorder();
+    const start = 8119.512;
+    let reads = 0;
+    sequencer.play(BEEP, start, {
+      volume: {
+        changesAtMs: [],
+        of: (_output, _hz, stored) => {
+          if (++reads > 2) throw new Error("The sequencer did not leave the note boundary");
+          return stored;
+        },
+      },
+    });
+
+    sequencer.advance(start + 145);
+
+    expect(events).toEqual([tone(start, 900), tone(start + 145, null)]);
+  });
+
   it("repeats from loopFrom indefinitely", () => {
     const { events, sequencer } = recorder();
     const loop: SoundProgram = {

@@ -92,11 +92,12 @@ interface Play extends SoundPlay {
   readonly cut: Map<SoundOutput, number>;
   /** Outputs a later program took. */
   readonly lost: Set<SoundOutput>;
-  /** The next time this program may change an output. */
-  next: number;
+  /** The next boundary as a program offset, before rounding to a host timestamp. */
+  nextOffset: number;
 }
 
 const length = (score: Score): number => score.bounds.at(-1)!;
+const nextAt = (play: Play): number => play.startMs + play.nextOffset;
 
 /** The step sounding `offset` ms into the score, and whether it is a later pass; null after the end. */
 function stepAt(score: Score, offset: number): { index: number; again: boolean } | null {
@@ -173,7 +174,7 @@ export class SoundSequencer {
       volume: options.volume,
       cut: new Map(),
       lost: new Set(),
-      next: startMs,
+      nextOffset: 0,
     };
     this.#plays.push(play);
     return play;
@@ -203,8 +204,9 @@ export class SoundSequencer {
     const play = this.#plays.find((p) => p === handle);
     if (play === undefined) return false;
     const now = Math.max(this.#time, play.startMs);
-    const offset = this.#time - play.startMs;
-    if (play.score.loopFrom === undefined && offset >= length(play.score)) return false;
+    if (play.score.loopFrom === undefined && this.#time >= play.startMs + length(play.score)) {
+      return false;
+    }
     return [...play.score.outputs].some(
       (output) => !play.lost.has(output) && (play.cut.get(output) ?? Infinity) > now,
     );
@@ -219,13 +221,13 @@ export class SoundSequencer {
   advance(nowMs: number): void {
     for (;;) {
       let t = Infinity;
-      for (const play of this.#plays) t = Math.min(t, play.next);
+      for (const play of this.#plays) t = Math.min(t, nextAt(play));
       for (const check of this.#checks) t = Math.min(t, check);
       if (t > nowMs || t === Infinity) break;
       this.#evaluate(t);
       this.#checks = this.#checks.filter((check) => check > t);
       for (const play of this.#plays) {
-        if (play.next <= t) play.next = play.startMs + boundaryAfter(play, t - play.startMs);
+        if (nextAt(play) === t) play.nextOffset = boundaryAfter(play, play.nextOffset);
       }
       this.#time = t;
       this.#collect(t);
@@ -263,7 +265,8 @@ export class SoundSequencer {
       output === "vibrator" ? { output, atMs: t, on: false } : { output, atMs: t, hz: null };
     const play = this.#owner(output, t);
     if (play === undefined || t >= (play.cut.get(output) ?? Infinity)) return silent;
-    const offset = t - play.startMs;
+    // Subtracting the start from a rounded host timestamp can land before its own boundary.
+    const offset = t === nextAt(play) ? play.nextOffset : t - play.startMs;
     const step = stepAt(play.score, offset);
     if (step === null) return silent;
     const held = (step.again ? play.score.again : play.score.first)[output][step.index]!;
@@ -299,7 +302,7 @@ export class SoundSequencer {
     }
     this.#plays = this.#plays.filter((play) => {
       if (play.startMs > t) return true;
-      if (play.next !== Infinity) {
+      if (play.nextOffset !== Infinity) {
         return [...play.score.outputs].some(
           (output) => !play.lost.has(output) && (play.cut.get(output) ?? Infinity) > t,
         );
