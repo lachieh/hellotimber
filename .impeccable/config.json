@@ -1,0 +1,14 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "design-system-font",
+        "value": "hershey",
+        "createdAt": "2026-12-08T23:41:39.156Z",
+        "reason": "agent decided: CHIMERA's own vector font (AV Hershey Simplex, CC0), used only on /exp/scatman-chimera where the vendored renderer writes in it; it was already in that experiment's stylesheet and only moved to global.css with the other font files"
+      }
+    ]
+  }
+}
