@@ -15,7 +15,7 @@ const ENTRIES: readonly AboutEntry[] = [
     title: "tambo",
     when: "2025–now",
     body: "A generative UI SDK for React. 100+ merged PRs across the SDK, the web app, monorepo builds and security upkeep.",
-    link: { href: REPOSITORIES.tambo.href, label: REPOSITORIES.tambo.label },
+    link: { href: REPOSITORIES.tambo.href },
     lcd: "tambo, 2025-now. Generative UI SDK for React. 100+ merged PRs.",
   },
   {
@@ -23,7 +23,7 @@ const ENTRIES: readonly AboutEntry[] = [
     title: "Cosmonic",
     when: "2024",
     body: "wasmCloud (CNCF): TypeScript libraries and tooling, the washboard UI, CI and the wasmcloud.com docs site.",
-    link: { href: REPOSITORIES.wasmcloudTs.href, label: REPOSITORIES.wasmcloudTs.label },
+    link: { href: REPOSITORIES.wasmcloudTs.href },
     lcd: "Cosmonic, 2024. wasmCloud: TS libraries, tooling, the washboard UI, CI and docs.",
   },
   {
@@ -44,7 +44,7 @@ const ENTRIES: readonly AboutEntry[] = [
     row: "herdr cmux",
     when: "2026",
     body: "A cmux plugin for herdr.",
-    link: { href: REPOSITORIES.herdrCmux.href, label: REPOSITORIES.herdrCmux.label },
+    link: { href: REPOSITORIES.herdrCmux.href },
     lcd: "herdr-plugin-cmux, 2026. A cmux plugin for herdr.",
   },
   {
@@ -52,7 +52,7 @@ const ENTRIES: readonly AboutEntry[] = [
     title: "hellotimber",
     when: "2026",
     body: "This site: a Nokia 3310 that is also a website.",
-    link: { href: REPOSITORIES.source.href, label: REPOSITORIES.source.label },
+    link: { href: REPOSITORIES.source.href },
     lcd: "hellotimber, 2026. This site: a Nokia 3310 that is also a website.",
   },
 ];

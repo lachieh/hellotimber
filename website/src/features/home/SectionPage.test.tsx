@@ -12,6 +12,7 @@ import { afterEach, expect, it, vi } from "vite-plus/test";
 import { ABOUT } from "../../content/about";
 import { CONTACT } from "../../content/contact";
 import { EXPERIMENTS } from "../../content/experiments";
+import { WRITING } from "../../content/writing";
 import { SNAKE } from "../../content/snake";
 import { SectionPage } from "./SectionPage";
 
@@ -41,10 +42,11 @@ it("renders the bio, career and projects together on About", async () => {
   ]) {
     expect(page.getByText(title, { exact: true })).toBeDefined();
   }
-  expect(page.getByRole("link", { name: "tambo-ai/tambo" }).getAttribute("href")).toBe(
+  expect(within(page.getByRole("heading", { name: "Real Theory" })).queryByRole("link")).toBeNull();
+  expect(page.getByRole("link", { name: "tambo" }).getAttribute("href")).toBe(
     "https://github.com/tambo-ai/tambo",
   );
-  expect(page.getByRole("link", { name: "lachieh/hellotimber" }).getAttribute("href")).toBe(
+  expect(page.getByRole("link", { name: "hellotimber" }).getAttribute("href")).toBe(
     "https://github.com/lachieh/hellotimber",
   );
 });
@@ -54,15 +56,38 @@ it("puts the experiment links in the HTML without starting the phone", async () 
   html.innerHTML = await serverHtml(<SectionPage section={EXPERIMENTS} />);
   const page = within(html);
   expect(page.getByRole("heading", { level: 1 }).textContent).toBe("3 Experiments");
-  for (const [title, slug] of [
-    ["Nokia 3310 emulator", "nokia-emulator"],
-    ["Hellotimber website, 2017", "hellotimber-website-2017"],
-    ["Scatman for twelve Nokia 3310s", "scatman"],
-    ["Scatman for eight voices", "scatman-chimera"],
+  const entries = page.getAllByRole("listitem");
+  expect(entries).toHaveLength(4);
+  for (const [title, slug, datetime, label] of [
+    ["Nokia 3310 emulator", "nokia-emulator", "2026-11-03", "3 Nov 2026"],
+    ["Hellotimber website, 2017", "hellotimber-website-2017", "2017-07-09", "9 Jul 2017"],
+    ["Scatman for twelve Nokia 3310s", "scatman", "2026-11-10", "10 Nov 2026"],
+    ["Scatman for eight voices", "scatman-chimera", "2026-11-10", "10 Nov 2026"],
   ]) {
-    expect(page.getByRole("link", { name: `Open ${title}` }).getAttribute("href")).toBe(
-      `/experiments/${slug}`,
-    );
+    const heading = page.getByRole("heading", { level: 2, name: title });
+    const link = within(heading).getByRole("link", { name: title });
+    expect(link.getAttribute("href")).toBe(`/experiments/${slug}`);
+    const card = within(entries.find((entry) => entry.contains(heading))!);
+    expect(card.getAllByRole("link")).toEqual([link]);
+    const [time] = card.getAllByRole("time");
+    expect(card.getAllByRole("time")).toHaveLength(1);
+    expect(time?.getAttribute("datetime")).toBe(datetime);
+    expect(time?.textContent).toBe(label);
+  }
+});
+
+it("links each Writing title and shows its publication date", async () => {
+  const html = document.createElement("div");
+  html.innerHTML = await serverHtml(<SectionPage section={WRITING} />);
+  const entries = within(html).getAllByRole("listitem");
+  expect(entries).toHaveLength(WRITING.page[0].entries.length);
+  for (const [index, entry] of WRITING.page[0].entries.entries()) {
+    const card = within(entries[index]!);
+    const heading = card.getByRole("heading", { level: 2, name: entry.title });
+    const link = within(heading).getByRole("link", { name: entry.title });
+    expect(card.getAllByRole("link")).toEqual([link]);
+    expect(link.getAttribute("href")).toBe(`/writing/${entry.link.page.params.slug}`);
+    expect(card.getByRole("time").getAttribute("datetime")).toBe(entry.datetime);
   }
 });
 
@@ -71,7 +96,7 @@ it("offers Chat as an entry on the Contact page before hydration", async () => {
   html.innerHTML = await serverHtml(<SectionPage section={CONTACT} />);
   const page = within(html);
   expect(page.getByRole("heading", { level: 1 }).textContent).toBe("4 Contact");
-  expect(page.getByRole("link", { name: "Open Chat" }).getAttribute("href")).toBe("/contact/chat");
+  expect(page.getByRole("link", { name: "Chat" }).getAttribute("href")).toBe("/contact/chat");
 });
 
 afterEach(() => vi.doUnmock("virtual:local-game-packages"));

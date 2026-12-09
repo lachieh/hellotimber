@@ -5,7 +5,8 @@ import { WRITING } from "../../content/writing";
 import { SITEMAP_PATHS, postHead } from "../../seo";
 import { renderFeed } from "./feed";
 import { parseFrontmatter, proseWords, readingMinutes, splitFrontmatter } from "./frontmatter";
-import { formatDate, POSTS, postsFrom, slugOfFile } from "./posts";
+import { formatDate } from "../../content/date";
+import { POSTS, postsFrom, slugOfFile } from "./posts";
 
 const block = (lines: string[]) => lines.join("\n");
 const VALID = block([

@@ -1,7 +1,7 @@
 # Experiments
 
 The website lists its experiment dependencies on the Experiments page and the handset. Each
-experiment owns its UI, tests and assets.
+experiment owns its UI, tests and assets and declares its publication date in ISO format (`YYYY-MM-DD`).
 
 | Workspace package                                      | Route                                   |
 | ------------------------------------------------------ | --------------------------------------- |

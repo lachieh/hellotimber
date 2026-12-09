@@ -1,8 +1,9 @@
-import { formatDate, POSTS, type Post } from "../features/writing/posts";
+import { POSTS, type Post } from "../features/writing/posts";
 import type { SiteLink } from "./links";
 import type { PageSection } from "./section";
 
-const pageOf = (post: Post): SiteLink => ({ to: "/writing/$slug", params: { slug: post.slug } });
+const pageOf = (post: Post) =>
+  ({ to: "/writing/$slug", params: { slug: post.slug } }) satisfies SiteLink;
 
 /**
  * Writing: the posts in `src/posts/` (plan 32 Phase 4), from their frontmatter. The
@@ -33,10 +34,9 @@ export const WRITING = {
       kind: "entries",
       entries: POSTS.map((post) => ({
         title: post.title,
-        when: formatDate(post.date),
         datetime: post.date,
         body: post.summary,
-        link: { page: pageOf(post), label: `Read, ${post.minutes} min` },
+        link: { page: pageOf(post) },
       })),
     },
   ],

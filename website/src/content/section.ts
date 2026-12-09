@@ -32,16 +32,15 @@ export type LinkTarget =
   | { readonly kind: "page"; readonly page: SiteLink };
 
 /** An entry's link: off the site, or to one of its pages. */
-export type EntryLink = { readonly label: string } & (
+export type EntryLink =
   | { readonly href: string; readonly rel?: string }
-  | { readonly page: SiteLink }
-);
+  | { readonly page: SiteLink };
 
 /** An entry on a section's page: a job, a project, a post. */
 export interface PageEntry {
   readonly title: string;
   readonly when?: string;
-  /** `when` as a machine-readable date (`YYYY-MM-DD`), set as `<time>`. */
+  /** Publication date (`YYYY-MM-DD`), set as `<time>`. */
   readonly datetime?: string;
   readonly body: string;
   readonly link?: EntryLink;

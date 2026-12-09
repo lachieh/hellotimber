@@ -4,11 +4,12 @@ import {
   DatedEntries,
   DatedEntry,
   EntryTitle,
+  EntryDate,
   EntryWhen,
   EntryBody,
 } from "../../components/DatedEntries";
 import { Kbd } from "../../components/Kbd";
-import { PageLink, RouteLink, TextLink } from "../../components/Link";
+import { RouteLink, TextLink } from "../../components/Link";
 import { RuledList, RuledItem } from "../../components/RuledList";
 import { SpecSheet, Spec } from "../../components/SpecSheet";
 import { color, media } from "@hellotimber/instrument-ui/tokens.stylex";
@@ -65,29 +66,13 @@ function Block({ block }: { block: PageBlock }) {
         <DatedEntries style={styles.table}>
           {block.entries.map((entry) => (
             <DatedEntry key={entry.title}>
-              <EntryTitle>{entry.title}</EntryTitle>
-              <EntryWhen>
-                {entry.datetime === undefined ? (
-                  entry.when
-                ) : (
-                  <time dateTime={entry.datetime}>{entry.when}</time>
-                )}
-              </EntryWhen>
-              <EntryBody>
-                {entry.body}
-                {entry.link !== undefined && (
-                  <>
-                    {" "}
-                    {"page" in entry.link ? (
-                      <PageLink page={entry.link.page}>{entry.link.label}</PageLink>
-                    ) : (
-                      <TextLink href={entry.link.href} rel={entry.link.rel}>
-                        {entry.link.label}
-                      </TextLink>
-                    )}
-                  </>
-                )}
-              </EntryBody>
+              <EntryTitle link={entry.link}>{entry.title}</EntryTitle>
+              {entry.datetime !== undefined ? (
+                <EntryDate date={entry.datetime} />
+              ) : entry.when !== undefined ? (
+                <EntryWhen>{entry.when}</EntryWhen>
+              ) : null}
+              <EntryBody>{entry.body}</EntryBody>
             </DatedEntry>
           ))}
         </DatedEntries>

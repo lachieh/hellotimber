@@ -37,7 +37,7 @@ export const CONTACT = {
         {
           title: CHAT.label,
           body: `Text Lachlan from the phone at ${LACHLAN_NUMBER}.`,
-          link: { page: { to: CHAT.route }, label: "Open Chat" },
+          link: { page: { to: CHAT.route } },
         },
       ],
     },

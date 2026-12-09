@@ -45,8 +45,8 @@ export interface ExperimentMetadata {
   slug?: string;
   title: string;
   row: string;
-  when?: string;
-  datetime?: string;
+  /** Publication date in ISO format (YYYY-MM-DD). */
+  datetime: `${number}-${number}-${number}`;
   summary: string;
   description: string;
   layout?: "page" | "full-bleed";

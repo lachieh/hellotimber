@@ -24,7 +24,6 @@ the exclusion; `vp install`, `vp check` and `vp run -r test` must still not touc
 export default createExperimentRoute({
   title: "Scatman", // page heading
   row: "Scatman", // LCD list label (fits the 3310 list)
-  when: "Dec 2026",
   datetime: "2026-12-01",
   summary: "…",
   description: "…", // entry text; description also feeds <meta>
@@ -43,6 +42,7 @@ export default createExperimentRoute({
 - `render(context)` runs on the client only. `context.element` is the experiment's to own;
   `context.signal` aborts when the page unmounts; the returned cleanup (sync or async) runs then
   too.
+- `datetime` is the required publication date (`YYYY-MM-DD`). The website formats it for display.
 - Only add options an existing experiment needs.
 
 ### The typed router

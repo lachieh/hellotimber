@@ -11,6 +11,7 @@
    export default createExperimentRoute({
      title: "Gallery",
      row: "Gallery",
+     datetime: "2026-12-01",
      summary: "An interactive gallery.",
      description: "Explore individual panels in the gallery.",
      routes: ["/", "/wall/$panel"],
@@ -24,6 +25,8 @@
 3. Add the package to the website's dependencies and run `mise exec -- vp install`. The gallery
    opens at `/experiments/gallery` and appears in the website and handset lists. To use another
    slug, set `slug` in the definition.
+
+Set `datetime` to the experiment’s publication date in ISO format (`YYYY-MM-DD`). The website formats it for display.
 
 The host calls `render` on the client. It aborts the signal and calls the cleanup when you leave
 the experiment. `router.match` and `router.subscribe` expose a union of the declared route patterns

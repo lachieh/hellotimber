@@ -5,12 +5,10 @@ const entries = Array.from(experiments, ([slug, definition]) => ({
   slug,
   title: definition.title,
   row: definition.row,
-  when: definition.when,
   datetime: definition.datetime,
   body: definition.description,
   link: {
     page: { to: "/experiments/$experimentSlug/$", params: { experimentSlug: slug } } as const,
-    label: `Open ${definition.title}`,
   },
 }));
 

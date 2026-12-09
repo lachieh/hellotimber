@@ -14,7 +14,8 @@ import { color, ease, media, page } from "@hellotimber/instrument-ui/tokens.styl
 import { POST_BODIES } from "./bodies";
 import { PostContents } from "./PostContents";
 import { POST_COMPONENTS } from "./mdx-components";
-import { formatDate, type Post } from "./posts";
+import { formatDate } from "../../content/date";
+import type { Post } from "./posts";
 import { usePostFootnotes } from "./use-post-footnotes";
 import { usePostSideOverlap } from "./use-post-side-overlap";
 

@@ -3,7 +3,6 @@ import { createExperimentRoute } from "@hellotimber/experiments";
 export default createExperimentRoute({
   title: "Scatman for twelve Nokia 3310s",
   row: "Scatman",
-  when: "Nov 2026",
   datetime: "2026-11-10",
   summary: "A music video for twelve Nokia 3310s.",
   description:

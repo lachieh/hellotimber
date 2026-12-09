@@ -1,7 +1,13 @@
 import { expect, expectTypeOf, it } from "vite-plus/test";
 import { createExperimentPaths, createExperimentRoute } from "../src/index";
 
-const metadata = { title: "Gallery", row: "Gallery", summary: "Panels", description: "Panels" };
+const metadata = {
+  datetime: "2026-12-01" as const,
+  title: "Gallery",
+  row: "Gallery",
+  summary: "Panels",
+  description: "Panels",
+};
 
 it("infers the router from the declared routes", () => {
   const definition = createExperimentRoute({
@@ -37,6 +43,7 @@ it("infers the router from the declared routes", () => {
       router.href({ to: "/wall/$panel", params: { panel: "3", extra: "4" } });
     },
   });
+  expectTypeOf(definition.datetime).toEqualTypeOf<"2026-12-01">();
   expectTypeOf(definition.routes).toEqualTypeOf<readonly ["/", "/wall/$panel"]>();
 
   createExperimentRoute({
@@ -47,6 +54,14 @@ it("infers the router from the declared routes", () => {
       router.href({ to: "/wall" });
     },
   });
+});
+
+it("requires an ISO publication date", () => {
+  const { datetime: _datetime, ...undated } = metadata;
+  // @ts-expect-error The publication date is required.
+  createExperimentRoute({ ...undated, render() {} });
+  // @ts-expect-error Display labels do not belong in the metadata.
+  createExperimentRoute({ ...metadata, datetime: "Dec 2026", render() {} });
 });
 
 it("matches only declared subpaths and round-trips encoded params", () => {

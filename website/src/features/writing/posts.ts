@@ -62,11 +62,3 @@ export const postPath = (post: Pick<Post, "slug">) => `/writing/${post.slug}` as
 export function postBySlug(slug: string): Post | undefined {
   return POSTS.find((post) => post.slug === slug);
 }
-
-const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
-
-/** `2026-11-03` → `3 Nov 2026`, as the index and the post pages set dates. */
-export function formatDate(date: string): string {
-  const [year, month, day] = date.split("-").map(Number);
-  return `${day} ${MONTHS[month! - 1]} ${year}`;
-}
