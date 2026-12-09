@@ -41,6 +41,7 @@ function fakeRouter(initialPathname: string) {
 
 /** A homepage phone at standby; `press` sends a key and lets it settle. */
 function homePhone(on = true) {
+  const lights = { display: false, keypad: false };
   const phone = createFirmwarePhone(
     homeFirmware(() => {}),
     {
@@ -48,6 +49,11 @@ function homePhone(on = true) {
       boot: "skip",
       storage: createMemoryStorage(),
       t9: {},
+      lights: {
+        change: ({ light, on }) => {
+          lights[light] = on;
+        },
+      },
     },
   );
   let now = 0;
@@ -68,10 +74,13 @@ function homePhone(on = true) {
     phone.send({ type: "up", key: "power" });
     wait(1000);
   }
-  return { phone, press, wait };
+  return { phone, press, wait, lights };
 }
 
-function connect(router: ReturnType<typeof fakeRouter>, phone: Phone): () => void {
+function connect(
+  router: ReturnType<typeof fakeRouter>,
+  phone: ReturnType<typeof homePhone>["phone"],
+): () => void {
   return connectPhoneToRouter(router, phone);
 }
 
@@ -86,6 +95,31 @@ describe("connectPhoneToRouter", () => {
     wait(3000);
     expect(phone.path).toBe("menu/experiments");
     expect(router.navigations).toEqual([]);
+  });
+
+  it("wakes both lights on external navigation and restarts the keypress timeout", () => {
+    const router = fakeRouter("/");
+    const { phone, press, wait, lights } = homePhone();
+    connect(router, phone);
+    wait(20_000);
+    expect(lights).toEqual({ display: false, keypad: false });
+
+    router.settle("/contact");
+    expect(phone.path).toBe("menu/contact");
+    expect(lights).toEqual({ display: true, keypad: true });
+    wait(12_000);
+    expect(lights).toEqual({ display: true, keypad: true });
+
+    router.settle("/about");
+    wait(12_000);
+    expect(lights).toEqual({ display: true, keypad: true });
+    wait(4_000);
+    expect(lights).toEqual({ display: false, keypad: false });
+
+    press("down");
+    expect(lights).toEqual({ display: true, keypad: true });
+    wait(15_000);
+    expect(lights).toEqual({ display: false, keypad: false });
   });
 
   it("syncs Games and Snake both ways", () => {

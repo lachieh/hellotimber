@@ -88,6 +88,7 @@ export function loadHomeRuntime(): Promise<PhoneRuntime> {
       whenIdle(() => {
         void loadSiteGames((game) => {
           ready.phone.addGames([game]);
+          ready.phone.wakeLights();
           gameInstalls.get(game.manifest.id)?.resolve(true);
         }).then(() => {
           for (const install of gameInstalls.values()) install.resolve(false);

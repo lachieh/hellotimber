@@ -178,6 +178,8 @@ export interface StockPhoneInternals {
 
 /** A stock phone, which can take extra games while it runs. */
 export interface StockPhone extends Phone {
+  /** Records host activity using the same backlight timer as a key press. */
+  wakeLights(): void;
   /**
    * Plan 28/34: appends `games` to Games after the extra games it has, on the screen it shows
    * now (a game installed after the phone started). Throws as `StockPhoneConfig.games` does, and
@@ -656,6 +658,9 @@ export function createStockPhoneWith(
   }
   const wrapper: StockPhone = {
     send,
+    wakeLights() {
+      lights.activity();
+    },
     pressKey(key, holdMs = 0) {
       send({ type: "down", key });
       if (holdMs > 0) wrapper.tick(now + holdMs);

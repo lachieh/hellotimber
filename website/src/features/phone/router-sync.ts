@@ -1,4 +1,4 @@
-import type { Phone } from "@hellotimber/phone-core";
+import type { StockPhone } from "@hellotimber/nokia-os";
 import type { SectionId, SectionRoute } from "../../content/section";
 import { onRoute, phonePathOfSection, routeOfPhonePath, sectionOfRoute } from "./routes";
 
@@ -25,7 +25,7 @@ export interface RouterPort {
  */
 export function connectPhoneToRouter(
   router: RouterPort,
-  phone: Phone,
+  phone: Pick<StockPhone, "path" | "navigate" | "on" | "wakeLights">,
   waitForGame?: (id: SectionId) => Promise<boolean> | undefined,
 ): () => void {
   let echo = false;
@@ -43,6 +43,7 @@ export function connectPhoneToRouter(
     echo = true;
     try {
       phone.navigate(route === "home" ? "standby" : phonePathOfSection(route));
+      phone.wakeLights();
     } finally {
       echo = false;
     }
