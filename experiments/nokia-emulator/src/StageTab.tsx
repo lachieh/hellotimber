@@ -1,15 +1,15 @@
 import * as stylex from "@stylexjs/stylex";
-import { instrumentStyles } from "../../../components/controls/instrument";
-import { IconButton } from "../../../components/controls/Button";
-import { Hint } from "../../../components/controls/Hint";
+import { instrumentStyles } from "@hellotimber/instrument-ui/controls/instrument";
+import { IconButton } from "@hellotimber/instrument-ui/controls/Button";
+import { Hint } from "@hellotimber/instrument-ui/controls/Hint";
 import { Play, RotateCcw } from "lucide-react";
 import { useState } from "react";
-import { REVEAL_MS } from "../../phone/reveal";
-import { Icon } from "../../../components/controls/Icon";
-import { Knob } from "../../../components/controls/Knob";
-import { Section } from "../../../components/controls/Section";
-import { Slider } from "../../../components/controls/Slider";
-import { Toggle } from "../../../components/controls/Toggle";
+import { REVEAL_MS } from "@hellotimber/browser-phone/reveal";
+import { Icon } from "@hellotimber/instrument-ui/controls/Icon";
+import { Knob } from "@hellotimber/instrument-ui/controls/Knob";
+import { Section } from "@hellotimber/instrument-ui/controls/Section";
+import { Slider } from "@hellotimber/instrument-ui/controls/Slider";
+import { Toggle } from "@hellotimber/instrument-ui/controls/Toggle";
 import {
   DEFAULT_STAGE,
   LIGHT_ANGLE,

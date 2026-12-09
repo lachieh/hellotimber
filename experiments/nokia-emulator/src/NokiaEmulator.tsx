@@ -1,13 +1,13 @@
 import * as stylex from "@stylexjs/stylex";
-import { instrument, instrumentFont } from "../../../tokens.stylex";
-import { instrumentStyles } from "../../../components/controls/instrument";
+import { instrument, instrumentFont } from "@hellotimber/instrument-ui/tokens.stylex";
+import { instrumentStyles } from "@hellotimber/instrument-ui/controls/instrument";
 import {
   Dock,
   Panel as DockPanel,
   PanelBar,
   panelToggleStyle,
-} from "../../../components/controls/Dock";
-import { IconButton } from "../../../components/controls/Button";
+} from "@hellotimber/instrument-ui/controls/Dock";
+import { IconButton } from "@hellotimber/instrument-ui/controls/Button";
 import {
   Tabs,
   TabList,
@@ -15,7 +15,7 @@ import {
   TabLabel,
   TabPanel,
   TabContent,
-} from "../../../components/controls/Tabs";
+} from "@hellotimber/instrument-ui/controls/Tabs";
 import { Nokia3310Sketch } from "@hellotimber/phone-3d/sketch";
 import { Globe, PanelRightClose, PanelRightOpen, ScanSearch, SunMedium } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
@@ -30,10 +30,10 @@ import {
   useSyncExternalStore,
 } from "react";
 import type { KeyboardEvent, ReactNode } from "react";
-import { StageBoundary } from "../../../components/phone/StageBoundary";
-import { REVEAL_MS } from "../../phone/reveal";
-import type { PhoneRuntime } from "../../phone/runtime";
-import { Icon } from "../../../components/controls/Icon";
+import { StageBoundary } from "@hellotimber/browser-phone/StageBoundary";
+import { REVEAL_MS } from "@hellotimber/browser-phone/reveal";
+import type { PhoneRuntime } from "@hellotimber/browser-phone/runtime";
+import { Icon } from "@hellotimber/instrument-ui/controls/Icon";
 import { Emulator } from "./emulator";
 import { Inspector } from "./Inspector";
 import {
@@ -135,7 +135,7 @@ const TAB_ICONS: Record<PanelTab, LucideIcon> = {
 const prefersReducedMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 /**
- * `/exp/nokia-emulator`: the stock v6.39 firmware on the 3D phone in a dark studio, with the
+ * `/experiments/nokia-emulator`: the stock v6.39 firmware on the 3D phone in a dark studio, with the
  * Inspector, World and Stage controls in a dock on the right (a bottom sheet below 760px). All of
  * it lives in this page: nothing reaches the URL (plan 32 D6).
  */

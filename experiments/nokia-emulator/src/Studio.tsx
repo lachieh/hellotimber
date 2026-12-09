@@ -1,14 +1,14 @@
 import * as stylex from "@stylexjs/stylex";
-import { instrumentStyles } from "../../../components/controls/instrument";
+import { instrumentStyles } from "@hellotimber/instrument-ui/controls/instrument";
 import { useFrame } from "@react-three/fiber";
 import { PhoneStage, type Nokia3310Key } from "@hellotimber/phone-3d";
 import { Nokia3310Sketch } from "@hellotimber/phone-3d/sketch";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import * as THREE from "three";
 import type { StageDrift } from "@hellotimber/phone-3d";
-import { attachKeyboard } from "../../../components/phone/keyboard";
-import { REVEAL_MS, revealAt, WIPE_MS } from "../../phone/reveal";
-import type { PhoneRuntime } from "../../phone/runtime";
+import { attachKeyboard } from "@hellotimber/browser-phone/keyboard";
+import { REVEAL_MS, revealAt, WIPE_MS } from "@hellotimber/browser-phone/reveal";
+import type { PhoneRuntime } from "@hellotimber/browser-phone/runtime";
 import type { Emulator } from "./emulator";
 import { shadowUnder } from "./floor-shadow";
 import {

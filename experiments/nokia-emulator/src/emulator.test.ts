@@ -4,7 +4,7 @@ import { appendLog, formatElapsed, keyText, logAsText, type LogEntry } from "./e
 import { ancestorPaths, countNodes, menuTree } from "./menu-tree";
 import { INITIAL_PANEL, panelReducer } from "./panel-state";
 import { batteryBars, formatOffset, shiftedDate, signalBars } from "./world";
-import { memoryStorage, scopedStorage } from "../../phone/storage";
+import { memoryStorage, scopedStorage } from "@hellotimber/browser-phone/storage";
 
 describe("panel state", () => {
   it("toggles open and closed, keeping the tab", () => {

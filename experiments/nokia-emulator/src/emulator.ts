@@ -5,9 +5,13 @@ import {
   type SyntheticRing,
 } from "@hellotimber/nokia-os";
 import type { PhoneKey, PhoneSnapshot } from "@hellotimber/phone-core";
-import { hostClock, hostDate, hostTimestamp } from "../../phone/host-clock";
-import { imeiForHash } from "../../phone/imei";
-import { loadEnglishT9, startPhoneRuntime, type PhoneRuntime } from "../../phone/runtime";
+import { hostClock, hostDate, hostTimestamp } from "@hellotimber/browser-phone/host-clock";
+import { imeiForHash } from "@hellotimber/browser-phone/imei";
+import {
+  loadEnglishT9,
+  startPhoneRuntime,
+  type PhoneRuntime,
+} from "@hellotimber/browser-phone/runtime";
 import { appendLog, keyText, type LogEntry, type LogKind } from "./event-log";
 import {
   batteryBars,
@@ -18,9 +22,11 @@ import {
   signalBars,
   type WorldSettings,
 } from "./world";
-import { hostStorage, scopedStorage } from "../../phone/storage";
+import { hostStorage, scopedStorage } from "@hellotimber/browser-phone/storage";
 
 /** The emulator keeps its EEPROM apart from the homepage phone's. */
+declare const __BUILD_HASH__: string | undefined;
+
 export const EMULATOR_STORAGE_PREFIX = "hellotimber.exp.nokia-emulator/";
 
 /** What the phone is doing, as the Inspector reads it. */
@@ -134,7 +140,7 @@ export class Emulator {
       english,
       carrier: () => world().networkName,
       storage: this.storage,
-      imei: imeiForHash(__BUILD_HASH__),
+      imei: imeiForHash(typeof __BUILD_HASH__ === "undefined" ? "devbuild" : __BUILD_HASH__),
       clock: () => hostClock(shiftedDate(world().offsetMinutes)),
       date: () => hostDate(shiftedDate(world().offsetMinutes)),
       signal: () => signalBars(world().signalDbm),
