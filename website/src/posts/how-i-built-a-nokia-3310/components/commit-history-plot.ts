@@ -9,6 +9,14 @@ const monthName = new Intl.DateTimeFormat("en-US", {
 export const monthLabel = (month: string) => monthName.format(new Date(`${month}-01T00:00:00Z`));
 
 export const PLOT_HEIGHT = 174;
+const LABEL_FONT_SIZE = 12;
+
+const LABEL_GAP = 6;
+const YEAR_LABEL_WIDTH = 4 * LABEL_FONT_SIZE * 0.625;
+
+// Allow a full em per month-name letter, half an em for the space, and tabular digits.
+const monthLabelWidth = (label: string) =>
+  (label.length - 5) * LABEL_FONT_SIZE + LABEL_FONT_SIZE / 2 + YEAR_LABEL_WIDTH;
 
 export function contributionPlot(
   { months, peak, total }: ReturnType<typeof summarizeContributions>,
@@ -28,18 +36,28 @@ export function contributionPlot(
   const first = points[0];
   const tip = points.at(-1);
 
-  const yearStep = width < 450 ? 5 : 3;
-  const years = points.filter(
-    ({ month, x }) =>
-      month.endsWith("-01") &&
-      Number(month.slice(0, 4)) % yearStep === 0 &&
-      x - left > 40 &&
-      right - x > 48,
-  );
   const range =
     first === undefined || tip === undefined
       ? undefined
       : { first: first.month.slice(0, 4), last: monthLabel(tip.month) };
+
+  const years = [];
+  if (range !== undefined) {
+    const yearStep = width < 450 ? 5 : 3;
+    const lastLabelLeft = right - monthLabelWidth(range.last);
+    let previousLabelRight = left + YEAR_LABEL_WIDTH;
+    for (const point of points) {
+      if (!point.month.endsWith("-01") || Number(point.month.slice(0, 4)) % yearStep !== 0) {
+        continue;
+      }
+      const labelLeft = point.x - YEAR_LABEL_WIDTH / 2;
+      const labelRight = point.x + YEAR_LABEL_WIDTH / 2;
+      if (labelLeft >= previousLabelRight + LABEL_GAP && labelRight <= lastLabelLeft - LABEL_GAP) {
+        years.push(point);
+        previousLabelRight = labelRight;
+      }
+    }
+  }
   const summary = [
     `${contributionNumber.format(total)} GitHub contributions.`,
     first === undefined || tip === undefined || peak === undefined
