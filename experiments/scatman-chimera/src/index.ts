@@ -3,8 +3,8 @@ import { createExperimentRoute } from "@hellotimber/experiments";
 export default createExperimentRoute({
   title: "Scatman for eight voices",
   row: "Chimera",
-  when: "Dec 2026",
-  datetime: "2026-12-01",
+  when: "Nov 2026",
+  datetime: "2026-11-10",
   summary: "A music video for eight simulated singers.",
   description:
     "A music video sung entirely by a physical model of the voice: eight simulated singers, each on the 3D head that moved to make its sound.",
