@@ -3,7 +3,7 @@ import type { StyleXStyles } from "@stylexjs/stylex";
 import { createLink } from "@tanstack/react-router";
 import type { ComponentProps } from "react";
 import type { SiteLink } from "../content/links";
-import { color, ease } from "../tokens.stylex";
+import { color, ease } from "@hellotimber/instrument-ui/tokens.stylex";
 import { focus } from "./focus";
 
 const styles = stylex.create({

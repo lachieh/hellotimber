@@ -1,6 +1,6 @@
 import * as stylex from "@stylexjs/stylex";
 import type { StyleXStyles } from "@stylexjs/stylex";
-import { color, ease } from "../tokens.stylex";
+import { color, ease } from "@hellotimber/instrument-ui/tokens.stylex";
 import { focus } from "./focus";
 
 const styles = stylex.create({

@@ -5,7 +5,7 @@ import * as stylex from "@stylexjs/stylex";
 import { InkLabel, inkLabel } from "./InkLabel";
 import { RouteLink } from "./Link";
 import { focus } from "./focus";
-import { color, media, page } from "../tokens.stylex";
+import { color, media, page } from "@hellotimber/instrument-ui/tokens.stylex";
 import { contentsDisclosure } from "./contents.stylex";
 import { useRef, type KeyboardEvent, type MouseEvent } from "react";
 import { SECTIONS } from "../content/sections";

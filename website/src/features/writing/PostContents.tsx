@@ -1,5 +1,5 @@
 import * as stylex from "@stylexjs/stylex";
-import { color, ease, media } from "../../tokens.stylex";
+import { color, ease, media } from "@hellotimber/instrument-ui/tokens.stylex";
 import { focus } from "../../components/focus";
 import { sideMarker } from "../../components/Reading.stylex";
 import { useEffect, useId, useRef, useState, type RefObject } from "react";

@@ -1,5 +1,5 @@
-import { DRAWN, REVEAL_MS, REVEALED, revealAt } from "./reveal";
-import type { RevealFrame } from "./reveal";
+import { DRAWN, REVEAL_MS, REVEALED, revealAt } from "@hellotimber/browser-phone/reveal";
+import type { RevealFrame } from "@hellotimber/browser-phone/reveal";
 import { hasFormedThisSession, markFormed } from "./return-visit";
 
 /**

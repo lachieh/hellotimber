@@ -1,5 +1,5 @@
 import * as stylex from "@stylexjs/stylex";
-import { media } from "../../tokens.stylex";
+import { media } from "@hellotimber/instrument-ui/tokens.stylex";
 import { Nokia3310Sketch } from "@hellotimber/phone-3d/sketch";
 import { ClientOnly } from "@tanstack/react-router";
 import {
@@ -13,9 +13,9 @@ import {
   useState,
   useSyncExternalStore,
 } from "react";
-import { StageBoundary } from "../../components/phone/StageBoundary";
+import { StageBoundary } from "@hellotimber/browser-phone/StageBoundary";
 import { hasWebGL } from "./webgl";
-import { DRAWN } from "./reveal";
+import { DRAWN } from "@hellotimber/browser-phone/reveal";
 import { getRevealFrame, playReveal, subscribeReveal } from "./reveal-player";
 import { DESK_FIT, MOBILE_FIT } from "./stage-frame";
 import { loadHomeRuntime } from "./home-runtime";

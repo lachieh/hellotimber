@@ -1,6 +1,6 @@
 import * as stylex from "@stylexjs/stylex";
 import { createContext, useContext, useId, type ReactNode } from "react";
-import { color, page } from "../../tokens.stylex";
+import { color, page } from "@hellotimber/instrument-ui/tokens.stylex";
 import { focus } from "../focus";
 import { VisuallyHidden } from "../VisuallyHidden";
 

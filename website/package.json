@@ -10,12 +10,17 @@
     "generate-routes": "tsr generate",
     "build": "vp run @hellotimber/nokia-doom#fetch && vp build",
     "preview": "vp preview",
-    "test": "vp test run",
-    "scatman-render": "node scripts/scatman/render.ts",
-    "scatman-chimera-render": "node scripts/scatman-chimera/render.ts"
+    "test": "vp test run"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "catalog:",
+    "@hellotimber/browser-phone": "workspace:*",
+    "@hellotimber/experiment-hellotimber-website-2017": "workspace:*",
+    "@hellotimber/experiment-nokia-emulator": "workspace:*",
+    "@hellotimber/experiment-scatman": "workspace:*",
+    "@hellotimber/experiment-scatman-chimera": "workspace:*",
+    "@hellotimber/experiments": "workspace:*",
+    "@hellotimber/instrument-ui": "workspace:*",
     "@hellotimber/nokia-games": "workspace:*",
     "@hellotimber/nokia-games-sandbox": "workspace:*",
     "@hellotimber/nokia-kit": "workspace:*",

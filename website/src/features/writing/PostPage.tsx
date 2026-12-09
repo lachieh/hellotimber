@@ -10,7 +10,7 @@ import { RouteLink, TextLink } from "../../components/Link";
 import { SpecSheet, Spec } from "../../components/SpecSheet";
 import { ProseBody } from "../../components/Prose";
 import { sideMarker } from "../../components/Reading.stylex";
-import { color, ease, media, page } from "../../tokens.stylex";
+import { color, ease, media, page } from "@hellotimber/instrument-ui/tokens.stylex";
 import { POST_BODIES } from "./bodies";
 import { PostContents } from "./PostContents";
 import { POST_COMPONENTS } from "./mdx-components";

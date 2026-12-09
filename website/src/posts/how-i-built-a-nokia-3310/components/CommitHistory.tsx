@@ -8,7 +8,7 @@ import {
 } from "./commit-history-plot";
 import { Figure } from "../../../components/Figure";
 import * as stylex from "@stylexjs/stylex";
-import { color, font } from "../../../tokens.stylex";
+import { color, font } from "@hellotimber/instrument-ui/tokens.stylex";
 import { focus } from "../../../components/focus";
 import { TextLink } from "../../../components/Link";
 import { VisuallyHidden } from "../../../components/VisuallyHidden";

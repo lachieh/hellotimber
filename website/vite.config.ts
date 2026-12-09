@@ -4,6 +4,7 @@ import { tanstackStart } from "@tanstack/react-start/plugin/vite";
 import viteReact from "@vitejs/plugin-react";
 import { nitro } from "nitro/vite";
 import { defineConfig, type Plugin } from "vite-plus";
+import { discoverExperiments } from "./src/features/experiments/build/discovery.ts";
 import { localGamePackages } from "./src/features/phone/build/local-games.ts";
 import { contributionHistory } from "./src/posts/how-i-built-a-nokia-3310/contributions/build.ts";
 import { writingFrontmatter, writingMdx } from "./src/features/writing/build/mdx-plugins.ts";
@@ -55,6 +56,9 @@ const config = defineConfig(async ({ command, isPreview }) => {
     ssr: {
       // Workspace packages export raw TypeScript and must be bundled for Node.
       noExternal: [
+        /^@hellotimber\/experiment(?:s|-)/,
+        "@hellotimber/instrument-ui",
+        "@hellotimber/browser-phone",
         "@hellotimber/phone-core",
         "@hellotimber/phone-screen",
         "@hellotimber/phone-3d",
@@ -73,6 +77,7 @@ const config = defineConfig(async ({ command, isPreview }) => {
         cssInjectionTarget: (file) => /(^|\/)global-[\w-]+\.css$/.test(file),
       }),
       contributionHistory(),
+      discoverExperiments(fileURLToPath(new URL("package.json", import.meta.url))),
       // Doom (plan 34, GPL) reaches the site only as its built package file, fetched at run time.
       localGamePackages([
         {

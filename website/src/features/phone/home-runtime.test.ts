@@ -27,7 +27,7 @@ const { loadSiteGames } = vi.hoisted(() => ({
   loadSiteGames: vi.fn(async (_add: (game: unknown) => void) => {}),
 }));
 vi.mock("./games", () => ({ loadSiteGames, SITE_PACKAGES: [{ id: "2048" }] }));
-vi.mock("./stock-sound", () => ({
+vi.mock("@hellotimber/browser-phone/stock-sound", () => ({
   WebAudioSound: class {
     muted = false;
     phoneNow = 0;

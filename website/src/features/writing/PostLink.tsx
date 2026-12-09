@@ -1,7 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState, type ComponentProps } from "react";
 import type { LinkPreview } from "./build/link-previews";
 import * as stylex from "@stylexjs/stylex";
-import { color, page } from "../../tokens.stylex";
+import { color, page } from "@hellotimber/instrument-ui/tokens.stylex";
 import { TextLink } from "../../components/Link";
 
 const styles = stylex.create({

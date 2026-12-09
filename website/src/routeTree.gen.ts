@@ -10,7 +10,6 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as HomeRouteRouteImport } from './routes/_home/route'
-import { Route as ExpRouteRouteImport } from './routes/exp/route'
 import { Route as NowRouteImport } from './routes/now'
 import { Route as RssDotxmlRouteImport } from './routes/rss[.]xml'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
@@ -23,24 +22,16 @@ import { Route as HomeExperimentsRouteImport } from './routes/_home/experiments'
 import { Route as HomeGamesRouteImport } from './routes/_home/games'
 import { Route as HomeWritingRouteImport } from './routes/_home/writing'
 import { Route as ApiSmsRouteImport } from './routes/api/sms'
-import { Route as ExpIndexRouteImport } from './routes/exp/index'
-import { Route as ExpHellotimberWebsite2017RouteImport } from './routes/exp/hellotimber-website-2017'
-import { Route as ExpNokiaEmulatorRouteImport } from './routes/exp/nokia-emulator'
-import { Route as ExpScatmanRouteImport } from './routes/exp/scatman'
-import { Route as ExpScatmanChimeraRouteImport } from './routes/exp/scatman-chimera'
+import { Route as ExpSplatRouteImport } from './routes/exp.$'
 import { Route as WritingSlugRouteImport } from './routes/writing/$slug'
 import { Route as HomeContactChatRouteImport } from './routes/_home/contact_.chat'
 import { Route as HomeGames2048RouteImport } from './routes/_home/games_.2048'
 import { Route as HomeGamesDoomRouteImport } from './routes/_home/games_.doom'
 import { Route as HomeGamesSnakeRouteImport } from './routes/_home/games_.snake'
+import { Route as ExperimentsExperimentSlugSplatRouteImport } from './routes/experiments.$experimentSlug.$'
 
 const HomeRouteRoute = HomeRouteRouteImport.update({
   id: '/_home',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ExpRouteRoute = ExpRouteRouteImport.update({
-  id: '/exp',
-  path: '/exp',
   getParentRoute: () => rootRouteImport,
 } as any)
 const NowRoute = NowRouteImport.update({
@@ -103,31 +94,10 @@ const ApiSmsRoute = ApiSmsRouteImport.update({
   path: '/api/sms',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ExpIndexRoute = ExpIndexRouteImport.update({
-  id: '/',
-  path: '/',
-  getParentRoute: () => ExpRouteRoute,
-} as any)
-const ExpHellotimberWebsite2017Route =
-  ExpHellotimberWebsite2017RouteImport.update({
-    id: '/hellotimber-website-2017',
-    path: '/hellotimber-website-2017',
-    getParentRoute: () => ExpRouteRoute,
-  } as any)
-const ExpNokiaEmulatorRoute = ExpNokiaEmulatorRouteImport.update({
-  id: '/nokia-emulator',
-  path: '/nokia-emulator',
-  getParentRoute: () => ExpRouteRoute,
-} as any)
-const ExpScatmanRoute = ExpScatmanRouteImport.update({
-  id: '/scatman',
-  path: '/scatman',
-  getParentRoute: () => ExpRouteRoute,
-} as any)
-const ExpScatmanChimeraRoute = ExpScatmanChimeraRouteImport.update({
-  id: '/scatman-chimera',
-  path: '/scatman-chimera',
-  getParentRoute: () => ExpRouteRoute,
+const ExpSplatRoute = ExpSplatRouteImport.update({
+  id: '/exp/$',
+  path: '/exp/$',
+  getParentRoute: () => rootRouteImport,
 } as any)
 const WritingSlugRoute = WritingSlugRouteImport.update({
   id: '/writing/$slug',
@@ -154,10 +124,15 @@ const HomeGamesSnakeRoute = HomeGamesSnakeRouteImport.update({
   path: '/games/snake',
   getParentRoute: () => HomeRouteRoute,
 } as any)
+const ExperimentsExperimentSlugSplatRoute =
+  ExperimentsExperimentSlugSplatRouteImport.update({
+    id: '/experiments/$experimentSlug/$',
+    path: '/experiments/$experimentSlug/$',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof HomeIndexRoute
-  '/exp': typeof ExpRouteRouteWithChildren
   '/now': typeof NowRoute
   '/rss.xml': typeof RssDotxmlRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
@@ -169,16 +144,13 @@ export interface FileRoutesByFullPath {
   '/games': typeof HomeGamesRoute
   '/writing': typeof HomeWritingRoute
   '/api/sms': typeof ApiSmsRoute
-  '/exp/hellotimber-website-2017': typeof ExpHellotimberWebsite2017Route
-  '/exp/nokia-emulator': typeof ExpNokiaEmulatorRoute
-  '/exp/scatman': typeof ExpScatmanRoute
-  '/exp/scatman-chimera': typeof ExpScatmanChimeraRoute
+  '/exp/$': typeof ExpSplatRoute
   '/writing/$slug': typeof WritingSlugRoute
-  '/exp/': typeof ExpIndexRoute
   '/contact/chat': typeof HomeContactChatRoute
   '/games/2048': typeof HomeGames2048Route
   '/games/doom': typeof HomeGamesDoomRoute
   '/games/snake': typeof HomeGamesSnakeRoute
+  '/experiments/$experimentSlug/$': typeof ExperimentsExperimentSlugSplatRoute
 }
 export interface FileRoutesByTo {
   '/now': typeof NowRoute
@@ -192,22 +164,18 @@ export interface FileRoutesByTo {
   '/games': typeof HomeGamesRoute
   '/writing': typeof HomeWritingRoute
   '/api/sms': typeof ApiSmsRoute
-  '/exp/hellotimber-website-2017': typeof ExpHellotimberWebsite2017Route
-  '/exp/nokia-emulator': typeof ExpNokiaEmulatorRoute
-  '/exp/scatman': typeof ExpScatmanRoute
-  '/exp/scatman-chimera': typeof ExpScatmanChimeraRoute
+  '/exp/$': typeof ExpSplatRoute
   '/writing/$slug': typeof WritingSlugRoute
   '/': typeof HomeIndexRoute
-  '/exp': typeof ExpIndexRoute
   '/contact/chat': typeof HomeContactChatRoute
   '/games/2048': typeof HomeGames2048Route
   '/games/doom': typeof HomeGamesDoomRoute
   '/games/snake': typeof HomeGamesSnakeRoute
+  '/experiments/$experimentSlug/$': typeof ExperimentsExperimentSlugSplatRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/_home': typeof HomeRouteRouteWithChildren
-  '/exp': typeof ExpRouteRouteWithChildren
   '/now': typeof NowRoute
   '/rss.xml': typeof RssDotxmlRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
@@ -219,23 +187,19 @@ export interface FileRoutesById {
   '/_home/games': typeof HomeGamesRoute
   '/_home/writing': typeof HomeWritingRoute
   '/api/sms': typeof ApiSmsRoute
-  '/exp/hellotimber-website-2017': typeof ExpHellotimberWebsite2017Route
-  '/exp/nokia-emulator': typeof ExpNokiaEmulatorRoute
-  '/exp/scatman': typeof ExpScatmanRoute
-  '/exp/scatman-chimera': typeof ExpScatmanChimeraRoute
+  '/exp/$': typeof ExpSplatRoute
   '/writing/$slug': typeof WritingSlugRoute
   '/_home/': typeof HomeIndexRoute
-  '/exp/': typeof ExpIndexRoute
   '/_home/contact_/chat': typeof HomeContactChatRoute
   '/_home/games_/2048': typeof HomeGames2048Route
   '/_home/games_/doom': typeof HomeGamesDoomRoute
   '/_home/games_/snake': typeof HomeGamesSnakeRoute
+  '/experiments/$experimentSlug/$': typeof ExperimentsExperimentSlugSplatRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
-    | '/exp'
     | '/now'
     | '/rss.xml'
     | '/sitemap.xml'
@@ -247,16 +211,13 @@ export interface FileRouteTypes {
     | '/games'
     | '/writing'
     | '/api/sms'
-    | '/exp/hellotimber-website-2017'
-    | '/exp/nokia-emulator'
-    | '/exp/scatman'
-    | '/exp/scatman-chimera'
+    | '/exp/$'
     | '/writing/$slug'
-    | '/exp/'
     | '/contact/chat'
     | '/games/2048'
     | '/games/doom'
     | '/games/snake'
+    | '/experiments/$experimentSlug/$'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/now'
@@ -270,21 +231,17 @@ export interface FileRouteTypes {
     | '/games'
     | '/writing'
     | '/api/sms'
-    | '/exp/hellotimber-website-2017'
-    | '/exp/nokia-emulator'
-    | '/exp/scatman'
-    | '/exp/scatman-chimera'
+    | '/exp/$'
     | '/writing/$slug'
     | '/'
-    | '/exp'
     | '/contact/chat'
     | '/games/2048'
     | '/games/doom'
     | '/games/snake'
+    | '/experiments/$experimentSlug/$'
   id:
     | '__root__'
     | '/_home'
-    | '/exp'
     | '/now'
     | '/rss.xml'
     | '/sitemap.xml'
@@ -296,29 +253,27 @@ export interface FileRouteTypes {
     | '/_home/games'
     | '/_home/writing'
     | '/api/sms'
-    | '/exp/hellotimber-website-2017'
-    | '/exp/nokia-emulator'
-    | '/exp/scatman'
-    | '/exp/scatman-chimera'
+    | '/exp/$'
     | '/writing/$slug'
     | '/_home/'
-    | '/exp/'
     | '/_home/contact_/chat'
     | '/_home/games_/2048'
     | '/_home/games_/doom'
     | '/_home/games_/snake'
+    | '/experiments/$experimentSlug/$'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   HomeRouteRoute: typeof HomeRouteRouteWithChildren
-  ExpRouteRoute: typeof ExpRouteRouteWithChildren
   NowRoute: typeof NowRoute
   RssDotxmlRoute: typeof RssDotxmlRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   SnakeRoute: typeof SnakeRoute
   WorkRoute: typeof WorkRoute
   ApiSmsRoute: typeof ApiSmsRoute
+  ExpSplatRoute: typeof ExpSplatRoute
   WritingSlugRoute: typeof WritingSlugRoute
+  ExperimentsExperimentSlugSplatRoute: typeof ExperimentsExperimentSlugSplatRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -328,13 +283,6 @@ declare module '@tanstack/react-router' {
       path: ''
       fullPath: '/'
       preLoaderRoute: typeof HomeRouteRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/exp': {
-      id: '/exp'
-      path: '/exp'
-      fullPath: '/exp'
-      preLoaderRoute: typeof ExpRouteRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/now': {
@@ -421,40 +369,12 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiSmsRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/exp/': {
-      id: '/exp/'
-      path: '/'
-      fullPath: '/exp/'
-      preLoaderRoute: typeof ExpIndexRouteImport
-      parentRoute: typeof ExpRouteRoute
-    }
-    '/exp/hellotimber-website-2017': {
-      id: '/exp/hellotimber-website-2017'
-      path: '/hellotimber-website-2017'
-      fullPath: '/exp/hellotimber-website-2017'
-      preLoaderRoute: typeof ExpHellotimberWebsite2017RouteImport
-      parentRoute: typeof ExpRouteRoute
-    }
-    '/exp/nokia-emulator': {
-      id: '/exp/nokia-emulator'
-      path: '/nokia-emulator'
-      fullPath: '/exp/nokia-emulator'
-      preLoaderRoute: typeof ExpNokiaEmulatorRouteImport
-      parentRoute: typeof ExpRouteRoute
-    }
-    '/exp/scatman': {
-      id: '/exp/scatman'
-      path: '/scatman'
-      fullPath: '/exp/scatman'
-      preLoaderRoute: typeof ExpScatmanRouteImport
-      parentRoute: typeof ExpRouteRoute
-    }
-    '/exp/scatman-chimera': {
-      id: '/exp/scatman-chimera'
-      path: '/scatman-chimera'
-      fullPath: '/exp/scatman-chimera'
-      preLoaderRoute: typeof ExpScatmanChimeraRouteImport
-      parentRoute: typeof ExpRouteRoute
+    '/exp/$': {
+      id: '/exp/$'
+      path: '/exp/$'
+      fullPath: '/exp/$'
+      preLoaderRoute: typeof ExpSplatRouteImport
+      parentRoute: typeof rootRouteImport
     }
     '/writing/$slug': {
       id: '/writing/$slug'
@@ -491,6 +411,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof HomeGamesSnakeRouteImport
       parentRoute: typeof HomeRouteRoute
     }
+    '/experiments/$experimentSlug/$': {
+      id: '/experiments/$experimentSlug/$'
+      path: '/experiments/$experimentSlug/$'
+      fullPath: '/experiments/$experimentSlug/$'
+      preLoaderRoute: typeof ExperimentsExperimentSlugSplatRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -524,36 +451,17 @@ const HomeRouteRouteWithChildren = HomeRouteRoute._addFileChildren(
   HomeRouteRouteChildren,
 )
 
-interface ExpRouteRouteChildren {
-  ExpHellotimberWebsite2017Route: typeof ExpHellotimberWebsite2017Route
-  ExpNokiaEmulatorRoute: typeof ExpNokiaEmulatorRoute
-  ExpScatmanRoute: typeof ExpScatmanRoute
-  ExpScatmanChimeraRoute: typeof ExpScatmanChimeraRoute
-  ExpIndexRoute: typeof ExpIndexRoute
-}
-
-const ExpRouteRouteChildren: ExpRouteRouteChildren = {
-  ExpHellotimberWebsite2017Route: ExpHellotimberWebsite2017Route,
-  ExpNokiaEmulatorRoute: ExpNokiaEmulatorRoute,
-  ExpScatmanRoute: ExpScatmanRoute,
-  ExpScatmanChimeraRoute: ExpScatmanChimeraRoute,
-  ExpIndexRoute: ExpIndexRoute,
-}
-
-const ExpRouteRouteWithChildren = ExpRouteRoute._addFileChildren(
-  ExpRouteRouteChildren,
-)
-
 const rootRouteChildren: RootRouteChildren = {
   HomeRouteRoute: HomeRouteRouteWithChildren,
-  ExpRouteRoute: ExpRouteRouteWithChildren,
   NowRoute: NowRoute,
   RssDotxmlRoute: RssDotxmlRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   SnakeRoute: SnakeRoute,
   WorkRoute: WorkRoute,
   ApiSmsRoute: ApiSmsRoute,
+  ExpSplatRoute: ExpSplatRoute,
   WritingSlugRoute: WritingSlugRoute,
+  ExperimentsExperimentSlugSplatRoute: ExperimentsExperimentSlugSplatRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

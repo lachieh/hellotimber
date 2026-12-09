@@ -2,7 +2,7 @@ import { Link2 } from "lucide-react";
 import type { ComponentProps } from "react";
 import * as stylex from "@stylexjs/stylex";
 import { use } from "react";
-import { color, ease } from "../../tokens.stylex";
+import { color, ease } from "@hellotimber/instrument-ui/tokens.stylex";
 import { TextLink } from "../../components/Link";
 import { ProseContext } from "../../components/Prose";
 import { headingMarker, footnotesMarker } from "../../components/Reading.stylex";

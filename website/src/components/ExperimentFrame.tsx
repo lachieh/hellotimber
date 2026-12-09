@@ -1,6 +1,6 @@
 import * as stylex from "@stylexjs/stylex";
-import { instrument, instrumentFont } from "../tokens.stylex";
-import { instrumentStyles } from "./controls/instrument";
+import { instrument, instrumentFont } from "@hellotimber/instrument-ui/tokens.stylex";
+import { instrumentStyles } from "@hellotimber/instrument-ui/controls/instrument";
 import { Link, useRouter } from "@tanstack/react-router";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import { useEffect, useState, type MouseEvent, type ReactNode } from "react";
@@ -144,7 +144,7 @@ export interface Experiment {
 }
 
 /**
- * The thin frame every experiment under `/exp` shares (plan 32 D17): a Back link,
+ * The thin frame every experiment under `/experiments` shares (plan 32 D17): a Back link,
  * the experiment's title and a link to its write-up.
  */
 export function ExpFrame({

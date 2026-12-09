@@ -1,7 +1,7 @@
 import * as stylex from "@stylexjs/stylex";
 import type { StyleXStyles } from "@stylexjs/stylex";
 import { createContext, use, type ComponentProps, type ReactNode } from "react";
-import { color, page } from "../tokens.stylex";
+import { color, page } from "@hellotimber/instrument-ui/tokens.stylex";
 import { focus } from "./focus";
 import { footnotesMarker } from "./Reading.stylex";
 

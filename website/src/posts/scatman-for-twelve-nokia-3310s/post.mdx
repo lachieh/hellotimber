@@ -7,13 +7,18 @@ draft: false
 ---
 
 import { Listen } from "./components/Listen";
+import mixAudio from "@hellotimber/experiment-scatman/assets/mix.mp3?url";
+import drumsAudio from "@hellotimber/experiment-scatman/assets/solo/drums.mp3?url";
+import phoneAudio from "@hellotimber/experiment-scatman/assets/solo/phone.mp3?url";
+import leadAudio from "@hellotimber/experiment-scatman/assets/solo/lead.mp3?url";
+import tradeAudio from "@hellotimber/experiment-scatman/assets/solo/trade.mp3?url";
 
-[This](/exp/scatman) is a music video. Twelve Nokia 3310s stand on a riser and perform about a minute of Scatman John's "Scatman (Ski-Ba-Bop-Ba-Dop-Bop)": the riff, the hook twice, and a section in the middle where the lead trades bars with an elephant, a seal and a songbird.
+[This](/experiments/scatman) is a music video. Twelve Nokia 3310s stand on a riser and perform about a minute of Scatman John's "Scatman (Ski-Ba-Bop-Ba-Dop-Bop)": the riff, the hook twice, and a section in the middle where the lead trades bars with an elephant, a seal and a songbird.
 
 One phone plays the riff on its buzzer. Everything else comes from [CHIMERA](https://github.com/jamesondh/chimera-vocal-synth), jamesondh's physical model of a voice: lungs, vocal folds, a throat, a tongue and lips, simulated as air moving through a tube. It has no samples in it. I gave it the whole band.
 
 <Listen
-  src="/exp/scatman/mix.mp3"
+  src={mixAudio}
   caption="The whole minute. The video is the better way to hear it: the faces on the phones are the mouths that made the sound."
 />
 
@@ -28,7 +33,7 @@ A voice is one instrument, so the arrangement is cast like a choir that has lost
 - **Bestiary.** CHIMERA also models a songbird's syrinx, a seal's larynx, an alligator and an elephant. They get the middle of the song.
 
 <Listen
-  src="/exp/scatman/solo/drums.mp3"
+  src={drumsAudio}
   caption="The two beatboxers alone, four bars. Nothing here is a drum."
 />
 
@@ -46,7 +51,7 @@ That's 36 of the Composer's 50 notes. The song is 136 BPM, and the Composer's Te
 So the band plays at 134.15. Every other part is timed to the bar the phone's tone comes out at, and a test holds the riff to the firmware: its note starts, stops and pitches have to equal the program `nokia-os` builds for that tone.
 
 <Listen
-  src="/exp/scatman/solo/phone.mp3"
+  src={phoneAudio}
   caption="The riff, four bars, as the buzzer plays it at the Composer's tempo 125."
 />
 
@@ -58,7 +63,7 @@ The score is a TypeScript module: phrases of notes for each singer, hits for eac
 
 Scat needs phonemes. CHIMERA reads English through a pronouncing dictionary, and the dictionary knows "ba" as the letters B and A, so my first seven-syllable test line came back as nine. The score spells every syllable in IPA instead: `bɑ`, `dɑ`, `bɑp`, `boʊp`.
 
-<Listen src="/exp/scatman/solo/lead.mp3" caption="The lead alone through the first hook." />
+<Listen src={leadAudio} caption="The lead alone through the first hook." />
 
 The renderer measures what it made. For every sung note it finds the pitch that came out, over the vowel the planner laid down; for every drum it finds where the sound started.
 
@@ -83,7 +88,7 @@ A physical model isn't obliged to do what the score says. Four things it refused
 **An accented snare is early.** Hit hard, the snare sounded 11 to 19 ms before its beat. The score nudges it 12 ms later.
 
 <Listen
-  src="/exp/scatman/solo/trade.mp3"
+  src={tradeAudio}
   caption="The trade: the lead scats a bar; the elephant, the seal and the songbird answer; the alligator roars under the last line; the seal falls through the break."
 />
 

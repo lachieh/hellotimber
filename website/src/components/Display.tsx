@@ -1,7 +1,7 @@
 import * as stylex from "@stylexjs/stylex";
 import type { StyleXStyles } from "@stylexjs/stylex";
 import { use, type ReactNode } from "react";
-import { page } from "../tokens.stylex";
+import { page } from "@hellotimber/instrument-ui/tokens.stylex";
 import { CatalogueMainContext } from "./Catalogue";
 
 const styles = stylex.create({

@@ -14,12 +14,21 @@ export interface ExternalLink {
 export type SiteLink =
   | { readonly to: "/writing/$slug"; readonly params: { readonly slug: string } }
   | { readonly to: "/contact/chat" }
-  | { readonly to: "/exp/nokia-emulator" }
-  | { readonly to: "/exp/hellotimber-website-2017" };
+  | {
+      readonly to: "/experiments/$experimentSlug/$";
+      readonly params: { readonly experimentSlug: string; readonly _splat?: string };
+    };
 
 /** The page's path, for a full page load. */
 export function sitePath(page: SiteLink): string {
-  return "params" in page ? page.to.replace("$slug", page.params.slug) : page.to;
+  switch (page.to) {
+    case "/writing/$slug":
+      return `/writing/${page.params.slug}`;
+    case "/experiments/$experimentSlug/$":
+      return `/experiments/${page.params.experimentSlug}`;
+    default:
+      return page.to;
+  }
 }
 
 export const PROFILES = {

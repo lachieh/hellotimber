@@ -1,41 +1,35 @@
-import type { PageEntry, PageSection } from "./section";
+import experiments from "virtual:experiments";
+import type { PageSection } from "./section";
 
-const ENTRIES = [
-  {
-    slug: "nokia-emulator",
-    title: "Nokia 3310 emulator",
-    row: "Nokia 3310",
-    when: "Firmware v6.39",
-    body: "Explore the original phone menus and games in a working browser emulator.",
-    link: { page: { to: "/exp/nokia-emulator" }, label: "Open the emulator" },
+const entries = Array.from(experiments, ([slug, definition]) => ({
+  slug,
+  title: definition.title,
+  row: definition.row,
+  when: definition.when,
+  datetime: definition.datetime,
+  body: definition.description,
+  link: {
+    page: { to: "/experiments/$experimentSlug/$", params: { experimentSlug: slug } } as const,
+    label: `Open ${definition.title}`,
   },
-  {
-    slug: "hellotimber-website-2017",
-    title: "Hellotimber website, 2017",
-    row: "Website 2017",
-    when: "9 July 2017",
-    datetime: "2017-07-09",
-    body: "An earlier version of this site, rebuilt from the original source. Move the pointer to make the circles grow.",
-    link: { page: { to: "/exp/hellotimber-website-2017" }, label: "Open the 2017 website" },
-  },
-] as const satisfies readonly (PageEntry & { readonly slug: string; readonly row: string })[];
+}));
 
 export const EXPERIMENTS = {
   kind: "page",
   id: "experiments",
   label: "Experiments",
   route: "/experiments",
-  summary: "Interactive recreations you can try in your browser.",
+  summary: "Interactive experiments you can try in your browser.",
   description:
-    "Try Lachlan Heywood's Nokia 3310 emulator and the interactive Hellotimber website from July 2017.",
-  specs: ENTRIES.map(({ title }, index) => ({ label: String(index + 1), value: title })),
+    "Play Lachlan Heywood's interactive experiments, from a Nokia 3310 emulator to simulated singers.",
+  specs: entries.map(({ title }, index) => ({ label: String(index + 1), value: title })),
   lcd: {
     kind: "list",
-    items: ENTRIES.map(({ slug, row, link }) => ({
+    items: entries.map(({ slug, row, link }) => ({
       slug,
       label: row,
       opens: { kind: "page", page: link.page } as const,
     })),
   },
-  page: [{ kind: "entries", entries: ENTRIES }],
+  page: [{ kind: "entries", entries: entries }],
 } as const satisfies PageSection;

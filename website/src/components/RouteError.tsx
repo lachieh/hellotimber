@@ -1,7 +1,7 @@
 import * as stylex from "@stylexjs/stylex";
 import { useRouter, type ErrorComponentProps } from "@tanstack/react-router";
 import { use, useId, useState, type ReactNode } from "react";
-import { color, ease, media, page } from "../tokens.stylex";
+import { color, ease, media, page } from "@hellotimber/instrument-ui/tokens.stylex";
 import { CatalogueMain, CatalogueMainContext } from "./Catalogue";
 import { Display, Standfirst } from "./Display";
 import { focus } from "./focus";

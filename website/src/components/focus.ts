@@ -1,5 +1,5 @@
 import * as stylex from "@stylexjs/stylex";
-import { color } from "../tokens.stylex";
+import { color } from "@hellotimber/instrument-ui/tokens.stylex";
 
 /**
  * The keyboard focus ring every link, button and summary on a catalogue page wears: the signal

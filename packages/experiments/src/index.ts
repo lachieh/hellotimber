@@ -38,7 +38,7 @@ export interface ExperimentRouter<Path extends string> {
   navigate<const Input extends Destination<Path> & { replace?: boolean }>(
     destination: Input & ExactDestination<Input>,
   ): void;
-  subscribe(listener: (match: ExperimentMatch<Path>) => void): () => void;
+  subscribe(this: void, listener: (match: ExperimentMatch<Path>) => void): () => void;
 }
 
 export interface ExperimentMetadata {

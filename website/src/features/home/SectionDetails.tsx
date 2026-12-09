@@ -3,7 +3,7 @@ import type { StyleXStyles } from "@stylexjs/stylex";
 import { Display, Standfirst } from "../../components/Display";
 import type { Section } from "../../content/section";
 import { SECTIONS } from "../../content/sections";
-import { color } from "../../tokens.stylex";
+import { color } from "@hellotimber/instrument-ui/tokens.stylex";
 
 const styles = stylex.create({
   number: { fontWeight: 400, color: color.ink2, fontVariantNumeric: "tabular-nums" },

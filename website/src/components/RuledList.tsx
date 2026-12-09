@@ -1,7 +1,7 @@
 import * as stylex from "@stylexjs/stylex";
 import type { StyleXStyles } from "@stylexjs/stylex";
 import type { ReactNode } from "react";
-import { color } from "../tokens.stylex";
+import { color } from "@hellotimber/instrument-ui/tokens.stylex";
 
 const styles = stylex.create({
   list: { borderTopWidth: 1, borderTopStyle: "solid", borderTopColor: color.ink },

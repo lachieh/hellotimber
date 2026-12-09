@@ -1,6 +1,6 @@
 import type { StockIncomingSms, StockNetworkPort, StockStorage } from "@hellotimber/nokia-os";
 import { personByNumber } from "../../content/people";
-import { hostTimestamp } from "./host-clock";
+import { hostTimestamp } from "@hellotimber/browser-phone/host-clock";
 import { createThreads } from "./threads";
 
 export const NO_ANSWER_MS = 30_000;

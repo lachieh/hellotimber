@@ -3,12 +3,16 @@
 import { sitePath, type SiteLink } from "../../content/links";
 import { PEOPLE } from "../../content/people";
 import type { LinkTarget, SectionId } from "../../content/section";
-import { hostClock, hostDate } from "./host-clock";
-import { imeiForHash } from "./imei";
+import { hostClock, hostDate } from "@hellotimber/browser-phone/host-clock";
+import { imeiForHash } from "@hellotimber/browser-phone/imei";
 import { createPortfolioNetwork } from "./network";
-import { loadEnglishT9, startPhoneRuntime, type PhoneRuntime } from "./runtime";
+import {
+  loadEnglishT9,
+  startPhoneRuntime,
+  type PhoneRuntime,
+} from "@hellotimber/browser-phone/runtime";
 import { hasStartedThisSession, markStarted } from "./return-visit";
-import { hostStorage, scopedStorage } from "./storage";
+import { hostStorage, scopedStorage } from "@hellotimber/browser-phone/storage";
 import { homeFirmware } from "./firmware";
 import { loadSiteGames, SITE_PACKAGES } from "./games";
 

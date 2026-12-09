@@ -1,5 +1,5 @@
 import * as stylex from "@stylexjs/stylex";
-import { color, ease, media, page } from "../tokens.stylex";
+import { color, ease, media, page } from "@hellotimber/instrument-ui/tokens.stylex";
 import { focus } from "./focus";
 import {
   Children,

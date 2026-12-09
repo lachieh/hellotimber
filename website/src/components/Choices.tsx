@@ -9,7 +9,7 @@ import {
   type KeyboardEvent,
   type ReactNode,
 } from "react";
-import { color, font, page } from "../tokens.stylex";
+import { color, font, page } from "@hellotimber/instrument-ui/tokens.stylex";
 import { focus } from "./focus";
 import { choiceMarker } from "./choices.stylex";
 

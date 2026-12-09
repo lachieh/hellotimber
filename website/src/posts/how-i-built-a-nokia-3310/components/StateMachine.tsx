@@ -1,6 +1,6 @@
 import type { StyleXStyles } from "@stylexjs/stylex";
 import * as stylex from "@stylexjs/stylex";
-import { color, page } from "../../../tokens.stylex";
+import { color, page } from "@hellotimber/instrument-ui/tokens.stylex";
 import type { ReactNode } from "react";
 import type { FigureFirmware } from "./figure-phone";
 import { focusPath, pathAndAncestors, type MachineNode } from "./machine";

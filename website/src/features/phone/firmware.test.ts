@@ -123,23 +123,27 @@ describe("the homepage firmware", () => {
     expect(phone.path).toBe("menu/writing");
   });
 
-  it("opens both experiments from the phone's menu", () => {
+  it("opens the discovered experiments from the phone's menu", () => {
     const { phone, press, text, open } = boot();
     press("navi");
     for (let i = 0; i < 2; i++) press("down");
     press("navi");
     expect(phone.path).toBe("menu/experiments");
-    expect(text()).toContain("Nokia 3310");
-    press("navi");
-    expect(open).toHaveBeenLastCalledWith({ kind: "page", page: { to: "/exp/nokia-emulator" } });
-    press("down");
-    expect(text()).toContain("Website 2017");
-    press("navi");
-    expect(open).toHaveBeenLastCalledWith({
-      kind: "page",
-      page: { to: "/exp/hellotimber-website-2017" },
-    });
-    expect(open).toHaveBeenCalledTimes(2);
+    for (const [label, slug] of [
+      ["Website 2017", "hellotimber-website-2017"],
+      ["Nokia 3310", "nokia-emulator"],
+      ["Scatman", "scatman"],
+      ["Chimera", "scatman-chimera"],
+    ]) {
+      expect(text()).toContain(label);
+      press("navi");
+      expect(open).toHaveBeenLastCalledWith({
+        kind: "page",
+        page: { to: "/experiments/$experimentSlug/$", params: { experimentSlug: slug } },
+      });
+      press("down");
+    }
+    expect(open).toHaveBeenCalledTimes(4);
     expect(phone.path).toBe("menu/experiments");
   });
 

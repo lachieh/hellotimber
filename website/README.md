@@ -38,12 +38,12 @@ src/
 │   │                    changes: /, /about, /writing, /experiments, /contact, /contact/chat,
 │   │                    /games, /games/snake, /games/2048
 │   ├── exp/             route.tsx is the instrument frame around /exp/nokia-emulator and
-│   │                    /exp/hellotimber-website-2017
+│   │                    /experiments/hellotimber-website-2017
 │   ├── writing/$slug.tsx
 │   └── now.tsx, work.tsx, snake.tsx, api/sms.ts, rss[.]xml.ts, sitemap[.]xml.ts
 ├── features/
 │   ├── home/            the portfolio page around the phone: layout, contents, exhibit, section pages
-│   ├── experiments/     nokia-emulator/, website-2017/, scatman/, scatman-chimera/
+│   ├── experiments/     dependency discovery, registry and mount host
 │   ├── phone/           the handset: runtime, storage, sound and reveal, plus the homepage's
 │   │                    firmware, 3D slot, URL sync and SMS replies
 │   └── writing/         the post pipeline: index, frontmatter, feed, reading layout
@@ -77,12 +77,13 @@ A test sits beside the file it tests (`view.ts`, `view.test.ts`).
   the post imports it. Tags a post doesn't import (`<Gallery>`, `<Screenshot>`, `<TLDR>`, links,
   headings) come from `src/features/writing/mdx-components.ts`.
 - **A new post:** a new folder under `src/posts/` with a `post.mdx`. Its folder name is its slug.
-- **An experiment:** its folder in `src/features/experiments/`, and its route in `src/routes/exp/`.
+- **An experiment:** add a marked workspace package from `../experiments/` to this app’s dependencies.
+  The registry adds its page and handset entry. See [Experiments](../experiments/README.md).
 
 ### Rules
 
 1. **Imports point one way:** `routes, dev → features, posts → components → content, tokens`.
-   Nothing imports from `routes/`. Among the features, `home/`, `experiments/` and a post may
+   Nothing imports from `routes/`. Among the features, `home/`, the experiment host and a post may
    import `phone/`; nothing else crosses from one feature to another. Three imports
    go the other way, all to reach the posts: `features/writing/posts.ts` and `bodies.ts` find
    every `posts/*/post.mdx` by glob, `content/writing.ts` builds the Writing section's record
@@ -101,7 +102,7 @@ A test sits beside the file it tests (`view.ts`, `view.test.ts`).
    and to files. A route that is renamed then fails the typecheck wherever it is linked.
 6. **What pages under one path share is a layout route:** a `route.tsx` in their folder that
    renders the shared frame around `<Outlet />` and declares the shared `head()`. A page tells its
-   layout about itself with `staticData` (an experiment's title in the frame's bar), typed in
+   layout about itself with `staticData`, typed in
    `src/router.tsx`.
 
 ### Styling: StyleX

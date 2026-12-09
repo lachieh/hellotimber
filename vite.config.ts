@@ -13,6 +13,8 @@ export default defineConfig({
     ignorePatterns: [
       "**/routeTree.gen.ts",
       "**/public/**",
+      "experiments/*/assets/**",
+      "experiments/font-secret-mask/**",
       // Every package's `src/**/generated/**`: the resources (scripts/extract-resources.ts), the
       // stock tree (plan 14, scripts/import-tree.ts) and the T9 dictionary (plan 18b).
       "packages/*/src/**/generated/**",
@@ -22,7 +24,7 @@ export default defineConfig({
       // MDX can no longer parse.
       "**/*.mdx",
       // CHIMERA's own sources, carried as they are (see the folder's README).
-      "website/src/features/experiments/scatman-chimera/chimera/**",
+      "experiments/scatman-chimera/src/chimera/**",
     ],
   },
   lint: {
@@ -30,7 +32,11 @@ export default defineConfig({
     rules: { "vite-plus/prefer-vite-plus-imports": "error" },
     options: { typeAware: true, typeCheck: true },
     // Static assets are not lintable source; CHIMERA's carried sources keep their own style.
-    ignorePatterns: ["**/public/**", "website/src/features/experiments/scatman-chimera/chimera/**"],
+    ignorePatterns: [
+      "**/public/**",
+      "experiments/font-secret-mask/**",
+      "experiments/scatman-chimera/src/chimera/**",
+    ],
     overrides: [
       {
         files: ["packages/phone-3d/**"],

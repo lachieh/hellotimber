@@ -3,7 +3,7 @@
 import * as stylex from "@stylexjs/stylex";
 import type { StyleXStyles } from "@stylexjs/stylex";
 import { Component, type ComponentProps, type ErrorInfo, type ReactNode } from "react";
-import { color, ease, font, media, page } from "../tokens.stylex";
+import { color, ease, font, media, page } from "@hellotimber/instrument-ui/tokens.stylex";
 import { focus } from "./focus";
 
 /**

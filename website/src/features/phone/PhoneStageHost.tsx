@@ -2,7 +2,7 @@ import * as stylex from "@stylexjs/stylex";
 import { PhoneStage } from "@hellotimber/phone-3d";
 import type { FormPose, Nokia3310Key } from "@hellotimber/phone-3d";
 import { useEffect, useState } from "react";
-import { attachKeyboard } from "../../components/phone/keyboard";
+import { attachKeyboard } from "@hellotimber/browser-phone/keyboard";
 import { DESK_FIT, MOBILE, MOBILE_FIT } from "./stage-frame";
 import { getHomeRuntime } from "./home-runtime";
 

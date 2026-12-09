@@ -1,6 +1,6 @@
 import * as stylex from "@stylexjs/stylex";
 import type { StyleXStyles } from "@stylexjs/stylex";
-import { color } from "../tokens.stylex";
+import { color } from "@hellotimber/instrument-ui/tokens.stylex";
 import { focus } from "./focus";
 import { useLayoutEffect, useRef, useState, type ReactNode, type Ref } from "react";
 

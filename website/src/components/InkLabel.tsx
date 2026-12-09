@@ -1,7 +1,7 @@
 import * as stylex from "@stylexjs/stylex";
 import type { StyleXStyles } from "@stylexjs/stylex";
 import type { ReactNode } from "react";
-import { page } from "../tokens.stylex";
+import { page } from "@hellotimber/instrument-ui/tokens.stylex";
 
 const styles = stylex.create({
   label: { fontSize: page.label, fontWeight: 600, lineHeight: 1.35 },

@@ -4,7 +4,7 @@ import * as stylex from "@stylexjs/stylex";
 import type { StyleXStyles, CompiledStyles } from "@stylexjs/stylex";
 import { createContext, type ComponentProps, type ReactNode } from "react";
 import { site } from "../content/site";
-import { color, media, page } from "../tokens.stylex";
+import { color, media, page } from "@hellotimber/instrument-ui/tokens.stylex";
 import { RouteLink } from "./Link";
 
 const styles = stylex.create({

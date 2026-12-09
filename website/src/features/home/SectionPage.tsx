@@ -11,7 +11,7 @@ import { Kbd } from "../../components/Kbd";
 import { PageLink, RouteLink, TextLink } from "../../components/Link";
 import { RuledList, RuledItem } from "../../components/RuledList";
 import { SpecSheet, Spec } from "../../components/SpecSheet";
-import { color, media } from "../../tokens.stylex";
+import { color, media } from "@hellotimber/instrument-ui/tokens.stylex";
 import { SectionHeading } from "./SectionDetails";
 
 const styles = stylex.create({

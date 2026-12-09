@@ -74,7 +74,7 @@ export function useFigurePhone({
     let cancelled = false;
     setStatus("loading");
     const english = t9
-      ? import("../../../features/phone/runtime").then(({ loadEnglishT9 }) => loadEnglishT9())
+      ? import("@hellotimber/browser-phone/runtime").then(({ loadEnglishT9 }) => loadEnglishT9())
       : Promise.resolve(undefined);
     Promise.all([import("./figure-phone"), import("@hellotimber/phone-screen"), english])
       .then(([{ createFigurePhone }, { createScreenRenderer }, dictionary]) => {

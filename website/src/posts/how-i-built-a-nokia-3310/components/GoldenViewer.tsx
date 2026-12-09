@@ -26,7 +26,7 @@ import {
 } from "./goldens";
 import { Choices, Choice } from "../../../components/Choices";
 import { Figure, FigureButton } from "../../../components/Figure";
-import { color, media, page } from "../../../tokens.stylex";
+import { color, media, page } from "@hellotimber/instrument-ui/tokens.stylex";
 import { focus } from "../../../components/focus";
 import { VisuallyHidden } from "../../../components/VisuallyHidden";
 import { PixelLcd } from "../../../components/phone/Lcd";

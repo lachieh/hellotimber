@@ -1,5 +1,5 @@
 import * as stylex from "@stylexjs/stylex";
-import { color, font, media, page } from "../../../tokens.stylex";
+import { color, font, media, page } from "@hellotimber/instrument-ui/tokens.stylex";
 import { focus } from "../../../components/focus";
 import { versionStop } from "./model-history.stylex";
 import {
@@ -12,7 +12,7 @@ import {
   type KeyboardEvent,
   type ReactNode,
 } from "react";
-import { StageBoundary } from "../../../components/phone/StageBoundary";
+import { StageBoundary } from "@hellotimber/browser-phone/StageBoundary";
 import { hasWebGL } from "../../../features/phone/webgl";
 import { FullWidthViewport } from "../../../components/FullWidthViewport";
 import { MODEL_VERSIONS } from "./model-history";

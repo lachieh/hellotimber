@@ -1,7 +1,7 @@
 import * as stylex from "@stylexjs/stylex";
 import type { StyleXStyles } from "@stylexjs/stylex";
 import type { ReactNode } from "react";
-import { color, font } from "../tokens.stylex";
+import { color, font } from "@hellotimber/instrument-ui/tokens.stylex";
 
 const styles = stylex.create({
   key: {

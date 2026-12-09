@@ -1,6 +1,6 @@
 import * as stylex from "@stylexjs/stylex";
 import { Kbd } from "../../components/Kbd";
-import { color, media, page } from "../../tokens.stylex";
+import { color, media, page } from "@hellotimber/instrument-ui/tokens.stylex";
 import { HANDSET } from "@hellotimber/phone-3d/sketch";
 import { ClientOnly } from "@tanstack/react-router";
 import { Suspense, useEffect, useState } from "react";

@@ -4,7 +4,7 @@ import { FullWidthViewport } from "../../../components/FullWidthViewport";
 import { Figure } from "../../../components/Figure";
 import { REFERENCES } from "./references";
 import * as stylex from "@stylexjs/stylex";
-import { color } from "../../../tokens.stylex";
+import { color } from "@hellotimber/instrument-ui/tokens.stylex";
 import { TextLink } from "../../../components/Link";
 import { focus } from "../../../components/focus";
 

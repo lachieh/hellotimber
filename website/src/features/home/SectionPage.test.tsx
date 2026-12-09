@@ -54,12 +54,16 @@ it("puts the experiment links in the HTML without starting the phone", async () 
   html.innerHTML = await serverHtml(<SectionPage section={EXPERIMENTS} />);
   const page = within(html);
   expect(page.getByRole("heading", { level: 1 }).textContent).toBe("3 Experiments");
-  expect(page.getByRole("link", { name: "Open the emulator" }).getAttribute("href")).toBe(
-    "/exp/nokia-emulator",
-  );
-  expect(page.getByRole("link", { name: "Open the 2017 website" }).getAttribute("href")).toBe(
-    "/exp/hellotimber-website-2017",
-  );
+  for (const [title, slug] of [
+    ["Nokia 3310 emulator", "nokia-emulator"],
+    ["Hellotimber website, 2017", "hellotimber-website-2017"],
+    ["Scatman for twelve Nokia 3310s", "scatman"],
+    ["Scatman for eight voices", "scatman-chimera"],
+  ]) {
+    expect(page.getByRole("link", { name: `Open ${title}` }).getAttribute("href")).toBe(
+      `/experiments/${slug}`,
+    );
+  }
 });
 
 it("offers Chat as an entry on the Contact page before hydration", async () => {

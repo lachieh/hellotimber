@@ -5,7 +5,7 @@ import { RouteNotFound } from "../components/RouteError";
 import { site } from "../content/site";
 import { RETURN_VISIT_SCRIPT } from "../features/phone/return-visit";
 import { personJsonLd } from "../seo";
-import { color, font } from "../tokens.stylex";
+import { color, font } from "@hellotimber/instrument-ui/tokens.stylex";
 
 import globalCss from "../global.css?url";
 
