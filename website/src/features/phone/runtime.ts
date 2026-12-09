@@ -15,11 +15,11 @@ import { getSettings, subscribeSettings } from "../../settings";
 import { WebAudioSound } from "./stock-sound";
 
 /**
- * What a host chooses about its phone; the runtime supplies sound, lights and the boot. Without a
+ * What a host chooses about its phone; the runtime supplies sound and lights. Without a
  * `firmware` the phone runs the stock v6.39 firmware. Extra games are added to the running phone
  * (`phone.addGames`), so none waits for them.
  */
-export type RuntimeConfig = Omit<StockPhoneConfig, "sound" | "lights" | "boot" | "t9" | "games"> & {
+export type RuntimeConfig = Omit<StockPhoneConfig, "sound" | "lights" | "t9" | "games"> & {
   english: T9Dictionary | undefined;
   firmware?: Firmware;
 };
@@ -29,7 +29,7 @@ export type RuntimeConfig = Omit<StockPhoneConfig, "sound" | "lights" | "boot" |
  * its LED state and a frame loop, powered on with a held power key. `stop()` ends the loop and
  * silences it, for a host that replaces or leaves it.
  */
-export async function startPhoneRuntime({ english, firmware, ...config }: RuntimeConfig) {
+export async function startPhoneRuntime({ english, firmware, boot, ...config }: RuntimeConfig) {
   const sound = new WebAudioSound();
   sound.muted = getSettings().muted;
   const unmute = subscribeSettings(() => {
@@ -38,7 +38,7 @@ export async function startPhoneRuntime({ english, firmware, ...config }: Runtim
   const lights = { display: false, keypad: false, enabled: true };
   const phoneConfig: StockPhoneConfig = {
     ...config,
-    boot: window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ? "skip" : "animated",
+    boot: window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ? "skip" : boot,
     ...(english ? { t9: { english } } : {}),
     sound,
     lights: {

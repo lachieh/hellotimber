@@ -1,4 +1,4 @@
-// The homepage's phone: one runtime per session running the homepage firmware, on its own
+// The homepage's phone: one runtime per document running the homepage firmware, on its own
 // EEPROM (so stock-firmware state an older visit left in localStorage can't reach it).
 import { sitePath, type SiteLink } from "../../content/links";
 import { PEOPLE } from "../../content/people";
@@ -7,6 +7,7 @@ import { hostClock, hostDate } from "./host-clock";
 import { imeiForHash } from "./imei";
 import { createPortfolioNetwork } from "./network";
 import { loadEnglishT9, startPhoneRuntime, type PhoneRuntime } from "./runtime";
+import { hasStartedThisSession, markStarted } from "./return-visit";
 import { hostStorage, scopedStorage } from "./storage";
 import { homeFirmware } from "./firmware";
 import { loadSiteGames, SITE_PACKAGES } from "./games";
@@ -44,6 +45,7 @@ function createRuntime(english: RuntimeConfig["english"]) {
   const storage = scopedStorage(hostStorage(), HOME_STORAGE_PREFIX);
   return startPhoneRuntime({
     english,
+    boot: hasStartedThisSession() ? "skip" : "animated",
     firmware: homeFirmware(openLink),
     carrier: "LACHLAN",
     storage,
@@ -82,6 +84,7 @@ export function loadHomeRuntime(): Promise<PhoneRuntime> {
     .then(createRuntime)
     .then((ready) => {
       runtime = ready;
+      markStarted();
       whenIdle(() => {
         void loadSiteGames((game) => {
           ready.phone.addGames([game]);

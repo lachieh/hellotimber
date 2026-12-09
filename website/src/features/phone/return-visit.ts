@@ -22,3 +22,21 @@ export function markFormed(): void {
     // Storage refused: every load gets the entrance.
   }
 }
+
+const BOOT_KEY = "hellotimber.phone-started";
+
+export function hasStartedThisSession(): boolean {
+  try {
+    return window.sessionStorage.getItem(BOOT_KEY) === "1";
+  } catch {
+    return false;
+  }
+}
+
+export function markStarted(): void {
+  try {
+    window.sessionStorage.setItem(BOOT_KEY, "1");
+  } catch {
+    // The runtime still survives navigation within the current document.
+  }
+}

@@ -1,4 +1,5 @@
 // @vitest-environment jsdom
+import * as nokia from "@hellotimber/nokia-os";
 import { afterEach, expect, it, vi } from "vite-plus/test";
 import {
   getHomeRuntime,
@@ -9,25 +10,7 @@ import {
   openLink,
   waitForHomeGame,
 } from "./home-runtime";
-const { configs, firmwares, audioStart } = vi.hoisted(() => ({
-  configs: [] as unknown[],
-  firmwares: [] as unknown[],
-  audioStart: vi.fn(),
-}));
-vi.mock("@hellotimber/nokia-os", async (original) => {
-  const stock = await original<typeof import("@hellotimber/nokia-os")>();
-  return {
-    ...stock,
-    createFirmwarePhone(
-      firmware: import("@hellotimber/nokia-os").Firmware,
-      config: import("@hellotimber/nokia-os").StockPhoneConfig,
-    ) {
-      firmwares.push(firmware);
-      configs.push(config);
-      return stock.createFirmwarePhone(firmware, config);
-    },
-  };
-});
+const { audioStart } = vi.hoisted(() => ({ audioStart: vi.fn() }));
 vi.mock("@hellotimber/nokia-kit/t9-english", async () => {
   const { createT9Dictionary } = await import("@hellotimber/nokia-os");
   return { englishT9: createT9Dictionary("english", "#0\nhello\nworld") };
@@ -52,7 +35,10 @@ vi.mock("./stock-sound", () => ({
     change() {}
   },
 }));
-afterEach(() => vi.unstubAllGlobals());
+afterEach(() => {
+  vi.restoreAllMocks();
+  vi.unstubAllGlobals();
+});
 
 it("creates one homepage runtime on its own EEPROM, with the personas' SIM and reduced-motion boot, then adds the site's games to it when idle", async () => {
   vi.stubGlobal("__BUILD_HASH__", "test");
@@ -62,18 +48,20 @@ it("creates one homepage runtime on its own EEPROM, with the personas' SIM and r
   const idle: (() => void)[] = [];
   vi.stubGlobal("requestIdleCallback", (task: () => void) => idle.push(task));
   localStorage.setItem("nokia-os/settings", "an older visit's stock EEPROM");
+  const createPhone = vi.spyOn(nokia, "createFirmwarePhone");
   const runtime = await loadHomeRuntime();
   expect(await loadHomeRuntime()).toBe(runtime);
   expect(getHomeRuntime()).toBe(runtime);
-  expect(configs).toHaveLength(1);
-  expect(firmwares[0]).toMatchObject({ tree: expect.any(Array) });
-  expect(configs[0]).toMatchObject({
+  expect(createPhone).toHaveBeenCalledOnce();
+  const [firmware, config] = createPhone.mock.calls[0]!;
+  expect(firmware).toMatchObject({ tree: expect.any(Array) });
+  expect(config).toMatchObject({
     sim: HOME_SIM,
     boot: "skip",
     imei: expect.stringMatching(/^35\d{13}$/),
     t9: { english: expect.anything() },
   });
-  expect(configs[0]).not.toHaveProperty("games");
+  expect(config).not.toHaveProperty("games");
   // The phone runs before any game loads; then they load once, each added to the running phone.
   expect(loadSiteGames).not.toHaveBeenCalled();
   idle.forEach((task) => task());
@@ -93,6 +81,29 @@ it("creates one homepage runtime on its own EEPROM, with the personas' SIM and r
   expect(audioStart).not.toHaveBeenCalled();
   runtime.input("navi", "down");
   expect(audioStart).toHaveBeenCalledOnce();
+});
+
+it("boots the first time in a tab and starts on standby after a reload", async () => {
+  vi.stubGlobal("__BUILD_HASH__", "test");
+  vi.stubGlobal("requestAnimationFrame", vi.fn());
+  vi.stubGlobal("requestIdleCallback", vi.fn());
+  vi.stubGlobal("matchMedia", () => ({ matches: false }));
+  sessionStorage.clear();
+
+  const startInNewDocument = async () => {
+    vi.resetModules();
+    const { loadHomeRuntime } = await import("./home-runtime");
+    const runtime = await loadHomeRuntime();
+    const screen = runtime.describe(runtime.phone.screen);
+    runtime.stop();
+    return screen;
+  };
+
+  expect(await startInNewDocument()).toBe("Switching on");
+  expect(await startInNewDocument()).toMatch(/^Standby: LACHLAN/);
+
+  sessionStorage.clear();
+  expect(await startInNewDocument()).toBe("Switching on");
 });
 
 it("opens links off the site in a new tab and hands its own pages to the router", () => {
