@@ -3,20 +3,21 @@ import * as stylex from "@stylexjs/stylex";
 import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { COMPARISONS, difference, goldenPixels } from "./manual-vs-golden";
 import { Choices, Choice } from "../../../components/Choices";
+import { Slider } from "../../../components/controls/Slider";
 import { Figure } from "../../../components/Figure";
 import { PixelLcd } from "../../../components/phone/Lcd";
 
 const styles = stylex.create({
   compare: { display: "grid", gridTemplateColumns: "minmax(0, 1fr)", gap: "1rem" },
-  views: { gridTemplateColumns: "repeat(3, minmax(0, 1fr))" },
   lcd: { maxWidth: "250px", justifySelf: "center" },
 });
 
-const views = ["Difference", "Recreated", "Captured"] as const;
+const views = ["Recreated", "Difference", "Captured"] as const;
 
 function ManualVsGoldenBody() {
   const [choice, setChoice] = useState(COMPARISONS[0]!.id);
-  const [view, setView] = useState<(typeof views)[number]>("Difference");
+  const [viewIndex, setViewIndex] = useState(views.indexOf("Difference"));
+  const view = views[viewIndex] ?? "Difference";
   const [loaded, setLoaded] = useState<{ id: string; pixels: Uint8Array } | null>(null);
   const [failed, setFailed] = useState(false);
   const picked = COMPARISONS.find((candidate) => candidate.id === choice)!;
@@ -59,21 +60,7 @@ function ManualVsGoldenBody() {
           </Choice>
         ))}
       </Choices>
-      <Choices
-        label="View"
-        value={view}
-        onChoose={(id) => {
-          const selected = views.find((option) => option === id);
-          if (selected !== undefined) setView(selected);
-        }}
-        style={styles.views}
-      >
-        {views.map((option) => (
-          <Choice key={option} id={option}>
-            {option}
-          </Choice>
-        ))}
-      </Choices>
+      <Slider label="View" value={viewIndex} stopLabels={views} onChange={setViewIndex} />
       <PixelLcd
         key={view === "Recreated" ? "recreated" : choice}
         pixels={view === "Recreated" ? picked.manual : golden}
