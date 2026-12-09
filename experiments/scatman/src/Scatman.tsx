@@ -8,10 +8,12 @@ import type { Song } from "./Stage";
 import { Tracks } from "./tracks";
 import type { TracksFile } from "./tracks";
 import { Transport } from "./transport";
-import { instrument, instrumentFont } from "../../../tokens.stylex";
-import { instrumentStyles } from "../../../components/controls/instrument";
+import { instrument, instrumentFont } from "@hellotimber/instrument-ui/tokens.stylex";
+import { instrumentStyles } from "@hellotimber/instrument-ui/controls/instrument";
 
-const FILES = "/exp/scatman";
+import bandUrl from "../assets/band.mp3?url";
+import tracksUrl from "../assets/tracks.json?url";
+import renderUrl from "../assets/render.json?url";
 
 /** What each section of the song is called on the readout. */
 const SECTION_NAMES = {
@@ -188,8 +190,8 @@ export default function Scatman() {
   useEffect(() => {
     let live = true;
     void Promise.all([
-      fetch(`${FILES}/tracks.json`).then((r) => r.json() as Promise<TracksFile>),
-      fetch(`${FILES}/render.json`).then((r) => r.json() as Promise<{ master: number }>),
+      fetch(tracksUrl).then((r) => r.json() as Promise<TracksFile>),
+      fetch(renderUrl).then((r) => r.json() as Promise<{ master: number }>),
     ])
       .then(([tracks, render]) => {
         if (!live) return;
@@ -219,7 +221,7 @@ export default function Scatman() {
     if (master === undefined || loading === "loading") return;
     setLoading("loading");
     try {
-      const loaded = await Transport.load(`${FILES}/band.mp3`, master);
+      const loaded = await Transport.load(bandUrl, master);
       transport.current = loaded;
       loaded.subscribe(() => setPlaying(loaded.playing));
       setLoading("ready");

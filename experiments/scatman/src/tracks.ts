@@ -1,4 +1,4 @@
-// The performers' recorded motion (public/exp/scatman/tracks.json, written by the stem renderer):
+// The performers' recorded motion (assets/tracks.json, written by the stem renderer):
 // per CHIMERA voice, its articulators and level, one value per frame.
 
 interface TrackData {

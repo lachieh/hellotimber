@@ -1,11 +1,11 @@
 // Render the Scatman experiment's audio from its score:
 //
-//   mise exec -- vp run website#scatman-render
+//   mise exec -- vp run @hellotimber/experiment-scatman#render
 //
 // 1. writes the score's plan and runs tools/chimera-band on it (needs `cargo`): one WAV stem per
 //    CHIMERA performer, their articulator tracks and a report of what was sung;
 // 2. mixes the stems (score.ts `MIX`) and encodes them (needs `ffmpeg`);
-// 3. writes website/public/exp/scatman/: `band.mp3` (everything but the phone, which plays its
+// 3. writes assets/: `band.mp3` (everything but the phone, which plays its
 //    own part live, after a pre-roll holding a sync click), `mix.mp3` (the phone's part mixed in,
 //    for a plain audio player), `solo/<id>.mp3`, `tracks.json` and `render.json`.
 //
@@ -14,26 +14,13 @@ import { execFileSync } from "node:child_process";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import {
-  planHash,
-  PRE_ROLL_S,
-  SYNC_CLICK_S,
-  TRACK_CHANNELS,
-} from "../../src/features/experiments/scatman/score/render.ts";
-import {
-  at,
-  DURATION_S,
-  MIX,
-  PHONE_MIX,
-  PLAN,
-  riffPlays,
-  SOLOS,
-} from "../../src/features/experiments/scatman/score/score.ts";
+import { planHash, PRE_ROLL_S, SYNC_CLICK_S, TRACK_CHANNELS } from "../src/score/render.ts";
+import { at, DURATION_S, MIX, PHONE_MIX, PLAN, riffPlays, SOLOS } from "../src/score/score.ts";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "../../..");
 const BAND = join(ROOT, "tools/chimera-band");
 const WORK = join(BAND, "target/render");
-const OUT = join(ROOT, "website/public/exp/scatman");
+const OUT = fileURLToPath(new URL("../assets", import.meta.url));
 const FS = 48000;
 
 mkdirSync(WORK, { recursive: true });

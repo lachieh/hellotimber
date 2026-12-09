@@ -121,7 +121,7 @@ describe("the score", () => {
 
 describe("the rendered audio", () => {
   const render = JSON.parse(
-    readFileSync(new URL("../../../../public/exp/scatman/render.json", import.meta.url), "utf8"),
+    readFileSync(new URL("../assets/render.json", import.meta.url), "utf8"),
   ) as {
     plan: string;
     master: number;
@@ -134,7 +134,7 @@ describe("the rendered audio", () => {
     }[];
   };
 
-  it("was rendered from this score (rerun `vp run website#scatman-render` if not)", () => {
+  it("was rendered from this score (rerun `vp run @hellotimber/experiment-scatman#render` if not)", () => {
     expect(render.plan).toBe(planHash(JSON.stringify(PLAN)));
   });
 

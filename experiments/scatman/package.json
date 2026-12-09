@@ -1,0 +1,42 @@
+{
+  "name": "@hellotimber/experiment-scatman",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./package.json": "./package.json",
+    "./assets/*": "./assets/*"
+  },
+  "scripts": {
+    "test": "vp test run",
+    "render": "node scripts/render.ts"
+  },
+  "dependencies": {
+    "@hellotimber/experiments": "workspace:*",
+    "@hellotimber/instrument-ui": "workspace:*",
+    "@hellotimber/nokia-kit": "workspace:*",
+    "@hellotimber/nokia-os": "workspace:*",
+    "@hellotimber/phone-3d": "workspace:*",
+    "@hellotimber/phone-screen": "workspace:*",
+    "@react-three/fiber": "catalog:",
+    "@stylexjs/stylex": "catalog:",
+    "lucide-react": "^0.545.0"
+  },
+  "devDependencies": {
+    "@types/node": "catalog:",
+    "@types/react": "catalog:",
+    "@types/three": "catalog:",
+    "react": "catalog:",
+    "three": "catalog:",
+    "typescript": "catalog:",
+    "vite-plus": "catalog:"
+  },
+  "peerDependencies": {
+    "react": "catalog:",
+    "three": "catalog:"
+  },
+  "hellotimber": {
+    "experiment": true
+  }
+}
