@@ -20,7 +20,7 @@ stock look and behaviour with his sections as the menu); each top-level item is 
 (`/about`, `/writing`, `/experiments`, `/contact`, `/games`) whose page and LCD read
 the same content record. Chat lives under Contact at `/contact/chat`. Games contains Snake
 at `/games/snake`, 2048 at `/games/2048`, and Doom at `/games/doom` when its package is available. The strict stock v6.39 firmware runs at
-`/exp/nokia-emulator`.
+`/experiments/nokia-emulator`.
 
 **Read these before writing any code:**
 
@@ -79,24 +79,32 @@ packages/
   nokia-doom/       @hellotimber/nokia-doom   — the Doom engine as a Wasm game package; GPL, built with zig, WAD and engine fetched (plan 34)
   nokia-os/         @hellotimber/nokia-os     — stock v6.39 firmware engine and snapshot (menu, features, tree, goldens, demo)
   dev-feedback/     @hellotimber/dev-feedback — dev-server feedback picker and editorial review (React, StyleX, a Vite plugin)
+  experiments/      @hellotimber/experiments — experiment metadata, mount contract and typed routes
+  browser-phone/    @hellotimber/browser-phone — browser runtime, settings and phone input shared with the emulator
+  instrument-ui/    @hellotimber/instrument-ui — shared controls, StyleX tokens and React mounting
+experiments/
+  <slug>/           @hellotimber/experiment-<slug> — four workspace experiments, discovered from website dependencies
+  font-secret-mask/ standalone prototype, excluded from the workspace
 tools/
   chimera-band/     Rust: renders a plan of timed events on CHIMERA voices (the Scatman experiments' stems)
 docs/plans/         numbered implementation plans (the source of truth for tasks)
 ```
 
 Inside `website/`, routes compose, shared UI lives in `src/components/`, the homepage, the phone, the post
-pipeline and the experiments are `src/features/`, a post is a folder in `src/posts/` holding its MDX and figures, and every element is styled with StyleX
+pipeline and the experiment host are `src/features/`, a post is a folder in `src/posts/` holding its MDX and figures, and every element is styled with StyleX
 beside its markup. The layout, the import rules and the styling conventions are in
 `website/README.md` ("How the code is organized"): read it before changing the website.
 
-Workspace members are declared in `pnpm-workspace.yaml` (`website`, `packages/*`).
+Workspace members are declared in `pnpm-workspace.yaml` (`website`, `packages/*`, and `experiments/*` except `font-secret-mask`).
 Shared dependency versions live in the `catalog:` section of `pnpm-workspace.yaml` —
 use `"catalog:"` specifiers where a catalog entry exists.
 
 ## Package boundary rules (non-negotiable)
 
 1. **The phone must not know about the router.** No package under `packages/` may
-   depend on `@tanstack/*`, anything from `website/`, or any routing concept. The phone
+   depend on anything from `website/`. Phone packages have no routing concepts or
+   `@tanstack/*` dependencies. The separate `@hellotimber/experiments` contract may use
+   the framework-agnostic TanStack Router Core. The phone
    is _controlled_ through its own public API (`navigate(path)` / `subscribe(...)`);
    `website/` owns the URL↔phone bridging code.
 2. **Allowed internal dependency direction** (type-level or runtime):
@@ -104,6 +112,7 @@ use `"catalog:"` specifiers where a catalog entry exists.
    ```
    website ──▶ nokia-os, nokia-kit, phone-services, phone-core (types/router bridge), phone-screen (renderer), phone-3d,
                nokia-games-sandbox, nokia-games (its built package files only, as URLs), dev-feedback (dev server only),
+               experiments, browser-phone, instrument-ui, experiment packages (through the registry),
                nokia-doom (its built package file only, by path when built or fetched by its `fetch` task
                from the build script; no import, no dependency)
    nokia-os ──▶ nokia-kit, phone-services, phone-core, phone-screen, nokia-games-sdk
@@ -114,7 +123,9 @@ use `"catalog:"` specifiers where a catalog entry exists.
    nokia-games-sandbox ──▶ nokia-games-sdk, ses
    nokia-doom ──▶ nokia-games-sdk (devDependency: build script and tests)
    nokia-games-sdk ──▶ (no runtime deps)
-   snake, phone-3d, dev-feedback ──▶ (no internal deps)
+   browser-phone ──▶ nokia-kit, nokia-os, phone-core, phone-screen, phone-3d
+   experiments, instrument-ui, snake, phone-3d, dev-feedback ──▶ (no internal deps)
+   experiment packages ──▶ experiments and any package the website may use
    ```
 
    Anything else is a boundary violation. Packages import each other only by package
@@ -131,8 +142,9 @@ use `"catalog:"` specifiers where a catalog entry exists.
 4. **React/three are peer dependencies** in packages that need them (plus
    devDependencies for local dev/tests). Never put `three` in `dependencies` —
    duplicate three instances break `instanceof` checks at runtime.
-5. Integration code (adapters between packages, router bridge, content) lives in
-   `website/src/`. A package’s `demo/` may compose siblings through devDependencies; its
+5. Site integration code (router bridge, content and experiment registry) lives in
+   `website/src/`. Experiments own their app code and imported asset URLs. The writing
+   post about Scatman imports the audio produced by the experiment’s render script. A package’s `demo/` may compose siblings through devDependencies; its
    `src/` and `tests/` may not import those demo-only siblings. The nokia-os demo may compose
    nokia-games and nokia-games-sandbox. nokia-kit does not depend on the SDK.
 
@@ -194,19 +206,19 @@ plan 13) is gitignored and **never committed**; nothing from `$REF/extracted` is
 
 ## Rendered audio (the Scatman experiments)
 
-`/exp/scatman` (twelve 3310s) and `/exp/scatman-chimera` (eight of CHIMERA's own 3D heads) play
-audio rendered from their scores (`website/src/features/experiments/scatman/score/`,
-`website/src/features/experiments/scatman-chimera/score.ts`). The score is the source: after changing one, rerun
-`mise exec -- vp run website#scatman-render` or `website#scatman-chimera-render` (needs `cargo`
-and `ffmpeg` on PATH; a minute or two) and commit what it writes under
-`website/public/exp/<experiment>/`. The test beside each (`scatman.test.ts`,
-`scatman-chimera.test.ts`) fails while that audio is older than its score, or out of tune or out of
-time against it. In `/exp/scatman` the phone's riff is not in the audio: the page plays it live
-from `score/riff.ts`, which the test holds to the firmware's Composer program.
+`/experiments/scatman` (twelve 3310s) and `/experiments/scatman-chimera` (eight of CHIMERA's own
+3D heads) play audio rendered from their scores in `experiments/scatman/src/score/` and
+`experiments/scatman-chimera/src/score.ts`. After changing a score, rerun
+`mise exec -- vp run @hellotimber/experiment-scatman#render` or
+`mise exec -- vp run @hellotimber/experiment-scatman-chimera#render`. Both tasks need `cargo`
+and `ffmpeg` and write to the experiment's `assets/` directory. Commit the generated assets with
+the score. The tests beside each score verify the render matches it. In the twelve-phone version
+the page plays the phone's riff live from `score/riff.ts`, which the test checks against the
+firmware's Composer program.
 
-`website/src/features/experiments/scatman-chimera/chimera/` is CHIMERA's own head renderer and engine facade,
-copied at a pinned commit (its README lists the commit, how its `chimera.wasm` is built, and the
-two changed lines). It is not ours to restyle: the formatter and linter skip it.
+`experiments/scatman-chimera/src/chimera/` contains CHIMERA's head renderer and engine facade.
+Its README records the upstream commit, local changes and Wasm build. The formatter and linter
+skip the vendored source.
 
 ## Fidelity standard
 

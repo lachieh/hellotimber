@@ -9,7 +9,7 @@ list. Lachlan approved this design on 2026-12-09, including a typed sub-route ro
 
 ```
 packages/experiments/      @hellotimber/experiments — the contract: types, createExperimentRoute,
-                           the sub-route matcher. No React, no @tanstack, no website imports.
+                           the sub-route matcher. Uses TanStack Router Core as a peer.
 experiments/<slug>/        @hellotimber/experiment-<slug> — one experiment, a workspace member.
 experiments/font-secret-mask/  stays a standalone prototype outside the workspace.
 website/                   discovers experiment dependencies, routes and lists them.
@@ -62,8 +62,8 @@ router.basePath;                                      // "/experiments/scatman"
 ```
 
 `navigate` takes `replace?: boolean`. Params are URL-encoded on the way out and decoded on the way
-in. The matcher (pattern → match, match → path) is pure code in this package with unit tests; the
-types have type tests (`expectTypeOf`) for each line above, including the errors
+in. TanStack Router Core supplies path matching, interpolation and parameter inference. The website
+adapts its history to the experiment router. The matcher has unit tests and the types have type tests (`expectTypeOf`) for each line above, including the errors
 (`// @ts-expect-error`).
 
 ## Website

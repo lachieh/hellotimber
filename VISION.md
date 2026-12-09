@@ -9,7 +9,7 @@ Navigating the phone's menus with the NaviKey, C key, and scroll keys behaves li
 year-2000 firmware. The homepage phone runs Lachlan Heywood's own firmware: the stock look,
 keys, sounds and navigation with his sections as the menu (About, Writing, Experiments,
 Contact with Chat, Games with Snake II, 2048 and Doom). The strict stock v6.39 firmware runs in the Nokia
-emulator experiment at `/exp/nokia-emulator` (plan 32).
+emulator experiment at `/experiments/nokia-emulator` (plan 32).
 
 The phone and the browser URL are two views of one state: entering **About** on the phone
 takes the browser to `/about`, where the page shows the bio and projects and the phone docks beside it;
@@ -46,22 +46,25 @@ The homepage firmware (`website/src/features/phone/firmware.ts`) is a hand-writt
 `composeFirmware` over the stock handset; Chat and Snake II are the stock features remounted
 to their places. Each top-level item is one section and one route:
 
-| Menu | Item        | LCD                                                   | Route           | Page                                                     |
-| ---- | ----------- | ----------------------------------------------------- | --------------- | -------------------------------------------------------- |
-| —    | Standby     | Operator `LACHLAN` and US Eastern time                | `/`             | The spread of the highlighted item (an intro at standby) |
-| 1    | About       | Bio, jobs and projects; each opens reader pages       | `/about`        | Bio, jobs and projects with years and links              |
-| 2    | Writing     | A list of posts; Select opens `/writing/<slug>`       | `/writing`      | The post index                                           |
-| 3    | Experiments | A list of experiments; Select opens the demo          | `/experiments`  | The Nokia 3310 emulator and the 2017 Hellotimber website |
-| 4    | Contact     | GitHub, LinkedIn, Bluesky, X, Hours and Chat          | `/contact`      | Links, Chat and hours                                    |
-| 4-6  | Chat        | Stock Chat; personas answer over the SMS network port | `/contact/chat` | Key guide beside the phone                               |
-| 5    | Games       | A list of games                                       | `/games`        | Game links                                               |
-| 5-1  | Snake       | Stock Snake II                                        | `/games/snake`  | Key guide beside the phone                               |
-| 5-2  | 2048        | Slide and merge matching tiles                        | `/games/2048`   | Key guide beside the phone                               |
-| 5-3  | Doom        | Doom, where its package was built (plan 34)           | `/games/doom`   | Doom shareware episode and key guide                     |
+| Menu | Item        | LCD                                                   | Route           | Page                                                                                |
+| ---- | ----------- | ----------------------------------------------------- | --------------- | ----------------------------------------------------------------------------------- |
+| —    | Standby     | Operator `LACHLAN` and US Eastern time                | `/`             | The spread of the highlighted item (an intro at standby)                            |
+| 1    | About       | Bio, jobs and projects; each opens reader pages       | `/about`        | Bio, jobs and projects with years and links                                         |
+| 2    | Writing     | A list of posts; Select opens `/writing/<slug>`       | `/writing`      | The post index                                                                      |
+| 3    | Experiments | A list of experiments; Select opens the demo          | `/experiments`  | The Nokia 3310 emulator, the 2017 Hellotimber website, and both Scatman experiments |
+| 4    | Contact     | GitHub, LinkedIn, Bluesky, X, Hours and Chat          | `/contact`      | Links, Chat and hours                                                               |
+| 4-6  | Chat        | Stock Chat; personas answer over the SMS network port | `/contact/chat` | Key guide beside the phone                                                          |
+| 5    | Games       | A list of games                                       | `/games`        | Game links                                                                          |
+| 5-1  | Snake       | Stock Snake II                                        | `/games/snake`  | Key guide beside the phone                                                          |
+| 5-2  | 2048        | Slide and merge matching tiles                        | `/games/2048`   | Key guide beside the phone                                                          |
+| 5-3  | Doom        | Doom, where its package was built (plan 34)           | `/games/doom`   | Doom shareware episode and key guide                                                |
 
 The phone follows the route of the section it is in (`website/src/features/phone/routes.ts`).
 Opening Chat or a game goes to its nested route. Backing out returns to Contact or Games.
 Standby and the carousel are at `/`. Old `/menu/...` URLs return 404 (D15). The old URLs
+Each listed experiment opens at `/experiments/<slug>`. Legacy `/exp/*` URLs redirect to
+the corresponding experiment path.
+
 `/now`, `/work`, and `/snake` redirect to `/experiments`, `/about`, and `/games/snake`,
 respectively. The sitemap lists the routes above, then each published post.
 
