@@ -24,7 +24,7 @@ const styles = stylex.create({
       [media.narrow]: `min(70svh, calc(var(--real-phone) / 0.87), calc((100vw - 2 * ${page.margin}) / 0.55))`,
     },
     gridTemplateColumns: {
-      default: `${fields.index} auto minmax(0, 1fr)`,
+      default: `${fields.index} calc(var(--stage) * 0.55) minmax(0, 1fr)`,
       [media.narrow]: "minmax(0, 1fr)",
     },
     gridTemplateRows: { default: "auto auto 1fr", [media.narrow]: "none" },

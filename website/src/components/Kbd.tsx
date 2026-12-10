@@ -3,20 +3,20 @@ import type { StyleXStyles } from "@stylexjs/stylex";
 import type { ReactNode } from "react";
 import { color, font } from "@hellotimber/instrument-ui/tokens.stylex";
 
+import { rhythm, type as typography } from "../tokens.stylex";
+
 const styles = stylex.create({
   key: {
     display: "inline-block",
     minWidth: "1.6em",
     paddingBlock: 0,
     paddingInline: "0.35em",
-    borderWidth: 1,
-    borderStyle: "solid",
-    borderColor: color.ink,
+    boxShadow: `inset 0 0 0 1px ${color.ink}`,
     borderRadius: 3,
     fontFamily: font.sans,
-    fontSize: "0.8125rem",
+    fontSize: typography.label,
     fontWeight: 600,
-    lineHeight: 1.35,
+    lineHeight: rhythm.three,
     fontVariantNumeric: "tabular-nums",
     textAlign: "center",
   },

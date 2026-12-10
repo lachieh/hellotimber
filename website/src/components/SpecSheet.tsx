@@ -18,7 +18,7 @@ const styles = stylex.create({
   term: {
     color: color.ink2,
     fontSize: typography.label,
-    lineHeight: rhythm.four,
+    lineHeight: rhythm.three,
   },
   value: {
     fontSize: typography.body,

@@ -24,8 +24,7 @@ const styles = stylex.create({
     gridColumn: 2,
     gridRow: "1 / span 2",
   },
-  // Drops over the page beneath the head's rule, which sits outside the padding box `top`
-  // measures from.
+  // Drops over the page beneath the head.
   menuList: {
     position: "absolute",
     top: "100%",
@@ -71,8 +70,12 @@ const styles = stylex.create({
     fontWeight: 500,
     textDecorationLine: { default: "none", ":hover": "underline" },
   },
-  firstLink: { paddingTop: 0, minBlockSize: rhythm.five },
-  firstText: { textBoxTrim: "trim-start", textBoxEdge: "cap alphabetic" },
+  firstLink: { paddingTop: 0, minBlockSize: rhythm.four },
+  firstText: {
+    alignSelf: "start",
+    textBoxTrim: "trim-start",
+    textBoxEdge: "cap alphabetic",
+  },
   menuLink: {
     minHeight: rhythm.seven,
     alignItems: "center",

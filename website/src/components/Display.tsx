@@ -16,6 +16,11 @@ const styles = stylex.create({
   capitalsToRow: {
     textBoxTrim: "trim-start",
     textBoxEdge: "cap alphabetic",
+    // Replace the trimmed Archivo leading so the following block keeps its grid position.
+    paddingBottom: {
+      default: null,
+      "@supports (text-box-trim: trim-start)": "calc(0.5lh - 0.3646em)",
+    },
   },
   standfirst: {
     fontSize: typography.standfirst,

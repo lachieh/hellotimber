@@ -31,7 +31,7 @@ const styles = stylex.create({
     whiteSpace: "nowrap",
     color: color.ink2,
     fontSize: typography.label,
-    lineHeight: rhythm.four,
+    lineHeight: rhythm.three,
     fontVariantNumeric: "tabular-nums",
   },
   body: { gridColumn: "1 / -1" },
