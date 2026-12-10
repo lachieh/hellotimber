@@ -2,7 +2,7 @@
 // and the disclosure the running head carries on narrow ones.
 import { useMatchRoute } from "@tanstack/react-router";
 import * as stylex from "@stylexjs/stylex";
-import { InkLabel, inkLabel } from "./InkLabel";
+import { inkLabel } from "./InkLabel";
 import { RouteLink } from "./Link";
 import { focus } from "./focus";
 import { color, media, page } from "@hellotimber/instrument-ui/tokens.stylex";
@@ -202,7 +202,6 @@ export function ContentsMenu() {
 export function Contents() {
   return (
     <nav aria-label="Contents" {...stylex.props(styles.index)}>
-      <InkLabel>Contents</InkLabel>
       <SectionLinks />
     </nav>
   );
