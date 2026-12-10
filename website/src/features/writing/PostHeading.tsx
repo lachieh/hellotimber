@@ -1,3 +1,4 @@
+import { rhythm, type as typography } from "../../tokens.stylex";
 import { Link2 } from "lucide-react";
 import type { ComponentProps } from "react";
 import * as stylex from "@stylexjs/stylex";
@@ -9,23 +10,21 @@ import { headingMarker, footnotesMarker } from "../../components/Reading.stylex"
 
 const styles = stylex.create({
   h2: {
-    marginTop: "2.25rem",
-    paddingTop: "0.625rem",
-    borderTopWidth: 1,
-    borderTopStyle: "solid",
-    borderTopColor: color.ink,
-    fontSize: "1.5rem",
+    marginTop: rhythm.six,
+    paddingTop: rhythm.two,
+    boxShadow: `inset 0 1px ${color.ink}`,
+    fontSize: typography.heading,
     fontWeight: 600,
-    lineHeight: 1.2,
+    lineHeight: rhythm.five,
     letterSpacing: "-0.015em",
     textWrap: "balance",
     scrollMarginTop: "1.5rem",
   },
   h3: {
-    marginTop: "1rem",
-    fontSize: "1.0625rem",
+    marginTop: rhythm.three,
+    fontSize: typography.reading,
     fontWeight: 600,
-    lineHeight: 1.4,
+    lineHeight: rhythm.four,
     scrollMarginTop: "1.5rem",
   },
   footnoteLabel: {
@@ -34,8 +33,10 @@ const styles = stylex.create({
       default: "0.75rem",
       [stylex.when.ancestor("[data-margin-notes]", footnotesMarker)]: 0,
     },
-    fontSize: "1rem",
+    fontSize: typography.body,
+    lineHeight: rhythm.four,
     letterSpacing: "normal",
+    boxShadow: "none",
     position: {
       default: null,
       [stylex.when.ancestor("[data-margin-notes]", footnotesMarker)]: "absolute",
@@ -56,7 +57,7 @@ const styles = stylex.create({
     },
     blockSize: { default: null, [stylex.when.ancestor("[data-margin-notes]", footnotesMarker)]: 1 },
     paddingTop: {
-      default: "0.625rem",
+      default: rhythm.two,
       [stylex.when.ancestor("[data-margin-notes]", footnotesMarker)]: 0,
     },
     paddingRight: {

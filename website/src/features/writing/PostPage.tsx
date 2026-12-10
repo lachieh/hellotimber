@@ -1,3 +1,4 @@
+import { fields, rhythm, type as typography } from "../../tokens.stylex";
 // A post's reading layout (plan 32 D10, D16; website/DESIGN.md "Reading layout"): the catalogue's
 // running head, the post's details in the index column with the way back to the phone, and the
 // post in a 68ch column. No phone docks here.
@@ -21,7 +22,10 @@ import { usePostSideOverlap } from "./use-post-side-overlap";
 
 const styles = stylex.create({
   page: {
-    gridTemplateColumns: { default: "11rem minmax(0, 1fr)", [media.narrow]: "minmax(0, 1fr)" },
+    gridTemplateColumns: {
+      default: `${fields.index} minmax(0, 1fr)`,
+      [media.narrow]: "minmax(0, 1fr)",
+    },
     gridTemplateRows: "auto 1fr",
     gridTemplateAreas: {
       default: '"head head" "side main"',
@@ -69,8 +73,8 @@ const styles = stylex.create({
     position: { default: "sticky", [media.narrow]: "static" },
     top: "1.5rem",
     height: { default: "calc(100svh - 3rem)", [media.narrow]: "auto" },
-    marginBottom: { default: null, [media.narrow]: "1.5rem" },
-    fontSize: page.label,
+    marginBottom: { default: null, [media.narrow]: rhythm.four },
+    fontSize: typography.label,
     zIndex: { default: null, [media.wide]: 5 },
     pointerEvents: { default: null, [media.wide]: "none" },
     opacity: {
@@ -96,10 +100,15 @@ const styles = stylex.create({
   sideContent: {
     display: "grid",
     gridTemplateRows: { default: "auto auto minmax(0, 1fr)", [media.narrow]: "none" },
-    gap: { default: "1.25rem", [media.narrow]: "0.75rem" },
+    gap: { default: rhythm.three, [media.narrow]: rhythm.two },
     maxHeight: "100%",
   },
   back: {
+    display: "block",
+    lineHeight: rhythm.three,
+    minBlockSize: rhythm.three,
+    textBoxTrim: { default: "trim-start", [media.narrow]: "none" },
+    textBoxEdge: "cap alphabetic",
     fontWeight: 600,
     pointerEvents: {
       default: null,
@@ -116,48 +125,48 @@ const styles = stylex.create({
     flexWrap: { default: null, [media.narrow]: "wrap" },
     rowGap: { default: null, [media.narrow]: 0 },
     columnGap: { default: null, [media.narrow]: "1.25rem" },
-    borderBottomWidth: { default: null, [media.narrow]: 1 },
-    borderBottomStyle: { default: null, [media.narrow]: "solid" },
-    borderBottomColor: { default: null, [media.narrow]: color.hairline },
-    fontSize: page.label,
+    boxShadow: {
+      default: null,
+      [media.narrow]: `inset 0 1px ${color.ink}, inset 0 -1px ${color.hairline}`,
+    },
+    fontSize: typography.label,
   },
   detail: {
     display: { default: "grid", [media.narrow]: "flex" },
     gridTemplateColumns: "4.75rem minmax(0, 1fr)",
-    gap: { default: "0.5rem", [media.narrow]: "0.375rem" },
-    paddingTop: "0.375rem",
-    paddingBottom: "0.4375rem",
-    borderBottomWidth: { default: 1, [media.narrow]: 0 },
-    borderStyle: { default: null, [media.narrow]: "none" },
-    borderBottomStyle: { default: "solid", [media.narrow]: "none" },
-    borderBottomColor: { default: color.hairline, [media.narrow]: "currentColor" },
+    gap: rhythm.step,
+    paddingBlock: rhythm.step,
+    boxShadow: { default: `inset 0 -1px ${color.hairline}`, [media.narrow]: "none" },
   },
-  detailValue: { fontSize: page.label, lineHeight: "1.5rem" },
+  detailValue: { fontSize: typography.label, lineHeight: rhythm.three },
   main: { zIndex: { default: 2, [media.wide]: 4 } },
-  article: { display: "grid", gap: "1rem", paddingBottom: "4rem" },
-  header: { display: "grid", gap: "1rem", maxWidth: "68ch", fontSize: "1.0625rem" },
+  article: { display: "grid", gap: rhythm.three, paddingBottom: rhythm.ten },
+  header: {
+    display: "grid",
+    gap: rhythm.three,
+    maxWidth: fields.bodyMeasure,
+    fontSize: typography.reading,
+  },
   standfirst: { maxWidth: "34em" },
   body: {
     position: "relative",
     display: "grid",
     gridTemplateColumns: "minmax(0, 1fr)",
-    maxWidth: "68ch",
-    fontSize: "1.0625rem",
-    gap: "1.125rem",
-    marginTop: { default: "2rem", [media.narrow]: "1.25rem" },
-    lineHeight: 1.6,
+    maxWidth: fields.bodyMeasure,
+    fontSize: typography.reading,
+    gap: rhythm.three,
+    marginTop: { default: rhythm.six, [media.narrow]: rhythm.three },
+    lineHeight: rhythm.five,
     textWrap: "pretty",
   },
   foot: {
-    maxWidth: "68ch",
-    marginTop: "3rem",
-    paddingTop: "0.75rem",
-    borderTopWidth: 1,
-    borderTopStyle: "solid",
-    borderTopColor: color.hairline,
-    fontSize: "1.0625rem",
+    maxWidth: fields.bodyMeasure,
+    marginTop: rhythm.eight,
+    paddingTop: rhythm.two,
+    boxShadow: `inset 0 1px ${color.hairline}`,
+    fontSize: typography.reading,
   },
-  footText: { color: color.ink2, fontSize: page.label },
+  footText: { color: color.ink2, fontSize: typography.label, lineHeight: rhythm.three },
 });
 
 function PostDate({ date }: { date: string }) {

@@ -1,7 +1,8 @@
+import { rhythm, type as typography } from "../tokens.stylex";
 import * as stylex from "@stylexjs/stylex";
 import type { StyleXStyles } from "@stylexjs/stylex";
 import { createContext, use, type ComponentProps, type ReactNode } from "react";
-import { color, page } from "@hellotimber/instrument-ui/tokens.stylex";
+import { color } from "@hellotimber/instrument-ui/tokens.stylex";
 import { focus } from "./focus";
 import { footnotesMarker } from "./Reading.stylex";
 
@@ -14,14 +15,14 @@ const styles = stylex.create({
   list: {
     display: "grid",
     gridTemplateColumns: "minmax(0, 1fr)",
-    gap: "0.375rem",
+    gap: rhythm.step,
     paddingLeft: "1.25rem",
   },
   unordered: { listStyleType: "square" },
   ordered: { listStyleType: "decimal" },
   footnoteList: {
     display: "grid",
-    gap: "0.5rem",
+    gap: rhythm.step,
     paddingInlineStart: "1.5rem",
     listStyleType: "decimal",
   },
@@ -93,25 +94,23 @@ const styles = stylex.create({
   // Shiki colours the spans at build time; the frame is ink on paper like a spec table.
   pre: {
     margin: 0,
-    paddingTop: "0.875rem",
-    paddingBottom: "1rem",
+    paddingBlock: rhythm.three,
     overflowX: "auto",
-    borderTopWidth: 1,
-    borderTopStyle: "solid",
-    borderTopColor: color.ink,
-    borderBottomWidth: 1,
-    borderBottomStyle: "solid",
-    borderBottomColor: color.hairline,
+    boxShadow: `inset 0 1px ${color.ink}, inset 0 -1px ${color.hairline}`,
     fontFamily: 'ui-monospace, "SF Mono", Menlo, Consolas, monospace',
-    fontSize: "0.8125rem",
-    lineHeight: 1.6,
+    fontSize: typography.label,
+    lineHeight: rhythm.three,
     tabSize: 2,
   },
-  table: { borderCollapse: "collapse", fontSize: "1rem", fontVariantNumeric: "tabular-nums" },
+  table: {
+    borderCollapse: "collapse",
+    fontSize: typography.body,
+    lineHeight: rhythm.four,
+    fontVariantNumeric: "tabular-nums",
+  },
   cell: {
-    paddingTop: "0.5rem",
-    paddingRight: "1rem",
-    paddingBottom: "0.5625rem",
+    paddingBlock: rhythm.step,
+    paddingRight: rhythm.three,
     paddingLeft: 0,
     borderBottomWidth: 1,
     borderBottomStyle: "solid",
@@ -124,16 +123,16 @@ const styles = stylex.create({
     borderTopStyle: "solid",
     borderTopColor: color.ink,
     color: color.ink2,
-    fontSize: page.label,
+    fontSize: typography.label,
     fontWeight: 600,
   },
   footnotes: {
-    marginTop: { default: "1rem", "[data-margin-notes]": 0 },
-    fontSize: { default: "0.9375rem", "[data-margin-notes]": "0.8125rem" },
-    lineHeight: 1.5,
+    marginTop: { default: rhythm.three, "[data-margin-notes]": 0 },
+    fontSize: { default: typography.body, "[data-margin-notes]": typography.label },
+    lineHeight: rhythm.four,
     position: { default: null, "[data-margin-notes]": "absolute" },
     insetBlockStart: { default: null, "[data-margin-notes]": 0 },
-    insetInlineStart: { default: null, "[data-margin-notes]": "calc(100% + 24px)" },
+    insetInlineStart: { default: null, "[data-margin-notes]": `calc(100% + ${rhythm.four})` },
     inlineSize: { default: null, "[data-margin-notes]": "var(--post-footnote-width)" },
   },
 });

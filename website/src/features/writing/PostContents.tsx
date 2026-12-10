@@ -1,3 +1,4 @@
+import { rhythm, type as typography } from "../../tokens.stylex";
 import * as stylex from "@stylexjs/stylex";
 import { color, ease, media } from "@hellotimber/instrument-ui/tokens.stylex";
 import { focus } from "../../components/focus";
@@ -9,22 +10,20 @@ const styles = stylex.create({
   contents: {
     display: { default: "grid", [media.narrow]: "none" },
     gridTemplateRows: "auto minmax(0, 1fr)",
-    gap: "0.5rem",
+    gap: rhythm.step,
     minHeight: 0,
   },
   label: {
     justifySelf: "start",
     color: color.ink,
-    fontSize: "0.8125rem",
+    fontSize: typography.label,
     fontWeight: 600,
-    lineHeight: 1.35,
+    lineHeight: rhythm.three,
   },
   body: {
     display: "grid",
     minHeight: 0,
-    borderTopWidth: 1,
-    borderTopStyle: "solid",
-    borderTopColor: color.ink,
+    boxShadow: `inset 0 1px ${color.ink}`,
   },
   scroll: {
     position: "relative",
@@ -40,7 +39,7 @@ const styles = stylex.create({
     // Leave room for the link's focus ring inside the scrolling column.
     marginBlock: 0,
     marginInline: "-0.375rem",
-    paddingBlock: "0.5rem",
+    paddingBlock: rhythm.step,
     paddingInline: "0.375rem",
     scrollbarColor: `${color.hairline} transparent`,
     scrollbarWidth: "thin",
@@ -64,7 +63,7 @@ const styles = stylex.create({
   list: {
     display: "grid",
     alignContent: "start",
-    gap: "0.5rem",
+    gap: rhythm.step,
     margin: 0,
     padding: 0,
     listStyleType: "none",
@@ -73,7 +72,7 @@ const styles = stylex.create({
   link: {
     display: "block",
     color: { default: color.ink2, ":hover": color.ink },
-    lineHeight: 1.35,
+    lineHeight: rhythm.three,
     textDecorationLine: { default: "none", ":hover": "underline" },
     textDecorationColor: {
       default: null,

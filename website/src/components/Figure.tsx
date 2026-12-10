@@ -1,9 +1,10 @@
+import { rhythm, type as typography } from "../tokens.stylex";
 // A numbered figure, as the catalogue sets one: the exhibit on paper, then its caption under a
 // hairline, numbered down the page.
 import * as stylex from "@stylexjs/stylex";
 import type { StyleXStyles } from "@stylexjs/stylex";
 import { Component, type ComponentProps, type ErrorInfo, type ReactNode } from "react";
-import { color, ease, font, media, page } from "@hellotimber/instrument-ui/tokens.stylex";
+import { color, ease, font, media } from "@hellotimber/instrument-ui/tokens.stylex";
 import { focus } from "./focus";
 
 /**
@@ -17,21 +18,23 @@ const styles = stylex.create({
   // The page that holds figures resets the `figure` counter (PostPage).
   figure: {
     counterIncrement: "figure",
-    marginBlock: "1.25rem",
+    marginBlock: rhythm.three,
     marginInline: 0,
   },
   body: {
-    paddingTop: "0.5rem",
-    paddingBottom: "1.5rem",
+    blockSize: {
+      default: "auto",
+      "@supports (block-size: calc-size(auto, size))": `calc-size(auto, round(up, size, ${rhythm.step}))`,
+    },
+    paddingTop: rhythm.step,
+    paddingBottom: rhythm.four,
   },
   caption: {
-    paddingTop: "0.5rem",
-    borderTopWidth: 1,
-    borderTopStyle: "solid",
-    borderTopColor: color.hairline,
+    paddingTop: rhythm.step,
+    boxShadow: `inset 0 1px ${color.hairline}`,
     color: color.ink2,
-    fontSize: page.label,
-    lineHeight: 1.4,
+    fontSize: typography.label,
+    lineHeight: rhythm.three,
     textWrap: "pretty",
     "::before": {
       content: '"Fig. " counter(figure)',
@@ -44,18 +47,16 @@ const styles = stylex.create({
   failed: {
     display: "flex",
     flexWrap: "wrap",
-    rowGap: "0.25rem",
-    columnGap: "1rem",
+    rowGap: rhythm.step,
+    columnGap: rhythm.three,
     alignItems: "baseline",
-    marginBlock: "1.25rem",
+    marginBlock: rhythm.three,
     marginInline: 0,
-    paddingTop: "0.5rem",
-    borderTopWidth: 1,
-    borderTopStyle: "solid",
-    borderTopColor: color.hairline,
+    paddingTop: rhythm.step,
+    boxShadow: `inset 0 1px ${color.hairline}`,
     color: color.ink2,
-    fontSize: page.label,
-    lineHeight: 1.4,
+    fontSize: typography.label,
+    lineHeight: rhythm.three,
   },
   retry: {
     padding: 0,
@@ -78,11 +79,12 @@ const styles = stylex.create({
     paddingBottom: 0,
   },
   note: {
+    lineHeight: rhythm.three,
     color: color.ink2,
-    fontSize: page.label,
+    fontSize: typography.label,
   },
   button: {
-    minHeight: "2.5rem",
+    minHeight: rhythm.seven,
     paddingBlock: 0,
     paddingInline: "0.75rem",
     borderWidth: 1,
@@ -92,9 +94,9 @@ const styles = stylex.create({
     backgroundColor: { default: color.paper, ":active:not(:disabled)": color.ink },
     color: { default: color.ink, ":active:not(:disabled)": color.paper, ":disabled": color.ink2 },
     fontFamily: font.sans,
-    fontSize: page.label,
+    fontSize: typography.label,
     fontWeight: 600,
-    lineHeight: 1,
+    lineHeight: rhythm.three,
     fontKerning: "auto",
     fontVariantNumeric: "tabular-nums",
     cursor: { default: "pointer", ":disabled": "default" },
