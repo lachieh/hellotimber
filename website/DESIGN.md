@@ -11,72 +11,40 @@ colors:
 typography:
   display:
     fontFamily: "Archivo, Helvetica Neue, Arial, sans-serif"
-    fontSize: "clamp(2.5rem, 1.75rem + 2vw, 3.5rem)"
+    fontSize: "3.5rem wide, 2.5rem narrow"
     fontWeight: 600
-    lineHeight: 1
+    lineHeight: "3.75rem wide, 3rem narrow"
     letterSpacing: "-0.03em"
+  heading:
+    fontSize: "1.5rem"
+    lineHeight: "1.875rem"
   standfirst:
-    fontFamily: "Archivo, Helvetica Neue, Arial, sans-serif"
     fontSize: "1.25rem"
-    fontWeight: 400
-    lineHeight: 1.4
+    lineHeight: "1.875rem"
   reading:
-    fontFamily: "Archivo, Helvetica Neue, Arial, sans-serif"
     fontSize: "1.0625rem"
-    fontWeight: 400
-    lineHeight: 1.6
+    lineHeight: "1.875rem"
   body:
-    fontFamily: "Archivo, Helvetica Neue, Arial, sans-serif"
     fontSize: "1rem"
-    fontWeight: 400
-    lineHeight: 1.5
-  entry-title:
-    fontFamily: "Archivo, Helvetica Neue, Arial, sans-serif"
-    fontSize: "1.0625rem"
-    fontWeight: 600
-    lineHeight: 1.4
+    lineHeight: "1.5rem"
   label:
-    fontFamily: "Archivo, Helvetica Neue, Arial, sans-serif"
     fontSize: "0.8125rem"
-    fontWeight: 600
-    lineHeight: 1.35
-  caption:
-    fontFamily: "Archivo, Helvetica Neue, Arial, sans-serif"
-    fontSize: "0.8125rem"
-    fontWeight: 400
-    lineHeight: 1.4
-  code:
-    fontFamily: "ui-monospace, SF Mono, Menlo, Consolas, monospace"
-    fontSize: "0.8125rem"
-    fontWeight: 400
-    lineHeight: 1.6
-  not-found-title:
-    fontFamily: "Archivo, Helvetica Neue, Arial, sans-serif"
-    fontSize: "2rem"
-    fontWeight: 600
-    lineHeight: 1.1
+    lineHeight: "1.125rem"
 rounded:
   none: "0"
   keycap: "3px"
   button: "2px"
 spacing:
-  hair: "4px"
-  tight: "8px"
-  row: "12px"
-  block: "16px"
-  group: "24px"
-  section: "48px"
-  margin: "clamp(1.5rem, 3vw, 3rem)"
+  baseline: "0.375rem"
+  margin: "clamp(1.5rem, 3vw, 3rem) wide, 1.25rem narrow"
   gutter: "clamp(1.5rem, 3.5vw, 4rem)"
 components:
   index-link:
     textColor: "{colors.ink}"
     typography: "{typography.body}"
-    padding: "7px 0"
   spec-row:
     textColor: "{colors.ink}"
     typography: "{typography.body}"
-    padding: "8px 0 9px"
   keycap:
     textColor: "{colors.ink}"
     typography: "{typography.label}"
@@ -106,7 +74,7 @@ The catalogue is refined, not skeuomorphic: no paper texture, no props, no imita
 
 - The phone is the exhibit, at about its real size, and nothing covers it.
 - One typeface, Archivo, in three weights; numbers in tabular figures wherever they're data.
-- Hairline rules organise everything: a full ink rule opens each table, list and index; grey hairlines separate rows.
+- Hairline rules organise everything: an ink rule opens tables and editorial lists, and grey hairlines separate rows.
 - The signal green appears in exactly two places: the section you're on (in the index, or in a post's menu diagram), and the sound lamp when sound is on (plus the focus ring, caret and `accent-color`).
 - Section numbers are the phone's own menu numbers, the figure its LCD shows in the corner.
 
@@ -116,7 +84,7 @@ Paper and ink, a grey for secondary text, a grey for hairlines, and one signal. 
 
 ### Primary
 
-- **Ink** (`ink`, `oklch(21% 0.004 95)`): all type, the opening rule of every table and list, the running head's rule, keycap borders, the drawing's lines. 16:1 on paper.
+- **Ink** (`ink`, `oklch(21% 0.004 95)`): all type, the opening rule of tables and editorial lists, the running head's rule, keycap borders, the drawing's lines. 16:1 on paper.
 
 ### Secondary
 
@@ -143,13 +111,15 @@ Paper and ink, a grey for secondary text, a grey for hairlines, and one signal. 
 
 ### Hierarchy
 
-- **Display** (600, `clamp(2.5rem, 1.75rem + 2vw, 3.5rem)`, line-height 1, tracking -0.03em): the spread's or page's heading, the section's menu number before it in Ink 2 at 400.
-- **Standfirst** (400, 1.25rem, 1.4): the one-line summary under the heading.
-- **Reading** (400, 1.0625rem, 1.6, max 68ch): a section page's body.
-- **Body** (400–500, 1rem, 1.5): spec values, index links, the spread's text.
-- **Entry title** (600, 1.0625rem): a job, project or post on a page.
-- **Label** (600, 0.8125rem): "Contents", the running head's name, the sound switch, keycaps.
-- **Caption** (400, 0.8125rem, Ink 2): spec labels, figure captions, dates.
+| Role                             | Size             | Line height | Steps |
+| -------------------------------- | ---------------- | ----------- | ----- |
+| Display, wide                    | 3.5rem           | 3.75rem     | 10    |
+| Display, narrow                  | 2.5rem           | 3rem        | 8     |
+| Heading                          | 1.5rem           | 1.875rem    | 5     |
+| Standfirst                       | 1.25rem          | 1.875rem    | 5     |
+| Reading                          | 1.0625rem        | 1.875rem    | 5     |
+| Body and entry titles            | 1rem / 1.0625rem | 1.5rem      | 4     |
+| Labels, captions and code blocks | 0.8125rem        | 1.125rem    | 3     |
 
 Weights step 400 → 500 (index links) → 600 (headings, labels) → 650 (the current page in the index). Headings use `text-wrap: balance`, prose `pretty`.
 
@@ -159,20 +129,15 @@ Weights step 400 → 500 (index links) → 600 (headings, labels) → 650 (the c
 
 ## Layout
 
-A three-column grid under a running head: **index** (11rem) | **exhibit** (the phone's stage, as wide as the phone) | **main** (the rest). Page margin `clamp(1.5rem, 3vw, 3rem)`, gutter `clamp(1.5rem, 3.5vw, 4rem)`. The running head is a subgrid, so the name sits over the index and the job line over the exhibit, closed by an ink rule.
+The Müller-Brockmann grid uses a **0.375rem step**, one quarter of the 1.5rem body line. At a 16px root, the step is 6px. Set line heights, vertical gaps, and block padding in whole steps using `src/tokens.stylex.ts`. Paint horizontal hairlines inside the box to keep their thickness from adding to row heights. Inline code inherits the surrounding line height.
 
-**The top line.** The index's opening rule, the phone's top edge and the heading's capitals all sit on one line: the index's "Contents" label hangs above it, the stage is lifted by the 6.5% of it above the handset, and the heading's line box by 0.12em.
+**Fields.** At 900px and above, phone pages use three columns: the 11rem index, the handset stage, and the remaining space for the main field. The running head spans all columns and uses their edges. Posts, catalogue experiments and error pages use the same index field and start the main field at the second column. The colophon uses the index field. Margins and gutters come from the shared instrument UI page tokens. At 899px and below, the catalogue uses one column with 1.25rem margins. The index folds into the running head. A post's details precede its title. The spread reads up to 32rem, section pages up to 42rem, and prose and its figures up to 68ch.
 
-**The phone's size.** The stage is `min(100svh − 10rem, real size)`, where real size is 113 mm at the CSS pixels in an inch for the kind of screen (110 on desktop, 120 at high density, 132 on tablets, 160 on phones) and the handset spans 0.87 of it. The canvas overscans the stage 1.6× each way so the lift is never cut off.
+**Field tops.** Align the first line's capital edge across neighbouring columns. The headline, first sidebar label and post's back link use `text-box-trim` at the start of the line. The heading restores Archivo's trimmed space below its last line so the next block keeps the rhythm. The exhibit is positioned so the handset starts on the same field line. Ordinary rows use the selected line heights and align adjacent values on their text baseline.
 
-**Views** (derived from the route and the phone, `features/home/view.ts`):
+**Artwork.** The stage remains `min(100svh − 10rem, real size)` on desktop. The phone has a physical fit and the 3D canvas overscans the stage. On narrow screens, the space below the exhibit absorbs its fractional height. Supporting browsers round post figure surrounds up to the next step and leave the art at its intrinsic size. The dark full-bleed experiment chrome uses the same rem rhythm around each experiment's own interactive canvas.
 
-- **spread** (`/`): index | phone at real size | the spread (max 32rem).
-- **docked** (the five top-level section routes, `/contact/chat`, `/games/snake`, and `/games/2048`): index | phone at the same size, sticky | section page (max 42rem; body 68ch). Chat and the individual games show their key guides and details in the page body.
-
-**Narrow screens (899px and below):** one column in this order: running head, Contents disclosure, phone, spread or section page, colophon. Section pages put a hairline below the full-size phone and its caption.
-
-Spacing steps: 4, 8, 12, 16, 24, 48px, with the page margin and gutter fluid. More space above a group than inside it.
+**Inspect the grid.** Add `?grid` to a site URL on the development server. The overlay marks horizontal steps from the top of the page and draws the current column fields. Remove the query parameter to dismiss it. The production build omits the overlay.
 
 ## Elevation & Depth
 
@@ -190,7 +155,7 @@ The name (Label, links home) over the index column and "Software Engineer, Atlan
 
 ### Index (contents)
 
-`nav` labelled "Contents": an ordered list of every section, always present, rendered on the server, plain links in tab order. Each row: the menu number (tabular, Ink 2) in a 1.75rem column, the label (500), a hairline under it; an ink rule opens the list. The current route is `aria-current="page"` and 650. The current route's section gets a 7px signal square hung 1rem into the margin; scrolling the phone's menu past a section doesn't move it, entering one does. On narrow screens the same list folds into the running head as a "Contents" disclosure, dropping over the page beneath the head's rule.
+`nav` labelled "Contents": an ordered list of every section, always present, rendered on the server, plain links in tab order. Each row: the menu number (tabular, Ink 2) in a 1.75rem column, the label (500), a hairline under it. The first row starts on the same capital line as the main heading. The current route is `aria-current="page"` and 650. The current route's section gets a 7px signal square hung 1rem into the margin; scrolling the phone's menu past a section doesn't move it, entering one does. On narrow screens the same list folds into the running head as a "Contents" disclosure, dropping over the page beneath the head's rule.
 
 ### Exhibit and figure caption
 

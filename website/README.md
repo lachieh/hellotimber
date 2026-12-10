@@ -144,7 +144,7 @@ export function Label({
   `stylex.defineMarker()` that the parent applies.
 - **State is a condition in JavaScript** (`checked && styles.on`), not an attribute selector.
   Pseudo-classes and media queries are conditions inside the property's value.
-- **Values come from `tokens.stylex.ts`.** Variables a single feature needs go in a `*.stylex.ts`
+- **Use the [catalogue grid](DESIGN.md#layout).** The website tokens define the type scale, field widths and baseline steps. Shared palette, margins and gutters come from Instrument UI. Variables a single feature needs go in a `*.stylex.ts`
   beside it (`defineVars` and `defineConsts` must be named exports of such a file). No
   `var(--name)` strings for tokens.
 - **A component that callers place takes `style?: StyleXStyles`,** applied last. Never `className`.
