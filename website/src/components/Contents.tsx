@@ -16,14 +16,6 @@ const styles = stylex.create({
     position: "relative",
     zIndex: 2,
     display: { default: "block", [media.narrow]: "none" },
-    // The label stands above the row so its rule meets the phone's top and the heading.
-    marginTop: `calc(-1.35 * ${page.label} - 0.75rem)`,
-  },
-  indexList: {
-    marginTop: "0.75rem",
-    borderTopWidth: 1,
-    borderTopStyle: "solid",
-    borderTopColor: color.ink,
   },
   // In the running head on narrow screens: the toggle on the right of the name and line.
   menu: {
@@ -121,7 +113,7 @@ function SectionLinks({
 }) {
   const matchRoute = useMatchRoute();
   return (
-    <ol {...stylex.props(inMenu ? styles.menuList : styles.indexList)}>
+    <ol {...stylex.props(inMenu && styles.menuList)}>
       {SECTIONS.map((section, index) => {
         const current = Boolean(matchRoute({ to: section.route, fuzzy: true }));
         return (
