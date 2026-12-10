@@ -66,7 +66,7 @@ export function Catalogue({
   ...props
 }: Omit<ComponentProps<"div">, "className" | "style"> & {
   style?: StyleXStyles | CompiledStyles;
-  columns?: 2 | 3;
+  columns?: 1 | 2 | 3;
 }) {
   return (
     <div {...props} {...stylex.props(styles.page, style)}>

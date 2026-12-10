@@ -1,3 +1,4 @@
+import { rhythm, type as typography } from "../tokens.stylex";
 import * as stylex from "@stylexjs/stylex";
 import { instrument, instrumentFont } from "@hellotimber/instrument-ui/tokens.stylex";
 import { instrumentStyles } from "@hellotimber/instrument-ui/controls/instrument";
@@ -5,17 +6,24 @@ import { Link, useRouter } from "@tanstack/react-router";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import { useEffect, useState, type MouseEvent, type ReactNode } from "react";
 
+import { Catalogue } from "./Catalogue";
+
 const styles = stylex.create({
   frame: {
     position: "fixed",
     inset: "0",
     display: "grid",
-    gridTemplateRows: "44px minmax(0, 1fr)",
+    gridTemplateColumns: "minmax(0, 1fr)",
+    alignItems: "stretch",
+    minHeight: 0,
+    paddingInline: 0,
+    paddingBottom: 0,
+    gridTemplateRows: "auto minmax(0, 1fr)",
     backgroundColor: instrument.bg,
     color: instrument.text,
     fontFamily: instrumentFont.sans,
-    fontSize: "12px",
-    lineHeight: 1.4,
+    fontSize: typography.label,
+    lineHeight: rhythm.three,
     colorScheme: "dark",
     accentColor: instrument.signal,
     caretColor: instrument.signal,
@@ -24,28 +32,27 @@ const styles = stylex.create({
   bar: {
     display: "flex",
     alignItems: "center",
-    gap: "12px",
+    minBlockSize: rhythm.eight,
+    gap: rhythm.two,
     paddingTop: "0",
-    paddingRight: "14px",
+    paddingRight: rhythm.two,
     paddingBottom: "0",
-    paddingLeft: "14px",
-    borderBottomWidth: "1px",
-    borderBottomStyle: "solid",
-    borderBottomColor: instrument.line,
+    paddingLeft: rhythm.two,
+    boxShadow: `inset 0 -1px ${instrument.line}`,
     backgroundColor: instrument.bg,
     minWidth: "0",
   },
   home: {
     display: "inline-flex",
     alignItems: "center",
-    gap: "6px",
+    gap: rhythm.step,
     color: { default: instrument.text2, ":hover": instrument.text },
     textDecoration: "none",
     fontWeight: 500,
     letterSpacing: "-0.005em",
-    paddingTop: "4px",
+    paddingTop: rhythm.step,
     paddingRight: "2px",
-    paddingBottom: "4px",
+    paddingBottom: rhythm.step,
     paddingLeft: "2px",
     transitionProperty: "color",
     transitionDuration: "120ms",
@@ -53,28 +60,27 @@ const styles = stylex.create({
   },
   rule: {
     width: "1px",
-    height: "16px",
+    height: rhythm.three,
     backgroundColor: instrument.lineStrong,
   },
   title: {
     display: "flex",
     alignItems: "baseline",
-    gap: "8px",
+    gap: rhythm.step,
     marginTop: "0",
     marginRight: "0",
     marginBottom: "0",
     marginLeft: "0",
     minWidth: "0",
-    fontSize: "13px",
+    fontSize: typography.label,
     fontWeight: 600,
     letterSpacing: "-0.01em",
-    whiteSpace: "nowrap",
-    overflow: "hidden",
-    textOverflow: "ellipsis",
+    flexWrap: "wrap",
+    overflowWrap: "anywhere",
   },
   subtitle: {
     fontFamily: instrumentFont.mono,
-    fontSize: "11px",
+    fontSize: typography.label,
     fontWeight: 400,
     color: instrument.text3,
     fontVariantNumeric: "tabular-nums",
@@ -83,7 +89,7 @@ const styles = stylex.create({
     marginLeft: "auto",
     display: "inline-flex",
     alignItems: "center",
-    gap: "4px",
+    gap: rhythm.step,
     color: { default: instrument.text2, ":hover": instrument.text },
     textDecoration: "underline",
     textDecorationColor: { default: instrument.lineStrong, ":hover": instrument.signal },
@@ -112,7 +118,7 @@ const styles = stylex.create({
     marginLeft: "0",
     color: instrument.text3,
     fontFamily: instrumentFont.mono,
-    fontSize: "11px",
+    fontSize: typography.label,
   },
 });
 
@@ -185,7 +191,7 @@ export function ExpFrame({
   }
 
   return (
-    <div data-page="instrument" {...stylex.props(styles.frame)}>
+    <Catalogue data-page="instrument" columns={1} style={styles.frame}>
       <header {...stylex.props(instrumentStyles.element, styles.bar)}>
         <a
           href={backHref}
@@ -227,7 +233,7 @@ export function ExpFrame({
         )}
       </header>
       <main {...stylex.props(instrumentStyles.element, styles.main)}>{children}</main>
-    </div>
+    </Catalogue>
   );
 }
 
