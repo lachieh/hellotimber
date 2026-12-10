@@ -2,10 +2,14 @@
 // running head across its top, and the column the page's own content reads in.
 import * as stylex from "@stylexjs/stylex";
 import type { StyleXStyles, CompiledStyles } from "@stylexjs/stylex";
-import { createContext, type ComponentProps, type ReactNode } from "react";
+import { createContext, lazy, Suspense, type ComponentProps, type ReactNode } from "react";
 import { site } from "../content/site";
 import { color, media, page } from "@hellotimber/instrument-ui/tokens.stylex";
+import { ClientOnly } from "@tanstack/react-router";
+import { rhythm, type as typography } from "../tokens.stylex";
 import { RouteLink } from "./Link";
+
+const GridOverlay = import.meta.env.DEV ? lazy(() => import("./GridOverlay")) : null;
 
 const styles = stylex.create({
   page: {
@@ -17,7 +21,7 @@ const styles = stylex.create({
     minHeight: "100svh",
     paddingTop: 0,
     paddingInline: page.margin,
-    paddingBottom: page.margin,
+    paddingBottom: rhythm.eight,
   },
   head: {
     gridArea: "head",
@@ -29,14 +33,12 @@ const styles = stylex.create({
     gridTemplateColumns: { default: "subgrid", [media.narrow]: "minmax(0, 1fr) auto" },
     alignItems: { default: "baseline", [media.narrow]: "center" },
     columnGap: { default: null, [media.narrow]: "1rem" },
-    marginBottom: { default: "2.5rem", [media.narrow]: "0.75rem" },
-    paddingTop: { default: "1.25rem", [media.narrow]: "0.5rem" },
-    paddingBottom: { default: "0.75rem", [media.narrow]: "0.5rem" },
-    borderBottomWidth: 1,
-    borderBottomStyle: "solid",
-    borderBottomColor: color.ink,
-    fontSize: page.label,
-    lineHeight: 1.35,
+    marginBottom: { default: rhythm.seven, [media.narrow]: rhythm.two },
+    paddingTop: { default: rhythm.three, [media.narrow]: rhythm.step },
+    paddingBottom: { default: rhythm.two, [media.narrow]: rhythm.step },
+    boxShadow: `inset 0 -1px ${color.ink}`,
+    fontSize: typography.label,
+    lineHeight: rhythm.three,
   },
   name: {
     fontWeight: 600,
@@ -59,9 +61,25 @@ const styles = stylex.create({
  */
 export function Catalogue({
   style,
+  children,
+  columns = 2,
   ...props
-}: Omit<ComponentProps<"div">, "className" | "style"> & { style?: StyleXStyles | CompiledStyles }) {
-  return <div {...props} {...stylex.props(styles.page, style)} />;
+}: Omit<ComponentProps<"div">, "className" | "style"> & {
+  style?: StyleXStyles | CompiledStyles;
+  columns?: 2 | 3;
+}) {
+  return (
+    <div {...props} {...stylex.props(styles.page, style)}>
+      {children}
+      {GridOverlay !== null && (
+        <ClientOnly>
+          <Suspense fallback={null}>
+            <GridOverlay columns={columns} />
+          </Suspense>
+        </ClientOnly>
+      )}
+    </div>
+  );
 }
 
 /** The running head: the site's name, home, and who it belongs to; `children` (the contents) go
