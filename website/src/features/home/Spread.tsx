@@ -1,10 +1,11 @@
+import { fields, rhythm, type as typography } from "../../tokens.stylex";
 import * as stylex from "@stylexjs/stylex";
 import { useContext } from "react";
 import { Display, Standfirst } from "../../components/Display";
 import { RouteLink } from "../../components/Link";
 import { SpecSheet, Spec } from "../../components/SpecSheet";
 import { site } from "../../content/site";
-import { color, ease, media, page } from "@hellotimber/instrument-ui/tokens.stylex";
+import { color, ease, media } from "@hellotimber/instrument-ui/tokens.stylex";
 import { SectionHeading } from "./SectionDetails";
 import { HomeViewContext } from "./view-context";
 
@@ -14,15 +15,20 @@ const fade = stylex.keyframes({ from: { opacity: 0 } });
 const styles = stylex.create({
   spread: {
     display: "grid",
-    gap: "1rem",
-    maxWidth: { default: "32rem", [media.narrow]: "none" },
+    gap: rhythm.three,
+    maxWidth: { default: fields.spreadMeasure, [media.narrow]: "none" },
     animationName: { default: turn, [media.reducedMotion]: fade },
     animationDuration: { default: "260ms", [media.reducedMotion]: "150ms" },
     animationTimingFunction: ease.out,
   },
-  standfirst: { marginBottom: "1rem", maxWidth: "26em" },
-  more: { marginTop: "0.75rem", color: color.ink2, fontSize: page.label },
-  link: { color: color.ink, fontSize: "1rem", fontWeight: 600 },
+  standfirst: { marginBottom: rhythm.three, maxWidth: "26em" },
+  more: {
+    marginTop: rhythm.two,
+    color: color.ink2,
+    fontSize: typography.label,
+    lineHeight: rhythm.four,
+  },
+  link: { color: color.ink, fontSize: typography.body, fontWeight: 600 },
 });
 
 const INTRO_SPECS = [

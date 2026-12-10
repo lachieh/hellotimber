@@ -1,31 +1,28 @@
+import { rhythm, type as typography } from "../tokens.stylex";
 import * as stylex from "@stylexjs/stylex";
 import type { StyleXStyles } from "@stylexjs/stylex";
 import type { ReactNode } from "react";
-import { color, page } from "@hellotimber/instrument-ui/tokens.stylex";
+import { color } from "@hellotimber/instrument-ui/tokens.stylex";
 
 const styles = stylex.create({
-  sheet: {
-    borderTopWidth: 1,
-    borderTopStyle: "solid",
-    borderTopColor: color.ink,
-  },
+  sheet: { boxShadow: `inset 0 1px ${color.ink}` },
   row: {
     display: "grid",
-    gridTemplateColumns: "minmax(6rem, 10rem) minmax(0, 1fr)",
-    gap: "1rem",
-    paddingTop: "0.5rem",
-    paddingBottom: "0.5625rem",
-    borderBottomWidth: 1,
-    borderBottomStyle: "solid",
-    borderBottomColor: color.hairline,
+    gridTemplateColumns: "minmax(0, clamp(5rem, 35%, 10rem)) minmax(0, 1fr)",
+    columnGap: rhythm.three,
+    alignItems: "first baseline",
+    paddingBlock: rhythm.step,
+    boxShadow: `inset 0 -1px ${color.hairline}`,
     fontVariantNumeric: "tabular-nums",
   },
   term: {
     color: color.ink2,
-    fontSize: page.label,
-    lineHeight: "1.5rem",
+    fontSize: typography.label,
+    lineHeight: rhythm.four,
   },
   value: {
+    fontSize: typography.body,
+    lineHeight: rhythm.four,
     textWrap: "pretty",
   },
 });

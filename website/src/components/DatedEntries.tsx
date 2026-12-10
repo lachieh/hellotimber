@@ -1,28 +1,28 @@
+import { rhythm, type as typography } from "../tokens.stylex";
 import * as stylex from "@stylexjs/stylex";
 import type { StyleXStyles } from "@stylexjs/stylex";
 import type { ReactNode } from "react";
-import { color, page } from "@hellotimber/instrument-ui/tokens.stylex";
+import { color } from "@hellotimber/instrument-ui/tokens.stylex";
 
 import { formatDate } from "../content/date";
 import type { EntryLink } from "../content/section";
 import { PageLink, TextLink } from "./Link";
 
 const styles = stylex.create({
-  list: { borderTopWidth: 1, borderTopStyle: "solid", borderTopColor: color.ink },
+  list: { boxShadow: `inset 0 1px ${color.ink}` },
   entry: {
     position: "relative",
     display: "grid",
     gridTemplateColumns: "minmax(0, 1fr) auto",
-    columnGap: "1rem",
-    rowGap: "0.25rem",
-    paddingTop: "1rem",
+    columnGap: rhythm.three,
+    alignItems: "first baseline",
+    rowGap: rhythm.step,
+    paddingTop: rhythm.three,
     paddingInline: 0,
-    paddingBottom: "1.125rem",
-    borderBottomWidth: 1,
-    borderBottomStyle: "solid",
-    borderBottomColor: color.hairline,
+    paddingBottom: rhythm.three,
+    boxShadow: `inset 0 -1px ${color.hairline}`,
   },
-  title: { fontSize: "1.0625rem", fontWeight: 600, lineHeight: 1.4 },
+  title: { fontSize: typography.reading, fontWeight: 600, lineHeight: rhythm.four },
   titleLink: {
     "::before": { content: '""', position: "absolute", inset: 0 },
   },
@@ -30,8 +30,8 @@ const styles = stylex.create({
     textAlign: "right",
     whiteSpace: "nowrap",
     color: color.ink2,
-    fontSize: page.label,
-    lineHeight: "1.4rem",
+    fontSize: typography.label,
+    lineHeight: rhythm.four,
     fontVariantNumeric: "tabular-nums",
   },
   body: { gridColumn: "1 / -1" },

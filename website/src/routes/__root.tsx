@@ -1,3 +1,4 @@
+import { rhythm, type as typography } from "../tokens.stylex";
 import * as stylex from "@stylexjs/stylex";
 import { ClientOnly, HeadContent, Scripts, createRootRoute } from "@tanstack/react-router";
 import { lazy, Suspense, useEffect } from "react";
@@ -66,8 +67,8 @@ const styles = stylex.create({
     backgroundColor: color.paper,
     color: color.ink,
     fontFamily: font.sans,
-    fontSize: "1rem",
-    lineHeight: 1.5,
+    fontSize: typography.body,
+    lineHeight: rhythm.four,
     fontKerning: "normal",
     WebkitFontSmoothing: "antialiased",
     MozOsxFontSmoothing: "grayscale",

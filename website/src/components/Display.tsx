@@ -1,24 +1,25 @@
+import { rhythm, type as typography } from "../tokens.stylex";
 import * as stylex from "@stylexjs/stylex";
 import type { StyleXStyles } from "@stylexjs/stylex";
 import { use, type ReactNode } from "react";
-import { page } from "@hellotimber/instrument-ui/tokens.stylex";
 import { CatalogueMainContext } from "./Catalogue";
 
 const styles = stylex.create({
   display: {
-    fontSize: page.display,
+    fontSize: typography.display,
     fontWeight: 600,
-    lineHeight: 1,
+    lineHeight: typography.displayLine,
     letterSpacing: "-0.03em",
     textWrap: "balance",
   },
   // Align the heading's capitals, not its line box, with the top of the row.
   capitalsToRow: {
-    marginTop: "-0.12em",
+    textBoxTrim: "trim-start",
+    textBoxEdge: "cap alphabetic",
   },
   standfirst: {
-    fontSize: page.standfirst,
-    lineHeight: 1.4,
+    fontSize: typography.standfirst,
+    lineHeight: rhythm.five,
     textWrap: "pretty",
   },
 });

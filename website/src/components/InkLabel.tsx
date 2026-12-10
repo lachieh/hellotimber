@@ -1,10 +1,10 @@
+import { rhythm, type as typography } from "../tokens.stylex";
 import * as stylex from "@stylexjs/stylex";
 import type { StyleXStyles } from "@stylexjs/stylex";
 import type { ReactNode } from "react";
-import { page } from "@hellotimber/instrument-ui/tokens.stylex";
 
 const styles = stylex.create({
-  label: { fontSize: page.label, fontWeight: 600, lineHeight: 1.35 },
+  label: { fontSize: typography.label, fontWeight: 600, lineHeight: rhythm.three },
 });
 
 export const inkLabel = styles.label;

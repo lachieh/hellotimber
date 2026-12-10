@@ -1,3 +1,4 @@
+import { fields, rhythm, type as typography } from "../../tokens.stylex";
 import type { PageBlock, Section } from "../../content/section";
 import * as stylex from "@stylexjs/stylex";
 import {
@@ -18,20 +19,20 @@ import { SectionHeading } from "./SectionDetails";
 const styles = stylex.create({
   page: {
     display: "grid",
-    gap: "1rem",
-    maxWidth: { default: "42rem", [media.narrow]: "none" },
-    paddingBottom: "4rem",
+    gap: rhythm.three,
+    maxWidth: { default: fields.sectionMeasure, [media.narrow]: "none" },
+    paddingBottom: rhythm.ten,
   },
   body: {
     display: "grid",
-    gap: "1rem",
-    marginTop: "1.5rem",
-    maxWidth: "68ch",
-    fontSize: "1.0625rem",
-    lineHeight: 1.6,
+    gap: rhythm.three,
+    marginTop: rhythm.four,
+    maxWidth: fields.bodyMeasure,
+    fontSize: typography.reading,
+    lineHeight: rhythm.five,
     textWrap: "pretty",
   },
-  table: { marginBottom: "1rem" },
+  table: { marginBottom: rhythm.three },
   key: { fontKerning: "auto" },
   keyRow: { gridTemplateColumns: "5rem minmax(0, 1fr)" },
   keyTerm: { color: color.ink },

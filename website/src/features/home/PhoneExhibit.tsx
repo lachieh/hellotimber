@@ -1,3 +1,4 @@
+import { rhythm, type as typography } from "../../tokens.stylex";
 import * as stylex from "@stylexjs/stylex";
 import { Kbd } from "../../components/Kbd";
 import { color, media, page } from "@hellotimber/instrument-ui/tokens.stylex";
@@ -14,12 +15,12 @@ const styles = stylex.create({
   exhibit: {
     gridArea: "exhibit",
     position: { default: "sticky", [media.narrow]: "relative" },
-    top: { default: "1.5rem", [media.narrow]: 0 },
+    top: { default: rhythm.four, [media.narrow]: 0 },
     zIndex: 1,
     // The handset spans 0.87 of its stage, centred: lift it to the row's top.
-    marginTop: { default: "calc(var(--stage) * -0.065)", [media.narrow]: "1rem" },
+    marginTop: { default: "calc(var(--stage) * -0.065)", [media.narrow]: rhythm.three },
     marginInline: { default: 0, [media.narrow]: 0 },
-    marginBottom: { default: 0, [media.narrow]: "2.5rem" },
+    marginBottom: { default: 0, [media.narrow]: rhythm.seven },
     justifySelf: { default: null, [media.narrow]: "center" },
   },
   docked: {
@@ -28,10 +29,10 @@ const styles = stylex.create({
     gridTemplateColumns: { default: null, [media.narrow]: "minmax(0, 1fr)" },
     justifyItems: { default: null, [media.narrow]: "center" },
     alignItems: { default: null, [media.narrow]: "center" },
-    gap: { default: null, [media.narrow]: "1rem" },
-    marginTop: { default: "calc(var(--stage) * -0.065)", [media.narrow]: "0.5rem" },
-    marginBottom: { default: null, [media.narrow]: "2rem" },
-    paddingBlock: { default: null, [media.narrow]: "0.5rem" },
+    gap: { default: null, [media.narrow]: rhythm.three },
+    marginTop: { default: "calc(var(--stage) * -0.065)", [media.narrow]: rhythm.step },
+    marginBottom: { default: null, [media.narrow]: rhythm.five },
+    paddingBlock: { default: null, [media.narrow]: rhythm.step },
     paddingInline: { default: null, [media.narrow]: 0 },
     borderBottomWidth: { default: null, [media.narrow]: 1 },
     borderBottomStyle: { default: null, [media.narrow]: "solid" },
@@ -70,8 +71,8 @@ const styles = stylex.create({
     // The caption must never widen the phone's column; clear the drawing's width dimension.
     contain: "inline-size",
     width: "100%",
-    marginTop: { default: "1.5rem", [media.narrow]: "2.25rem" },
-    paddingTop: "0.5rem",
+    marginTop: { default: rhythm.four, [media.narrow]: rhythm.six },
+    paddingTop: rhythm.step,
     borderTopWidth: 1,
     borderTopStyle: "solid",
     borderTopColor: color.hairline,
@@ -81,7 +82,7 @@ const styles = stylex.create({
     zIndex: { default: null, [media.narrow]: 2 },
     width: { default: "100%", [media.narrow]: "auto" },
     margin: { default: null, [media.narrow]: 0 },
-    marginTop: { default: "1.5rem", [media.narrow]: 0 },
+    marginTop: { default: rhythm.four, [media.narrow]: 0 },
     padding: { default: null, [media.narrow]: 0 },
     paddingTop: { default: "0.5rem", [media.narrow]: 0 },
     borderWidth: { default: null, [media.narrow]: 0 },
@@ -92,7 +93,12 @@ const styles = stylex.create({
     borderTopColor: { default: color.hairline, [media.narrow]: "currentColor" },
     contain: { default: "inline-size", [media.narrow]: "none" },
   },
-  captionText: { fontSize: page.label, lineHeight: 1.4, color: color.ink2, textWrap: "pretty" },
+  captionText: {
+    fontSize: typography.label,
+    lineHeight: rhythm.three,
+    color: color.ink2,
+    textWrap: "pretty",
+  },
   figure: { marginRight: "0.35em", color: color.ink, fontWeight: 600 },
   key: { color: color.ink, fontKerning: "auto" },
 });

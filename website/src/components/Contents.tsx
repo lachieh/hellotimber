@@ -1,3 +1,4 @@
+import { rhythm, type as typography } from "../tokens.stylex";
 // The site's contents (website/DESIGN.md "Index"): the index beside the phone on wide screens,
 // and the disclosure the running head carries on narrow ones.
 import { useMatchRoute } from "@tanstack/react-router";
@@ -5,7 +6,7 @@ import * as stylex from "@stylexjs/stylex";
 import { inkLabel } from "./InkLabel";
 import { RouteLink } from "./Link";
 import { focus } from "./focus";
-import { color, media, page } from "@hellotimber/instrument-ui/tokens.stylex";
+import { color, media } from "@hellotimber/instrument-ui/tokens.stylex";
 import { contentsDisclosure } from "./contents.stylex";
 import { useRef, type KeyboardEvent, type MouseEvent } from "react";
 import { SECTIONS } from "../content/sections";
@@ -27,7 +28,7 @@ const styles = stylex.create({
   // measures from.
   menuList: {
     position: "absolute",
-    top: "calc(100% + 1px)",
+    top: "100%",
     left: 0,
     right: 0,
     paddingLeft: "1rem",
@@ -37,14 +38,14 @@ const styles = stylex.create({
     backgroundColor: color.paper,
     fontSize: "1rem",
   },
+  indexRow: {
+    boxShadow: `inset 0 -1px ${color.hairline}`,
+  },
   row: {
     position: "relative",
-    borderBottomWidth: 1,
-    borderBottomStyle: "solid",
-    borderBottomColor: color.hairline,
   },
   menuRow: {
-    borderBottomWidth: { default: 1, ":last-child": 0 },
+    boxShadow: { default: `inset 0 -1px ${color.hairline}`, ":last-child": "none" },
   },
   // The section you're on: the signal-colour mark hangs in the margin. It moves when a section is
   // entered, not as the phone's menu scrolls past it.
@@ -63,20 +64,24 @@ const styles = stylex.create({
   link: {
     display: "grid",
     gridTemplateColumns: "1.75rem 1fr",
-    paddingBlock: "0.45rem",
+    paddingBlock: rhythm.step,
+    fontSize: typography.body,
+    lineHeight: rhythm.four,
     paddingInline: 0,
     fontWeight: 500,
     textDecorationLine: { default: "none", ":hover": "underline" },
   },
+  firstLink: { paddingTop: 0, minBlockSize: rhythm.five },
+  firstText: { textBoxTrim: "trim-start", textBoxEdge: "cap alphabetic" },
   menuLink: {
-    minHeight: "2.75rem",
+    minHeight: rhythm.seven,
     alignItems: "center",
   },
   current: { fontWeight: 650 },
   number: { color: color.ink2, fontWeight: 400, fontVariantNumeric: "tabular-nums" },
   summary: {
     display: "flex",
-    minHeight: "2.75rem",
+    minHeight: rhythm.seven,
     alignItems: "center",
     gap: "0.625rem",
     cursor: "pointer",
@@ -119,17 +124,30 @@ function SectionLinks({
         return (
           <li
             key={section.id}
-            {...stylex.props(styles.row, inMenu && styles.menuRow, current && styles.marked)}
+            {...stylex.props(
+              styles.row,
+              inMenu ? styles.menuRow : styles.indexRow,
+              current && styles.marked,
+            )}
           >
             <RouteLink
               to={section.route}
               bare
-              style={[styles.link, inMenu && styles.menuLink, current && styles.current]}
+              style={[
+                styles.link,
+                inMenu && styles.menuLink,
+                !inMenu && index === 0 && styles.firstLink,
+                current && styles.current,
+              ]}
               activeProps={{ "aria-current": "page" }}
               onClick={onSelect}
             >
-              <span {...stylex.props(styles.number)}>{index + 1}</span>
-              {section.label}
+              <span {...stylex.props(styles.number, !inMenu && index === 0 && styles.firstText)}>
+                {index + 1}
+              </span>
+              <span {...stylex.props(!inMenu && index === 0 && styles.firstText)}>
+                {section.label}
+              </span>
             </RouteLink>
           </li>
         );

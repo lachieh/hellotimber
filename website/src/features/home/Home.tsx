@@ -1,3 +1,4 @@
+import { fields } from "../../tokens.stylex";
 import * as stylex from "@stylexjs/stylex";
 import type { ReactNode } from "react";
 import { CatalogueMain } from "../../components/Catalogue";
@@ -22,7 +23,10 @@ const styles = stylex.create({
       default: "min(calc(100svh - 10rem), calc(var(--real-phone) / 0.87))",
       [media.narrow]: `min(70svh, calc(var(--real-phone) / 0.87), calc((100vw - 2 * ${page.margin}) / 0.55))`,
     },
-    gridTemplateColumns: { default: "11rem auto minmax(0, 1fr)", [media.narrow]: "minmax(0, 1fr)" },
+    gridTemplateColumns: {
+      default: `${fields.index} auto minmax(0, 1fr)`,
+      [media.narrow]: "minmax(0, 1fr)",
+    },
     gridTemplateRows: { default: "auto auto 1fr", [media.narrow]: "none" },
     gridTemplateAreas: {
       default: '"head head head" "index exhibit main" "colophon exhibit main"',
@@ -33,7 +37,7 @@ const styles = stylex.create({
 
 export function Home({ view, children }: { view: HomeView | undefined; children: ReactNode }) {
   return (
-    <SiteCatalogue style={styles.home}>
+    <SiteCatalogue columns={3} style={styles.home}>
       <PhoneExhibit view={view} />
       <CatalogueMain>
         <HomeViewContext.Provider value={view}>{children}</HomeViewContext.Provider>

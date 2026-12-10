@@ -1,9 +1,10 @@
+import { fields, rhythm, type as typography } from "../tokens.stylex";
 import * as stylex from "@stylexjs/stylex";
 import type { StyleXStyles } from "@stylexjs/stylex";
 import type { ReactNode } from "react";
 import { REPOSITORIES } from "../content/links";
 import { updateSettings, useSettings } from "@hellotimber/browser-phone/settings";
-import { color, media, page } from "@hellotimber/instrument-ui/tokens.stylex";
+import { color, media } from "@hellotimber/instrument-ui/tokens.stylex";
 import { Catalogue, Masthead } from "./Catalogue";
 import { Contents, ContentsMenu } from "./Contents";
 import { TextLink } from "./Link";
@@ -11,7 +12,10 @@ import { SoundSwitch } from "./SoundSwitch";
 
 const styles = stylex.create({
   page: {
-    gridTemplateColumns: { default: "11rem minmax(0, 1fr)", [media.narrow]: "minmax(0, 1fr)" },
+    gridTemplateColumns: {
+      default: `${fields.index} minmax(0, 1fr)`,
+      [media.narrow]: "minmax(0, 1fr)",
+    },
     gridTemplateRows: { default: "auto auto 1fr", [media.narrow]: "auto auto 1fr" },
     gridTemplateAreas: {
       default: '"head head" "index main" "colophon main"',
@@ -23,17 +27,15 @@ const styles = stylex.create({
     position: "relative",
     zIndex: 2,
     display: "grid",
-    gap: "0.75rem",
+    gap: rhythm.two,
     justifyItems: "start",
-    marginTop: { default: "3rem", [media.narrow]: "2.5rem" },
-    paddingTop: "0.75rem",
-    borderTopWidth: 1,
-    borderTopStyle: "solid",
-    borderTopColor: color.hairline,
-    fontSize: page.label,
-    lineHeight: 1.35,
+    marginTop: { default: rhythm.eight, [media.narrow]: rhythm.seven },
+    paddingTop: rhythm.two,
+    boxShadow: `inset 0 1px ${color.hairline}`,
+    fontSize: typography.label,
+    lineHeight: rhythm.three,
   },
-  links: { display: "grid", gap: "0.375rem" },
+  links: { display: "grid", gap: rhythm.step },
 });
 
 function Colophon() {
@@ -50,9 +52,17 @@ function Colophon() {
   );
 }
 
-export function SiteCatalogue({ children, style }: { children: ReactNode; style?: StyleXStyles }) {
+export function SiteCatalogue({
+  children,
+  style,
+  columns,
+}: {
+  children: ReactNode;
+  style?: StyleXStyles;
+  columns?: 3;
+}) {
   return (
-    <Catalogue style={[styles.page, style]}>
+    <Catalogue columns={columns} style={[styles.page, style]}>
       <Masthead>
         <ContentsMenu />
       </Masthead>

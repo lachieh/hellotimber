@@ -1,7 +1,8 @@
+import { fields, rhythm, type as typography } from "../tokens.stylex";
 import * as stylex from "@stylexjs/stylex";
 import { useRouter, type ErrorComponentProps } from "@tanstack/react-router";
 import { use, useId, useState, type ReactNode } from "react";
-import { color, ease, media, page } from "@hellotimber/instrument-ui/tokens.stylex";
+import { color, ease, media } from "@hellotimber/instrument-ui/tokens.stylex";
 import { CatalogueMain, CatalogueMainContext } from "./Catalogue";
 import { Display, Standfirst } from "./Display";
 import { focus } from "./focus";
@@ -11,22 +12,22 @@ import { SiteCatalogue } from "./SiteCatalogue";
 const styles = stylex.create({
   error: {
     display: "grid",
-    gap: "1rem",
+    gap: rhythm.three,
     justifyItems: "start",
-    maxWidth: { default: "42rem", [media.narrow]: "none" },
-    paddingBottom: "4rem",
+    maxWidth: { default: fields.sectionMeasure, [media.narrow]: "none" },
+    paddingBottom: rhythm.ten,
   },
   actions: {
     display: "flex",
     flexWrap: "wrap",
     alignItems: "center",
-    gap: "1.25rem",
-    marginTop: "0.5rem",
+    gap: rhythm.three,
+    marginTop: rhythm.step,
   },
   retry: {
-    minHeight: "2.5rem",
+    minHeight: rhythm.seven,
     paddingBlock: 0,
-    paddingInline: "0.75rem",
+    paddingInline: rhythm.two,
     borderWidth: 1,
     borderStyle: "solid",
     borderColor: "currentColor",
@@ -34,9 +35,9 @@ const styles = stylex.create({
     backgroundColor: "transparent",
     color: "inherit",
     fontFamily: "inherit",
-    fontSize: page.label,
+    fontSize: typography.label,
     fontWeight: 600,
-    lineHeight: 1,
+    lineHeight: rhythm.three,
     cursor: "pointer",
     touchAction: "manipulation",
     opacity: { default: 1, ":active": 0.6 },
@@ -61,10 +62,10 @@ const styles = stylex.create({
   },
   detail: {
     maxWidth: "100%",
-    paddingTop: "0.75rem",
+    paddingTop: rhythm.two,
     fontFamily: 'ui-monospace, "SF Mono", Menlo, monospace',
-    fontSize: page.label,
-    lineHeight: 1.5,
+    fontSize: typography.label,
+    lineHeight: rhythm.four,
     whiteSpace: "pre-wrap",
     overflowWrap: "anywhere",
   },
