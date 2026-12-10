@@ -1,7 +1,8 @@
 import * as stylex from "@stylexjs/stylex";
 import type { StyleXStyles } from "@stylexjs/stylex";
 import { useId, type ReactNode } from "react";
-import { color, page } from "@hellotimber/instrument-ui/tokens.stylex";
+import { rhythm, type as typography } from "../tokens.stylex";
+import { color } from "@hellotimber/instrument-ui/tokens.stylex";
 import { callout } from "./Reading.stylex";
 import { ProseBody } from "./Prose";
 
@@ -10,12 +11,11 @@ const styles = stylex.create({
   callout: {
     display: "grid",
     gridTemplateColumns: "minmax(0, 1fr)",
-    gap: "0.375rem",
-    marginBlock: "0.75rem",
+    gap: rhythm.step,
+    marginBlock: rhythm.two,
     marginInline: 0,
-    paddingTop: "1.125rem",
-    paddingInline: "1.5rem",
-    paddingBottom: "1.25rem",
+    paddingBlock: rhythm.three,
+    paddingInline: rhythm.four,
     backgroundImage: `linear-gradient(${color.ink}, ${color.ink}), linear-gradient(${color.ink}, ${color.ink}), linear-gradient(${color.ink}, ${color.ink}), linear-gradient(${color.ink}, ${color.ink}), linear-gradient(${color.ink}, ${color.ink}), linear-gradient(${color.ink}, ${color.ink}), linear-gradient(${color.ink}, ${color.ink}), linear-gradient(${color.ink}, ${color.ink})`,
     backgroundPosition: callout.corners,
     backgroundSize:
@@ -25,46 +25,45 @@ const styles = stylex.create({
   warning: {
     backgroundImage: `linear-gradient(${color.signal}, ${color.signal}), linear-gradient(${color.signal}, ${color.signal}), linear-gradient(${color.signal}, ${color.signal}), linear-gradient(${color.signal}, ${color.signal}), linear-gradient(${color.signal}, ${color.signal}), linear-gradient(${color.signal}, ${color.signal}), linear-gradient(${color.signal}, ${color.signal}), linear-gradient(${color.signal}, ${color.signal})`,
   },
-  title: { color: color.ink, fontSize: "0.9375rem", fontWeight: 600, lineHeight: 1.35 },
+  title: { color: color.ink, fontSize: typography.body, fontWeight: 600, lineHeight: rhythm.four },
   body: {
     display: "grid",
     gridTemplateColumns: "minmax(0, 1fr)",
-    gap: "0.75rem",
+    gap: rhythm.two,
     minWidth: 0,
-    fontSize: "0.9375rem",
-    lineHeight: 1.55,
+    fontSize: typography.body,
+    lineHeight: rhythm.four,
   },
   // The TL;DR closes the header: heavier ink above, an ink rule under, and a reversed label.
   tldr: {
-    gap: "0.625rem",
+    gap: rhythm.two,
     backgroundImage: "none",
     backgroundPosition: "0% 0%",
     backgroundSize: "auto",
     backgroundRepeat: "repeat",
     marginTop: 0,
-    marginBottom: "1.5rem",
+    marginBottom: rhythm.four,
     marginInline: 0,
-    paddingTop: "0.875rem",
+    paddingBlock: rhythm.three,
     paddingInline: 0,
-    paddingBottom: "1.125rem",
-    borderTopWidth: 2,
-    borderTopStyle: "solid",
-    borderTopColor: color.ink,
-    borderBottomWidth: 1,
-    borderBottomStyle: "solid",
-    borderBottomColor: color.ink,
+    boxShadow: `inset 0 2px ${color.ink}, inset 0 -1px ${color.ink}`,
   },
   tldrTitle: {
     justifySelf: "start",
-    paddingBlock: "0.0625rem",
+    lineHeight: rhythm.three,
     paddingInline: "0.375rem",
     borderRadius: 2,
     backgroundColor: color.ink,
     color: color.paper,
-    fontSize: page.label,
+    fontSize: typography.label,
   },
   abbr: { textDecorationLine: "none" },
-  gist: { fontSize: "1.1875rem", fontWeight: 500, lineHeight: 1.5, textWrap: "pretty" },
+  gist: {
+    fontSize: typography.standfirst,
+    fontWeight: 500,
+    lineHeight: rhythm.five,
+    textWrap: "pretty",
+  },
 });
 
 type CalloutKind = "tldr" | "note" | "tip" | "important" | "warning" | "caution";

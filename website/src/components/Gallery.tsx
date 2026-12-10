@@ -1,5 +1,6 @@
 import * as stylex from "@stylexjs/stylex";
-import { color, ease, media, page } from "@hellotimber/instrument-ui/tokens.stylex";
+import { rhythm, type as typography } from "../tokens.stylex";
+import { color, ease, media } from "@hellotimber/instrument-ui/tokens.stylex";
 import { focus } from "./focus";
 import {
   Children,
@@ -25,7 +26,7 @@ const styles = stylex.create({
     gap: "1rem",
     scrollSnapType: { default: "x mandatory", ":is([data-scrolling-bar])": "none" },
     scrollBehavior: { default: "smooth", [media.reducedMotion]: "auto" },
-    paddingBottom: "0.25rem",
+    paddingBottom: rhythm.step,
   },
   slide: {
     alignSelf: "start",
@@ -38,15 +39,15 @@ const styles = stylex.create({
     contain: "inline-size",
     margin: 0,
     color: color.ink2,
-    fontSize: page.label,
-    lineHeight: 1.4,
+    fontSize: typography.label,
+    lineHeight: rhythm.three,
   },
   pager: { display: "flex", justifyContent: "center" },
   page: {
     display: "grid",
     placeItems: "center",
     width: "2.75rem",
-    height: "2.75rem",
+    height: rhythm.eight,
     padding: 0,
     borderWidth: 0,
     borderStyle: "none",
