@@ -73,7 +73,7 @@ export async function packageProblem(text: string): Promise<string | undefined> 
   const sdk = await loadSdk();
   try {
     const { manifest } = sdk.parseGamePackage(text);
-    if (JSON.stringify(manifest) !== JSON.stringify(DOOM_MANIFEST)) {
+    if (JSON.stringify(manifest) !== JSON.stringify(sdk.validateManifest(DOOM_MANIFEST))) {
       return "its manifest is not this checkout's";
     }
   } catch (error) {

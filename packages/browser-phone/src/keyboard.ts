@@ -1,4 +1,4 @@
-import type { KeyEvent, PhoneKey } from "@hellotimber/phone-core";
+import type { KeyboardMap, KeyEvent, Phone, PhoneKey } from "@hellotimber/phone-core";
 
 /**
  * Physical keyboard → phone key. Arrow keys scroll, Enter is the NaviKey,
@@ -38,35 +38,91 @@ function isActivatedByEnter(target: EventTarget | null): boolean {
   return target instanceof HTMLElement && (target.tagName === "A" || target.tagName === "BUTTON");
 }
 
-/**
- * Attach document-level key handling. preventDefault ONLY for handled keys;
- * text inputs, Enter on a focused link or button, and modifier chords pass
- * through untouched. Returns a detach
- * function. The param is the runtime input funnel (deviation 10) — keys flow
- * through `input(key, action)` so the runtime can watch the stream (*#06#,
- * screensaver idle). Tests can pass a stub.
- */
+function binding(keys: KeyboardMap["key"], name: string): PhoneKey | undefined {
+  return keys !== undefined && Object.hasOwn(keys, name) ? keys[name] : undefined;
+}
+
+function resolveKey(event: KeyboardEvent, map: KeyboardMap | undefined): PhoneKey | null {
+  if (event.metaKey) return null;
+  if (event.altKey) return event.ctrlKey ? null : (binding(map?.alt, event.key) ?? null);
+  const gameKey = binding(map?.code, event.code) ?? binding(map?.key, event.key);
+  if (event.ctrlKey) {
+    // Let the player move while firing. Other Ctrl combinations keep their browser behavior.
+    return event.key === "Control" ||
+      (event.key.startsWith("Arrow") && binding(map?.key, "Control") !== undefined)
+      ? (gameKey ?? null)
+      : null;
+  }
+  if (event.shiftKey && event.key !== "Shift") return phoneKeyForKeyboardKey(event.key);
+  return gameKey ?? phoneKeyForKeyboardKey(event.key);
+}
+
+/** Attach document-level input. A physical key releases the phone key chosen at key-down. */
 export function attachKeyboard(
   input: (key: PhoneKey, action: KeyEvent["type"]) => void,
   doc: Document = document,
+  phone?: Pick<Phone, "screen" | "subscribe">,
 ): () => void {
-  const handle = (type: KeyEvent["type"]) => (e: KeyboardEvent) => {
-    if (isTextEntryTarget(e.target)) return;
-    if (e.key === "Enter" && isActivatedByEnter(e.target)) return;
-    if (e.metaKey || e.ctrlKey || e.altKey) return;
-    const key = phoneKeyForKeyboardKey(e.key);
-    if (key === null) return;
-    e.preventDefault();
-    if (type === "down" && e.repeat) return; // OS auto-repeat: hold = one down
-    input(key, type);
+  const currentMap = () => {
+    const screen = phone?.screen;
+    return screen?.kind === "custom" ? screen.keyboard : undefined;
   };
-  const onKeyDown = handle("down");
-  const onKeyUp = handle("up");
+  let map = currentMap();
+  const held = new Map<string, { key: PhoneKey; alt: boolean }>();
+  const isHeld = (key: PhoneKey) => [...held.values()].some((press) => press.key === key);
+  const release = (id: string) => {
+    const press = held.get(id);
+    if (press === undefined) return;
+    held.delete(id);
+    if (!isHeld(press.key)) input(press.key, "up");
+  };
+  const releaseAll = () => {
+    for (const id of held.keys()) release(id);
+  };
+  const unsubscribe = phone?.subscribe(() => {
+    const next = currentMap();
+    if (next === map) return;
+    map = next;
+    // Publishing can occur inside the phone's key-down. Release after it finishes.
+    const keys = new Set([...held.values()].map(({ key }) => key));
+    held.clear();
+    if (keys.size > 0)
+      queueMicrotask(() => {
+        for (const key of keys) if (!isHeld(key)) input(key, "up");
+      });
+  });
+
+  const onKeyDown = (event: KeyboardEvent) => {
+    if (isTextEntryTarget(event.target)) return;
+    if (event.key === "Enter" && isActivatedByEnter(event.target)) return;
+    const id = event.code || event.key;
+    const key = held.get(id)?.key ?? resolveKey(event, map);
+    if (key === null) return;
+    event.preventDefault();
+    if (event.repeat || held.has(id)) return;
+    const alreadyHeld = isHeld(key);
+    held.set(id, { key, alt: event.altKey });
+    if (!alreadyHeld) input(key, "down");
+  };
+  const onKeyUp = (event: KeyboardEvent) => {
+    const id = event.code || event.key;
+    if (held.has(id)) {
+      event.preventDefault();
+      release(id);
+    }
+    if (event.key === "Alt" && !event.altKey) {
+      for (const [id, press] of held) if (press.alt) release(id);
+    }
+  };
   doc.addEventListener("keydown", onKeyDown);
   doc.addEventListener("keyup", onKeyUp);
+  doc.defaultView?.addEventListener("blur", releaseAll);
   return () => {
     doc.removeEventListener("keydown", onKeyDown);
     doc.removeEventListener("keyup", onKeyUp);
+    doc.defaultView?.removeEventListener("blur", releaseAll);
+    unsubscribe?.();
+    releaseAll();
   };
 }
 

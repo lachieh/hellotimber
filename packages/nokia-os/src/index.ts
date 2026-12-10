@@ -70,3 +70,5 @@ export type {
   StockServiceResult,
   StockServiceControl,
 } from "@hellotimber/phone-services/calls/services";
+
+export { SNAKE_KEYBOARD } from "./widgets/snake";

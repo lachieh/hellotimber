@@ -1,3 +1,5 @@
+import { SNAKE_KEYBOARD } from "@hellotimber/nokia-os";
+import { directions, keyboardGuide } from "./game-keyboard-guide";
 import type { GameSection } from "./section";
 
 export const SNAKE = {
@@ -13,8 +15,19 @@ export const SNAKE = {
     { label: "To beat", value: "4032" },
   ],
   guide: [
-    { label: "Select", value: "New game: the middle key (Enter)" },
+    { label: "Select", value: "New game: the middle key" },
     { label: "2 4 6 8", value: "Steer up, left, right, down" },
-    { label: "C", value: "Pause and back (Esc or Backspace)" },
+    { label: "C", value: "Pause and back" },
+    ...keyboardGuide(SNAKE_KEYBOARD, [
+      ...directions,
+      ["1", "Turn left or up"],
+      ["3", "Turn right or up"],
+      ["7", "Turn left or down"],
+      ["9", "Turn right or down"],
+      ["*", "Turn anticlockwise"],
+      ["#", "Turn clockwise"],
+      ["navi", "Select or pause"],
+      ["c", "Pause and back"],
+    ]),
   ],
 } as const satisfies GameSection;

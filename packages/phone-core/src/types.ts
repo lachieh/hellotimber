@@ -17,6 +17,12 @@ export type PhoneKey =
   | "*"
   | "#";
 
+export interface KeyboardMap {
+  readonly key?: Readonly<Record<string, PhoneKey>>;
+  readonly code?: Readonly<Record<string, PhoneKey>>;
+  readonly alt?: Readonly<Record<string, PhoneKey>>;
+}
+
 export interface KeyEvent {
   type: "down" | "up";
   key: PhoneKey;
@@ -141,7 +147,7 @@ export type ScreenModel =
       limit?: number;
     }
   | { kind: "confirm"; text: string; softkey: string }
-  | { kind: "custom"; appId: string; frame: Bitmap }; // games draw raw pixels
+  | { kind: "custom"; appId: string; frame: Bitmap; keyboard?: KeyboardMap }; // games draw raw pixels
 
 /** One entry of a list node. */
 export interface MenuListItem {

@@ -54,7 +54,34 @@ type Phase =
   /** Death step `step` of SNAKE_DEATH_STEPS (or, past them, the top score's write) ends in `leftMs`. */
   | { readonly kind: "dying"; step: number; leftMs: number };
 
+export const SNAKE_KEYBOARD = {
+  key: {
+    ArrowUp: "2",
+    ArrowDown: "8",
+    ArrowLeft: "4",
+    ArrowRight: "6",
+    Escape: "c",
+    Backspace: "c",
+    Enter: "navi",
+  },
+  code: {
+    Numpad7: "1",
+    Numpad8: "2",
+    Numpad9: "3",
+    Numpad4: "4",
+    Numpad5: "5",
+    Numpad6: "6",
+    Numpad1: "7",
+    Numpad2: "8",
+    Numpad3: "9",
+    Numpad0: "0",
+    NumpadMultiply: "*",
+    NumpadAdd: "#",
+  },
+} as const;
+
 class SnakeGameWidget implements Widget {
+  readonly keyboard = SNAKE_KEYBOARD;
   readonly #games: StockGames;
   readonly #settings: StockSettings;
   #state: SnakeState;

@@ -9,6 +9,7 @@ import {
 import type { ReactNode } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { afterEach, expect, it, vi } from "vite-plus/test";
+import { GAME_2048 } from "../../content/2048";
 import { ABOUT } from "../../content/about";
 import { CONTACT } from "../../content/contact";
 import { EXPERIMENTS } from "../../content/experiments";
@@ -106,6 +107,7 @@ it.each([true, false])(
   async (present) => {
     vi.resetModules();
     vi.doMock("virtual:local-game-packages", () => ({
+      keyboards: { doom: { key: { Control: "5", " ": "0", Tab: "*" } } },
       default: present ? ["/assets/doom.nokia-game-abc123.json"] : [],
     }));
     const [{ GAMES }, { routeTree }, { SITEMAP_PATHS }, { sectionOfRoute, routeOfPhonePath }] =
@@ -115,6 +117,16 @@ it.each([true, false])(
         import("../../seo"),
         import("../phone/routes"),
       ]);
+
+    if (present) {
+      const { DOOM } = await import("../../content/doom");
+      expect(DOOM).toBeDefined();
+      if (DOOM === undefined) throw new Error("Missing Doom section");
+      const game = document.createElement("div");
+      game.innerHTML = await serverHtml(<SectionPage section={DOOM} />);
+      const keys = within(within(game).getByLabelText("Keys"));
+      for (const label of ["Ctrl", "Space", "Tab"]) expect(keys.getByText(label)).toBeDefined();
+    }
 
     const html = document.createElement("div");
     html.innerHTML = await serverHtml(<SectionPage section={GAMES} />);
@@ -150,4 +162,12 @@ it("puts the controls beside a playable section, even before hydration", async (
   expect(keys.getAllByRole("definition").map((value) => value.textContent)).toContain(
     "Steer up, left, right, down",
   );
+  expect(keys.getByText("↑ / Numpad 8")).toBeDefined();
+});
+
+it("shows 2048's movement bindings from the packaged manifest", async () => {
+  const html = document.createElement("div");
+  html.innerHTML = await serverHtml(<SectionPage section={GAME_2048} />);
+  const keys = within(within(html).getByLabelText("Keys"));
+  expect(keys.getByText("↓ / Numpad 2")).toBeDefined();
 });

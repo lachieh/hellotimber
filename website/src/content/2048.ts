@@ -1,4 +1,6 @@
 import packageUrl from "@hellotimber/nokia-games/examples/2048.nokia-game.json?url";
+import { manifest } from "@hellotimber/nokia-games/examples/2048.nokia-game.json";
+import { directions, keyboardGuide } from "./game-keyboard-guide";
 import type { PackagedGameSection } from "./section";
 
 export const GAME_2048 = {
@@ -14,8 +16,13 @@ export const GAME_2048 = {
     { label: "Boards", value: "4×4 or 3×3" },
   ],
   guide: [
-    { label: "Select", value: "New game: the middle key (Enter)" },
+    { label: "Select", value: "New game: the middle key" },
     { label: "2 4 6 8", value: "Slide tiles up, left, right, down" },
-    { label: "C", value: "Pause and back (Esc or Backspace)" },
+    { label: "C", value: "Pause and back" },
+    ...keyboardGuide(manifest.keyboard, [
+      ...directions,
+      ["navi", "Select or pause"],
+      ["c", "Pause and back"],
+    ]),
   ],
 } as const satisfies PackagedGameSection;

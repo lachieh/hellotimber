@@ -50,7 +50,10 @@ function gamesMenu(add: (phone: ReturnType<typeof createStockPhone>) => Promise<
 
 afterEach(() => vi.restoreAllMocks());
 
-vi.mock("virtual:local-game-packages", () => ({ default: ["/doom.nokia-game.json"] }));
+vi.mock("virtual:local-game-packages", () => ({
+  default: ["/doom.nokia-game.json"],
+  keyboards: {},
+}));
 
 /** Test packages at `urls` that name no game. */
 const at = (...urls: string[]) => urls.map((packageUrl) => ({ packageUrl }));

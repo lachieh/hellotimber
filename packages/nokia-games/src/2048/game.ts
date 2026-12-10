@@ -46,6 +46,29 @@ const BOARDS: readonly BoardSize[] = [4, 3];
 export function manifest2048(splash: GameSplash): GameManifest {
   return {
     sdk: 1,
+    keyboard: {
+      key: {
+        ArrowUp: "2",
+        ArrowDown: "8",
+        ArrowLeft: "4",
+        ArrowRight: "6",
+        Escape: "c",
+        Backspace: "c",
+        Enter: "navi",
+      },
+      code: {
+        Numpad7: "1",
+        Numpad8: "2",
+        Numpad9: "3",
+        Numpad4: "4",
+        Numpad5: "5",
+        Numpad6: "6",
+        Numpad1: "7",
+        Numpad2: "8",
+        Numpad3: "9",
+        Numpad0: "0",
+      },
+    },
     id: "2048",
     name: "2048",
     splash,

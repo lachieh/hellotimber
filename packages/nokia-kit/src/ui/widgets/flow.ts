@@ -4,6 +4,7 @@ import { PhoneApplication } from "@hellotimber/phone-core";
 import type {
   ApplicationContext,
   MenuIndicator,
+  KeyboardMap,
   PhoneApplicationSession,
   PhoneKey,
   ScreenModel,
@@ -51,6 +52,7 @@ export interface Flow {
  * top.
  */
 export interface Widget {
+  readonly keyboard?: KeyboardMap | undefined;
   render(flow: Flow): WidgetModel;
   onKey?(key: PhoneKey, flow: Flow): void;
   onKeyDown?(key: PhoneKey, flow: Flow): void;
@@ -153,9 +155,10 @@ class FlowSession implements PhoneApplicationSession, Flow {
     // The kernel renders every tick: a widget that returns the model it returned before (the
     // game board between steps) skips the comparison.
     const shown = this.#shown;
-    if (shown?.model === model) return shown.screen;
+    const sameKeyboard = shown?.screen.keyboard === top.keyboard;
+    if (sameKeyboard && shown?.model === model) return shown.screen;
     const json = JSON.stringify(model);
-    if (shown?.json === json) {
+    if (sameKeyboard && shown?.json === json) {
       this.#shown = { ...shown, model };
       return shown.screen;
     }
@@ -164,7 +167,16 @@ class FlowSession implements PhoneApplicationSession, Flow {
     const frame = { width: fb.width, height: fb.height, pixels: fb.pixels };
     // Plan 30 D11: the frame's plain text, for hosts (describeStockScreen).
     attachDescription(frame, describeWidget(model));
-    this.#shown = { model, json, screen: { kind: "custom", appId: this.#appId, frame } };
+    this.#shown = {
+      model,
+      json,
+      screen: {
+        kind: "custom",
+        appId: this.#appId,
+        frame,
+        ...(top.keyboard === undefined ? {} : { keyboard: top.keyboard }),
+      },
+    };
     return this.#shown.screen;
   }
 

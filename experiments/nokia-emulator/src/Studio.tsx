@@ -160,7 +160,7 @@ export default function Studio({
   backlight: BacklightMode;
   onFormStart: () => void;
 }) {
-  const { renderer, lights } = runtime;
+  const { renderer, lights, phone } = runtime;
   const [version, setVersion] = useState(renderer.version);
   const [leds, setLeds] = useState({ display: false, keypad: false });
   useEffect(() => {
@@ -178,16 +178,20 @@ export default function Studio({
   const [pressedKeys, setPressedKeys] = useState<ReadonlySet<Nokia3310Key>>(new Set());
   useEffect(
     () =>
-      attachKeyboard((key, action) => {
-        setPressedKeys((prev) => {
-          const next = new Set(prev);
-          if (action === "down") next.add(key);
-          else next.delete(key);
-          return next;
-        });
-        emulator.input(key, action);
-      }),
-    [emulator],
+      attachKeyboard(
+        (key, action) => {
+          setPressedKeys((prev) => {
+            const next = new Set(prev);
+            if (action === "down") next.add(key);
+            else next.delete(key);
+            return next;
+          });
+          emulator.input(key, action);
+        },
+        document,
+        phone,
+      ),
+    [emulator, phone],
   );
 
   // The stage reads these every frame: through a ref, so the callbacks stay put.

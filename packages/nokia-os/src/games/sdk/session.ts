@@ -187,6 +187,10 @@ class SdkSessionWidget implements Widget {
     return Math.min(Math.floor(this.#elapsedMs), MAX_SESSION_MS);
   }
 
+  get keyboard() {
+    return this.#manifest.keyboard;
+  }
+
   render(): GameFrameModel {
     if (this.#done && this.#shown !== undefined) return this.#shown.model;
     const frame = this.#session?.frame();

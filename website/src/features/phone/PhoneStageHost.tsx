@@ -24,7 +24,7 @@ export default function PhoneStageHost({
 }) {
   // `input` is a closure on the runtime object, not a class method — no `this`.
   // oxlint-disable-next-line unbound-method
-  const { renderer, input } = getHomeRuntime();
+  const { renderer, input, phone } = getHomeRuntime();
   const { lights } = getHomeRuntime();
   const [leds, setLeds] = useState({ display: false, keypad: false });
   const [version, setVersion] = useState(renderer.version);
@@ -61,16 +61,20 @@ export default function PhoneStageHost({
   const [pressedKeys, setPressedKeys] = useState<ReadonlySet<Nokia3310Key>>(new Set());
   useEffect(
     () =>
-      attachKeyboard((key, action) => {
-        setPressedKeys((prev) => {
-          const next = new Set(prev);
-          if (action === "down") next.add(key);
-          else next.delete(key);
-          return next;
-        });
-        input(key, action);
-      }),
-    [input],
+      attachKeyboard(
+        (key, action) => {
+          setPressedKeys((prev) => {
+            const next = new Set(prev);
+            if (action === "down") next.add(key);
+            else next.delete(key);
+            return next;
+          });
+          input(key, action);
+        },
+        document,
+        phone,
+      ),
+    [input, phone],
   );
 
   return (

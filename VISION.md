@@ -1373,8 +1373,12 @@ dependency on `@hellotimber/snake`; the standalone package remains available.
   swallows the path changes a URL-driven move makes.
 - Contact's link items open in a new tab from the key press; Writing's post items navigate
   through the router.
-- Keyboard input (arrows/enter/backspace/digits) maps to phone keys for desktop users;
-  on-screen keys are pointer targets in 3D. The `[role=status]` mirror exposes the LCD as text.
+- The desktop keyboard drives the phone. Arrows scroll menus, Enter presses Navi, and Escape or
+  Backspace presses C. An active game widget exposes its keyboard bindings in the phone screen
+  snapshot. Snake II owns its bindings in firmware, and packaged games declare them in their
+  validated manifests. The browser uses the active screen's map and falls back to the phone's
+  normal controls. The website builds its game guides from those same bindings.
+  On-screen keys are pointer targets in 3D. The `[role=status]` mirror exposes the LCD as text.
 - Unknown URLs, the old `/menu/...` ones included, render a plain 404 page with status 404.
 
 ## Milestones

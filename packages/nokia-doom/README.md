@@ -258,3 +258,10 @@ reason.
 
 Publishing a built package hands out the WAD inside a GPL module, in a form id did not supply.
 Read id's terms before doing that; this repository does not.
+
+## Browser keyboard
+
+Doom declares its bindings in `DOOM_MANIFEST.keyboard`. Use arrows to walk and turn, Ctrl to fire,
+Space to use, comma and period or Alt+Left and Alt+Right to strafe, and Tab for the automap.
+Page Up and Page Down cycle weapons. Escape or Backspace pauses, and Enter works the Navi key
+(menu select or pause). The phone adapter exposes weapon cycling and regular movement speed.

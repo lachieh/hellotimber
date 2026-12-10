@@ -33,6 +33,24 @@ export function doomSplash(frames: readonly string[]): GameSplash {
  */
 export const DOOM_MANIFEST: GameManifest = {
   sdk: 1,
+  keyboard: {
+    key: {
+      ArrowUp: "2",
+      ArrowDown: "8",
+      ArrowLeft: "4",
+      ArrowRight: "6",
+      Control: "5",
+      " ": "0",
+      Escape: "c",
+      Backspace: "c",
+      Enter: "navi",
+      Tab: "*",
+      PageUp: "up",
+      PageDown: "down",
+    },
+    code: { Comma: "1", Period: "3" },
+    alt: { ArrowLeft: "1", ArrowRight: "3" },
+  },
   id: "doom",
   name: "DOOM",
   splash: doomSplash(SPLASH_FRAMES),

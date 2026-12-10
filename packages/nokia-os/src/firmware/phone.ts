@@ -583,6 +583,9 @@ export function createStockPhoneWith(
     const painted: PhoneSnapshot["screen"] = {
       kind: "custom",
       appId: "stock:handset",
+      ...(screen.kind === "custom" && screen.keyboard !== undefined
+        ? { keyboard: screen.keyboard }
+        : {}),
       frame: { width: fb.width, height: fb.height, pixels: fb.pixels },
     };
     // Plan 30 D11: the screen text is the screen's below.

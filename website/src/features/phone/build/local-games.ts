@@ -1,4 +1,4 @@
-import { existsSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import type { Plugin } from "vite-plus";
 
 const ID = "virtual:local-game-packages";
@@ -26,8 +26,15 @@ export function localGamePackages(files: readonly { file: string; build: string 
         this.warn(`${file} is not built, so the site leaves that game out (${build}).`);
         return false;
       });
+      const keyboards = Object.fromEntries(
+        present.flatMap(({ file }) => {
+          const { manifest } = JSON.parse(readFileSync(file, "utf8"));
+          return manifest.keyboard === undefined ? [] : [[manifest.id, manifest.keyboard]];
+        }),
+      );
       return [
         ...present.map(({ file }, i) => `import url${i} from ${JSON.stringify(`${file}?url`)};`),
+        `export const keyboards = ${JSON.stringify(keyboards)};`,
         `export default [${present.map((_, i) => `url${i}`).join(", ")}];`,
       ].join("\n");
     },

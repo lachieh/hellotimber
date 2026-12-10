@@ -5,7 +5,7 @@
 // check.
 
 import { decodeBase64 } from "./base64";
-import type { GameManifest, GameMenuItem, GameSplash } from "./contract";
+import type { GameKeyboardMap, GameKey, GameManifest, GameMenuItem, GameSplash } from "./contract";
 import { MAX_STORAGE_BYTES, PACKED_FRAME_BYTES } from "./limits";
 
 /** Lower-case letters and digits in dash-separated runs. */
@@ -160,6 +160,28 @@ function menu(value: unknown, hasLevel: boolean, scores: boolean): readonly Game
   return Object.freeze(items);
 }
 
+function isKeyboardTarget(value: unknown): value is GameKey | "c" | "navi" {
+  return typeof value === "string" && /^(?:[0-9*#]|up|down|c|navi)$/.test(value);
+}
+
+function keyboard(value: unknown): GameKeyboardMap {
+  const source = fields(value, "keyboard", ["key", "code", "alt"]);
+  function bindings(value: unknown, path: string) {
+    if (typeof value !== "object" || value === null || Array.isArray(value))
+      fail(path, "an object");
+    const entries = Object.entries(value).map(([name, target]: [string, unknown]) => {
+      if (name === "" || !isKeyboardTarget(target)) fail(`${path}.${name}`, "a phone key binding");
+      return [name, target] as const;
+    });
+    return Object.freeze(Object.fromEntries(entries));
+  }
+  return Object.freeze({
+    ...(source.key === undefined ? {} : { key: bindings(source.key, "keyboard.key") }),
+    ...(source.code === undefined ? {} : { code: bindings(source.code, "keyboard.code") }),
+    ...(source.alt === undefined ? {} : { alt: bindings(source.alt, "keyboard.alt") }),
+  });
+}
+
 /** Checks a manifest's structure and returns a frozen copy. Throws naming the field. */
 export function validateManifest(value: unknown): GameManifest {
   const source = fields(value, "manifest", [
@@ -172,6 +194,7 @@ export function validateManifest(value: unknown): GameManifest {
     "suspend",
     "scores",
     "storageBytes",
+    "keyboard",
   ]);
   if (source.sdk !== 1) fail("sdk", "1");
   let level: GameManifest["level"];
@@ -187,6 +210,7 @@ export function validateManifest(value: unknown): GameManifest {
     name: label(source.name, "name"),
     splash: splash(source.splash),
     menu: menu(source.menu, level !== undefined, scores !== false),
+    ...(source.keyboard === undefined ? {} : { keyboard: keyboard(source.keyboard) }),
     ...(level === undefined ? {} : { level }),
     ...(source.suspend === undefined ? {} : { suspend: flag(source.suspend, "suspend") }),
     ...(scores === undefined ? {} : { scores }),

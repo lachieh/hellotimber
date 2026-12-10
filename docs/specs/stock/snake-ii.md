@@ -34,6 +34,11 @@ it. A key acts on key-down and does not repeat. Navi or C during play suspends t
 holding C goes to standby (not reproduced: the kernel drops a key held when an application
 exits).
 
+The browser game map in `SNAKE_KEYBOARD` adds arrow keys for 2/4/6/8 and maps the numeric
+keypad by physical position. That gives the relative turns the same corners as the phone.
+Numpad multiply and add press \* and # for rotation. Enter, Escape and Backspace press
+Navi or C to suspend the game.
+
 **Rules.** A blocked cell ahead (a wall, or the body; the tail's cell is free unless the snake
 grows on this step) makes the blocked direction current and gives a ≈93 ms grace tick. A turn
 perpendicular to the blocked direction saves the snake; the next tick comes one period later. A

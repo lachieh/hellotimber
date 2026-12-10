@@ -52,6 +52,21 @@ describe("validateManifest", () => {
     expect(Object.isFrozen(result.level)).toBe(true);
   });
 
+  it("validates and freezes keyboard maps", () => {
+    const keyboard = {
+      key: { ArrowUp: "2", Escape: "c" },
+      code: { Numpad8: "2" },
+      alt: { ArrowLeft: "1" },
+    };
+    const parsed = validateManifest(manifest({ keyboard })).keyboard;
+    expect(parsed).toEqual(keyboard);
+    expect(Object.isFrozen(parsed?.key)).toBe(true);
+    expect(() => validateManifest(manifest({ keyboard: { key: { ArrowUp: "invalid" } } }))).toThrow(
+      "keyboard.key.ArrowUp",
+    );
+    expect(() => validateManifest(manifest({ keyboard: { code: [] } }))).toThrow("keyboard.code");
+  });
+
   it("accepts the smallest manifest and adds no defaults", () => {
     const input = {
       sdk: 1,

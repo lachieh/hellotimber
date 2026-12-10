@@ -2,6 +2,7 @@ export type {
   Bitmap,
   BootGate,
   KeyEvent,
+  KeyboardMap,
   MenuIndicator,
   MenuListItem,
   Phone,

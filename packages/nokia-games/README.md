@@ -115,3 +115,6 @@ changing `src/2048/**` or `examples/dot/**`; after a change to 2048, run `replay
 fail while a generated file differs from what the script writes. `src/index.ts` reads the
 generated files, so the package loads only while they exist: restore them from git if they are
 lost.
+
+2048's manifest maps arrow keys to 2, 4, 6 and 8 during play. The numeric keypad also maps by
+position, with its top row (7, 8, 9) corresponding to the phone's top row (1, 2, 3).

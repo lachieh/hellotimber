@@ -18,6 +18,13 @@ export type GameKey =
   | "8"
   | "9";
 
+/** Browser bindings delivered as phone keys. The SDK has no phone-core dependency. */
+export interface GameKeyboardMap {
+  readonly key?: Readonly<Record<string, GameKey | "c" | "navi">>;
+  readonly code?: Readonly<Record<string, GameKey | "c" | "navi">>;
+  readonly alt?: Readonly<Record<string, GameKey | "c" | "navi">>;
+}
+
 /** Plain data (JSON in a user package). `validateManifest` checks structure; the host checks glyphs. */
 export interface GameManifest {
   readonly sdk: 1;
@@ -37,6 +44,7 @@ export interface GameManifest {
   readonly scores?: boolean;
   /** Saved bytes the game may keep: 0..MAX_STORAGE_BYTES, default 0. */
   readonly storageBytes?: number;
+  readonly keyboard?: GameKeyboardMap;
 }
 
 export interface GameSplash {

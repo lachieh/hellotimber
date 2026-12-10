@@ -227,3 +227,12 @@ drawn in the host's fonts is the host's check (`validateStockGame` in `@hellotim
 ```sh
 mise exec -- vp run @hellotimber/nokia-games-sdk#test
 ```
+
+## Game keyboard bindings
+
+A manifest can declare a `keyboard` object with optional `key`, `code` and `alt` dictionaries.
+Their values are game keys or the shell's `c` and `navi` keys. For example,
+`"keyboard": { "key": { "ArrowUp": "2" }, "code": { "Numpad8": "2" } }` makes both
+keys press the phone's 2. Use `code` for physical positions, `key` for named keys, and `alt`
+for explicit Alt chords keyed by `KeyboardEvent.key`. The host validates and freezes the
+dictionaries with the rest of the manifest and applies them during play.

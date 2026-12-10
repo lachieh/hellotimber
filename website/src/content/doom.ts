@@ -1,4 +1,5 @@
-import localGameUrls from "virtual:local-game-packages";
+import localGameUrls, { keyboards } from "virtual:local-game-packages";
+import { keyboardGuide } from "./game-keyboard-guide";
 import type { PackagedGameSection } from "./section";
 
 // Vite serves the source filename in dev and adds a hash in the production build.
@@ -20,10 +21,28 @@ export const DOOM =
           { label: "Episode", value: "Knee-Deep in the Dead" },
         ],
         guide: [
-          { label: "Select", value: "New game: the middle key (Enter)" },
+          { label: "Select", value: "New game: the middle key" },
           { label: "2 4 6 8", value: "Walk and turn" },
           { label: "5", value: "Fire" },
           { label: "0", value: "Open doors" },
-          { label: "C", value: "Pause and back (Esc or Backspace)" },
+          { label: "1 3", value: "Sidestep" },
+          { label: "▲ ▼", value: "Cycle weapons" },
+          { label: "*", value: "Automap" },
+          { label: "C", value: "Pause and back" },
+          ...keyboardGuide(keyboards.doom, [
+            ["2", "Walk forward"],
+            ["8", "Walk backward"],
+            ["4", "Turn left"],
+            ["6", "Turn right"],
+            ["1", "Sidestep left"],
+            ["3", "Sidestep right"],
+            ["5", "Fire"],
+            ["0", "Open doors and use switches"],
+            ["up", "Previous weapon"],
+            ["down", "Next weapon"],
+            ["*", "Automap"],
+            ["navi", "Select or pause"],
+            ["c", "Pause and back"],
+          ]),
         ],
       } as const satisfies PackagedGameSection);
