@@ -28,7 +28,6 @@ const styles = stylex.create({
 const INTRO_SPECS = [
   { label: "Model", value: "Nokia 3310" },
   { label: "Display", value: "84 × 48 pixels" },
-  { label: "Start", value: "Menu: Enter, or the middle key" },
 ];
 
 export function Spread() {
