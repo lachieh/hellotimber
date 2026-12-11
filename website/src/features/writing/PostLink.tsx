@@ -11,11 +11,8 @@ const styles = stylex.create({
   },
   backref: { fontWeight: 600 },
   reference: {
-    display: "inline-flex",
+    display: "inline",
     fontWeight: "normal",
-    alignItems: "center",
-    justifyContent: "center",
-    minInlineSize: "1.2em",
     marginInline: "0.15em",
     paddingBlock: "0.08em",
     paddingInline: "0.24em",
