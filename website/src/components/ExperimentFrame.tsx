@@ -195,7 +195,6 @@ export function ExpFrame({
       <header {...stylex.props(instrumentStyles.element, styles.bar)}>
         <a
           href={backHref}
-          aria-label="hellotimber, back"
           onClick={back}
           {...stylex.props(instrumentStyles.element, instrumentStyles.focus, styles.home)}
         >
@@ -206,7 +205,7 @@ export function ExpFrame({
             absoluteStrokeWidth
             aria-hidden="true"
           />
-          <span {...stylex.props(instrumentStyles.element, styles.homeLabel)}>hellotimber</span>
+          <span {...stylex.props(instrumentStyles.element, styles.homeLabel)}>back</span>
         </a>
         <span aria-hidden="true" {...stylex.props(instrumentStyles.element, styles.rule)} />
         <h1 {...stylex.props(instrumentStyles.element, styles.title)}>

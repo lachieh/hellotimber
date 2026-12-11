@@ -15,8 +15,6 @@ import { VisuallyHidden } from "../../../components/VisuallyHidden";
 
 const styles = stylex.create({
   chart: { width: "100%", minWidth: 0, fontVariantNumeric: "tabular-nums" },
-  total: { margin: 0, fontSize: "1rem" },
-  number: { fontWeight: 600 },
   meta: {
     marginBlock: "0.5rem",
     marginInline: 0,
@@ -88,10 +86,6 @@ function CommitHistoryBody() {
 
   return (
     <div {...stylex.props(styles.chart)} ref={frame}>
-      <p {...stylex.props(styles.total)}>
-        Lifetime GitHub contributions:{" "}
-        <strong {...stylex.props(styles.number)}>{number.format(history.total)}</strong>
-      </p>
       <svg
         {...stylex.props(focus.ring, styles.plot)}
         width="100%"

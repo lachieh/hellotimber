@@ -43,14 +43,18 @@ afterEach(() => {
   vi.mocked(getContributions).mockReset();
 });
 
+function shownTotal(root: ParentNode) {
+  return root.querySelector("svg desc")?.textContent?.split(" ")[0];
+}
+
 describe("CommitHistory", () => {
-  it("renders the chart, lifetime total and caption from the build-time snapshot without calling the server function during render", () => {
+  it("renders the chart, its described total and caption from the build-time snapshot without calling the server function during render", () => {
     const request = vi.spyOn(globalThis, "fetch");
     const html = renderToStaticMarkup(figure());
     expect(request).not.toHaveBeenCalled();
     expect(getContributions).not.toHaveBeenCalled();
     expect(html).toContain("<polyline");
-    expect(html).toMatch(/Lifetime GitHub contributions: <strong[^>]*>21<\/strong>/);
+    expect(html).toMatch(/<desc[^>]*>21 GitHub contributions\./);
     expect(html).toContain("Complete months May 2012 to May 2012");
     expect(html).toContain("My contributions over time.");
     expect(html).toContain("My GitHub contribution calendar");
@@ -65,7 +69,7 @@ describe("CommitHistory", () => {
     };
     vi.mocked(getContributions).mockResolvedValue(history);
     const { container } = render(figure());
-    await waitFor(() => expect(container.querySelector("strong")?.textContent).toBe("60"));
+    await waitFor(() => expect(shownTotal(container)).toBe("60"));
     const chart = container.querySelector("svg");
     const hitArea = chart?.querySelector("[data-contribution-hit-area]");
     if (chart === null || hitArea == null) throw new Error("Expected an interactive chart");
@@ -94,8 +98,8 @@ describe("CommitHistory", () => {
     };
     const request = vi.mocked(getContributions).mockResolvedValue(next);
     const view = render(figure());
-    expect(view.container.querySelector("strong")?.textContent).toBe("21");
-    await waitFor(() => expect(view.container.querySelector("strong")?.textContent).toBe("0"));
+    expect(shownTotal(view.container)).toBe("21");
+    await waitFor(() => expect(shownTotal(view.container)).toBe("0"));
     expect(request).toHaveBeenCalledWith(
       expect.objectContaining({ signal: expect.any(AbortSignal) }),
     );
@@ -110,7 +114,7 @@ describe("CommitHistory", () => {
     const view = render(figure());
     await act(async () => {});
     expect(getContributions).toHaveBeenCalledTimes(1);
-    expect(view.container.querySelector("strong")?.textContent).toBe("21");
+    expect(shownTotal(view.container)).toBe("21");
   });
 
   it("keeps the snapshot if refreshing fails", async () => {
@@ -119,7 +123,7 @@ describe("CommitHistory", () => {
     const total = snapshot.months
       .reduce((sum, month) => sum + month.count, 0)
       .toLocaleString("en-US");
-    await waitFor(() => expect(view.container.querySelector("strong")?.textContent).toBe(total));
+    await waitFor(() => expect(shownTotal(view.container)).toBe(total));
   });
 });
 
