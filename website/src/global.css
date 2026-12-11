@@ -63,7 +63,9 @@
       ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji",
       "Segoe UI Symbol", "Noto Color Emoji";
     -webkit-tap-highlight-color: transparent;
-    /* Every block of text avoids a lone last word; headings even out their lines. */
+    /* Every block of text avoids a lone last word; headings even out their lines. A browser
+       without `pretty` drops that declaration and balances instead. */
+    text-wrap: balance;
     text-wrap: pretty;
   }
 
