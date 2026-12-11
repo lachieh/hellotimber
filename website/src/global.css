@@ -63,6 +63,12 @@
       ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji",
       "Segoe UI Symbol", "Noto Color Emoji";
     -webkit-tap-highlight-color: transparent;
+    /* Every block of text avoids a lone last word; headings even out their lines. */
+    text-wrap: pretty;
+  }
+
+  :is(h1, h2, h3, h4, h5, h6) {
+    text-wrap: balance;
   }
 
   hr {

@@ -83,7 +83,6 @@ const styles = stylex.create({
     transitionProperty: "text-decoration-color",
     transitionDuration: "150ms",
     transitionTimingFunction: ease.out,
-    textWrap: "pretty",
     outlineOffset: { default: null, ":focus-visible": 2 },
   },
   current: { color: color.ink, fontWeight: 650 },

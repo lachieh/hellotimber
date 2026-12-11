@@ -62,7 +62,6 @@ const styles = stylex.create({
     fontSize: typography.standfirst,
     fontWeight: 500,
     lineHeight: rhythm.five,
-    textWrap: "pretty",
   },
 });
 

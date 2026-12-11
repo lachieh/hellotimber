@@ -30,7 +30,6 @@ const styles = stylex.create({
     maxWidth: fields.bodyMeasure,
     fontSize: typography.reading,
     lineHeight: rhythm.five,
-    textWrap: "pretty",
   },
   table: { marginBottom: rhythm.three },
   key: { fontKerning: "auto" },

@@ -25,7 +25,6 @@ const styles = stylex.create({
   standfirst: {
     fontSize: typography.standfirst,
     lineHeight: rhythm.five,
-    textWrap: "pretty",
   },
 });
 

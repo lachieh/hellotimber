@@ -23,7 +23,6 @@ const styles = stylex.create({
   value: {
     fontSize: typography.body,
     lineHeight: rhythm.four,
-    textWrap: "pretty",
   },
 });
 

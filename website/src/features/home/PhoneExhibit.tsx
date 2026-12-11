@@ -93,7 +93,6 @@ const styles = stylex.create({
     fontSize: typography.label,
     lineHeight: rhythm.three,
     color: color.ink2,
-    textWrap: "pretty",
   },
   figure: { marginRight: "0.35em", color: color.ink, fontWeight: 600 },
   key: { color: color.ink, fontKerning: "auto" },

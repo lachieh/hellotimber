@@ -35,7 +35,6 @@ const styles = stylex.create({
     color: color.ink2,
     fontSize: typography.label,
     lineHeight: rhythm.three,
-    textWrap: "pretty",
     "::before": {
       content: '"Fig. " counter(figure)',
       marginRight: "0.5em",

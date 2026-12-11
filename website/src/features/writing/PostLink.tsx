@@ -46,7 +46,6 @@ const styles = stylex.create({
     boxShadow: `0 12px 32px -12px color-mix(in oklch, ${color.ink} 35%, transparent)`,
     fontSize: page.label,
     lineHeight: 1.4,
-    textWrap: "pretty",
     pointerEvents: "none",
     translate: `${-shift}px 0`,
   }),

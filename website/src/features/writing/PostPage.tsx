@@ -157,7 +157,6 @@ const styles = stylex.create({
     gap: rhythm.three,
     marginTop: { default: rhythm.six, [media.narrow]: rhythm.three },
     lineHeight: rhythm.five,
-    textWrap: "pretty",
   },
   foot: {
     maxWidth: fields.bodyMeasure,
