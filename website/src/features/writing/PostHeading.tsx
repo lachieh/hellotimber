@@ -19,7 +19,6 @@ const styles = stylex.create({
     fontWeight: 600,
     lineHeight: rhythm.five,
     letterSpacing: "-0.015em",
-    textWrap: "balance",
     scrollMarginTop: "1.5rem",
   },
   h3: {

@@ -11,7 +11,6 @@ const styles = stylex.create({
     fontWeight: 600,
     lineHeight: typography.displayLine,
     letterSpacing: "-0.03em",
-    textWrap: "balance",
   },
   // Align the heading's capitals, not its line box, with the top of the row.
   capitalsToRow: {
