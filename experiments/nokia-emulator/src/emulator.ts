@@ -3,15 +3,15 @@ import {
   describeStockScreen,
   type SyntheticNetwork,
   type SyntheticRing,
-} from "@hellotimber/nokia-os";
-import type { PhoneKey, PhoneSnapshot } from "@hellotimber/phone-core";
-import { hostClock, hostDate, hostTimestamp } from "@hellotimber/browser-phone/host-clock";
-import { imeiForHash } from "@hellotimber/browser-phone/imei";
+} from "@heywood.dev/nokia-os";
+import type { PhoneKey, PhoneSnapshot } from "@heywood.dev/phone-core";
+import { hostClock, hostDate, hostTimestamp } from "@heywood.dev/browser-phone/host-clock";
+import { imeiForHash } from "@heywood.dev/browser-phone/imei";
 import {
   loadEnglishT9,
   startPhoneRuntime,
   type PhoneRuntime,
-} from "@hellotimber/browser-phone/runtime";
+} from "@heywood.dev/browser-phone/runtime";
 import { appendLog, keyText, type LogEntry, type LogKind } from "./event-log";
 import {
   batteryBars,
@@ -22,7 +22,7 @@ import {
   signalBars,
   type WorldSettings,
 } from "./world";
-import { hostStorage, scopedStorage } from "@hellotimber/browser-phone/storage";
+import { hostStorage, scopedStorage } from "@heywood.dev/browser-phone/storage";
 
 /** The emulator keeps its EEPROM apart from the homepage phone's. */
 declare const __BUILD_HASH__: string | undefined;

@@ -4,7 +4,7 @@
 // hash, and a host's build downloads the package of the checkout it builds.
 //
 //   node scripts/release.ts tag     # the release tag of this checkout's inputs (CI)
-//   mise exec -- vp run @hellotimber/nokia-doom#fetch
+//   mise exec -- vp run @heywood.dev/nokia-doom#fetch
 //
 // `fetch` leaves a package already in `dist/` alone (a local build wins). A release that is
 // missing or fails its checks is left out with a warning and an exit code of 0: the host then
@@ -19,12 +19,12 @@ import { loadSdk } from "./sdk.ts";
 
 const ROOT = fileURLToPath(new URL("..", import.meta.url));
 const SDK_ROOT = dirname(
-  createRequire(import.meta.url).resolve("@hellotimber/nokia-games-sdk/package.json"),
+  createRequire(import.meta.url).resolve("@heywood.dev/nokia-games-sdk/package.json"),
 );
 
 /** Where the releases are; `NOKIA_DOOM_RELEASES` points a fork or a test at its own. */
 export const RELEASES =
-  process.env.NOKIA_DOOM_RELEASES ?? "https://github.com/lachieh/hellotimber/releases/download";
+  process.env.NOKIA_DOOM_RELEASES ?? "https://github.com/lachieh/heywood.dev/releases/download";
 
 /**
  * What the package's bytes follow from: the build script and its pins, the platform layer, the
@@ -92,7 +92,7 @@ async function fetchPackage(): Promise<void> {
   const leaveOut = (why: string): void =>
     console.warn(
       `Doom's package is not fetched (${why}): build it with zig instead ` +
-        `(vp run @hellotimber/nokia-doom#build), or a host lists no Doom.`,
+        `(vp run @heywood.dev/nokia-doom#build), or a host lists no Doom.`,
     );
   let text: string;
   try {

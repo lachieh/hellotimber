@@ -4,7 +4,7 @@
 // the fidelity standard (golden.ts, AGENTS.md), and events too short to hear are left out.
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import type { PhoneKey } from "@hellotimber/phone-core";
+import type { PhoneKey } from "@heywood.dev/phone-core";
 import {
   formatSoundState,
   parseSoundGolden,

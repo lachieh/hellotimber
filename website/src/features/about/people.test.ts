@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vite-plus/test";
-import { missingStockGlyphs } from "@hellotimber/nokia-os";
+import { missingStockGlyphs } from "@heywood.dev/nokia-os";
 import { PEOPLE, personByNumber } from "./people";
 
 describe("portfolio personas", () => {

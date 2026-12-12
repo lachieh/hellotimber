@@ -1,5 +1,5 @@
 {
-  "name": "@hellotimber/nokia-doom",
+  "name": "@heywood.dev/nokia-doom",
   "version": "0.0.0",
   "private": true,
   "license": "GPL-2.0-or-later",
@@ -13,7 +13,7 @@
     "demo": "vp dev demo --host --port 5310"
   },
   "devDependencies": {
-    "@hellotimber/nokia-games-sdk": "workspace:*",
+    "@heywood.dev/nokia-games-sdk": "workspace:*",
     "@types/node": "catalog:",
     "typescript": "catalog:",
     "vite-plus": "catalog:"

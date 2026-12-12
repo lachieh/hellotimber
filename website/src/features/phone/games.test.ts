@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { readFileSync } from "node:fs";
 import { createRequire } from "node:module";
-import { createStockPhone } from "@hellotimber/nokia-os";
+import { createStockPhone } from "@heywood.dev/nokia-os";
 import { afterEach, expect, it, vi } from "vite-plus/test";
 import { GAME_2048 } from "../games/2048";
 import { loadSiteGames, SITE_PACKAGES, type GameSource } from "./games";
@@ -11,7 +11,7 @@ type GameModule = Awaited<ReturnType<GameSource["install"]>>;
 const require = createRequire(import.meta.url);
 /** 2048's built package, as the site serves it. */
 const PACKAGE_2048 = readFileSync(
-  require.resolve("@hellotimber/nokia-games/examples/2048.nokia-game.json"),
+  require.resolve("@heywood.dev/nokia-games/examples/2048.nokia-game.json"),
   "utf8",
 );
 

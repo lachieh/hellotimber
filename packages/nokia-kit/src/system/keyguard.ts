@@ -5,8 +5,8 @@
 //
 // Durations are the generated widget timelines' (plan 25's resource registration); the lock
 // window and the leads before the hint and `Keypad active` are the goldens' (tests check them).
-import type { Phone, PhoneKey, ScreenModel } from "@hellotimber/phone-core";
-import { Framebuffer } from "@hellotimber/phone-screen";
+import type { Phone, PhoneKey, ScreenModel } from "@heywood.dev/phone-core";
+import { Framebuffer } from "@heywood.dev/phone-screen";
 import { attachDescription, describeWidget } from "../ui/display/describe";
 import { paintWidget, type KeyguardModel } from "../ui/display/widgets";
 import { KEYPAD_LOCKED_LINES } from "../ui/display/widgets/keyguard";

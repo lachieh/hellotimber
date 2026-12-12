@@ -1,7 +1,7 @@
 // The lights port (plan 25 D1, Task 4): its contract rules, the comparison's failure output, and
 // the timeout, key, boot and power-key goldens driven through a stock phone.
 import { describe, expect, it } from "vite-plus/test";
-import type { PhoneKey } from "@hellotimber/phone-core";
+import type { PhoneKey } from "@heywood.dev/phone-core";
 import type { LightsGolden } from "../scripts/lights-format.ts";
 import { createStockPhoneWith } from "../src/firmware/phone";
 import type { StockLightEvent } from "../src/index";

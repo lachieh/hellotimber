@@ -4,8 +4,8 @@
 // controls are a panel (demo/panels/, registered in demo/panels/index.ts): the operator and boot,
 // the EEPROM in localStorage and the SIM (plan 15), WebAudio and vibration (plan 16), extra and
 // user games (plan 28), and the dev-only golden overlay.
-import type { Phone, PhoneKey, ScreenModel } from "@hellotimber/phone-core";
-import { createScreenRenderer, type ScreenRenderer } from "@hellotimber/phone-screen";
+import type { Phone, PhoneKey, ScreenModel } from "@heywood.dev/phone-core";
+import { createScreenRenderer, type ScreenRenderer } from "@heywood.dev/phone-screen";
 import { createStockPhone, paintStockScreen, type StockPhoneConfig } from "../src/index";
 import type { DemoHost, DemoPanel, DemoSlots } from "./panel";
 import * as PANELS from "./panels/index";

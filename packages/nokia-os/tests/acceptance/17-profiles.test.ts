@@ -3,9 +3,9 @@
 // active profile, names and Tones values seeded) and replays its keys. Timelines (some replay
 // another recording's timing: the Activate notes are the virgin tree recordings' timelines)
 // compare by the fidelity standard (tests/support/golden.ts); stills compare pixels exactly.
-import type { PhoneKey } from "@hellotimber/phone-core";
+import type { PhoneKey } from "@heywood.dev/phone-core";
 import { PROFILE_SLUGS, type ProfileSlug } from "../../src/firmware/features/profiles";
-import { MULTITAP_KEYS } from "@hellotimber/nokia-kit/ui/text/keys";
+import { MULTITAP_KEYS } from "@heywood.dev/nokia-kit/ui/text/keys";
 import { THIN_GLYPH_PAGES } from "../../scripts/capture-sets/17-profiles.ts";
 import { acceptancePlan, type Scenario } from "../support/acceptance.ts";
 import { recordingScenario, type RecordingKey } from "../support/calculator.ts";

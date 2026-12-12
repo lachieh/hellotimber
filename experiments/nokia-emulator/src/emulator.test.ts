@@ -1,10 +1,10 @@
-import { stockMenuFor } from "@hellotimber/nokia-os";
+import { stockMenuFor } from "@heywood.dev/nokia-os";
 import { describe, expect, it } from "vite-plus/test";
 import { appendLog, formatElapsed, keyText, logAsText, type LogEntry } from "./event-log";
 import { ancestorPaths, countNodes, menuTree } from "./menu-tree";
 import { INITIAL_PANEL, panelReducer } from "./panel-state";
 import { batteryBars, formatOffset, shiftedDate, signalBars } from "./world";
-import { memoryStorage, scopedStorage } from "@hellotimber/browser-phone/storage";
+import { memoryStorage, scopedStorage } from "@heywood.dev/browser-phone/storage";
 
 describe("panel state", () => {
   it("toggles open and closed, keeping the tab", () => {

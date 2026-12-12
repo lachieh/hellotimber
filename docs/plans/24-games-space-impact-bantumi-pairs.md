@@ -33,7 +33,7 @@ open; none of those partial slices completes its task. The 2026-10-29 checkpoint
 ## Goal
 
 Make Space impact (`Games › Space impact › New game`, node 8-2-1) playable in
-`@hellotimber/nokia-os`, pixel- and timing-faithful to the v6.39 captures:
+`@heywood.dev/nokia-os`, pixel- and timing-faithful to the v6.39 captures:
 
 - gameplay: the ship, every key the firmware reads, shots, the three special weapons, bonus
   pickups, the shield, lives, the scrolling terrain, all eight levels with their enemy waves and
@@ -469,7 +469,7 @@ stills first (Deviation in Task 3).
 
 - Run commands from the repo root with `mise exec --`.
 - TDD: write the failing test first wherever the task names tests.
-- After each task: `mise exec -- vp check --fix` and `mise exec -- vp run @hellotimber/nokia-os#test`
+- After each task: `mise exec -- vp check --fix` and `mise exec -- vp run @heywood.dev/nokia-os#test`
   (every golden must still pass). Tasks 2, 11 and 14 also run `mise exec -- vp run -r test` and
   `mise exec -- vp run website#build`.
 - Commit rule: run `mise exec -- vp check --fix` yourself, stage files by explicit path, then
@@ -1339,7 +1339,7 @@ module, `src/widgets/game-over.ts`, `src/widgets/level-bar.ts`, `src/firmware/cu
       `RESTORE_KEEPS` adds them.
 - [x] Remove `src/games/snake/seed.ts` and the generator from `rng.ts` (no re-exports; plan 23's
       callers import the new modules).
-- [x] `mise exec -- vp run @hellotimber/nokia-os#test`, `vp run -r test`, `vp run website#build`,
+- [x] `mise exec -- vp run @heywood.dev/nokia-os#test`, `vp run -r test`, `vp run website#build`,
       `vp check --fix`.
 - [x] Commit: `feat(nokia-os): shared game random, suspend slot, endings and level pages`.
 
@@ -3278,7 +3278,7 @@ supersedes the earlier checkpoint's stop on the missing bindings file.
       S1 goldens at their clocks.
 - [ ] Remove `8-2-1` from `PLACEHOLDER_OWNERS`; the widget tests replay `nokeys` (to the menu), the
       pause goldens and `tree/08-games/8-2-1.leaf`.
-- [ ] `mise exec -- vp run @hellotimber/nokia-os#test`, `vp run -r test`, `vp run website#build`.
+- [ ] `mise exec -- vp run @heywood.dev/nokia-os#test`, `vp run -r test`, `vp run website#build`.
 - [ ] Commit: `feat(nokia-os): playable Space impact with game over, top score and Continue`.
 
 ### Task 12 - Sounds and vibration (TDD against sound goldens)
@@ -3314,7 +3314,7 @@ supersedes the earlier checkpoint's stop on the missing bindings file.
 `docs/plans/README.md`, this plan.
 
 - [ ] Demo: digits, `*` and `#` reach the game; verify with `mise exec -- vp run
-@hellotimber/nokia-os#demo` and `agent-browser` (headless: drive via the `[role=status]` line,
+@heywood.dev/nokia-os#demo` and `agent-browser` (headless: drive via the `[role=status]` line,
       Skip boot): Games › Space impact, New game, fire, move, Navi, Continue, die to game over, Top
       score.
 - [ ] README: the engine (D2), level reconstruction (D3, D4), seeds (D5, D6), the seams (D10-D14).

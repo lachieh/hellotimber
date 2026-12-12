@@ -1,4 +1,4 @@
-import { encodeBase64 } from "@hellotimber/nokia-games-sdk";
+import { encodeBase64 } from "@heywood.dev/nokia-games-sdk";
 import { expect, it } from "vite-plus/test";
 import { packageText } from "../scripts/build.ts";
 import { packageProblem, releaseTag } from "../scripts/release.ts";

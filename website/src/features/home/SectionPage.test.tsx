@@ -67,7 +67,7 @@ it("puts the experiment links in the HTML without starting the phone", async () 
   expect(entries).toHaveLength(4);
   for (const [title, slug, datetime, label] of [
     ["Nokia 3310 emulator", "nokia-emulator", "2026-11-03", "3 Nov 2026"],
-    ["Hellotimber website, 2017", "hellotimber-website-2017", "2017-07-09", "9 Jul 2017"],
+    ["Personal website, 2017", "website-2017", "2017-07-09", "9 Jul 2017"],
     ["Scatman for twelve Nokia 3310s", "scatman", "2026-11-10", "10 Nov 2026"],
     ["Scatman for eight voices", "scatman-chimera", "2026-11-10", "10 Nov 2026"],
   ]) {

@@ -1,6 +1,6 @@
 // The pure parts of the figures: the menu tree a StateMachine draws, where the phone's focus is in
 // it, and the key sequences a KeyReplay plays. No phone code: the figures load that lazily.
-import type { PhoneKey, ScreenModel } from "@hellotimber/phone-core";
+import type { PhoneKey, ScreenModel } from "@heywood.dev/phone-core";
 
 /** A tree node as a firmware gives it (`Firmware.tree`). */
 export interface TreeSource {

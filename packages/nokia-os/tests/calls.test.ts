@@ -1,15 +1,15 @@
 // Plan 22 Task 8: the telephone's contract with the host (D5, D10) through a stock phone: what
 // `dial` receives when Calling shows, a host that refuses the call, and rings.
-import type { PhoneKey } from "@hellotimber/phone-core";
+import type { PhoneKey } from "@heywood.dev/phone-core";
 import { describe, expect, it } from "vite-plus/test";
 import type {
   StockCallControl,
   StockCallLink,
   StockOutgoingCall,
-} from "@hellotimber/phone-services/calls/network";
+} from "@heywood.dev/phone-services/calls/network";
 import { describeStockScreen } from "../src/index";
-import { CALL_TIMINGS } from "@hellotimber/phone-services/calls/telephone";
-import { createSyntheticNetwork } from "@hellotimber/phone-services/messaging/network";
+import { CALL_TIMINGS } from "@heywood.dev/phone-services/calls/telephone";
+import { createSyntheticNetwork } from "@heywood.dev/phone-services/messaging/network";
 import { standbyRig, type Rig } from "./support/rig.ts";
 
 function typeNumber(rig: Rig, keys: string): void {

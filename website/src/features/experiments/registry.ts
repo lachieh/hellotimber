@@ -1,4 +1,4 @@
-import type { ExperimentDefinition } from "@hellotimber/experiments";
+import type { ExperimentDefinition } from "@heywood.dev/experiments";
 
 type RegisteredExperiment = ExperimentDefinition<readonly string[]>;
 
@@ -6,7 +6,7 @@ export function registerExperiments(entries: readonly (readonly [string, Registe
   const registry = new Map<string, RegisteredExperiment>();
   const packageNames = new Map<string, string>();
   for (const [name, experiment] of entries) {
-    const slug = experiment.slug ?? name.replace(/^@hellotimber\/experiment-/, "");
+    const slug = experiment.slug ?? name.replace(/^@heywood\.dev\/experiment-/, "");
     if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)) {
       throw new Error(`Invalid experiment slug "${slug}" in ${name}`);
     }

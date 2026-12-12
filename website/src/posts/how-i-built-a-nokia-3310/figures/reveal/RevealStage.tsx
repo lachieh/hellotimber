@@ -1,6 +1,6 @@
 import * as stylex from "@stylexjs/stylex";
 // The 3D half of the RevealScrubber, in its own chunk: three.js and the model load only for it.
-import { PhoneStage, type FormPose } from "@hellotimber/phone-3d";
+import { PhoneStage, type FormPose } from "@heywood.dev/phone-3d";
 import { useMemo } from "react";
 
 const styles = stylex.create({ stage: { width: "100%", height: "100%" } });

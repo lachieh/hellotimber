@@ -1,4 +1,4 @@
-import { Framebuffer, type Bitmap } from "@hellotimber/phone-screen";
+import { Framebuffer, type Bitmap } from "@heywood.dev/phone-screen";
 import { STOCK_FONTS } from "../resources";
 import { paintDottedBorder } from "./unsupported";
 

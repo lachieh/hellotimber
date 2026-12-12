@@ -1,7 +1,7 @@
 import type {
   StockServiceControl,
   StockServiceResult,
-} from "@hellotimber/phone-services/calls/services";
+} from "@heywood.dev/phone-services/calls/services";
 import { expectLcd, expectTimeline } from "./golden.ts";
 import { goldenImage, loadGolden } from "./goldens.ts";
 import { recordTimeline, type Scenario } from "./acceptance.ts";

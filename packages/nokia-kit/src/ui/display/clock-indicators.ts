@@ -1,8 +1,8 @@
 // Plan 21 D10: what standby draws for the clock: the 12-hour mark after the time (am high, pm
 // low) and the indicators left of it (stopwatch, countdown, alarm), measured on the plan21
 // standby stills.
-import type { ScreenModel } from "@hellotimber/phone-core";
-import { textWidth, type Framebuffer } from "@hellotimber/phone-screen";
+import type { ScreenModel } from "@heywood.dev/phone-core";
+import { textWidth, type Framebuffer } from "@heywood.dev/phone-screen";
 import { STOCK_FONTS, WIDGET_SPRITES } from "../resources";
 
 /** The clock's last digit cell ends here (display/standby.ts). */

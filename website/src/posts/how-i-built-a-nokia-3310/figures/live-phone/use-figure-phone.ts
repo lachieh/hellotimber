@@ -1,6 +1,6 @@
 // A figure's live phone in React: loaded once the figure nears the screen, ticked by the frame
 // clock only while it's in view, its LCD painted into a canvas the figure shows.
-import type { PhoneKey, ScreenModel } from "@hellotimber/phone-core";
+import type { PhoneKey, ScreenModel } from "@heywood.dev/phone-core";
 import {
   createContext,
   createElement,
@@ -74,9 +74,9 @@ export function useFigurePhone({
     let cancelled = false;
     setStatus("loading");
     const english = t9
-      ? import("@hellotimber/browser-phone/runtime").then(({ loadEnglishT9 }) => loadEnglishT9())
+      ? import("@heywood.dev/browser-phone/runtime").then(({ loadEnglishT9 }) => loadEnglishT9())
       : Promise.resolve(undefined);
-    Promise.all([import("./figure-phone"), import("@hellotimber/phone-screen"), english])
+    Promise.all([import("./figure-phone"), import("@heywood.dev/phone-screen"), english])
       .then(([{ createFigurePhone }, { createScreenRenderer }, dictionary]) => {
         if (cancelled) return;
         const next = createFigurePhone({ firmware, start, english: dictionary });

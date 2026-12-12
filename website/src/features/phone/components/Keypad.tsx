@@ -1,14 +1,14 @@
 import * as stylex from "@stylexjs/stylex";
 import type { StyleXStyles } from "@stylexjs/stylex";
-import { color } from "@hellotimber/ui/tokens/color.stylex";
-import { ease, media } from "@hellotimber/ui/tokens/rhythm.stylex";
+import { color } from "@heywood.dev/ui/tokens/color.stylex";
+import { ease, media } from "@heywood.dev/ui/tokens/rhythm.stylex";
 import { PhoneLayoutContext } from "./PhoneFrame";
-import type { PhoneKey } from "@hellotimber/phone-core";
-import { boundsOf, SKETCH_KEYS } from "@hellotimber/phone-3d/sketch";
+import type { PhoneKey } from "@heywood.dev/phone-core";
+import { boundsOf, SKETCH_KEYS } from "@heywood.dev/phone-3d/sketch";
 import { use, useId, useState, type PointerEvent } from "react";
-import { keyName } from "@hellotimber/browser-phone/keyboard";
-import { NO_FORM_RESTORE } from "@hellotimber/ui/figures/Figure";
-import { focus } from "@hellotimber/ui/tokens/focus";
+import { keyName } from "@heywood.dev/browser-phone/keyboard";
+import { NO_FORM_RESTORE } from "@heywood.dev/ui/figures/Figure";
+import { focus } from "@heywood.dev/ui/tokens/focus";
 import { usePhone } from "./phone-handle";
 
 const styles = stylex.create({

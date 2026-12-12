@@ -1,5 +1,5 @@
 import { PERSONAS, type Persona } from "../about/people";
-import { missingStockGlyphs } from "@hellotimber/nokia-os";
+import { missingStockGlyphs } from "@heywood.dev/nokia-os";
 
 /**
  * Pure logic behind POST /api/sms (plan 08). Kept out of the route file so

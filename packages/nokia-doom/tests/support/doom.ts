@@ -9,7 +9,7 @@ import {
   type GameKey,
   type GameSession,
   type GameStart,
-} from "@hellotimber/nokia-games-sdk";
+} from "@heywood.dev/nokia-games-sdk";
 import { DEFAULT_START } from "../../scripts/session.ts";
 import { DOOM_MANIFEST, DOOM_WASM_URL } from "../../src/index.ts";
 
@@ -20,7 +20,7 @@ export const BUILT = existsSync(DOOM_WASM_URL);
 export function suiteName(name: string): string {
   return BUILT
     ? name
-    : `${name} (skipped: dist/doom.wasm is absent; run \`vp run @hellotimber/nokia-doom#build\`)`;
+    : `${name} (skipped: dist/doom.wasm is absent; run \`vp run @heywood.dev/nokia-doom#build\`)`;
 }
 
 export function doomWasm(): Uint8Array {

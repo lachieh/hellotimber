@@ -1,14 +1,14 @@
 // Drive the stock clock as plan 21's captures did (`gen_v639_plan21.py`): a phone on a scripted
 // host clock, the generator's navigation, and each recording's keys (CLOCK_RECORDINGS) pressed on
 // the rows their redraw starts (plan 14 D8: no redraw latency).
-import type { PhoneKey } from "@hellotimber/phone-core";
+import type { PhoneKey } from "@heywood.dev/phone-core";
 import {
   CLOCK_RECORDINGS,
   type ClockRecording,
 } from "../../scripts/capture-sets/21-clock-and-reminders.ts";
-import { Framebuffer, textWidth } from "@hellotimber/phone-screen";
+import { Framebuffer, textWidth } from "@heywood.dev/phone-screen";
 import { createMemoryStorage, type StockStorage } from "../../src/index";
-import { STOCK_FONTS } from "@hellotimber/nokia-kit/ui/resources";
+import { STOCK_FONTS } from "@heywood.dev/nokia-kit/ui/resources";
 import { LCD_HEIGHT, LCD_WIDTH } from "../../scripts/golden-format.ts";
 import {
   expectLcd,

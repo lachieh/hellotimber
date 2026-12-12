@@ -1,4 +1,4 @@
-import type { StatusLevel } from "@hellotimber/phone-core";
+import type { StatusLevel } from "@heywood.dev/phone-core";
 
 /**
  * The phone's standby battery ladder for a charge in percent: no bars only when empty, then one

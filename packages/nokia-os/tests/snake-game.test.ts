@@ -2,15 +2,15 @@
 // clock without the kernel (tests/support/flow-rig.ts) and compared with the gameplay goldens:
 // ticks, the grace, the death blink, game over, suspend and Continue, and the cues (their sound
 // and vibration against the captures: tests/sound-games.test.ts and the `sound/game/*` goldens).
-import type { PhoneKey } from "@hellotimber/phone-core";
+import type { PhoneKey } from "@heywood.dev/phone-core";
 import { describe, expect, it } from "vite-plus/test";
 import { isBoardFrame } from "../scripts/game-capture-set.ts";
-import type { StockCue } from "@hellotimber/nokia-kit/system/cues";
+import type { StockCue } from "@heywood.dev/nokia-kit/system/cues";
 import { createMemorySettings, virginSettings } from "../src/firmware/settings";
-import { snakeRender, stepSnake } from "@hellotimber/nokia-kit/apps/games/snake/engine";
-import { Framebuffer } from "@hellotimber/phone-screen";
-import { paintWidget } from "@hellotimber/nokia-kit/ui/display/widgets";
-import { GAME_CUES, SNAKE_PERIODS } from "@hellotimber/nokia-kit/ui/resources";
+import { snakeRender, stepSnake } from "@heywood.dev/nokia-kit/apps/games/snake/engine";
+import { Framebuffer } from "@heywood.dev/phone-screen";
+import { paintWidget } from "@heywood.dev/nokia-kit/ui/display/widgets";
+import { GAME_CUES, SNAKE_PERIODS } from "@heywood.dev/nokia-kit/ui/resources";
 import { gameOver } from "../src/widgets/game-over";
 import { createStockGames, type StockGames } from "../src/firmware/features/games";
 import { snakeGame, SNAKE_SETTINGS, type SuspendedSnake } from "../src/widgets/snake";

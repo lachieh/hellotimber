@@ -1,5 +1,5 @@
 {
-  "name": "@hellotimber/nokia-os",
+  "name": "@heywood.dev/nokia-os",
   "version": "0.0.0",
   "private": true,
   "type": "module",
@@ -24,15 +24,15 @@
     "build-t9-dictionary": "node scripts/build-t9-dictionary.ts"
   },
   "dependencies": {
-    "@hellotimber/nokia-games-sdk": "workspace:*",
-    "@hellotimber/nokia-kit": "workspace:*",
-    "@hellotimber/phone-core": "workspace:*",
-    "@hellotimber/phone-screen": "workspace:*",
-    "@hellotimber/phone-services": "workspace:*"
+    "@heywood.dev/nokia-games-sdk": "workspace:*",
+    "@heywood.dev/nokia-kit": "workspace:*",
+    "@heywood.dev/phone-core": "workspace:*",
+    "@heywood.dev/phone-screen": "workspace:*",
+    "@heywood.dev/phone-services": "workspace:*"
   },
   "devDependencies": {
-    "@hellotimber/nokia-games": "workspace:*",
-    "@hellotimber/nokia-games-sandbox": "workspace:*",
+    "@heywood.dev/nokia-games": "workspace:*",
+    "@heywood.dev/nokia-games-sandbox": "workspace:*",
     "@types/node": "catalog:",
     "typescript": "catalog:",
     "vite-plus": "catalog:"

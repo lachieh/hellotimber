@@ -1,6 +1,6 @@
-import type { StatusLevel } from "@hellotimber/phone-core";
-import { missingStockGlyphs, STOCK_FONTS } from "@hellotimber/nokia-kit/ui/resources";
-import { textWidth } from "@hellotimber/phone-screen";
+import type { StatusLevel } from "@heywood.dev/phone-core";
+import { missingStockGlyphs, STOCK_FONTS } from "@heywood.dev/nokia-kit/ui/resources";
+import { textWidth } from "@heywood.dev/phone-screen";
 
 /** What the System tab sets about the phone's surroundings. */
 export interface WorldSettings {

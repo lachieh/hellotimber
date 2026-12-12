@@ -3,7 +3,7 @@
 > **For agentic workers:** execute task-by-task; tick checkboxes; commit per task.
 > If this plan contradicts VISION.md, AGENTS.md, or the code, STOP and report.
 
-**Prerequisites:** plans 13, 14 and 15 complete (`@hellotimber/nokia-os` with the whole v6.39
+**Prerequisites:** plans 13, 14 and 15 complete (`@heywood.dev/nokia-os` with the whole v6.39
 tree, stock widgets, the flow host, the storage port and EEPROM records, the welcome-note boot
 gate). Plan 16 (sound) runs concurrently: this plan does not touch its files; the one call into it
 is conditional (D15).
@@ -18,7 +18,7 @@ the canonical recaptures Task 0 writes to `$REF/captures/6.39/plan18/`. Read
 
 ## Goal
 
-Give `@hellotimber/nokia-os` the stock v6.39 text entry and the SMS features built on it, pixel-
+Give `@heywood.dev/nokia-os` the stock v6.39 text entry and the SMS features built on it, pixel-
 and timing-faithful to the captures:
 
 - **multi-tap text entry** exactly as the firmware does it: every key's character cycle
@@ -307,7 +307,7 @@ port is the only way in or out.
 
 Task 1 writes these into `VISION.md`.
 
-### `@hellotimber/phone-core` (additive, opt-in)
+### `@heywood.dev/phone-core` (additive, opt-in)
 
 ```ts
 export interface PhoneConfig<Metadata = unknown> {
@@ -333,7 +333,7 @@ export interface Phone {
 }
 ```
 
-### `@hellotimber/nokia-os` (additive)
+### `@heywood.dev/nokia-os` (additive)
 
 ```ts
 /** Plan 18: one SMS as the phone sees it: a typed recipient number/address and text. */
@@ -848,7 +848,7 @@ pipeline and cross-plan acceptance driver registrations also need their owners. 
 - [x] Run `import-captures` twice; the second run changes nothing. Record fixture counts, images and
       bytes in a completion note (budget guide: ≤ 2 MB of new text grids; glyph sheets dominate, so
       crop nothing but keep one image per character).
-- [x] `mise exec -- vp run @hellotimber/nokia-os#test`, `mise exec -- vp check --fix`.
+- [x] `mise exec -- vp run @heywood.dev/nokia-os#test`, `mise exec -- vp check --fix`.
 - [x] Commit: `feat(nokia-os): import text entry and SMS goldens (plan 18)`.
 
 Deviation: **Task 2 (paths, plan 29 conventions):** the table is `scripts/messages-capture-set.ts`
@@ -964,7 +964,7 @@ with no diff.
       `navigate()` while it runs deactivates it (`navigate`); an exception in `createSession` shows the
       `App error` reader as for any application.
 - [x] Existing tests pass unchanged; configs without the seams produce identical models.
-- [x] `mise exec -- vp run @hellotimber/phone-core#test`, `vp run -r test`, `vp run website#build`,
+- [x] `mise exec -- vp run @heywood.dev/phone-core#test`, `vp run -r test`, `vp run website#build`,
       `vp check --fix`.
 - [x] Commit: `feat(phone-core): standby indicators and notices that open an application`.
 
@@ -1092,7 +1092,7 @@ undefined)` and `Welcome note erased`; the empty cases per Task 0 W. The editor 
 - [x] 2-7-1-1, 2-7-2-1, 2-9: number entry on the stored text; OK writes it and plays its note, then
       the page (Task 0 M); the virgin values stay as plan 14 captured.
 - [x] Remove `6-2-3` from both placeholder tables (if Task 2 has not).
-- [x] `mise exec -- vp run @hellotimber/nokia-os#test`, `vp check --fix`.
+- [x] `mise exec -- vp run @heywood.dev/nokia-os#test`, `vp check --fix`.
 - [x] Commit: `feat(nokia-os): Welcome note editor and editable centre and voice mailbox numbers`.
 
 Deviation: **Task 8 (paths, plan 29 features):** the Welcome note editor is the settings feature's
@@ -1140,7 +1140,7 @@ PROBE_TOLERANCE_MS.
 - [x] `createStockPhone`: builds the store over the phone's EEPROM and SIM, subscribes the network
       (default synthetic), unsubscribes nothing (the phone lives as long as the host keeps it;
       document it). Export `createSyntheticNetwork` and the types from `src/index.ts`.
-- [x] `mise exec -- vp run @hellotimber/nokia-os#test`, `vp check --fix`.
+- [x] `mise exec -- vp run @heywood.dev/nokia-os#test`, `vp check --fix`.
 - [x] Commit: `feat(nokia-os): messages record and host network port`.
 
 Deviation: **Task 9 (paths and wiring):** the record is the messages feature's (`records`), not a
@@ -1297,7 +1297,7 @@ opened now takes the digits typed into it, as the firmware does, and the replay 
       `19`, `22`). Delete `awaitsPlan18Scenario`.
 - [x] Every asserted golden passes (pixels exact; timelines ±2 ms, or the stated tolerance where a
       scenario replays another recording's timing). New `KNOWN_GAPS` need a reason.
-- [x] `mise exec -- vp run @hellotimber/nokia-os#test`, `vp run -r test`, `vp check --fix`. Report the
+- [x] `mise exec -- vp run @heywood.dev/nokia-os#test`, `vp run -r test`, `vp check --fix`. Report the
       suite's run time (keep it under ≈25 s).
 - [x] Commit: `test(nokia-os): drive text entry and SMS against their goldens`.
 
@@ -1328,7 +1328,7 @@ recordings, each golden read once).
 
 - [x] Demo: `network: createSyntheticNetwork()`; a "Receive SMS" form (number, text; the timestamp
       from the browser's clock) calling `deliver`; a list of sent SMS; the golden overlay lists the
-      new goldens. Verify with `mise exec -- vp run @hellotimber/nokia-os#demo` and `agent-browser`
+      new goldens. Verify with `mise exec -- vp run @heywood.dev/nokia-os#demo` and `agent-browser`
       (headless: drive through the `[role=status]` line, Skip boot): Dictionary off, type `Hi` with
       multi-tap, Send to a number (`Sending message`, `Message sent`), Save, Outbox; receive an SMS
       (notice, Read, the view, Details); Welcome note Save, power cycle, the note at boot.

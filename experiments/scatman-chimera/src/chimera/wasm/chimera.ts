@@ -26,7 +26,7 @@ export function initChimera(source?: BufferSource | string): Promise<void> {
     let mod: WebAssembly.Module;
     if (source && typeof source !== "string") mod = await WebAssembly.compile(source);
     else {
-      // hellotimber: the host serves the engine itself and passes its URL (no bundled build here)
+      // heywood.dev: the host serves the engine itself and passes its URL (no bundled build here)
       if (source === undefined) throw new Error("engine: pass the wasm's URL or bytes");
       const url = source;
       const res = await fetch(url);

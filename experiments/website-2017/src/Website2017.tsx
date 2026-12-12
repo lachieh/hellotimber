@@ -1,17 +1,17 @@
 import * as stylex from "@stylexjs/stylex";
-import { instrument } from "@hellotimber/ui/tokens/color.stylex";
-import { instrumentStyles } from "@hellotimber/ui/controls/instrument";
-import { NumberText } from "@hellotimber/ui/controls/Readout";
-import { Dock, Panel, PanelBar, PanelBody } from "@hellotimber/ui/controls/Dock";
-import { Field, FieldInput } from "@hellotimber/ui/controls/Field";
-import { Hint } from "@hellotimber/ui/controls/Hint";
-import { IconButton } from "@hellotimber/ui/controls/Button";
+import { instrument } from "@heywood.dev/ui/tokens/color.stylex";
+import { instrumentStyles } from "@heywood.dev/ui/controls/instrument";
+import { NumberText } from "@heywood.dev/ui/controls/Readout";
+import { Dock, Panel, PanelBar, PanelBody } from "@heywood.dev/ui/controls/Dock";
+import { Field, FieldInput } from "@heywood.dev/ui/controls/Field";
+import { Hint } from "@heywood.dev/ui/controls/Hint";
+import { IconButton } from "@heywood.dev/ui/controls/Button";
 import { PanelRightClose, PanelRightOpen, RotateCcw, SlidersHorizontal } from "lucide-react";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
-import { Icon } from "@hellotimber/ui/controls/Icon";
-import { Section } from "@hellotimber/ui/controls/Section";
-import { Slider } from "@hellotimber/ui/controls/Slider";
-import type { ExperimentRouter } from "@hellotimber/experiments";
+import { Icon } from "@heywood.dev/ui/controls/Icon";
+import { Section } from "@heywood.dev/ui/controls/Section";
+import { Slider } from "@heywood.dev/ui/controls/Slider";
+import type { ExperimentRouter } from "@heywood.dev/experiments";
 import { createCanvas2017 } from "./canvas";
 import { DEFAULT_2017, type Settings2017 } from "./model";
 

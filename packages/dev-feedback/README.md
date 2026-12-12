@@ -1,4 +1,4 @@
-# @hellotimber/dev-feedback
+# @heywood.dev/dev-feedback
 
 Dev-server tools for leaving notes on a running site. A dock in the corner of the page lets you
 pick an element and write a note about it; the dev server appends each note to a JSONL file for
@@ -15,7 +15,7 @@ The dev server's side is a Vite plugin:
 
 ```ts
 // vite.config.ts
-import { feedbackInbox, mdxInspector } from "@hellotimber/dev-feedback/vite";
+import { feedbackInbox, mdxInspector } from "@heywood.dev/dev-feedback/vite";
 
 export default defineConfig({
   plugins: [
@@ -35,7 +35,7 @@ export default defineConfig({
 The browser's side is one component. Render it in dev only:
 
 ```tsx
-import { FeedbackPicker } from "@hellotimber/dev-feedback";
+import { FeedbackPicker } from "@heywood.dev/dev-feedback";
 
 // `review` is a selector for the element whose paragraphs and headings the suggestions are
 // about. Pass it only on the page that renders `source`; leave it out everywhere else.
@@ -66,5 +66,5 @@ written, and an edit that lost a race with another write to the file is rejected
 ## Tests
 
 ```sh
-vp run @hellotimber/dev-feedback#test
+vp run @heywood.dev/dev-feedback#test
 ```

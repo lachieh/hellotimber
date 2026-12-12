@@ -10,7 +10,7 @@ import {
   checkRemoteReplay,
   parseReplay,
   remoteGameModule,
-} from "@hellotimber/nokia-games-sdk";
+} from "@heywood.dev/nokia-games-sdk";
 import { WORKER_RUNTIME_FILE, workerRuntimeModule } from "../scripts/bundle-worker";
 import { SES_SOURCE } from "../src/generated/ses-source";
 import { WORKER_RUNTIME } from "../src/generated/worker-runtime";

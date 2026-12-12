@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { afterEach, expect, it, vi } from "vite-plus/test";
-import { memoryStorage } from "@hellotimber/browser-phone/storage";
+import { memoryStorage } from "@heywood.dev/browser-phone/storage";
 import { createConversation } from "./conversation";
 
 afterEach(() => {

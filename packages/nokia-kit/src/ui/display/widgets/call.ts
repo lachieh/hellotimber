@@ -1,7 +1,7 @@
 // The telephone's screens (plan 22; docs/specs/stock/calls.md): standby number entry, Calling,
 // the call screen, the ringing screen and the in-call Volume. Each draws over standby's frame: the
 // signal and battery ladders and the clock (the ringing screen has no clock, Volume no frame).
-import { textWidth, type Framebuffer } from "@hellotimber/phone-screen";
+import { textWidth, type Framebuffer } from "@heywood.dev/phone-screen";
 import { STATUS_SPRITES, STOCK_FONTS, WIDGET_SPRITES, type StockSprite } from "../../resources";
 import { SOFTKEY_TOP } from "../standby";
 

@@ -1,12 +1,12 @@
 // The test-support decoder that reads a Snake II screen back into cells (plan 23 Task 5, D5.3),
 // checked on synthetic frames painted from known cells with the Task 4 sprites.
-import type { Bitmap } from "@hellotimber/phone-screen";
+import type { Bitmap } from "@heywood.dev/phone-screen";
 import { describe, expect, it } from "vite-plus/test";
 import {
   SNAKE_MAZES,
   SNAKE_SPRITES,
   type SnakeSpriteId,
-} from "@hellotimber/nokia-kit/ui/resources";
+} from "@heywood.dev/nokia-kit/ui/resources";
 import { decodeBoard } from "./support/snake-decode";
 import { loadGolden } from "./support/goldens";
 

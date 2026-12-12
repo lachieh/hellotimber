@@ -2,13 +2,13 @@
 // the stock code entry, and an accepted code opens the leaf's flow; Phone security stores a
 // single choice behind the code. The security code itself is the handset's
 // (`nokia-kit/src/system/security.ts`).
-import { codeEntry, codeError, maskedEntry } from "@hellotimber/nokia-kit/system/code-entry";
-import type { Flow, Widget } from "@hellotimber/nokia-kit/ui/widgets/flow";
-import { note } from "@hellotimber/nokia-kit/ui/widgets/note";
+import { codeEntry, codeError, maskedEntry } from "@heywood.dev/nokia-kit/system/code-entry";
+import type { Flow, Widget } from "@heywood.dev/nokia-kit/ui/widgets/flow";
+import { note } from "@heywood.dev/nokia-kit/ui/widgets/note";
 import { OptionListWidget } from "../../widgets/option-list";
-import { splitPromptLines } from "@hellotimber/nokia-kit/ui/widgets/prompt";
-import { SECURITY_CODE_DIGITS } from "@hellotimber/nokia-kit/system/security";
-import { timelineByName } from "@hellotimber/nokia-kit/ui/timelines";
+import { splitPromptLines } from "@heywood.dev/nokia-kit/ui/widgets/prompt";
+import { SECURITY_CODE_DIGITS } from "@heywood.dev/nokia-kit/system/security";
+import { timelineByName } from "@heywood.dev/nokia-kit/ui/timelines";
 import type { NamedNote, ScreenBinding, ScreenPlace, StockFeature, StockServices } from "./feature";
 
 /** What an accepted security code opens (D8, Task 0c: `probe/accept-*`, all v6.39 captures). */

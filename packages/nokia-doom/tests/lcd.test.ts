@@ -1,5 +1,5 @@
 import { existsSync, readFileSync } from "node:fs";
-import { GAME_DIGITS, localGame, wasmGame } from "@hellotimber/nokia-games-sdk";
+import { GAME_DIGITS, localGame, wasmGame } from "@heywood.dev/nokia-games-sdk";
 import { describe, expect, it } from "vite-plus/test";
 import { DEFAULT_START, parseKeys, playSession } from "../scripts/session.ts";
 import { DOOM_MANIFEST, DOOM_WASM_URL } from "../src/index.ts";
@@ -9,7 +9,7 @@ const built = existsSync(DOOM_WASM_URL);
 const suite = (name: string): string =>
   built
     ? name
-    : `${name} (skipped: dist/doom.wasm is absent; run \`vp run @hellotimber/nokia-doom#build\`)`;
+    : `${name} (skipped: dist/doom.wasm is absent; run \`vp run @heywood.dev/nokia-doom#build\`)`;
 
 const WIDTH = 84;
 const HEIGHT = 48;

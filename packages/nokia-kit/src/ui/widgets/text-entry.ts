@@ -10,7 +10,7 @@
 // key-down; a digit key held TEXT_TIMINGS.digitHoldMs undoes its press and types the digit; `*`
 // held T9_SYMBOLS_HOLD_MS with no composing word asks for the symbol table. A Dictionary change
 // takes effect at the next key or frame.
-import type { PhoneKey } from "@hellotimber/phone-core";
+import type { PhoneKey } from "@heywood.dev/phone-core";
 import { TEXT_TIMINGS, type StockWidgetTimeline } from "../resources";
 import { isTextKey, type TextKey } from "../text/keys";
 import { Playback } from "./playback";

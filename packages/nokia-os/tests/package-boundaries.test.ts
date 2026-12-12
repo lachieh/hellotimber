@@ -1,5 +1,5 @@
 // Plan 32 Phase 0: packages reach each other only through package specifiers
-// (`@hellotimber/nokia-kit/...`), never a relative path into a sibling's files. Scans every
+// (`@heywood.dev/nokia-kit/...`), never a relative path into a sibling's files. Scans every
 // workspace member (`packages/*` and `website`); the kit's own layers are fenced in
 // packages/nokia-kit/tests/layers.test.ts.
 //
@@ -51,7 +51,7 @@ function escapes(): string[] {
 
 /** A static or dynamic import, a re-export or a mock of a package specifier: its specifier. */
 const PACKAGE_SPEC =
-  /(?:\bfrom\s*|\bimport\s*\(\s*|\bimport\s+|vi\.mock\(\s*)["'](@hellotimber\/[^"'/]+)(?:\/[^"']*)?["']/g;
+  /(?:\bfrom\s*|\bimport\s*\(\s*|\bimport\s+|vi\.mock\(\s*)["'](@heywood\.dev\/[^"'/]+)(?:\/[^"']*)?["']/g;
 
 /** Every `<file> -> <package>` under `dirs` that imports one of `packages`. */
 function importsOf(dirs: readonly string[], packages?: readonly string[]): string[] {
@@ -76,7 +76,7 @@ const DEPENDENCY_FIELDS = ["dependencies", "devDependencies", "peerDependencies"
 const NOKIA_OS = path.join(REPO, "packages/nokia-os");
 const NOKIA_DOOM = path.join(REPO, "packages/nokia-doom");
 /** What only nokia-os's demo composes (AGENTS.md, rule 5). */
-const DEMO_ONLY = ["@hellotimber/nokia-games", "@hellotimber/nokia-games-sandbox"];
+const DEMO_ONLY = ["@heywood.dev/nokia-games", "@heywood.dev/nokia-games-sandbox"];
 
 describe("package boundaries", () => {
   it("keeps shared UI and SEO independent of workspace packages", () => {
@@ -86,7 +86,7 @@ describe("package boundaries", () => {
       expect(importsOf([path.join(directory, "src")])).toEqual([]);
       expect(
         DEPENDENCY_FIELDS.flatMap((field) => Object.keys(dependencies[field] ?? {})).filter(
-          (dependency) => dependency.startsWith("@hellotimber/"),
+          (dependency) => dependency.startsWith("@heywood.dev/"),
         ),
       ).toEqual([]);
     }
@@ -103,9 +103,9 @@ describe("package boundaries", () => {
 
   it("keeps the games and the sandbox out of nokia-os's src and tests", () => {
     const dirs = [path.join(NOKIA_OS, "src"), path.join(NOKIA_OS, "tests")];
-    expect(importsOf(dirs, [...DEMO_ONLY, "@hellotimber/nokia-doom"])).toEqual([]);
+    expect(importsOf(dirs, [...DEMO_ONLY, "@heywood.dev/nokia-doom"])).toEqual([]);
     // The scan sees an import of the SDK, which nokia-os does depend on: it is not blind.
-    expect(importsOf(dirs, ["@hellotimber/nokia-games-sdk"])).not.toEqual([]);
+    expect(importsOf(dirs, ["@heywood.dev/nokia-games-sdk"])).not.toEqual([]);
     const { dependencies = {}, peerDependencies = {} } = manifest(NOKIA_OS);
     for (const name of DEMO_ONLY) {
       expect(dependencies[name], `${name} in dependencies`).toBeUndefined();
@@ -115,9 +115,9 @@ describe("package boundaries", () => {
 
   it("keeps nokia-doom to itself: no package imports it or depends on it", () => {
     const others = members.filter((member) => member !== NOKIA_DOOM);
-    expect(importsOf(others, ["@hellotimber/nokia-doom"])).toEqual([]);
+    expect(importsOf(others, ["@heywood.dev/nokia-doom"])).toEqual([]);
     const dependents = others.filter((member) =>
-      DEPENDENCY_FIELDS.some((field) => manifest(member)[field]?.["@hellotimber/nokia-doom"]),
+      DEPENDENCY_FIELDS.some((field) => manifest(member)[field]?.["@heywood.dev/nokia-doom"]),
     );
     expect(dependents.map((member) => path.relative(REPO, member))).toEqual([]);
   });

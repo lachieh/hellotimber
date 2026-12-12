@@ -1,6 +1,6 @@
 // Screens as text for the 2048 tests: `#` ink, `.` paper, one string per row.
 
-import { GameScreen, unpackFrame } from "@hellotimber/nokia-games-sdk";
+import { GameScreen, unpackFrame } from "@heywood.dev/nokia-games-sdk";
 
 export const WIDTH = 84;
 export const HEIGHT = 48;

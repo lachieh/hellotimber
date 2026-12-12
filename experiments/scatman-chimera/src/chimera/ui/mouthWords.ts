@@ -4,7 +4,7 @@
  * fast scat run leaves a short trail instead of a pile-up.
  */
 import { hfont, label, seg } from "./render/vector.ts";
-// hellotimber: the type alone (the 2D view component it lived in is not carried over)
+// heywood.dev: the type alone (the 2D view component it lived in is not carried over)
 import type { OverlayFn } from "./overlay.ts";
 
 /** What is being said now. `key` changes with each new syllable or word (equal text may repeat). */

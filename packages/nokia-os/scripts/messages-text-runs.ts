@@ -1,6 +1,6 @@
 // Generate the harvester's text runs for plan 18's goldens (plan 18 Task 3).
 //
-//   mise exec -- vp run @hellotimber/nokia-os#messages-text-runs /path/to/nokia-3310
+//   mise exec -- vp run @heywood.dev/nokia-os#messages-text-runs /path/to/nokia-3310
 //
 // Reads plan 18 Task 0's glyph manifests and OCR (`plan18/glyphs/<face>/manifest.json`,
 // `plan18/text.json`), plan 15's OCR (`plan15/text.json`) and their PNGs, and writes

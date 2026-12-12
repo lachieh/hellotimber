@@ -1,4 +1,4 @@
-import type { StockStorage } from "@hellotimber/nokia-os";
+import type { StockStorage } from "@heywood.dev/nokia-os";
 import { MAX_HISTORY, type SmsTurn } from "./generate-reply";
 
 const KEY = "heywood.dev.threads";

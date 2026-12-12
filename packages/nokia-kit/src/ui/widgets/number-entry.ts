@@ -5,7 +5,7 @@
 // back. The counter shows the digits left of `limit`: a `+` takes none. The soft key is
 // `Search` while the entry is empty (Search: `No phone numbers` in the virgin phone book) and
 // `OK` once it holds a character. The cursor blinks as in the editor.
-import type { PhoneKey } from "@hellotimber/phone-core";
+import type { PhoneKey } from "@heywood.dev/phone-core";
 import type { PromptModel } from "../display/widgets";
 import {
   TEXT_TIMINGS,

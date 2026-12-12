@@ -1,5 +1,5 @@
-import type { ScreenModel } from "@hellotimber/phone-core";
-import { textWidth, type Framebuffer } from "@hellotimber/phone-screen";
+import type { ScreenModel } from "@heywood.dev/phone-core";
+import { textWidth, type Framebuffer } from "@heywood.dev/phone-screen";
 import { STOCK_FONTS, WIDGET_SPRITES, type WidgetFrame } from "../../resources";
 import { paintStandby, SOFTKEY_TOP } from "../standby";
 import { paintNote } from "./note";

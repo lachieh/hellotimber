@@ -3,7 +3,7 @@
 > **For agentic workers:** execute task-by-task; tick checkboxes; commit per task.
 > If this plan contradicts VISION.md, AGENTS.md, or the code, STOP and report.
 
-**Prerequisites:** plans 13 and 14 complete (`@hellotimber/nokia-os` with the whole v6.39 tree,
+**Prerequisites:** plans 13 and 14 complete (`@heywood.dev/nokia-os` with the whole v6.39 tree,
 stock widgets and the internal in-memory settings store).
 **Ground truth:** the v6.39 emulator corpus at
 `REF=/Volumes/SSD/Projects/lachieh/hellotimber/nokia-3310` (gitignored, main checkout only). Read
@@ -14,7 +14,7 @@ full before starting. Task 0 writes this plan's captures to `$REF/captures/6.39/
 
 ## Goal
 
-Give `@hellotimber/nokia-os` a memory that survives the page, and the Settings behaviour that
+Give `@heywood.dev/nokia-os` a memory that survives the page, and the Settings behaviour that
 depends on it, as strictly as the evidence allows:
 
 - a public host storage port (EEPROM-like key/value persistence: `window.localStorage` in the
@@ -294,7 +294,7 @@ Nokia labels or timings. nokia-os gains no dependency. Scripts keep plan 13's co
 
 Task 1 writes these into `VISION.md`.
 
-### `@hellotimber/phone-core` (additive, opt-in)
+### `@heywood.dev/phone-core` (additive, opt-in)
 
 ```ts
 export interface BootGate {
@@ -325,7 +325,7 @@ the same offset first); `exit({ to: "standby" })` ends the boot at once; `levels
 segments. An exception from `open()` or `createSession` skips that gate. The website sets no
 gates, so its models are unchanged.
 
-### `@hellotimber/nokia-os` (additive)
+### `@heywood.dev/nokia-os` (additive)
 
 ```ts
 /** The phone's EEPROM, as the Web Storage subset (`window.localStorage` fits). */
@@ -699,7 +699,7 @@ error`, `Code accepted` and the welcome notes in `large`), checked against
       (`awaitsPlan15Scenario`; Task 10 deletes it).
 - [x] Run `import-captures` and `extract-resources` twice each; the second runs change nothing.
       Record fixture counts and new glyphs in a completion note.
-- [x] `mise exec -- vp run @hellotimber/nokia-os#test`, `mise exec -- vp check --fix`.
+- [x] `mise exec -- vp run @heywood.dev/nokia-os#test`, `mise exec -- vp check --fix`.
 - [x] Commit: `feat(nokia-os): import security-code and boot-gate goldens (plan 15)`.
 
 Deviation (golden rows): the key probes' sub-recordings cannot be stills, so they are timelines
@@ -743,7 +743,7 @@ tests `boot-gates.test.ts` (new).
 - [x] TDD `bootMs: 0`: gates run in order at power-on, then standby (and a pending deep link).
 - [x] TDD containment: `open()` or `createSession` throwing skips the gate.
 - [x] Existing tests pass unchanged; configs without gates produce identical models.
-- [x] `mise exec -- vp run @hellotimber/phone-core#test`, `vp run -r test`, `vp run website#build`, `vp check --fix`.
+- [x] `mise exec -- vp run @heywood.dev/phone-core#test`, `vp run -r test`, `vp run website#build`, `vp check --fix`.
 - [x] Commit: `feat(phone-core): boot gates`.
 
 Completion note (Task 3): 23 tests in `boot-gates.test.ts`. A gate's application runs as an
@@ -765,7 +765,7 @@ it), so a host's gate timeline stays exact at any tick rate.
       `restoreFactory()` applies `factory` and leaves records without one untouched; only keys
       with `STOCK_STORAGE_PREFIX` are touched.
 - [x] Export `StockStorage`, `createMemoryStorage`, `STOCK_STORAGE_PREFIX` from `src/index.ts`.
-- [x] `mise exec -- vp run @hellotimber/nokia-os#test`, `vp check --fix`.
+- [x] `mise exec -- vp run @heywood.dev/nokia-os#test`, `vp check --fix`.
 - [x] Commit: `feat(nokia-os): host storage port and versioned EEPROM records`.
 
 Deviation (records list): `STOCK_RECORDS` is empty after this task; Task 5 adds
@@ -805,7 +805,7 @@ that has one. `removeItem` is never called by nokia-os itself; it is for a host'
       create another over the same storage: the page shows `Level 2` and the list opens on it (as
       `probe/persist-reboot`); a malformed record throws from `createStockPhone`.
 - [x] Every plan 13/14 golden still passes with the default storage (virgin).
-- [x] `mise exec -- vp run @hellotimber/nokia-os#test`, `vp check --fix`.
+- [x] `mise exec -- vp run @heywood.dev/nokia-os#test`, `vp check --fix`.
 - [x] Commit: `feat(nokia-os): persistent settings over the storage port`.
 
 Deviation (record shape): `SettingsOverrides` is `{ choices, marks, texts, numbers }`. `numbers`
@@ -847,7 +847,7 @@ like a setter level. `probe/persist-reboot` has its scenario (two phones over on
       `22`). PIN, PIN2 and barring prompts are unchanged.
 - [x] Acceptance scenarios for `probe/code-wrong-*` and `probe/code-keys-6-4` (hand-written, in
       `tests/support/probes.ts`); plan 14's `6-3-5.leaf` and `4-5-5` goldens still pass.
-- [x] `mise exec -- vp run @hellotimber/nokia-os#test`, `vp check --fix`.
+- [x] `mise exec -- vp run @heywood.dev/nokia-os#test`, `vp check --fix`.
 - [x] Commit: `feat(nokia-os): security code verification and stock code entry`.
 
 Deviation (API): `new StockSecurity(eeprom, settings, now)` takes the kernel clock (default
@@ -891,7 +891,7 @@ first screen.
       security code, Phone security, the welcome note and profile names are kept (per 0b); the
       settings record in storage equals `factory(previous)`.
 - [x] Remove the Task 6 placeholders owned by `15` (subtract); no placeholder names plan 15.
-- [x] `mise exec -- vp run @hellotimber/nokia-os#test`, `vp check --fix`.
+- [x] `mise exec -- vp run @heywood.dev/nokia-os#test`, `vp check --fix`.
 - [x] Commit: `feat(nokia-os): Phone security, Change security code and Restore factory settings`.
 
 Deviation (bindings): Task 0c made every flow a capture, so there is no `COMPOSED_FLOWS` table.
@@ -939,7 +939,7 @@ flows through keys and reads the records back from storage. No placeholder names
       passes with empty storage.
 - [x] TDD: the same SIM after a passed gate boots without it; a sixth SIM evicts the oldest;
       navigate during the gate waits; power off during the gate.
-- [x] `mise exec -- vp run @hellotimber/nokia-os#test`, `vp check --fix`.
+- [x] `mise exec -- vp run @heywood.dev/nokia-os#test`, `vp check --fix`.
 - [x] Commit: `feat(nokia-os): security-code and welcome-note boot gates`.
 
 Deviation (`SELF_TEST_MS`): it is 4094 ms, not 4073. Task 2 regenerated `BOOT_TIMELINE` from
@@ -987,7 +987,7 @@ than the line breaks mid-word, and lines past the third are dropped; both are UN
       `STOCK_STORAGE_PREFIX` key and restarting the phone; a SIM select (`SIM 1`, `SIM 2`) that
       restarts the phone with that `sim`; the status line adds the stored record names. A
       malformed record shows the error with the Erase button.
-- [x] Verify with `mise exec -- vp run @hellotimber/nokia-os#demo` and `agent-browser`: choose
+- [x] Verify with `mise exec -- vp run @heywood.dev/nokia-os#demo` and `agent-browser`: choose
       Keypad tones › Level 2, reload, the page still shows it; Phone security On, switch SIM,
       power on: the prompt, a wrong code's `Code error`, `12345`, the hands; Restore factory
       settings resets Keypad tones.
@@ -1000,7 +1000,7 @@ the verification set it to `Off`; Restore then showed `Level 2` again and Phone 
 The demo keeps the SIM choice in the page only (a reload returns to `SIM 1`).
 
 Completion note (Task 9): driven headless with `agent-browser` against
-`vp run @hellotimber/nokia-os#demo`. From an erased EEPROM: power on (status `EEPROM: security`,
+`vp run @heywood.dev/nokia-os#demo`. From an erased EEPROM: power on (status `EEPROM: security`,
 the SIM recorded), Keypad tones › Level 2, reload, the page still shows `Level 2`
 (`EEPROM: security, settings`); Keypad tones › Off; Phone security On with `12345`; `SIM 2`;
 power on: the self-test, the prompt, `00000` `Code error`, `12345` `Code accepted`, the hands,

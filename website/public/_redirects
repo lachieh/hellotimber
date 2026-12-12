@@ -1,2 +1,4 @@
 /work /about 301
 /snake /games/snake 301
+/experiments/hellotimber-website-2017 /experiments/website-2017 301
+/experiments/hellotimber-website-2017/* /experiments/website-2017/:splat 301

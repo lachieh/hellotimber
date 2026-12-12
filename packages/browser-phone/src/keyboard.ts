@@ -1,4 +1,4 @@
-import type { KeyboardMap, KeyEvent, Phone, PhoneKey } from "@hellotimber/phone-core";
+import type { KeyboardMap, KeyEvent, Phone, PhoneKey } from "@heywood.dev/phone-core";
 
 /**
  * Physical keyboard → phone key. Arrow keys scroll, Enter is the NaviKey,

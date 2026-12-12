@@ -1,4 +1,4 @@
-import { SPACE_IMPACT_DATA } from "@hellotimber/nokia-kit/ui/resources/generated/space-impact";
+import { SPACE_IMPACT_DATA } from "@heywood.dev/nokia-kit/ui/resources/generated/space-impact";
 import { renderSpaceImpactTerrain } from "../../scripts/space-impact-resources.ts";
 
 export interface SpaceImpactObservation {

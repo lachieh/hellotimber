@@ -2,7 +2,7 @@
 
 > **For agentic workers:** execute task-by-task; tick checkboxes; commit per task. If this plan contradicts VISION.md contracts or the code, STOP and report.
 
-**Prerequisites:** plan 05 is **done** (routes, bridge, persistent stage, keyboard input, snake registered). Verify before starting: `website/src/phone/phone.ts` exports `getPhoneRuntime()`, `website/src/content/index.ts` exports `content`, `website/src/components/ContentPanel.tsx` exists, and the routes under `website/src/routes/_phone/` match plan 05's "Files at completion". If any is missing, STOP and report. Plan 04's `@hellotimber/snake` is assumed wired (plan 05 Task 9).
+**Prerequisites:** plan 05 is **done** (routes, bridge, persistent stage, keyboard input, snake registered). Verify before starting: `website/src/phone/phone.ts` exports `getPhoneRuntime()`, `website/src/content/index.ts` exports `content`, `website/src/components/ContentPanel.tsx` exists, and the routes under `website/src/routes/_phone/` match plan 05's "Files at completion". If any is missing, STOP and report. Plan 04's `@heywood.dev/snake` is assumed wired (plan 05 Task 9).
 
 **Goal:** Turn the working shell into a launchable portfolio: a structured content model (single source for handset menus AND HTML panels — VISION's no-drift guarantee), WebAudio sound (key beeps + the Nokia tune), working Settings (keypad tones, backlight, welcome note), SEO/meta (per-route titles, sitemap.xml, JSON-LD), easter eggs (SIM-services 404, screensaver, `*#06#` IMEI), accessibility (aria-live LCD mirror, reduced motion), performance verification, CI, and an explicit content-handoff checklist. **All copy in this plan is fenced SAMPLE DATA** — obviously fake (e.g. "Acme Pixel Co.") — and the final task enumerates every field Lachlan must replace.
 
@@ -493,7 +493,7 @@ Replace plan 05's single sample blob with a structured model: one typed module p
 - [x] **Step 11: Rewrite `website/src/content/index.ts`** — the adapter. The exported name and type of `content` are unchanged from plan 05, so `phone.ts` and the existing panels keep compiling:
 
   ```ts
-  import type { ChatLine, Nokia3310Content } from "@hellotimber/phone-core";
+  import type { ChatLine, Nokia3310Content } from "@heywood.dev/phone-core";
   import { missedCalls, projects, roles } from "./call-register";
   import { chatMessages } from "./chat";
   import { clock } from "./clock";
@@ -560,7 +560,7 @@ Replace plan 05's single sample blob with a structured model: one typed module p
 - [x] **Step 12: Write the test** `website/tests/content.test.ts`:
 
   ```ts
-  import { isValidPath, nokia3310Menu } from "@hellotimber/phone-core";
+  import { isValidPath, nokia3310Menu } from "@heywood.dev/phone-core";
   import { describe, expect, it } from "vite-plus/test";
   import { content } from "../src/content";
   import { missedCalls, projects, roles } from "../src/content/call-register";
@@ -1546,8 +1546,8 @@ A generic option-picker `PhoneApp` powers Tones → Ringing tone / Keypad tones 
 - [x] **Step 1: Write the failing test** `website/tests/picker-app.test.ts` (drives the picker through a real phone-core machine — node env):
 
   ```ts
-  import { createPhone } from "@hellotimber/phone-core";
-  import type { MenuNode, Phone } from "@hellotimber/phone-core";
+  import { createPhone } from "@heywood.dev/phone-core";
+  import type { MenuNode, Phone } from "@heywood.dev/phone-core";
   import { describe, expect, it } from "vite-plus/test";
   import { pickerApp } from "../src/phone/apps/picker-app";
 
@@ -1613,7 +1613,7 @@ A generic option-picker `PhoneApp` powers Tones → Ringing tone / Keypad tones 
 - [x] **Step 3: Write `website/src/phone/apps/picker-app.ts`:**
 
   ```ts
-  import type { AppFactory, KeyEvent, PhoneApp, ScreenModel } from "@hellotimber/phone-core";
+  import type { AppFactory, KeyEvent, PhoneApp, ScreenModel } from "@heywood.dev/phone-core";
 
   export interface PickerOpts {
     title: string;
@@ -1670,7 +1670,7 @@ A generic option-picker `PhoneApp` powers Tones → Ringing tone / Keypad tones 
 
   ```ts
   import { pickerApp } from "./apps/picker-app";
-  import { editorApp } from "@hellotimber/phone-core";
+  import { editorApp } from "@heywood.dev/phone-core";
   import { getSettings, updateSettings } from "../settings";
   import { TONES } from "./tones";
 
@@ -2088,7 +2088,7 @@ Reroute all input through `runtime.input()` so the website can watch the key str
 - [x] **Step 3: Write `website/src/phone/pixel-art.ts`:**
 
   ```ts
-  import type { Bitmap } from "@hellotimber/phone-core";
+  import type { Bitmap } from "@heywood.dev/phone-core";
 
   /** string-art rows ('#' set, anything else clear) → Bitmap (one byte/pixel). */
   export function artToBitmap(rows: string[]): Bitmap {
@@ -2244,7 +2244,7 @@ The handset's screen text is mirrored into a visually-hidden `aria-live` region 
 - [x] **Step 3: Write `website/src/phone/screen-text.ts`:**
 
   ```ts
-  import type { ScreenModel } from "@hellotimber/phone-core";
+  import type { ScreenModel } from "@heywood.dev/phone-core";
 
   /** A short spoken description of the current screen for an aria-live region. */
   export function screenToText(s: ScreenModel): string {

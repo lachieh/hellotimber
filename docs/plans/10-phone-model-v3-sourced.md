@@ -1,4 +1,4 @@
-# Plan 10 — `@hellotimber/phone-3d` model v3: the sourced CGTrader mesh
+# Plan 10 — `@heywood.dev/phone-3d` model v3: the sourced CGTrader mesh
 
 > **For agentic workers:** execute task-by-task; tick checkboxes; commit per task.
 > If this plan contradicts VISION.md contracts or the code, STOP and report.

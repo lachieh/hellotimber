@@ -1,10 +1,10 @@
 // The keyguard's sounds (plan 25 D12, Task 9): the lock's warning tone in place of the `*`'s
 // beep, silent locked keys. The captures themselves are this plan's acceptance scenarios
 // (`keyguardSound`); these tests pin what they do not show.
-import type { PhoneKey } from "@hellotimber/phone-core";
+import type { PhoneKey } from "@heywood.dev/phone-core";
 import { describe, expect, it } from "vite-plus/test";
-import { KEYGUARD_TIMES } from "@hellotimber/nokia-kit/system/keyguard";
-import { NOTE_SOUNDS } from "@hellotimber/nokia-kit/ui/resources";
+import { KEYGUARD_TIMES } from "@heywood.dev/nokia-kit/system/keyguard";
+import { NOTE_SOUNDS } from "@heywood.dev/nokia-kit/ui/resources";
 import { darkStandbyRig, lockedRig } from "./support/keyguard.ts";
 import { seededStorage } from "./support/rig.ts";
 import { soundStorage } from "./support/sound-scenarios.ts";

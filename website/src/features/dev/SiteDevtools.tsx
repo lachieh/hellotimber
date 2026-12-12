@@ -1,4 +1,4 @@
-import { FeedbackPicker } from "@hellotimber/dev-feedback";
+import { FeedbackPicker } from "@heywood.dev/dev-feedback";
 import { TanStackDevtools } from "@tanstack/react-devtools";
 import { useLocation } from "@tanstack/react-router";
 import { TanStackRouterDevtoolsPanel } from "@tanstack/react-router-devtools";

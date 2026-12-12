@@ -1,6 +1,6 @@
 // Drive the stock calculator as plan 20's captures did (`gen_v639_plan20.py`): open it from a
 // settled standby with Menu, ▲×4, Select, and replay a case's harness keys (CALCULATOR_CASES).
-import type { PhoneKey } from "@hellotimber/phone-core";
+import type { PhoneKey } from "@heywood.dev/phone-core";
 import {
   CALCULATOR_CASES,
   imageNameOf,

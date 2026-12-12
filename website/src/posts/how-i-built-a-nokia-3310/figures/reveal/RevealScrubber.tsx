@@ -1,15 +1,15 @@
 import * as stylex from "@stylexjs/stylex";
-import { Nokia3310Sketch } from "@hellotimber/phone-3d/sketch";
+import { Nokia3310Sketch } from "@heywood.dev/phone-3d/sketch";
 import { lazy, Suspense, useEffect, useRef, useState, type ReactNode } from "react";
-import { StageBoundary } from "@hellotimber/browser-phone/StageBoundary";
+import { StageBoundary } from "@heywood.dev/browser-phone/StageBoundary";
 import { hasWebGL } from "../../../../features/phone/webgl";
-import { REVEAL_MS, revealAt } from "@hellotimber/browser-phone/reveal";
+import { REVEAL_MS, revealAt } from "@heywood.dev/browser-phone/reveal";
 import { DESK_FIT } from "../../../../features/phone/stage-frame";
-import { media } from "@hellotimber/ui/tokens/rhythm.stylex";
-import { focus } from "@hellotimber/ui/tokens/focus";
-import { VisuallyHidden } from "@hellotimber/ui/layout/VisuallyHidden";
-import { SpecSheet, Spec } from "@hellotimber/ui/layout/SpecSheet";
-import { Figure, FigureButton, FigureNote } from "@hellotimber/ui/figures/Figure";
+import { media } from "@heywood.dev/ui/tokens/rhythm.stylex";
+import { focus } from "@heywood.dev/ui/tokens/focus";
+import { VisuallyHidden } from "@heywood.dev/ui/layout/VisuallyHidden";
+import { SpecSheet, Spec } from "@heywood.dev/ui/layout/SpecSheet";
+import { Figure, FigureButton, FigureNote } from "@heywood.dev/ui/figures/Figure";
 
 const styles = stylex.create({
   body: { overflow: "clip" },

@@ -1,8 +1,8 @@
-import { missingStockGlyphs } from "@hellotimber/nokia-os";
-import { CAROUSEL_TITLE_WIDTH } from "@hellotimber/nokia-kit/ui/display/carousel";
-import { ROW_TEXT_WIDTH } from "@hellotimber/nokia-kit/ui/display/list-rows";
-import { STOCK_FONTS } from "@hellotimber/nokia-kit/ui/resources";
-import { textWidth } from "@hellotimber/phone-screen";
+import { missingStockGlyphs } from "@heywood.dev/nokia-os";
+import { CAROUSEL_TITLE_WIDTH } from "@heywood.dev/nokia-kit/ui/display/carousel";
+import { ROW_TEXT_WIDTH } from "@heywood.dev/nokia-kit/ui/display/list-rows";
+import { STOCK_FONTS } from "@heywood.dev/nokia-kit/ui/resources";
+import { textWidth } from "@heywood.dev/phone-screen";
 import { describe, expect, it } from "vite-plus/test";
 import { CHAT } from "../contact/chat/content";
 import type { Section } from "./section";

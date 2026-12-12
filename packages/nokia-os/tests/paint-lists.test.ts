@@ -1,10 +1,10 @@
 import { join } from "node:path";
-import { rowsWindowTop, SubmenuEntry, type ScreenModel } from "@hellotimber/phone-core";
-import { Framebuffer } from "@hellotimber/phone-screen";
+import { rowsWindowTop, SubmenuEntry, type ScreenModel } from "@heywood.dev/phone-core";
+import { Framebuffer } from "@heywood.dev/phone-screen";
 import { describe, expect, it } from "vite-plus/test";
 import { readGoldenIndex } from "../scripts/golden-index.ts";
-import { paintIndicator } from "@hellotimber/nokia-kit/ui/display/indicator";
-import { paintRail, railBumpTop } from "@hellotimber/nokia-kit/ui/display/rail";
+import { paintIndicator } from "@heywood.dev/nokia-kit/ui/display/indicator";
+import { paintRail, railBumpTop } from "@heywood.dev/nokia-kit/ui/display/rail";
 import { createStockMenu } from "../src/firmware/menu";
 import { paintStockScreen } from "../src/index";
 import { expectLcd, lcdMismatch } from "./support/golden.ts";

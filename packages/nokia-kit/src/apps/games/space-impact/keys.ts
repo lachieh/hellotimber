@@ -1,4 +1,4 @@
-import type { PhoneKey } from "@hellotimber/phone-core";
+import type { PhoneKey } from "@heywood.dev/phone-core";
 import type { SpaceImpactControl, SpaceImpactPoint } from "./model";
 
 export function isSpaceImpactControl(key: PhoneKey): key is SpaceImpactControl {

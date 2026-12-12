@@ -1,7 +1,7 @@
 // Plan 22's scenarios for other plans' goldens that wait on the standby number entry (Task 7):
 // plan 14's shortcut probes whose digit starts a number at standby. Each presses its keys on the
 // golden rows their effects start (D8), as plan 14's own probe scenarios do.
-import type { PhoneKey } from "@hellotimber/phone-core";
+import type { PhoneKey } from "@heywood.dev/phone-core";
 import { OPTIONS_ESCAPE_SLUGS } from "../../scripts/capture-sets/20-calculator.ts";
 import { calculatorSound, recordingScenario, soundCalculator } from "./calculator.ts";
 import { levelPage } from "./game.ts";

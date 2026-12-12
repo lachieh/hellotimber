@@ -3,7 +3,7 @@
 // up), or, held for the kernel's long press, standby. The firmware leaves at the down and its
 // menu's long press goes on to standby (the captures' `hold c` from an empty editor, a list); a
 // kernel application cannot hand a held key to the menu (phone-core), so the screen times it.
-import { LONG_PRESS_MS } from "@hellotimber/phone-core";
+import { LONG_PRESS_MS } from "@heywood.dev/phone-core";
 import type { Flow } from "./flow";
 
 export class HeldC {

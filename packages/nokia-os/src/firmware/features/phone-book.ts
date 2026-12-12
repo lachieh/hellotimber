@@ -1,7 +1,7 @@
 // Phone book (menu 1; plan 19): the SIM's names behind standby ▼ and the Phone book's leaves,
 // over the inserted SIM's `StockPhoneBook` (`services.phoneBook`). With an empty SIM the leaves
 // keep plan 14's notes and first screens (D13).
-import type { PhoneKey } from "@hellotimber/phone-core";
+import type { PhoneKey } from "@heywood.dev/phone-core";
 import { sendBusinessCard } from "../../phone-book/bcard";
 import {
   addName,
@@ -14,10 +14,10 @@ import {
 import { assignTone, edit, eraseAll, eraseOneByOne } from "../../phone-book/manage";
 import { addVoiceTag, speedDials } from "../../phone-book/speed";
 import type { StockFeature, StockServices } from "./feature";
-import type { Flow, Widget } from "@hellotimber/nokia-kit/ui/widgets/flow";
+import type { Flow, Widget } from "@heywood.dev/nokia-kit/ui/widgets/flow";
 import { OptionListWidget, settingOptionList } from "../../widgets/option-list";
 import { settingKey } from "../tree";
-import { note } from "@hellotimber/nokia-kit/ui/widgets/note";
+import { note } from "@heywood.dev/nokia-kit/ui/widgets/note";
 
 /** Save a number already entered or selected in the call register: ask only for its name. */
 export function savePhoneNumber(services: StockServices, number: string, text = ""): Widget {

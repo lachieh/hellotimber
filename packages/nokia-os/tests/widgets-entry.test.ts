@@ -1,17 +1,17 @@
-import { Framebuffer } from "@hellotimber/phone-screen";
-import type { PhoneKey } from "@hellotimber/phone-core";
+import { Framebuffer } from "@heywood.dev/phone-screen";
+import type { PhoneKey } from "@heywood.dev/phone-core";
 import { describe, expect, it } from "vite-plus/test";
 import {
   paintWidget,
   type PromptModel,
   type WidgetModel,
-} from "@hellotimber/nokia-kit/ui/display/widgets";
-import { TEXT_TIMINGS } from "@hellotimber/nokia-kit/ui/resources";
-import { SYMBOLS } from "@hellotimber/nokia-kit/ui/text/keys";
-import { editor } from "@hellotimber/nokia-kit/ui/widgets/editor";
-import { numberEntry, DIAL_CYCLE } from "@hellotimber/nokia-kit/ui/widgets/number-entry";
-import { symbolTable } from "@hellotimber/nokia-kit/ui/widgets/symbol-table";
-import { textInput } from "@hellotimber/nokia-kit/ui/widgets/text-input";
+} from "@heywood.dev/nokia-kit/ui/display/widgets";
+import { TEXT_TIMINGS } from "@heywood.dev/nokia-kit/ui/resources";
+import { SYMBOLS } from "@heywood.dev/nokia-kit/ui/text/keys";
+import { editor } from "@heywood.dev/nokia-kit/ui/widgets/editor";
+import { numberEntry, DIAL_CYCLE } from "@heywood.dev/nokia-kit/ui/widgets/number-entry";
+import { symbolTable } from "@heywood.dev/nokia-kit/ui/widgets/symbol-table";
+import { textInput } from "@heywood.dev/nokia-kit/ui/widgets/text-input";
 import { flowRig, type FlowRig } from "./support/flow-rig";
 import { lcdMismatch } from "./support/golden";
 import { loadGolden } from "./support/goldens";

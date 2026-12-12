@@ -1,15 +1,15 @@
 import type { StyleXStyles } from "@stylexjs/stylex";
 import * as stylex from "@stylexjs/stylex";
-import { color } from "@hellotimber/ui/tokens/color.stylex";
-import { font } from "@hellotimber/ui/tokens/font.stylex";
-import { page } from "@hellotimber/ui/tokens/rhythm.stylex";
-import { Kbd } from "@hellotimber/ui/controls/Kbd";
+import { color } from "@heywood.dev/ui/tokens/color.stylex";
+import { font } from "@heywood.dev/ui/tokens/font.stylex";
+import { page } from "@heywood.dev/ui/tokens/rhythm.stylex";
+import { Kbd } from "@heywood.dev/ui/controls/Kbd";
 import { useEffect, useMemo, useReducer, useState, type ReactNode } from "react";
 import type { FigureFirmware } from "./figure-phone";
 import { parseKeys, replay, REPLAY_START, type ReplayAction } from "../state-machine/machine";
-import { Figure, FigureButton } from "@hellotimber/ui/figures/Figure";
+import { Figure, FigureButton } from "@heywood.dev/ui/figures/Figure";
 import { LcdScreen } from "../../../../features/phone/components/Lcd";
-import { keyName } from "@hellotimber/browser-phone/keyboard";
+import { keyName } from "@heywood.dev/browser-phone/keyboard";
 import { FigurePhoneProvider, useFigurePhoneContext } from "./use-figure-phone";
 import { PhoneFrame, PhoneExplanation } from "../../../../features/phone/components/PhoneFrame";
 

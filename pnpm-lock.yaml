@@ -134,58 +134,30 @@ importers:
         specifier: 'catalog:'
         version: 0.1.24(@edge-runtime/vm@3.2.0)(@types/node@24.19.2)(esbuild@0.27.0)(jiti@2.7.0)(jsdom@28.1.0)(tsx@4.21.0)(typescript@6.0.3)(vite@8.0.16(@types/node@24.19.2)(esbuild@0.27.0)(jiti@2.7.0)(tsx@4.21.0))
 
-  experiments/hellotimber-website-2017:
-    dependencies:
-      '@hellotimber/experiments':
-        specifier: workspace:*
-        version: link:../../packages/experiments
-      '@hellotimber/ui':
-        specifier: workspace:*
-        version: link:../../packages/ui
-      '@stylexjs/stylex':
-        specifier: 'catalog:'
-        version: 0.19.2
-      lucide-react:
-        specifier: ^0.545.0
-        version: 0.545.0(react@19.2.7)
-    devDependencies:
-      '@types/react':
-        specifier: 'catalog:'
-        version: 19.2.17
-      react:
-        specifier: 'catalog:'
-        version: 19.2.7
-      typescript:
-        specifier: 'catalog:'
-        version: 5.9.3
-      vite-plus:
-        specifier: 'catalog:'
-        version: 0.1.24(@edge-runtime/vm@3.2.0)(@types/node@24.19.2)(esbuild@0.27.0)(jiti@2.7.0)(jsdom@28.1.0)(tsx@4.21.0)(typescript@5.9.3)(vite@8.0.16(@types/node@24.19.2)(esbuild@0.27.0)(jiti@2.7.0)(tsx@4.21.0))
-
   experiments/nokia-emulator:
     dependencies:
-      '@hellotimber/browser-phone':
+      '@heywood.dev/browser-phone':
         specifier: workspace:*
         version: link:../../packages/browser-phone
-      '@hellotimber/experiments':
+      '@heywood.dev/experiments':
         specifier: workspace:*
         version: link:../../packages/experiments
-      '@hellotimber/nokia-kit':
+      '@heywood.dev/nokia-kit':
         specifier: workspace:*
         version: link:../../packages/nokia-kit
-      '@hellotimber/nokia-os':
+      '@heywood.dev/nokia-os':
         specifier: workspace:*
         version: link:../../packages/nokia-os
-      '@hellotimber/phone-3d':
+      '@heywood.dev/phone-3d':
         specifier: workspace:*
         version: link:../../packages/phone-3d
-      '@hellotimber/phone-core':
+      '@heywood.dev/phone-core':
         specifier: workspace:*
         version: link:../../packages/phone-core
-      '@hellotimber/phone-screen':
+      '@heywood.dev/phone-screen':
         specifier: workspace:*
         version: link:../../packages/phone-screen
-      '@hellotimber/ui':
+      '@heywood.dev/ui':
         specifier: workspace:*
         version: link:../../packages/ui
       '@react-three/fiber':
@@ -219,22 +191,22 @@ importers:
 
   experiments/scatman:
     dependencies:
-      '@hellotimber/experiments':
+      '@heywood.dev/experiments':
         specifier: workspace:*
         version: link:../../packages/experiments
-      '@hellotimber/nokia-kit':
+      '@heywood.dev/nokia-kit':
         specifier: workspace:*
         version: link:../../packages/nokia-kit
-      '@hellotimber/nokia-os':
+      '@heywood.dev/nokia-os':
         specifier: workspace:*
         version: link:../../packages/nokia-os
-      '@hellotimber/phone-3d':
+      '@heywood.dev/phone-3d':
         specifier: workspace:*
         version: link:../../packages/phone-3d
-      '@hellotimber/phone-screen':
+      '@heywood.dev/phone-screen':
         specifier: workspace:*
         version: link:../../packages/phone-screen
-      '@hellotimber/ui':
+      '@heywood.dev/ui':
         specifier: workspace:*
         version: link:../../packages/ui
       '@react-three/fiber':
@@ -271,10 +243,10 @@ importers:
 
   experiments/scatman-chimera:
     dependencies:
-      '@hellotimber/experiments':
+      '@heywood.dev/experiments':
         specifier: workspace:*
         version: link:../../packages/experiments
-      '@hellotimber/ui':
+      '@heywood.dev/ui':
         specifier: workspace:*
         version: link:../../packages/ui
       '@stylexjs/stylex':
@@ -299,6 +271,34 @@ importers:
       three:
         specifier: 'catalog:'
         version: 0.184.0
+      typescript:
+        specifier: 'catalog:'
+        version: 5.9.3
+      vite-plus:
+        specifier: 'catalog:'
+        version: 0.1.24(@edge-runtime/vm@3.2.0)(@types/node@24.19.2)(esbuild@0.27.0)(jiti@2.7.0)(jsdom@28.1.0)(tsx@4.21.0)(typescript@5.9.3)(vite@8.0.16(@types/node@24.19.2)(esbuild@0.27.0)(jiti@2.7.0)(tsx@4.21.0))
+
+  experiments/website-2017:
+    dependencies:
+      '@heywood.dev/experiments':
+        specifier: workspace:*
+        version: link:../../packages/experiments
+      '@heywood.dev/ui':
+        specifier: workspace:*
+        version: link:../../packages/ui
+      '@stylexjs/stylex':
+        specifier: 'catalog:'
+        version: 0.19.2
+      lucide-react:
+        specifier: ^0.545.0
+        version: 0.545.0(react@19.2.7)
+    devDependencies:
+      '@types/react':
+        specifier: 'catalog:'
+        version: 19.2.17
+      react:
+        specifier: 'catalog:'
+        version: 19.2.7
       typescript:
         specifier: 'catalog:'
         version: 5.9.3
@@ -354,19 +354,19 @@ importers:
 
   packages/browser-phone:
     dependencies:
-      '@hellotimber/nokia-kit':
+      '@heywood.dev/nokia-kit':
         specifier: workspace:*
         version: link:../nokia-kit
-      '@hellotimber/nokia-os':
+      '@heywood.dev/nokia-os':
         specifier: workspace:*
         version: link:../nokia-os
-      '@hellotimber/phone-3d':
+      '@heywood.dev/phone-3d':
         specifier: workspace:*
         version: link:../phone-3d
-      '@hellotimber/phone-core':
+      '@heywood.dev/phone-core':
         specifier: workspace:*
         version: link:../phone-core
-      '@hellotimber/phone-screen':
+      '@heywood.dev/phone-screen':
         specifier: workspace:*
         version: link:../phone-screen
       dialkit:
@@ -437,7 +437,7 @@ importers:
 
   packages/nokia-doom:
     devDependencies:
-      '@hellotimber/nokia-games-sdk':
+      '@heywood.dev/nokia-games-sdk':
         specifier: workspace:*
         version: link:../nokia-games-sdk
       '@types/node':
@@ -452,7 +452,7 @@ importers:
 
   packages/nokia-games:
     dependencies:
-      '@hellotimber/nokia-games-sdk':
+      '@heywood.dev/nokia-games-sdk':
         specifier: workspace:*
         version: link:../nokia-games-sdk
     devDependencies:
@@ -471,7 +471,7 @@ importers:
 
   packages/nokia-games-sandbox:
     dependencies:
-      '@hellotimber/nokia-games-sdk':
+      '@heywood.dev/nokia-games-sdk':
         specifier: workspace:*
         version: link:../nokia-games-sdk
       ses:
@@ -505,13 +505,13 @@ importers:
 
   packages/nokia-kit:
     dependencies:
-      '@hellotimber/phone-core':
+      '@heywood.dev/phone-core':
         specifier: workspace:*
         version: link:../phone-core
-      '@hellotimber/phone-screen':
+      '@heywood.dev/phone-screen':
         specifier: workspace:*
         version: link:../phone-screen
-      '@hellotimber/phone-services':
+      '@heywood.dev/phone-services':
         specifier: workspace:*
         version: link:../phone-services
     devDependencies:
@@ -527,26 +527,26 @@ importers:
 
   packages/nokia-os:
     dependencies:
-      '@hellotimber/nokia-games-sdk':
+      '@heywood.dev/nokia-games-sdk':
         specifier: workspace:*
         version: link:../nokia-games-sdk
-      '@hellotimber/nokia-kit':
+      '@heywood.dev/nokia-kit':
         specifier: workspace:*
         version: link:../nokia-kit
-      '@hellotimber/phone-core':
+      '@heywood.dev/phone-core':
         specifier: workspace:*
         version: link:../phone-core
-      '@hellotimber/phone-screen':
+      '@heywood.dev/phone-screen':
         specifier: workspace:*
         version: link:../phone-screen
-      '@hellotimber/phone-services':
+      '@heywood.dev/phone-services':
         specifier: workspace:*
         version: link:../phone-services
     devDependencies:
-      '@hellotimber/nokia-games':
+      '@heywood.dev/nokia-games':
         specifier: workspace:*
         version: link:../nokia-games
-      '@hellotimber/nokia-games-sandbox':
+      '@heywood.dev/nokia-games-sandbox':
         specifier: workspace:*
         version: link:../nokia-games-sandbox
       '@types/node':
@@ -606,7 +606,7 @@ importers:
 
   packages/phone-screen:
     devDependencies:
-      '@hellotimber/phone-core':
+      '@heywood.dev/phone-core':
         specifier: workspace:*
         version: link:../phone-core
       jsdom:
@@ -689,49 +689,49 @@ importers:
       '@anthropic-ai/sdk':
         specifier: 'catalog:'
         version: 0.109.1(zod@4.6.7)
-      '@hellotimber/browser-phone':
+      '@heywood.dev/browser-phone':
         specifier: workspace:*
         version: link:../packages/browser-phone
-      '@hellotimber/experiment-hellotimber-website-2017':
-        specifier: workspace:*
-        version: link:../experiments/hellotimber-website-2017
-      '@hellotimber/experiment-nokia-emulator':
+      '@heywood.dev/experiment-nokia-emulator':
         specifier: workspace:*
         version: link:../experiments/nokia-emulator
-      '@hellotimber/experiment-scatman':
+      '@heywood.dev/experiment-scatman':
         specifier: workspace:*
         version: link:../experiments/scatman
-      '@hellotimber/experiment-scatman-chimera':
+      '@heywood.dev/experiment-scatman-chimera':
         specifier: workspace:*
         version: link:../experiments/scatman-chimera
-      '@hellotimber/experiments':
+      '@heywood.dev/experiment-website-2017':
+        specifier: workspace:*
+        version: link:../experiments/website-2017
+      '@heywood.dev/experiments':
         specifier: workspace:*
         version: link:../packages/experiments
-      '@hellotimber/nokia-games':
+      '@heywood.dev/nokia-games':
         specifier: workspace:*
         version: link:../packages/nokia-games
-      '@hellotimber/nokia-games-sandbox':
+      '@heywood.dev/nokia-games-sandbox':
         specifier: workspace:*
         version: link:../packages/nokia-games-sandbox
-      '@hellotimber/nokia-kit':
+      '@heywood.dev/nokia-kit':
         specifier: workspace:*
         version: link:../packages/nokia-kit
-      '@hellotimber/nokia-os':
+      '@heywood.dev/nokia-os':
         specifier: workspace:*
         version: link:../packages/nokia-os
-      '@hellotimber/phone-3d':
+      '@heywood.dev/phone-3d':
         specifier: workspace:*
         version: link:../packages/phone-3d
-      '@hellotimber/phone-core':
+      '@heywood.dev/phone-core':
         specifier: workspace:*
         version: link:../packages/phone-core
-      '@hellotimber/phone-screen':
+      '@heywood.dev/phone-screen':
         specifier: workspace:*
         version: link:../packages/phone-screen
-      '@hellotimber/seo':
+      '@heywood.dev/seo':
         specifier: workspace:*
         version: link:../packages/seo
-      '@hellotimber/ui':
+      '@heywood.dev/ui':
         specifier: workspace:*
         version: link:../packages/ui
       '@react-three/drei':
@@ -780,7 +780,7 @@ importers:
       '@cloudflare/workers-types':
         specifier: 5.20261210.1
         version: 5.20261210.1
-      '@hellotimber/dev-feedback':
+      '@heywood.dev/dev-feedback':
         specifier: workspace:*
         version: link:../packages/dev-feedback
       '@mdx-js/rollup':

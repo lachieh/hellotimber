@@ -1,6 +1,6 @@
 // Render the Scatman experiment's audio from its score:
 //
-//   mise exec -- vp run @hellotimber/experiment-scatman#render
+//   mise exec -- vp run @heywood.dev/experiment-scatman#render
 //
 // 1. writes the score's plan and runs tools/chimera-band on it (needs `cargo`): one WAV stem per
 //    CHIMERA performer, their articulator tracks and a report of what was sung;

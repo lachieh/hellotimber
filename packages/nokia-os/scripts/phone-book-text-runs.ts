@@ -1,6 +1,6 @@
 // Generate the harvester's text runs for plan 19's goldens (plan 19 Task 3).
 //
-//   mise exec -- vp run @hellotimber/nokia-os#phone-book-text-runs /path/to/nokia-3310
+//   mise exec -- vp run @heywood.dev/nokia-os#phone-book-text-runs /path/to/nokia-3310
 //
 // Reads plan 19 Task 0's OCR (`plan19/text.json`) and its PNGs, and writes
 // `scripts/generated/phone-book-text-runs.ts`: the runs of every image of every LCD golden in

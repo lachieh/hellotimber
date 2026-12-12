@@ -27,7 +27,7 @@ changes. The engine ranks words with `2^(w/4)`.
 Rebuild (no diff when the inputs are unchanged):
 
 ```sh
-mise exec -- vp run @hellotimber/nokia-os#build-t9-dictionary \
+mise exec -- vp run @heywood.dev/nokia-os#build-t9-dictionary \
   https://raw.githubusercontent.com/IlyaSemenov/wikipedia-word-frequency/798ea9062d6e5aed1fa87deeeda1cd99d5b37903/results/enwiki-2023-04-13.txt
 ```
 

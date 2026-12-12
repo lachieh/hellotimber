@@ -1,9 +1,9 @@
 // Plan 20 Task 5: the calculator painter against the goldens. Each still's lines are its text
 // (plan20/text.json, the `-` operator line read from the PNG where OCR drops it); each rate
 // prompt's value, cursor position and blink phase are the case's keys (plan20/cases.json).
-import { Framebuffer } from "@hellotimber/phone-screen";
+import { Framebuffer } from "@heywood.dev/phone-screen";
 import { describe, expect, it } from "vite-plus/test";
-import { paintWidget } from "@hellotimber/nokia-kit/ui/display/widgets";
+import { paintWidget } from "@heywood.dev/nokia-kit/ui/display/widgets";
 import { expectLcd } from "./support/golden.ts";
 import { goldenImage } from "./support/goldens.ts";
 

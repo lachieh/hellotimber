@@ -1,4 +1,4 @@
-import type { PhoneKey } from "@hellotimber/phone-core";
+import type { PhoneKey } from "@heywood.dev/phone-core";
 import type { StockCue } from "../../../system/cues";
 import type { SpaceImpactHud, SpaceImpactPoint } from "../../../ui/display/widgets/space-impact";
 

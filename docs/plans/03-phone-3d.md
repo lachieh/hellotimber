@@ -1,4 +1,4 @@
-# Plan 03 — `@hellotimber/phone-3d`: the physical Nokia 3310 in react-three-fiber
+# Plan 03 — `@heywood.dev/phone-3d`: the physical Nokia 3310 in react-three-fiber
 
 > **For agentic workers:** execute task-by-task; tick checkboxes; commit per task.
 > If this plan contradicts VISION.md contracts or the code, STOP and report.
@@ -10,11 +10,11 @@ imports phone-core, the router, or anything from `website/`.
 
 ## Goal
 
-Build `@hellotimber/phone-3d`: a convincing Nokia 3310 (113 × 48 × 22 mm, per
+Build `@heywood.dev/phone-3d`: a convincing Nokia 3310 (113 × 48 × 22 mm, per
 `docs/specs/nokia-3310.md` §1) as R3F components — `<Nokia3310/>` (body, pressable keypad,
 canvas-textured screen, green backlight) and `<PhoneStage/>` (convenience Canvas + lighting
 
-- idle motion) — exactly matching the VISION.md `@hellotimber/phone-3d` public contract,
+- idle motion) — exactly matching the VISION.md `@heywood.dev/phone-3d` public contract,
   proven standalone by an in-package demo page with a test-pattern screen and a key-press log.
 
 ## Architecture
@@ -114,7 +114,7 @@ Deviations from / interpretations of VISION.md and integration-notes (flag if wr
 - Run all commands from the **repo root** unless a step says otherwise; prefix with
   `mise exec --` (or activate mise).
 - After completing a task: `mise exec -- vp check --fix` and
-  `mise exec -- vp run @hellotimber/phone-3d#test` must pass.
+  `mise exec -- vp run @heywood.dev/phone-3d#test` must pass.
 - Visual gates: `cd packages/phone-3d && mise exec -- vp dev`, open the printed URL
   (default `http://localhost:5173`). Stop the server after verifying.
 - Commit per task: `feat(phone-3d): <what>`.
@@ -148,7 +148,7 @@ Deviations from / interpretations of VISION.md and integration-notes (flag if wr
 
   ```json
   {
-    "name": "@hellotimber/phone-3d",
+    "name": "@heywood.dev/phone-3d",
     "version": "0.0.0",
     "private": true,
     "type": "module",
@@ -311,7 +311,7 @@ Deviations from / interpretations of VISION.md and integration-notes (flag if wr
 
   ```sh
   mise exec -- vp install
-  mise exec -- vp run @hellotimber/phone-3d#test
+  mise exec -- vp run @heywood.dev/phone-3d#test
   mise exec -- vp check --fix
   ```
 
@@ -498,7 +498,7 @@ top edge.
 - [x] Verify:
 
   ```sh
-  mise exec -- vp run @hellotimber/phone-3d#test
+  mise exec -- vp run @heywood.dev/phone-3d#test
   mise exec -- vp check --fix
   ```
 
@@ -665,7 +665,7 @@ top edge.
     <head>
       <meta charset="utf-8" />
       <meta name="viewport" content="width=device-width, initial-scale=1" />
-      <title>@hellotimber/phone-3d demo</title>
+      <title>@heywood.dev/phone-3d demo</title>
       <style>
         html,
         body,
@@ -782,7 +782,7 @@ top edge.
 - [x] Verify tests and lint:
 
   ```sh
-  mise exec -- vp run @hellotimber/phone-3d#test
+  mise exec -- vp run @heywood.dev/phone-3d#test
   mise exec -- vp check --fix
   ```
 
@@ -875,7 +875,7 @@ of the four settings or the upload strategy.
 - [x] Verify tests and lint:
 
   ```sh
-  mise exec -- vp run @hellotimber/phone-3d#test
+  mise exec -- vp run @heywood.dev/phone-3d#test
   mise exec -- vp check --fix
   ```
 
@@ -1128,7 +1128,7 @@ of the four settings or the upload strategy.
 - [x] Verify tests and lint:
 
   ```sh
-  mise exec -- vp run @hellotimber/phone-3d#test
+  mise exec -- vp run @heywood.dev/phone-3d#test
   mise exec -- vp check --fix
   ```
 
@@ -1252,7 +1252,7 @@ of the four settings or the upload strategy.
 - [x] Verify tests and lint:
 
   ```sh
-  mise exec -- vp run @hellotimber/phone-3d#test
+  mise exec -- vp run @heywood.dev/phone-3d#test
   mise exec -- vp check --fix
   ```
 
@@ -1359,7 +1359,7 @@ of the four settings or the upload strategy.
 - [x] Verify tests and lint:
 
   ```sh
-  mise exec -- vp run @hellotimber/phone-3d#test
+  mise exec -- vp run @heywood.dev/phone-3d#test
   mise exec -- vp check --fix
   ```
 
@@ -1383,7 +1383,7 @@ of the four settings or the upload strategy.
 - [x] Write `packages/phone-3d/README.md`:
 
   ````markdown
-  # @hellotimber/phone-3d
+  # @heywood.dev/phone-3d
 
   A Nokia 3310 as react-three-fiber components: parametric body (no GLTF assets),
   17 pressable keys, an 84×48 canvas-textured screen, and a green backlight.
@@ -1402,7 +1402,7 @@ of the four settings or the upload strategy.
   ## Usage
 
   ```tsx
-  import { PhoneStage, type Nokia3310Key } from "@hellotimber/phone-3d";
+  import { PhoneStage, type Nokia3310Key } from "@heywood.dev/phone-3d";
   import { useEffect, useMemo, useState } from "react";
 
   function MyPhone() {
@@ -1464,7 +1464,7 @@ of the four settings or the upload strategy.
   ## Tests
 
   ```sh
-  vp run @hellotimber/phone-3d#test
+  vp run @heywood.dev/phone-3d#test
   ```
 
   Pure logic only (layout table, key union, materials) — 3D rendering is verified
@@ -1490,7 +1490,7 @@ of the four settings or the upload strategy.
 - [x] Run the full verification suite one last time:
 
   ```sh
-  mise exec -- vp run @hellotimber/phone-3d#test
+  mise exec -- vp run @heywood.dev/phone-3d#test
   mise exec -- vp check --fix
   ```
 
@@ -1504,9 +1504,9 @@ of the four settings or the upload strategy.
 
 ## Done means
 
-All 8 tasks committed; `mise exec -- vp run @hellotimber/phone-3d#test` green;
+All 8 tasks committed; `mise exec -- vp run @heywood.dev/phone-3d#test` green;
 `mise exec -- vp check --fix` clean; the demo passes the Task 8 visual checklist; the
-package's public surface is exactly the VISION.md `@hellotimber/phone-3d` contract; no
+package's public surface is exactly the VISION.md `@heywood.dev/phone-3d` contract; no
 file outside `packages/phone-3d/` was modified except `docs/plans/README.md` (status).
 
 ---

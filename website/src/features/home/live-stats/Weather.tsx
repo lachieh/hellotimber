@@ -1,7 +1,7 @@
 import * as stylex from "@stylexjs/stylex";
-import { color } from "@hellotimber/ui/tokens/color.stylex";
-import { rhythm } from "@hellotimber/ui/tokens/rhythm.stylex";
-import { type as typography } from "@hellotimber/ui/tokens/font.stylex";
+import { color } from "@heywood.dev/ui/tokens/color.stylex";
+import { rhythm } from "@heywood.dev/ui/tokens/rhythm.stylex";
+import { type as typography } from "@heywood.dev/ui/tokens/font.stylex";
 import { useEffect, useId, useState } from "react";
 import type { Weather as Conditions } from "./sources.server";
 

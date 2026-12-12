@@ -3,7 +3,7 @@
 > **For agentic workers:** execute task-by-task; tick checkboxes; commit per task.
 > If this plan contradicts VISION.md, AGENTS.md, or the code, STOP and report.
 
-**Prerequisites:** plan 13 complete (`@hellotimber/nokia-os` with level 0/1, goldens, painter).
+**Prerequisites:** plan 13 complete (`@heywood.dev/nokia-os` with level 0/1, goldens, painter).
 **Ground truth:** the v6.39 emulator corpus at
 `REF=/Volumes/SSD/Projects/lachieh/hellotimber/nokia-3310` (gitignored, main checkout only):
 `$REF/captures/6.39/tree.json` (the crawled tree), `$REF/captures/6.39/tree/` (per-node crawl
@@ -15,7 +15,7 @@ captures, reference only), and the canonical plan 14 captures that Task 0 writes
 
 ## Goal
 
-Make the stock v6.39 menu tree navigable end to end in `@hellotimber/nokia-os`, pixel- and
+Make the stock v6.39 menu tree navigable end to end in `@heywood.dev/nokia-os`, pixel- and
 timing-faithful to the captures:
 
 - every menu level below level 1 from `docs/specs/nokia-3310-menu-tree.md`, in order, with hidden
@@ -298,7 +298,7 @@ explicit `.ts` extensions (plan 13 convention).
 
 Task 1 writes these into `VISION.md`.
 
-### `@hellotimber/phone-core` (additive, opt-in)
+### `@heywood.dev/phone-core` (additive, opt-in)
 
 ```ts
 export interface SubmenuOptions<Metadata = unknown> {
@@ -367,7 +367,7 @@ with reason `exit` and leaves the menus as C-hold does. An application may call 
 pins this with a test). `levels` must be a positive integer no larger than the levels below the
 carousel plus one; `select` names a child of the level returned to, else it throws.
 
-### `@hellotimber/nokia-os` (public API unchanged)
+### `@heywood.dev/nokia-os` (public API unchanged)
 
 `stockMenu` holds the whole tree. Internals added (not exported): `src/firmware/generated/stock-tree.ts`,
 `src/firmware/bindings.ts`, `src/firmware/settings.ts` (`StockSettings`, `createMemorySettings`),
@@ -732,7 +732,7 @@ Nokia ID:` prompt; Yes → `Reminder memory empty` ≈2.87 s → Reminders shows
       scenario kind.
 - [x] Run the importer against REF twice; the second run leaves `goldens/` unchanged. Record the
       fixture counts (asserted/pending, images, bytes) in the completion notes.
-- [x] `mise exec -- vp run @hellotimber/nokia-os#test`, `vp check --fix`.
+- [x] `mise exec -- vp run @heywood.dev/nokia-os#test`, `vp check --fix`.
 - [x] Commit: `feat(nokia-os): import the v6.39 menu tree as rule-selected goldens`.
 
 Deviation: level 0/1 keep plan 13's goldens. S1, S4 and S8 apply below the carousel: the
@@ -837,7 +837,7 @@ README; tests `window.test.ts` (new), `rows-window.test.ts` (new).
       (per P3-P5); pages levels and configs without `rowsWindow` produce models identical to
       today's (existing exact-model tests unchanged).
 - [x] Export `rowsWindowTop`; document it in the README.
-- [x] `mise exec -- vp run @hellotimber/phone-core#test`, `vp run -r test`, `vp run website#build`, `vp check --fix`.
+- [x] `mise exec -- vp run @heywood.dev/phone-core#test`, `vp run -r test`, `vp run website#build`, `vp check --fix`.
 - [x] Commit: `feat(phone-core): stateful circular rows window`.
 
 Deviation: the window state lives on submenu levels only. `ListEntry` lists (a website concept
@@ -867,7 +867,7 @@ README; tests `submenu-options.test.ts` (new), `intro.test.ts` (new), `applicati
 - [x] TDD `exit({ to: "standby" })` from an application and from an intro; `exit()` called inside
       `createSession` returns to the stack, renders nothing, deactivates once.
 - [x] Existing tests pass unchanged; website models unchanged.
-- [x] `mise exec -- vp run @hellotimber/phone-core#test`, `vp run -r test`, `vp run website#build`, `vp check --fix`.
+- [x] `mise exec -- vp run @heywood.dev/phone-core#test`, `vp run -r test`, `vp run website#build`, `vp check --fix`.
 - [x] Commit: `feat(phone-core): submenu softkey, opening selection, intro and exit to standby`.
 
 Deviation: tests live in `submenu-options.test.ts`, `intro.test.ts`, `shortcut-entry.test.ts`
@@ -1021,7 +1021,7 @@ reader only), `tests/settings.test.ts` (new), `tests/firmware-menu.test.ts`.
 - [x] Page detail: chosen label, else the value hint, else nothing; Clock settings and Date
       setting still read the host ports. Replace `settings-snapshot.ts` (subtract) and keep
       every plan 13 level-1 page value test green.
-- [x] `mise exec -- vp run @hellotimber/nokia-os#test`, `vp check --fix`.
+- [x] `mise exec -- vp run @heywood.dev/nokia-os#test`, `vp check --fix`.
 - [x] Commit: `feat(nokia-os): in-memory stock settings with virgin-EEPROM state`.
 
 Deviation: a key's virgin text is its page value until the key's first choice (or toggle), which
@@ -1256,7 +1256,7 @@ them, probe/confirm-10-3-2-yes image d; reminder data is plan 21's).
       the importer's and the bindings' `PLACEHOLDER_OWNERS`/`SAME_AS`.
 - [x] Every asserted golden passes; timelines within ±2 ms after alignment. Report the suite's
       run time. (Task 13: 30 known gaps, below; after "Closeout decisions": 6, each justified.)
-- [x] `mise exec -- vp run @hellotimber/nokia-os#test`, `vp run -r test`, `vp check --fix`.
+- [x] `mise exec -- vp run @heywood.dev/nokia-os#test`, `vp run -r test`, `vp check --fix`.
 - [x] Commit: `test(nokia-os): drive the whole menu tree against its goldens`.
 
 Not met at Task 13 (closed out in "Closeout decisions"): "Every asserted golden passes". 30
@@ -1312,7 +1312,7 @@ twice, no diff.
 
 Completion (Task 13): 334 asserted goldens: 304 pass (pixel-exact; timelines within ±2 ms), 30
 are known gaps; 31 pending. Every one of the stock tree's 279 nodes and their option choices is
-accounted for (9 only by known gaps). `vp run @hellotimber/nokia-os#test`: 1,327 passed, 30
+accounted for (9 only by known gaps). `vp run @heywood.dev/nokia-os#test`: 1,327 passed, 30
 expected failures, 31 todo, ≈8 s (acceptance ≈6.6 s).
 
 ### Task 14 - Demo, README, verification gate and closeout
@@ -1321,7 +1321,7 @@ expected failures, 31 todo, ≈8 s (acceptance ≈6.6 s).
 `docs/plans/README.md`, this plan.
 
 - [x] Demo: the golden overlay lists the new goldens (grouped by top-level menu); verify with
-      `mise exec -- vp run @hellotimber/nokia-os#demo` and `agent-browser`: an option-list
+      `mise exec -- vp run @heywood.dev/nokia-os#demo` and `agent-browser`: an option-list
       choice with its `Done` note and the updated page, a progress note, a game splash, ▲ wrap in
       Phone book. Screenshots in the completion notes.
 - [x] README: the tree data pipeline (`import-captures` → `import-tree` → `extract-resources` →

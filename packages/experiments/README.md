@@ -1,12 +1,12 @@
 # Experiment contract
 
-1. Create a package in `experiments/<slug>` named `@hellotimber/experiment-<slug>`. Add
-   `"hellotimber": { "experiment": true }` to its manifest. Export its entry and `./package.json`.
-2. Depend on `@hellotimber/experiments` and default-export a definition. Load browser code from
+1. Create a package in `experiments/<slug>` named `@heywood.dev/experiment-<slug>`. Add
+   `"heywood.dev": { "experiment": true }` to its manifest. Export its entry and `./package.json`.
+2. Depend on `@heywood.dev/experiments` and default-export a definition. Load browser code from
    `render` and return a cleanup function for any resources you start.
 
    ```ts
-   import { createExperimentRoute } from "@hellotimber/experiments";
+   import { createExperimentRoute } from "@heywood.dev/experiments";
 
    export default createExperimentRoute({
      title: "Gallery",

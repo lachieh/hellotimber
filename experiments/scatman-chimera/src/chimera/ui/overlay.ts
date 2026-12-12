@@ -1,5 +1,5 @@
 /**
- * hellotimber: `OverlayFn` as CHIMERA's `src/ui/components/AnatomyView.tsx` declares it, without
+ * heywood.dev: `OverlayFn` as CHIMERA's `src/ui/components/AnatomyView.tsx` declares it, without
  * the component around it.
  */
 import type { HumanArtic, HumanFrame } from "../wasm/types.ts";

@@ -1,5 +1,5 @@
 // The host ports the stock firmware reads (plan 13 D6): values the phone shows but does not keep.
-import type { StatusLevel } from "@hellotimber/phone-core";
+import type { StatusLevel } from "@heywood.dev/phone-core";
 
 /** Host ports whose text appears on stock pages (and the clock on standby). */
 export interface StockPorts {

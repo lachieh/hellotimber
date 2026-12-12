@@ -3,7 +3,7 @@
  * runtime import and the same code is the in-process game and, bundled, the user package.
  */
 
-import type { GameFactory } from "@hellotimber/nokia-games-sdk";
+import type { GameFactory } from "@heywood.dev/nokia-games-sdk";
 import { create2048, manifest2048 } from "./game";
 import { splash2048 } from "./splash";
 

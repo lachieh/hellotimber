@@ -4,7 +4,7 @@ Source: plan 18 Task 0's v6.39 emulator captures under
 `$REF/captures/6.39/plan18/`, documented in
 [plan 18](../../plans/18-messages-and-chat.md#task-0---canonical-ref-captures-no-repository-changes),
 imported as 196 committed goldens (`goldens/index/18.json`: `text/*`, `sms/*`, `welcome/*`,
-`glyphs/*`). `@hellotimber/nokia-os` reproduces them: 188 are asserted pixel for pixel and on
+`glyphs/*`). `@heywood.dev/nokia-os` reproduces them: 188 are asserted pixel for pixel and on
 their timing rows by replaying the captures' own command logs, by the fidelity standard of
 `AGENTS.md` (8 of them known gaps, listed below), 7 wait for plan 22 and 1 for plan 18c. The facts below are verified by those goldens
 unless marked UNVERIFIED; "Shipped behaviour" lists the rules the implementation adds.
@@ -123,7 +123,7 @@ provisionally per SIM with no factory reset function; this is host-storage polic
 
 ## Host policy and unverified behaviour
 
-The planned public network contract is in [VISION](../../../VISION.md#hellotimbernokia-os).
+The planned public network contract is in [VISION](../../../VISION.md#heywooddevnokia-os).
 The default synthetic network accepts all sends without loopback. Hosts deliver text and local
 service-centre timestamps; outgoing recipient fields preserve typed numbers/routing addresses.
 Additional host latency extends Sending beyond the median minimum. These synthetic-cell

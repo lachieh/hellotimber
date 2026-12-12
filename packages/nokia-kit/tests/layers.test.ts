@@ -28,8 +28,8 @@ function allowed(from: Layer, to: Layer): boolean {
   }
 }
 
-const UI_PACKAGES = ["@hellotimber/phone-core", "@hellotimber/phone-screen"];
-const PACKAGES = [...UI_PACKAGES, "@hellotimber/phone-services"];
+const UI_PACKAGES = ["@heywood.dev/phone-core", "@heywood.dev/phone-screen"];
+const PACKAGES = [...UI_PACKAGES, "@heywood.dev/phone-services"];
 
 function walk(dir: string, out: string[] = []): string[] {
   for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
@@ -58,7 +58,7 @@ function violations(): string[] {
     const from = layerOf(rel);
     for (const match of fs.readFileSync(file, "utf8").matchAll(SPEC)) {
       const spec = match[1]!;
-      if (spec.startsWith("@hellotimber/")) {
+      if (spec.startsWith("@heywood.dev/")) {
         const name = spec.split("/").slice(0, 2).join("/");
         if (!(from.kind === "ui" ? UI_PACKAGES : PACKAGES).includes(name)) {
           out.push(`${rel} -> ${spec}`);

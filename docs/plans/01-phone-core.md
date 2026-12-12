@@ -1,8 +1,8 @@
-# Plan 01 — `@hellotimber/phone-core`
+# Plan 01 — `@heywood.dev/phone-core`
 
 > **For agentic workers:** execute task-by-task; tick checkboxes; commit per task. If this plan contradicts VISION.md contracts or the code, STOP and report.
 
-**Goal:** Build `@hellotimber/phone-core` — the Nokia 3310 "firmware" as a pure-TypeScript, zero-dependency, DOM-free state machine implementing the VISION.md public contract verbatim, fully unit-tested.
+**Goal:** Build `@heywood.dev/phone-core` — the Nokia 3310 "firmware" as a pure-TypeScript, zero-dependency, DOM-free state machine implementing the VISION.md public contract verbatim, fully unit-tested.
 
 **Architecture:** A single mutable `Machine` record holds the mode (`off | boot | standby | nav | app`), a navigation stack of frames, held-key timing, and the menu-shortcut window; every public entry point (`send`/`tick`/`navigate`/`pressKey`) runs through one wrapper that detects path changes (emitting `pathchange`) and notifies subscribers. Time enters ONLY through `tick(nowMs)` — the machine never reads `Date.now()` — so every behavior (boot animation, long-press, multi-tap timeout, the 3-second shortcut window) is deterministic in tests. Screens are derived (`renderScreen`) from state on demand; apps (`PhoneApp`) get raw key events and tick deltas and render through the same `ScreenModel` union.
 
@@ -42,7 +42,7 @@ packages/phone-core/
 
 ## Contract deviations
 
-None — `src/types.ts` reproduces the VISION.md `@hellotimber/phone-core` contract verbatim. The following are **interpretations** of points the contract leaves open (flag if any is wrong):
+None — `src/types.ts` reproduces the VISION.md `@heywood.dev/phone-core` contract verbatim. The following are **interpretations** of points the contract leaves open (flag if any is wrong):
 
 1. **Bitmap packing:** the contract says "1bpp bitmap, row-major" with a `Uint8Array`. Interpretation: **one byte per pixel**, `pixels.length === width * height`, each byte `0` or `1`. phone-screen and snake must adopt the same convention.
 2. **Editor hosting:** `MenuNode` has no `editor` variant, so the multi-tap editor ships as an exported app factory `editorApp(opts): AppFactory`; the menu wires it as `{ type: "app", appId: "write-message" }` and the host registers it via `config.apps`. The `ScreenModel` `editor` variant is produced by that app.
@@ -58,7 +58,7 @@ None — `src/types.ts` reproduces the VISION.md `@hellotimber/phone-core` contr
 ## Conventions for every task
 
 - Package dir: `packages/phone-core`. All paths below are repo-relative.
-- Test command (from repo root): `mise exec -- vp run @hellotimber/phone-core#test`. (From inside `packages/phone-core`, `mise exec -- vp test run` is equivalent.)
+- Test command (from repo root): `mise exec -- vp run @heywood.dev/phone-core#test`. (From inside `packages/phone-core`, `mise exec -- vp test run` is equivalent.)
 - Tests import from `vite-plus/test`, **never** `vitest`.
 - Before the first task: `mise install` then `mise exec -- vp install` from the repo root (one-time setup, see AGENTS.md).
 - The pre-commit hook runs `vp check --fix`; if it rewrites files, `git add` them and commit again.
@@ -82,7 +82,7 @@ The repo root already provides the workspace (`pnpm-workspace.yaml` with `packag
 
   ```json
   {
-    "name": "@hellotimber/phone-core",
+    "name": "@heywood.dev/phone-core",
     "version": "0.0.0",
     "private": true,
     "type": "module",
@@ -139,7 +139,7 @@ The repo root already provides the workspace (`pnpm-workspace.yaml` with `packag
   export {};
   ```
 
-- [x] **Step 5: Link the package into the workspace:** run `mise exec -- vp install` from the repo root. Expect it to succeed and list `@hellotimber/phone-core` as a workspace project.
+- [x] **Step 5: Link the package into the workspace:** run `mise exec -- vp install` from the repo root. Expect it to succeed and list `@heywood.dev/phone-core` as a workspace project.
 - [x] **Step 6: Verify lint/typecheck:** run `mise exec -- vp check --fix` from the repo root. Expect pass. (Do not run the test command yet — there are no test files until Task 2.)
 - [x] **Step 7: Commit:**
 
@@ -243,8 +243,8 @@ All public types from the VISION.md "Public contracts" section, **verbatim**, re
   });
   ```
 
-- [x] **Step 2: Run it & expect FAIL** (module `../src/index` has no such exports): `mise exec -- vp run @hellotimber/phone-core#test`
-- [x] **Step 3: Write `packages/phone-core/src/types.ts`** — the contract, copied verbatim from VISION.md "Public contracts → `@hellotimber/phone-core`":
+- [x] **Step 2: Run it & expect FAIL** (module `../src/index` has no such exports): `mise exec -- vp run @heywood.dev/phone-core#test`
+- [x] **Step 3: Write `packages/phone-core/src/types.ts`** — the contract, copied verbatim from VISION.md "Public contracts → `@heywood.dev/phone-core`":
 
   ```ts
   export type PhoneKey =
@@ -365,7 +365,7 @@ All public types from the VISION.md "Public contracts" section, **verbatim**, re
   } from "./types";
   ```
 
-- [x] **Step 5: Run & expect PASS:** `mise exec -- vp run @hellotimber/phone-core#test`
+- [x] **Step 5: Run & expect PASS:** `mise exec -- vp run @heywood.dev/phone-core#test`
 - [x] **Step 6: Commit:**
 
   ```sh
@@ -464,7 +464,7 @@ Pure functions implementing the path scheme `standby | menu | menu/<id>/<id>/…
   });
   ```
 
-- [x] **Step 2: Run & expect FAIL** (no `src/paths.ts`): `mise exec -- vp run @hellotimber/phone-core#test`
+- [x] **Step 2: Run & expect FAIL** (no `src/paths.ts`): `mise exec -- vp run @heywood.dev/phone-core#test`
 - [x] **Step 3: Write `packages/phone-core/src/paths.ts`:**
 
   ```ts
@@ -541,7 +541,7 @@ Pure functions implementing the path scheme `standby | menu | menu/<id>/<id>/…
   export type { ParsedPath } from "./paths";
   ```
 
-- [x] **Step 5: Run & expect PASS:** `mise exec -- vp run @hellotimber/phone-core#test`
+- [x] **Step 5: Run & expect PASS:** `mise exec -- vp run @heywood.dev/phone-core#test`
 - [x] **Step 6: Commit:**
 
   ```sh
@@ -731,7 +731,7 @@ Pure functions implementing the path scheme `standby | menu | menu/<id>/<id>/…
   });
   ```
 
-- [x] **Step 3: Run & expect FAIL** (no `createPhone` export): `mise exec -- vp run @hellotimber/phone-core#test`
+- [x] **Step 3: Run & expect FAIL** (no `createPhone` export): `mise exec -- vp run @heywood.dev/phone-core#test`
 - [x] **Step 4: Write `packages/phone-core/src/machine.ts`.** This is the full core; the four functions marked "Replaced in Task N" are real stubs that later tasks overwrite:
 
   ```ts
@@ -1170,7 +1170,7 @@ Pure functions implementing the path scheme `standby | menu | menu/<id>/<id>/…
   } from "./machine";
   ```
 
-- [x] **Step 6: Run & expect PASS:** `mise exec -- vp run @hellotimber/phone-core#test`
+- [x] **Step 6: Run & expect PASS:** `mise exec -- vp run @heywood.dev/phone-core#test`
 - [x] **Step 7: Run `mise exec -- vp check --fix`** — expect pass (fix any reported lint nits without changing behavior).
 - [x] **Step 8: Commit:**
 
@@ -1302,7 +1302,7 @@ Standby: `navi` opens the menu carousel; `up` jumps to the phone book name list 
   });
   ```
 
-- [x] **Step 2: Run & expect FAIL** (standby/nav handlers are still stubs): `mise exec -- vp run @hellotimber/phone-core#test`
+- [x] **Step 2: Run & expect FAIL** (standby/nav handlers are still stubs): `mise exec -- vp run @heywood.dev/phone-core#test`
 - [x] **Step 3: Extend the imports** at the top of `packages/phone-core/src/machine.ts` — add this line directly below the `import type { ... } from "./types";` block:
 
   ```ts
@@ -1467,7 +1467,7 @@ Standby: `navi` opens the menu carousel; `up` jumps to the phone book name list 
   }
   ```
 
-- [x] **Step 7: Run & expect PASS:** `mise exec -- vp run @hellotimber/phone-core#test`
+- [x] **Step 7: Run & expect PASS:** `mise exec -- vp run @heywood.dev/phone-core#test`
 - [x] **Step 8: Commit:**
 
   ```sh
@@ -1566,7 +1566,7 @@ Submenu/list selection moves with ▲▼ (wrapping, like the carousel — best g
   });
   ```
 
-- [x] **Step 2: Run & expect FAIL** (list keys not handled yet): `mise exec -- vp run @hellotimber/phone-core#test`
+- [x] **Step 2: Run & expect FAIL** (list keys not handled yet): `mise exec -- vp run @heywood.dev/phone-core#test`
 - [x] **Step 3: Replace `navShortPress`** in `packages/phone-core/src/machine.ts` with the full per-frame switch (digit shortcuts still arrive in Task 7):
 
   ```ts
@@ -1644,7 +1644,7 @@ Submenu/list selection moves with ▲▼ (wrapping, like the carousel — best g
   }
   ```
 
-- [x] **Step 4: Run & expect PASS:** `mise exec -- vp run @hellotimber/phone-core#test`
+- [x] **Step 4: Run & expect PASS:** `mise exec -- vp run @heywood.dev/phone-core#test`
 - [x] **Step 5: Commit:**
 
   ```sh
@@ -1736,7 +1736,7 @@ Verified 3310 behavior (spec §5): press `Menu` (navi), then digits within 3 sec
   });
   ```
 
-- [x] **Step 2: Run & expect FAIL:** `mise exec -- vp run @hellotimber/phone-core#test`
+- [x] **Step 2: Run & expect FAIL:** `mise exec -- vp run @heywood.dev/phone-core#test`
 - [x] **Step 3: Add the shortcut handlers** to `packages/phone-core/src/machine.ts`, directly below `enterMenu`:
 
   ```ts
@@ -1815,7 +1815,7 @@ Verified 3310 behavior (spec §5): press `Menu` (navi), then digits within 3 sec
   }
   ```
 
-- [x] **Step 6: Run & expect PASS:** `mise exec -- vp run @hellotimber/phone-core#test`
+- [x] **Step 6: Run & expect PASS:** `mise exec -- vp run @heywood.dev/phone-core#test`
 - [x] **Step 7: Commit:**
 
   ```sh
@@ -1989,7 +1989,7 @@ A `type:"app"` MenuNode launches `config.apps[appId]` through `AppFactory` with 
   });
   ```
 
-- [x] **Step 3: Run & expect FAIL:** `mise exec -- vp run @hellotimber/phone-core#test`
+- [x] **Step 3: Run & expect FAIL:** `mise exec -- vp run @heywood.dev/phone-core#test`
 - [x] **Step 4: Add `launchApp`** to `packages/phone-core/src/machine.ts`, directly below `enterNode`:
 
   ```ts
@@ -2101,7 +2101,7 @@ A `type:"app"` MenuNode launches `config.apps[appId]` through `AppFactory` with 
   }
   ```
 
-- [x] **Step 8: Run & expect PASS:** `mise exec -- vp run @hellotimber/phone-core#test`
+- [x] **Step 8: Run & expect PASS:** `mise exec -- vp run @heywood.dev/phone-core#test`
 - [x] **Step 9: Commit:**
 
   ```sh
@@ -2207,7 +2207,7 @@ A `type:"app"` MenuNode launches `config.apps[appId]` through `AppFactory` with 
   });
   ```
 
-- [x] **Step 2: Run & expect FAIL** (the action test fails — action nodes are inert): `mise exec -- vp run @hellotimber/phone-core#test`
+- [x] **Step 2: Run & expect FAIL** (the action test fails — action nodes are inert): `mise exec -- vp run @heywood.dev/phone-core#test`
 - [x] **Step 3: Replace `enterNode`** in `packages/phone-core/src/machine.ts` with the final version:
 
   ```ts
@@ -2238,7 +2238,7 @@ A `type:"app"` MenuNode launches `config.apps[appId]` through `AppFactory` with 
   }
   ```
 
-- [x] **Step 4: Run & expect PASS:** `mise exec -- vp run @hellotimber/phone-core#test`
+- [x] **Step 4: Run & expect PASS:** `mise exec -- vp run @heywood.dev/phone-core#test`
 - [x] **Step 5: Commit:**
 
   ```sh
@@ -2368,7 +2368,7 @@ A `type:"app"` MenuNode launches `config.apps[appId]` through `AppFactory` with 
   });
   ```
 
-- [x] **Step 2: Run & expect FAIL** (`handleNavigate` is a stub): `mise exec -- vp run @hellotimber/phone-core#test`
+- [x] **Step 2: Run & expect FAIL** (`handleNavigate` is a stub): `mise exec -- vp run @heywood.dev/phone-core#test`
 - [x] **Step 3: Extend the paths import** in `packages/phone-core/src/machine.ts` to include `normalizePath`:
 
   ```ts
@@ -2395,7 +2395,7 @@ A `type:"app"` MenuNode launches `config.apps[appId]` through `AppFactory` with 
   }
   ```
 
-- [x] **Step 5: Run & expect PASS:** `mise exec -- vp run @hellotimber/phone-core#test`
+- [x] **Step 5: Run & expect PASS:** `mise exec -- vp run @heywood.dev/phone-core#test`
 - [x] **Step 6: Commit:**
 
   ```sh
@@ -2536,7 +2536,7 @@ A pure, immutable-state engine (no machine coupling — the editor app in Task 1
   });
   ```
 
-- [x] **Step 2: Run & expect FAIL** (no `src/multitap.ts`): `mise exec -- vp run @hellotimber/phone-core#test`
+- [x] **Step 2: Run & expect FAIL** (no `src/multitap.ts`): `mise exec -- vp run @heywood.dev/phone-core#test`
 - [x] **Step 3: Write `packages/phone-core/src/multitap.ts`:**
 
   ```ts
@@ -2680,7 +2680,7 @@ A pure, immutable-state engine (no machine coupling — the editor app in Task 1
   export type { MultitapKey, MultitapMode, MultitapState } from "./multitap";
   ```
 
-- [x] **Step 5: Run & expect PASS:** `mise exec -- vp run @hellotimber/phone-core#test`
+- [x] **Step 5: Run & expect PASS:** `mise exec -- vp run @heywood.dev/phone-core#test`
 - [x] **Step 6: Commit:**
 
   ```sh
@@ -2809,7 +2809,7 @@ A pure, immutable-state engine (no machine coupling — the editor app in Task 1
   });
   ```
 
-- [x] **Step 2: Run & expect FAIL** (no `editorApp` export): `mise exec -- vp run @hellotimber/phone-core#test`
+- [x] **Step 2: Run & expect FAIL** (no `editorApp` export): `mise exec -- vp run @heywood.dev/phone-core#test`
 - [x] **Step 3: Write `packages/phone-core/src/editor.ts`:**
 
   ```ts
@@ -2931,7 +2931,7 @@ A pure, immutable-state engine (no machine coupling — the editor app in Task 1
   export type { EditorOptions } from "./editor";
   ```
 
-- [x] **Step 5: Run & expect PASS:** `mise exec -- vp run @hellotimber/phone-core#test`
+- [x] **Step 5: Run & expect PASS:** `mise exec -- vp run @heywood.dev/phone-core#test`
 - [x] **Step 6: Commit:**
 
   ```sh
@@ -3107,7 +3107,7 @@ The 13 verified top-level menus in manual order (spec §5), parameterized by a t
   });
   ```
 
-- [x] **Step 2: Run & expect FAIL** (no `nokia3310Menu` export): `mise exec -- vp run @hellotimber/phone-core#test`
+- [x] **Step 2: Run & expect FAIL** (no `nokia3310Menu` export): `mise exec -- vp run @heywood.dev/phone-core#test`
 - [x] **Step 3: Write `packages/phone-core/src/nokia-menu.ts`:**
 
   ```ts
@@ -3343,7 +3343,7 @@ The 13 verified top-level menus in manual order (spec §5), parameterized by a t
   export type { ChatLine, ContentItem, DivertTarget, Nokia3310Content } from "./nokia-menu";
   ```
 
-- [x] **Step 5: Run & expect PASS:** `mise exec -- vp run @hellotimber/phone-core#test`
+- [x] **Step 5: Run & expect PASS:** `mise exec -- vp run @heywood.dev/phone-core#test`
 - [x] **Step 6: Commit:**
 
   ```sh
@@ -3362,13 +3362,13 @@ The 13 verified top-level menus in manual order (spec §5), parameterized by a t
 
 **Steps**
 
-- [x] **Step 1: Run the full suite:** `mise exec -- vp run @hellotimber/phone-core#test` — expect **all 12 test files green** (types, paths, power, carousel, lists, shortcuts, apps, events, navigate, multitap, editor, nokia-menu).
+- [x] **Step 1: Run the full suite:** `mise exec -- vp run @heywood.dev/phone-core#test` — expect **all 12 test files green** (types, paths, power, carousel, lists, shortcuts, apps, events, navigate, multitap, editor, nokia-menu).
 - [x] **Step 2: Coverage sanity:** from `packages/phone-core`, run `mise exec -- vp test run --coverage`. Expect high statement coverage on `src/` (the machine is pure logic; everything is reachable from tests). If the coverage provider is not installed in this workspace, do **not** add dependencies — note the omission in your completion report and move on.
 - [x] **Step 3: Run `mise exec -- vp check --fix`** from the repo root — expect pass.
 - [x] **Step 4: Write `packages/phone-core/README.md`** (standalone usage — rule: every package works outside this repo):
 
   ````md
-  # @hellotimber/phone-core
+  # @heywood.dev/phone-core
 
   The Nokia 3310 "firmware" as a pure TypeScript state machine. **Zero runtime
   dependencies, no DOM, no timers** — time is injected through `tick(nowMs)`, which
@@ -3382,7 +3382,7 @@ The 13 verified top-level menus in manual order (spec §5), parameterized by a t
   ## Usage
 
   ```ts
-  import { createPhone, editorApp, nokia3310Menu } from "@hellotimber/phone-core";
+  import { createPhone, editorApp, nokia3310Menu } from "@heywood.dev/phone-core";
 
   const phone = createPhone({
     menu: nokia3310Menu({

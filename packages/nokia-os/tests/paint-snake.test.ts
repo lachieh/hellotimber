@@ -1,18 +1,18 @@
 // The Snake II painter (plan 23 Task 8): the engine's render model, painted, equals the goldens
 // pixel for pixel. The engine is driven by each golden's recovered seed and `input`
 // (tests/support/game.ts), so these tests check the painter, not the rules (Tasks 6-7 did).
-import { Framebuffer } from "@hellotimber/phone-screen";
+import { Framebuffer } from "@heywood.dev/phone-screen";
 import { describe, expect, it } from "vite-plus/test";
 import { isBoardFrame } from "../scripts/game-capture-set.ts";
 import { findGoldenImage } from "../scripts/golden-format.ts";
-import { paintWidget } from "@hellotimber/nokia-kit/ui/display/widgets";
+import { paintWidget } from "@heywood.dev/nokia-kit/ui/display/widgets";
 import {
   blinkSnake,
   newSnakeGame,
   snakeRender,
   stepSnake,
-} from "@hellotimber/nokia-kit/apps/games/snake/engine";
-import type { SnakeState } from "@hellotimber/nokia-kit/apps/games/snake/model";
+} from "@heywood.dev/nokia-kit/apps/games/snake/engine";
+import type { SnakeState } from "@heywood.dev/nokia-kit/apps/games/snake/model";
 import { lcdMismatch } from "./support/golden.ts";
 import { replayBoards, snakeReplay, SNAKE_TRACES, type SnakeTrace } from "./support/game.ts";
 import { loadGolden } from "./support/goldens.ts";

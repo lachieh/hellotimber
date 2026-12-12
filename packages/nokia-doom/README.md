@@ -1,4 +1,4 @@
-# @hellotimber/nokia-doom
+# @heywood.dev/nokia-doom
 
 The Doom engine, running the shareware episode, as a game for the Nokia 3310 games SDK: a
 `nokia-game 1` package holding one freestanding WebAssembly module (Wasm ABI v1). It draws on the
@@ -19,7 +19,7 @@ compiles them:
 ```sh
 mise install                                        # node, and zig 0.15.2
 mise exec -- vp install
-mise exec -- vp run @hellotimber/nokia-doom#build
+mise exec -- vp run @heywood.dev/nokia-doom#build
 ```
 
 It writes two files, neither of them committed (they hold the WAD):
@@ -45,13 +45,13 @@ by relative paths. After editing one file in `platform/` it takes about a second
 ## On the phone
 
 The nokia-os demo installs the built package by URL and runs it in the game sandbox
-(`@hellotimber/nokia-games-sandbox`): a worker under SES with no network. nokia-os does not depend
+(`@heywood.dev/nokia-games-sandbox`): a worker under SES with no network. nokia-os does not depend
 on this package; it is handed the file.
 
 ```sh
-mise exec -- vp run @hellotimber/nokia-doom#build
-mise exec -- vp run @hellotimber/nokia-os#demo-game packages/nokia-doom/dist/doom.nokia-game.json
-mise exec -- vp run @hellotimber/nokia-os#demo      # http://localhost:5173
+mise exec -- vp run @heywood.dev/nokia-doom#build
+mise exec -- vp run @heywood.dev/nokia-os#demo-game packages/nokia-doom/dist/doom.nokia-game.json
+mise exec -- vp run @heywood.dev/nokia-os#demo      # http://localhost:5173
 ```
 
 The second command copies the package to nokia-os's gitignored `demo/public/games/`, which the
@@ -70,7 +70,7 @@ any other game, after the phone has started (plan 34 Task 7). It imports none of
 Build it, then build or run the website:
 
 ```sh
-mise exec -- vp run @hellotimber/nokia-doom#build
+mise exec -- vp run @heywood.dev/nokia-doom#build
 mise exec -- vp run website#dev        # or website#build
 ```
 
@@ -82,7 +82,7 @@ a deployment needs no zig. It leaves a package already in `dist/` alone.
 
 ```sh
 node packages/nokia-doom/scripts/release.ts tag      # this checkout's release
-mise exec -- vp run @hellotimber/nokia-doom#fetch
+mise exec -- vp run @heywood.dev/nokia-doom#fetch
 ```
 
 ## Use
@@ -90,7 +90,7 @@ mise exec -- vp run @hellotimber/nokia-doom#fetch
 A host loads the package with the SDK and plays it like any other game:
 
 ```ts
-import { localGame, parseGamePackage, wasmGame, GAME_DIGITS } from "@hellotimber/nokia-games-sdk";
+import { localGame, parseGamePackage, wasmGame, GAME_DIGITS } from "@heywood.dev/nokia-games-sdk";
 
 const pack = parseGamePackage(await (await fetch("doom.nokia-game.json")).text());
 const game = localGame(wasmGame(pack.manifest, pack.wasm!));
@@ -138,10 +138,10 @@ short it was. `7` and `9` do nothing; Navi and C belong to the shell, which susp
 ## Working on it
 
 ```sh
-mise exec -- vp run @hellotimber/nokia-doom#test      # most tests need dist/doom.wasm
-mise exec -- vp run @hellotimber/nokia-doom#frames --until 5000 --keys "1000:2+ 3000:2-"
-mise exec -- vp run @hellotimber/nokia-doom#replay    # record the replay golden again
-mise exec -- vp run @hellotimber/nokia-doom#measure   # load, start-up and per-tic times
+mise exec -- vp run @heywood.dev/nokia-doom#test      # most tests need dist/doom.wasm
+mise exec -- vp run @heywood.dev/nokia-doom#frames --until 5000 --keys "1000:2+ 3000:2-"
+mise exec -- vp run @heywood.dev/nokia-doom#replay    # record the replay golden again
+mise exec -- vp run @heywood.dev/nokia-doom#measure   # load, start-up and per-tic times
 ```
 
 Without `dist/doom.wasm` the tests that need the module are skipped, each suite saying so, and
@@ -158,8 +158,8 @@ Three committed files follow the module. After a change in `platform/`, build, t
 | File                         | Follows                              | Command                                 |
 | ---------------------------- | ------------------------------------ | --------------------------------------- |
 | `src/splash.generated.ts`    | the LCD conversion                   | `build` rewrites it and says so         |
-| `replays/e1m1.replay`        | everything the game draws and sounds | `vp run @hellotimber/nokia-doom#replay` |
-| `docs/plans/assets/34/*.png` | the LCD conversion and the HUD       | `vp run @hellotimber/nokia-doom#review` |
+| `replays/e1m1.replay`        | everything the game draws and sounds | `vp run @heywood.dev/nokia-doom#replay` |
+| `docs/plans/assets/34/*.png` | the LCD conversion and the HUD       | `vp run @heywood.dev/nokia-doom#review` |
 
 Read each diff, then commit it. The tests fail while the splash or the replay is not what the
 built module gives, and the replay's failure names its command.
@@ -217,8 +217,8 @@ bottom corners. `lcd_test.c` exports both conversions and the HUD on memory a te
 constants are at the top of `lcd.c`; to judge a change by eye:
 
 ```sh
-mise exec -- vp run @hellotimber/nokia-doom#review --keys "100:2+ 2300:2-" --at 500,2000
-mise exec -- vp run @hellotimber/nokia-doom#review    # the scenes of docs/plans/assets/34/
+mise exec -- vp run @heywood.dev/nokia-doom#review --keys "100:2+ 2300:2-" --at 500,2000
+mise exec -- vp run @heywood.dev/nokia-doom#review    # the scenes of docs/plans/assets/34/
 ```
 
 Each moment gives the LCD at 84×48 and at 6×, and a sheet with the engine's frame in grey beside

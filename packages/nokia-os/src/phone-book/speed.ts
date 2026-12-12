@@ -1,17 +1,17 @@
 // The phone book's Speed dials and Voice tags (plan 19 Task 9) over the inserted SIM's
 // `StockPhoneBook`. Every screen and timing is a Task 0 capture's (`phone-book/speed-*`,
 // `voice-*`).
-import type { PhoneKey } from "@hellotimber/phone-core";
+import type { PhoneKey } from "@heywood.dev/phone-core";
 import type { StockServices } from "../firmware/features/feature";
-import { timelineByName } from "@hellotimber/nokia-kit/ui/timelines";
-import type { WidgetModel } from "@hellotimber/nokia-kit/ui/display/widgets";
-import { STOCK_FONTS } from "@hellotimber/nokia-kit/ui/resources";
-import { textWidth } from "@hellotimber/phone-screen";
-import type { Flow, Widget } from "@hellotimber/nokia-kit/ui/widgets/flow";
-import { note } from "@hellotimber/nokia-kit/ui/widgets/note";
-import { HeldC } from "@hellotimber/nokia-kit/ui/widgets/held-c";
-import { Playback } from "@hellotimber/nokia-kit/ui/widgets/playback";
-import { shownName } from "@hellotimber/phone-services/phone-book/entries";
+import { timelineByName } from "@heywood.dev/nokia-kit/ui/timelines";
+import type { WidgetModel } from "@heywood.dev/nokia-kit/ui/display/widgets";
+import { STOCK_FONTS } from "@heywood.dev/nokia-kit/ui/resources";
+import { textWidth } from "@heywood.dev/phone-screen";
+import type { Flow, Widget } from "@heywood.dev/nokia-kit/ui/widgets/flow";
+import { note } from "@heywood.dev/nokia-kit/ui/widgets/note";
+import { HeldC } from "@heywood.dev/nokia-kit/ui/widgets/held-c";
+import { Playback } from "@heywood.dev/nokia-kit/ui/widgets/playback";
+import { shownName } from "@heywood.dev/phone-services/phone-book/entries";
 import { emptyNote, nameQueryWidget, names, phoneBookNote } from "./flows";
 import { VOICE_ERROR_BEEPS, VOICE_START_BEEP } from "./timings";
 

@@ -1,6 +1,6 @@
 // The homepage's URL ⇄ phone map (plan 32 D9, D11). Nested pages match their own menu paths.
 // Standby and the carousel use `/`. The router bridge (`router-sync.ts`) uses this map.
-import type { ScreenModel } from "@hellotimber/phone-core";
+import type { ScreenModel } from "@heywood.dev/phone-core";
 import type { SectionId, SectionRoute, TopLevelSectionId } from "../sections/section";
 import { ROUTED_SECTIONS, SECTIONS, sectionById } from "../sections/sections";
 

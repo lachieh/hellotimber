@@ -1,20 +1,20 @@
 import type { StockFeature } from "./feature";
-import type { PhoneKey } from "@hellotimber/phone-core";
+import type { PhoneKey } from "@heywood.dev/phone-core";
 import type { StockGames } from "./games";
-import type { Flow, Widget } from "@hellotimber/nokia-kit/ui/widgets/flow";
-import type { SpaceImpactModel } from "@hellotimber/nokia-kit/ui/display/widgets/space-impact";
+import type { Flow, Widget } from "@heywood.dev/nokia-kit/ui/widgets/flow";
+import type { SpaceImpactModel } from "@heywood.dev/nokia-kit/ui/display/widgets/space-impact";
 import {
   newSpaceImpactGame,
   spaceImpactKey,
   stepSpaceImpact,
   spaceImpactRender,
   expireSpaceImpactShield,
-} from "@hellotimber/nokia-kit/apps/games/space-impact/engine";
+} from "@heywood.dev/nokia-kit/apps/games/space-impact/engine";
 import type {
   SpaceImpactResult,
   SpaceImpactState,
-} from "@hellotimber/nokia-kit/apps/games/space-impact/model";
-import { SPACE_IMPACT_DATA } from "@hellotimber/nokia-kit/ui/resources/generated/space-impact";
+} from "@heywood.dev/nokia-kit/apps/games/space-impact/model";
+import { SPACE_IMPACT_DATA } from "@heywood.dev/nokia-kit/ui/resources/generated/space-impact";
 
 const timings = SPACE_IMPACT_DATA.timings;
 

@@ -2,7 +2,7 @@
 // stock instruction text (the games' `text-pages` leaves, from the tree goldens), joined back
 // into one text, re-wraps into the pages captured from the phone.
 import { describe, expect, it } from "vite-plus/test";
-import { wrapTextPages } from "@hellotimber/nokia-kit/ui/widgets/text-pages";
+import { wrapTextPages } from "@heywood.dev/nokia-kit/ui/widgets/text-pages";
 import { STOCK_TREE, type StockTreeNode } from "../src/firmware/generated/stock-tree";
 
 type Pages = readonly (readonly string[])[];

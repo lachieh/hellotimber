@@ -33,7 +33,7 @@ Sources: [Wikipedia](https://en.wikipedia.org/wiki/Nokia_3310) (84×48), manual 
 
   > **Website-only geometry.** The zone and font geometry below (plan 12) was reconstructed
   > from perspective photographs and describes the _website's_ phone-screen layout. The stock
-  > firmware's measured geometry is in §10, which takes precedence for `@hellotimber/nokia-os`.
+  > firmware's measured geometry is in §10, which takes precedence for `@heywood.dev/nokia-os`.
 
 - **Zones:**
   - **Left edge:** signal-strength indicator — antenna glyph below four tapered horizontal bars; "the higher the bar, the stronger the signal" (manual, verified; geometry reconstructed from `docs/reference/todos/home-screen-reference.png`). Bars are six pixels high with two-pixel gaps, left-aligned, and widths `2, 2, 3, 4` from bottom to top.

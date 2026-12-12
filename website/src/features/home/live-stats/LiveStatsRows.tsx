@@ -1,4 +1,4 @@
-import { Spec } from "@hellotimber/ui/layout/SpecSheet";
+import { Spec } from "@heywood.dev/ui/layout/SpecSheet";
 import { useEffect, useState } from "react";
 import type { LiveStats } from "./functions";
 import { Weather } from "./Weather";

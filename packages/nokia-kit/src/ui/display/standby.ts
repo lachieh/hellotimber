@@ -1,5 +1,5 @@
-import type { ScreenModel } from "@hellotimber/phone-core";
-import type { Framebuffer } from "@hellotimber/phone-screen";
+import type { ScreenModel } from "@heywood.dev/phone-core";
+import type { Framebuffer } from "@heywood.dev/phone-screen";
 import { STATUS_SPRITES, STOCK_FONTS, WIDGET_SPRITES, type StockSprite } from "../resources";
 import { paintClock, paintClockIndicators } from "./clock-indicators";
 import { paintProfileStandby } from "./profiles";

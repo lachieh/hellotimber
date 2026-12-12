@@ -34,8 +34,8 @@ it("keeps its caption and the rest of the page when parsing the figure's key seq
   }
 });
 
-vi.mock("@hellotimber/phone-screen", async (importOriginal) => ({
-  ...(await importOriginal<typeof import("@hellotimber/phone-screen")>()),
+vi.mock("@heywood.dev/phone-screen", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@heywood.dev/phone-screen")>()),
   createScreenRenderer: () => ({ canvas: document.createElement("canvas"), render: vi.fn() }),
 }));
 

@@ -2,7 +2,7 @@
 
 > **For agentic workers:** execute task-by-task; tick checkboxes; commit per task. If this plan contradicts VISION.md contracts or the code, STOP and report.
 
-**Prerequisites:** plans 01–03 are **done** — `@hellotimber/phone-core`, `@hellotimber/phone-screen` and `@hellotimber/phone-3d` exist in `packages/` with the VISION.md public contracts (as refined by those plans' "Contract deviations" notes). Verify before starting: `packages/phone-core/src/index.ts`, `packages/phone-screen/src/index.ts`, `packages/phone-3d/src/index.ts` (or `.tsx`) all exist. If any is missing, STOP and report. Plan 04 (`@hellotimber/snake`) is required **only for Task 9**, which is marked accordingly.
+**Prerequisites:** plans 01–03 are **done** — `@heywood.dev/phone-core`, `@heywood.dev/phone-screen` and `@heywood.dev/phone-3d` exist in `packages/` with the VISION.md public contracts (as refined by those plans' "Contract deviations" notes). Verify before starting: `packages/phone-core/src/index.ts`, `packages/phone-screen/src/index.ts`, `packages/phone-3d/src/index.ts` (or `.tsx`) all exist. If any is missing, STOP and report. Plan 04 (`@heywood.dev/snake`) is required **only for Task 9**, which is marked accordingly.
 
 **Goal:** Wire everything together in `website/`: a route for every entry in the VISION sitemap table, the URL⇄phone bridge with echo suppression, a client-only **persistent** 3D phone stage (the WebGL canvas never remounts on navigation), document-level keyboard input mapped to phone keys, and an accessible HTML content panel per route fed by the same content module the phone menu uses.
 
@@ -23,7 +23,7 @@ src/phone/paths.ts                phonePathFromUrl / urlFromPhonePath  (pure, te
 src/phone/router-sync.ts          connectPhoneToRouter(router, phone) — §4 pattern,
                                   echo flag + idempotence guards + initial alignment
 src/phone/keyboard.ts             document keydown/keyup → phone.send(KeyEvent)
-src/phone/apps/snake-app.ts       @hellotimber/snake → PhoneApp adapter   (Task 9)
+src/phone/apps/snake-app.ts       @heywood.dev/snake → PhoneApp adapter   (Task 9)
 src/content/index.ts              ONE content module: feeds nokia3310Menu AND panels
 ```
 
@@ -106,7 +106,7 @@ Deviations from VISION.md / integration-notes, and interpretations of points the
 3. **Call-register sublist URLs** (`/menu/call-register/received-calls` etc.) resolve to the catch-all; the parent `/menu/call-register` panel carries all three sections as HTML (VISION's table itself routes the whole menu as `/menu/call-register/…`). Plan 06 may promote them to dedicated routes.
 4. **`replace: true` rule:** phone→URL navigations to `/` (standby) use `replace: true` — standby is the "soft" state reached by hold-`C`/power-off and should not pollute history. All other phone-driven navigations push.
 5. **The runtime powers the phone on at first load** (`pressKey("power", 1000)`): plan 01 specifies `navigate("standby")` while off leaves the phone **off**, so landing on `/` would otherwise show a dead screen. Deep links still work — `navigate()` during boot retargets the pending path (plan 01 Task 10). Side effect: the machine clock leads wall clock by ~1 s, so boot holds its first frame ~1 s before animating. Accepted.
-6. **`@hellotimber/snake` dependency is added in Task 9, not Task 1**, so Tasks 1–8 do not require plan 04 (plans README: snake "plugs in whenever ready"). `ssr.noExternal` lists it from Task 1 — a string matcher, harmless while the package is absent.
+6. **`@heywood.dev/snake` dependency is added in Task 9, not Task 1**, so Tasks 1–8 do not require plan 04 (plans README: snake "plugs in whenever ready"). `ssr.noExternal` lists it from Task 1 — a string matcher, harmless while the package is absent.
 7. **Keyboard:** `p` → `power` is a pragmatic desktop affordance (no spec basis). `ArrowUp/Down` → `up`/`down`, `Enter` → `navi`, `Backspace`/`Escape` → `c`, digits/`*`/`#` map to themselves (spec §6 semantics live in phone-core; the website only maps physical keys).
 8. **Snake steering:** ▲/▼ map to absolute `up`/`down` inputs (spec §7 marks scroll-key _relative_ turning UNVERIFIED; absolute matches 2/8). On game over, any mapped key starts a **new game with a fresh seed** (plan 04's `reset()` reuses the seed → identical replay; a fresh game is the authentic feel). Non-steering digit keys resume a paused game ("press any key except the navigation or menu keys", spec §7).
 9. **`Header.tsx` loses its About link** (the `/about` route is deleted; the typed `<Link to="/about">` would fail typecheck). Header/Footer otherwise stay — plan 06 owns chrome polish.
@@ -136,7 +136,7 @@ Add the package and three.js dependencies, the dedupe/noExternal config from int
 
 **Steps**
 
-- [x] **Step 1: Update `website/package.json`** — replace the whole file with (only `dependencies` and `devDependencies` change: 6 new deps, 1 new devDep; `@hellotimber/snake` arrives in Task 9):
+- [x] **Step 1: Update `website/package.json`** — replace the whole file with (only `dependencies` and `devDependencies` change: 6 new deps, 1 new devDep; `@heywood.dev/snake` arrives in Task 9):
 
   ```json
   {
@@ -154,9 +154,9 @@ Add the package and three.js dependencies, the dedupe/noExternal config from int
       "test": "vp test run"
     },
     "dependencies": {
-      "@hellotimber/phone-3d": "workspace:*",
-      "@hellotimber/phone-core": "workspace:*",
-      "@hellotimber/phone-screen": "workspace:*",
+      "@heywood.dev/phone-3d": "workspace:*",
+      "@heywood.dev/phone-core": "workspace:*",
+      "@heywood.dev/phone-screen": "workspace:*",
       "@react-three/drei": "catalog:",
       "@react-three/fiber": "catalog:",
       "@tailwindcss/vite": "^4.1.18",
@@ -212,10 +212,10 @@ Add the package and three.js dependencies, the dedupe/noExternal config from int
       // raw .ts exports can't be require()'d by Node at SSR runtime;
       // force-bundle workspace source into the server build
       noExternal: [
-        "@hellotimber/phone-core",
-        "@hellotimber/phone-screen",
-        "@hellotimber/phone-3d",
-        "@hellotimber/snake",
+        "@heywood.dev/phone-core",
+        "@heywood.dev/phone-screen",
+        "@heywood.dev/phone-3d",
+        "@heywood.dev/snake",
       ],
     },
     plugins: [devtools(), tailwindcss(), tanstackStart(), viteReact()],
@@ -246,7 +246,7 @@ Add the package and three.js dependencies, the dedupe/noExternal config from int
 
   Nothing else in the root config changes (`staged`, `fmt`, `run` stay as they are).
 
-- [x] **Step 4: Install:** run `mise exec -- vp install` from the repo root. Expect success; `three`, `@react-three/fiber`, `@react-three/drei`, `@types/three` resolve from the catalog and the three `@hellotimber/*` workspace links appear in `website/node_modules/@hellotimber/`. If install fails because a `packages/*` directory is missing, STOP — plans 01–03 are not done.
+- [x] **Step 4: Install:** run `mise exec -- vp install` from the repo root. Expect success; `three`, `@react-three/fiber`, `@react-three/drei`, `@types/three` resolve from the catalog and the three `@heywood.dev/*` workspace links appear in `website/node_modules/@heywood.dev/`. If install fails because a `packages/*` directory is missing, STOP — plans 01–03 are not done.
 - [x] **Step 5: Gates:** `mise exec -- vp check --fix` then `mise exec -- vp run website#build` — both must pass (no source uses the new deps yet; this proves config + dep resolution).
 - [x] **Step 6: Commit:**
 
@@ -372,7 +372,7 @@ One content module typed by phone-core's `Nokia3310Content` feeds **both** the p
 - [x] **Step 1: Write `website/src/content/index.ts`:**
 
   ```ts
-  import type { Nokia3310Content } from "@hellotimber/phone-core";
+  import type { Nokia3310Content } from "@heywood.dev/phone-core";
 
   // ───────────────────────────────────────────────────────────────────────────
   // SAMPLE DATA — replace with real copy (plan 06). The STRUCTURE is real and
@@ -432,10 +432,10 @@ One content module typed by phone-core's `Nokia3310Content` feeds **both** the p
 - [x] **Step 2: Write `website/src/phone/phone.ts`:**
 
   ```ts
-  import { createPhone, editorApp, nokia3310Menu } from "@hellotimber/phone-core";
-  import type { AppFactory, Phone } from "@hellotimber/phone-core";
-  import { createScreenRenderer } from "@hellotimber/phone-screen";
-  import type { ScreenRenderer } from "@hellotimber/phone-screen";
+  import { createPhone, editorApp, nokia3310Menu } from "@heywood.dev/phone-core";
+  import type { AppFactory, Phone } from "@heywood.dev/phone-core";
+  import { createScreenRenderer } from "@heywood.dev/phone-screen";
+  import type { ScreenRenderer } from "@heywood.dev/phone-screen";
   import { content } from "../content";
 
   export interface PhoneRuntime {
@@ -526,8 +526,8 @@ The integration-notes §4 pattern adapted to the real contracts: `onResolved` fo
 - [x] **Step 1: Write the failing test** `website/tests/router-sync.test.ts`:
 
   ```ts
-  import { createPhone } from "@hellotimber/phone-core";
-  import type { MenuNode, Phone } from "@hellotimber/phone-core";
+  import { createPhone } from "@heywood.dev/phone-core";
+  import type { MenuNode, Phone } from "@heywood.dev/phone-core";
   import type { AnyRouter } from "@tanstack/react-router";
   import { describe, expect, it } from "vite-plus/test";
   import { connectPhoneToRouter } from "../src/phone/router-sync";
@@ -657,7 +657,7 @@ The integration-notes §4 pattern adapted to the real contracts: `onResolved` fo
 - [x] **Step 3: Write `website/src/phone/router-sync.ts`:**
 
   ```ts
-  import type { Phone } from "@hellotimber/phone-core";
+  import type { Phone } from "@heywood.dev/phone-core";
   import type { AnyRouter } from "@tanstack/react-router";
   import { phonePathFromUrl, urlFromPhonePath } from "./paths";
 
@@ -769,7 +769,7 @@ The canvas mounts once in `routes/_phone.tsx` (pathless layout, integration-note
 - [x] **Step 1: Write `website/src/phone/PhoneStageHost.tsx`:**
 
   ```tsx
-  import { PhoneStage } from "@hellotimber/phone-3d";
+  import { PhoneStage } from "@heywood.dev/phone-3d";
   import { useEffect, useState } from "react";
   import { getPhoneRuntime } from "./phone";
 
@@ -1484,7 +1484,7 @@ Document-level keydown/keyup → phone key events. `preventDefault` **only** for
 
   ```ts
   // @vitest-environment jsdom
-  import type { KeyEvent } from "@hellotimber/phone-core";
+  import type { KeyEvent } from "@heywood.dev/phone-core";
   import { describe, expect, it } from "vite-plus/test";
   import { attachKeyboard, phoneKeyForKeyboardKey } from "../src/phone/keyboard";
 
@@ -1589,7 +1589,7 @@ Document-level keydown/keyup → phone key events. `preventDefault` **only** for
 - [x] **Step 3: Write `website/src/phone/keyboard.ts`:**
 
   ```ts
-  import type { KeyEvent, Phone, PhoneKey } from "@hellotimber/phone-core";
+  import type { KeyEvent, Phone, PhoneKey } from "@heywood.dev/phone-core";
 
   /**
    * Physical keyboard → phone key. Arrow keys scroll, Enter is the NaviKey,
@@ -1681,7 +1681,7 @@ Document-level keydown/keyup → phone key events. `preventDefault` **only** for
 
 **Prerequisite check:** `packages/snake/src/index.ts` must exist and export `createSnake`, `renderSnakeFrame`, `tickIntervalMs`, `MAZE_NAMES` (plan 04 done). If not, SKIP this task (do the rest of the plan) and report.
 
-The adapter implements phone-core's `AppFactory` over `@hellotimber/snake` — the only place the two packages meet (AGENTS.md rule 5). Cadence: accumulate `PhoneApp.tick(dtMs)` deltas against `tickIntervalMs(state.level)`. Keys per spec §7 and plan 04's deviations: 2/4/6/8 (+ ▲/▼ as absolute up/down) steer and `dispatch` starts an idle game / resumes a paused one; other digit keys resume a paused game ("press any key except the navigation or menu keys"); `c` pauses and exits to the menu — the game instance survives, so re-entering is the authentic _Continue_. Top score persists in localStorage.
+The adapter implements phone-core's `AppFactory` over `@heywood.dev/snake` — the only place the two packages meet (AGENTS.md rule 5). Cadence: accumulate `PhoneApp.tick(dtMs)` deltas against `tickIntervalMs(state.level)`. Keys per spec §7 and plan 04's deviations: 2/4/6/8 (+ ▲/▼ as absolute up/down) steer and `dispatch` starts an idle game / resumes a paused one; other digit keys resume a paused game ("press any key except the navigation or menu keys"); `c` pauses and exits to the menu — the game instance survives, so re-entering is the authentic _Continue_. Top score persists in localStorage.
 
 **Files**
 
@@ -1695,7 +1695,7 @@ The adapter implements phone-core's `AppFactory` over `@hellotimber/snake` — t
 - [x] **Step 1: Add the dependency** in `website/package.json` — insert into `dependencies` (kept alphabetical):
 
   ```json
-  "@hellotimber/snake": "workspace:*",
+  "@heywood.dev/snake": "workspace:*",
   ```
 
   Then run `mise exec -- vp install`.
@@ -1703,9 +1703,9 @@ The adapter implements phone-core's `AppFactory` over `@hellotimber/snake` — t
 - [x] **Step 2: Write the failing test** `website/tests/snake-app.test.ts`:
 
   ```ts
-  import type { PhoneApp } from "@hellotimber/phone-core";
-  import { tickIntervalMs } from "@hellotimber/snake";
-  import type { SnakeGame, SnakeInput, SnakeState } from "@hellotimber/snake";
+  import type { PhoneApp } from "@heywood.dev/phone-core";
+  import { tickIntervalMs } from "@heywood.dev/snake";
+  import type { SnakeGame, SnakeInput, SnakeState } from "@heywood.dev/snake";
   import { describe, expect, it } from "vite-plus/test";
   import { snakeApp, snakeInputForKey } from "../src/phone/apps/snake-app";
   import type { SnakeTopScoreStore } from "../src/phone/apps/snake-app";
@@ -1899,9 +1899,9 @@ The adapter implements phone-core's `AppFactory` over `@hellotimber/snake` — t
 - [x] **Step 4: Write `website/src/phone/apps/snake-app.ts`:**
 
   ```ts
-  import type { AppFactory, PhoneApp, PhoneKey, ScreenModel } from "@hellotimber/phone-core";
-  import { createSnake, renderSnakeFrame, tickIntervalMs } from "@hellotimber/snake";
-  import type { SnakeGame, SnakeInput } from "@hellotimber/snake";
+  import type { AppFactory, PhoneApp, PhoneKey, ScreenModel } from "@heywood.dev/phone-core";
+  import { createSnake, renderSnakeFrame, tickIntervalMs } from "@heywood.dev/snake";
+  import type { SnakeGame, SnakeInput } from "@heywood.dev/snake";
 
   export const SNAKE_TOPSCORE_KEY = "hellotimber.snake.topscore";
 
@@ -1955,7 +1955,7 @@ The adapter implements phone-core's `AppFactory` over `@hellotimber/snake` — t
   }
 
   /**
-   * @hellotimber/snake hosted as a phone-core PhoneApp. The game instance
+   * @heywood.dev/snake hosted as a phone-core PhoneApp. The game instance
    * outlives app launches (closure state), so C-to-exit + re-enter is the
    * authentic Games → Continue. Snake's Bitmap is structurally identical to
    * phone-core's (one byte per pixel) — no shared import needed.

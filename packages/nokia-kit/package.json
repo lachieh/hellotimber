@@ -1,5 +1,5 @@
 {
-  "name": "@hellotimber/nokia-kit",
+  "name": "@heywood.dev/nokia-kit",
   "version": "0.0.0",
   "private": true,
   "type": "module",
@@ -16,9 +16,9 @@
     "test": "vp test run"
   },
   "dependencies": {
-    "@hellotimber/phone-core": "workspace:*",
-    "@hellotimber/phone-screen": "workspace:*",
-    "@hellotimber/phone-services": "workspace:*"
+    "@heywood.dev/phone-core": "workspace:*",
+    "@heywood.dev/phone-screen": "workspace:*",
+    "@heywood.dev/phone-services": "workspace:*"
   },
   "devDependencies": {
     "@types/node": "catalog:",

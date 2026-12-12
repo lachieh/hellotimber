@@ -2,7 +2,7 @@
 // the timers' and Reminders' goldens, from the scenarios of tests/support/clock.ts. Timelines
 // replay their recording's keys on the parent screen the generator reached; stills replay the
 // generator's steps from a fresh phone.
-import type { PhoneKey } from "@hellotimber/phone-core";
+import type { PhoneKey } from "@heywood.dev/phone-core";
 import { expect } from "vite-plus/test";
 import { CLOCK_STILLS } from "../../scripts/capture-sets/21-clock-and-reminders.ts";
 import { acceptancePlan, type Scenario } from "../support/acceptance.ts";
@@ -24,7 +24,7 @@ import {
   type ClockRig,
   type HostClock,
 } from "../support/clock.ts";
-import { CLOCK_ALERTS } from "@hellotimber/nokia-kit/ui/resources";
+import { CLOCK_ALERTS } from "@heywood.dev/nokia-kit/ui/resources";
 import { goto } from "../support/drive.ts";
 import { TAP_DOWN_MS } from "../support/calculator.ts";
 import { STOPWATCH_BLINK_MS } from "../../src/firmware/features/clock/stopwatch";

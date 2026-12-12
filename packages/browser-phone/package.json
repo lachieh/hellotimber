@@ -1,5 +1,5 @@
 {
-  "name": "@hellotimber/browser-phone",
+  "name": "@heywood.dev/browser-phone",
   "version": "0.0.0",
   "private": true,
   "type": "module",
@@ -12,11 +12,11 @@
     "test": "vp test run"
   },
   "dependencies": {
-    "@hellotimber/nokia-kit": "workspace:*",
-    "@hellotimber/nokia-os": "workspace:*",
-    "@hellotimber/phone-3d": "workspace:*",
-    "@hellotimber/phone-core": "workspace:*",
-    "@hellotimber/phone-screen": "workspace:*",
+    "@heywood.dev/nokia-kit": "workspace:*",
+    "@heywood.dev/nokia-os": "workspace:*",
+    "@heywood.dev/phone-3d": "workspace:*",
+    "@heywood.dev/phone-core": "workspace:*",
+    "@heywood.dev/phone-screen": "workspace:*",
     "dialkit": "catalog:"
   },
   "devDependencies": {

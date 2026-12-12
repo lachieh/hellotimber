@@ -1,6 +1,6 @@
 // Plays one session of a game module to the end of its keys, reporting each new frame. The tests
 // and `frames.ts` drive Doom through this, so both see the frames a host would.
-import type { GameFonts, GameKey, GameModule, GameStart } from "@hellotimber/nokia-games-sdk";
+import type { GameFonts, GameKey, GameModule, GameStart } from "@heywood.dev/nokia-games-sdk";
 
 export interface SessionKey {
   readonly at: number;

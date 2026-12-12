@@ -1,6 +1,6 @@
 // Plan 18c: the Service command editor's `Requesting` (`service-command/send`): plan 14's
 // progress note with standby's clock top right.
-import { textWidth, type Framebuffer } from "@hellotimber/phone-screen";
+import { textWidth, type Framebuffer } from "@heywood.dev/phone-screen";
 import { STOCK_FONTS } from "../../resources";
 import { paintProgress } from "./progress";
 

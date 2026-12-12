@@ -1,4 +1,4 @@
-import type { Framebuffer } from "@hellotimber/phone-screen";
+import type { Framebuffer } from "@heywood.dev/phone-screen";
 import { STOCK_FONTS } from "../../resources";
 import { SOFTKEY_TOP } from "../standby";
 

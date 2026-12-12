@@ -1,7 +1,7 @@
-import { createExperimentRoute } from "@hellotimber/experiments";
+import { createExperimentRoute } from "@heywood.dev/experiments";
 
 export default createExperimentRoute({
-  title: "Hellotimber website, 2017",
+  title: "Personal website, 2017",
   row: "Website 2017",
   datetime: "2017-07-09",
   summary: "Move the pointer to make the circles grow.",

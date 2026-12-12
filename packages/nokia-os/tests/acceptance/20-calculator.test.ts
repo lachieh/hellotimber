@@ -2,7 +2,7 @@
 // Stills replay their Task 0 case (CALCULATOR_CASES) from a fresh phone; timelines replay their
 // recording's keys; sound goldens are Task 7's scenarios. The D9 escape fixtures (Options'
 // digits, `*` and `#`) wait on plan 22 (`pending:22`).
-import type { PhoneKey } from "@hellotimber/phone-core";
+import type { PhoneKey } from "@heywood.dev/phone-core";
 import { CALCULATOR_STILLS } from "../../scripts/capture-sets/20-calculator.ts";
 import { acceptancePlan, type Scenario } from "../support/acceptance.ts";
 import {

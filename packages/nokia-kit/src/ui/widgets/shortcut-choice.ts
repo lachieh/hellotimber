@@ -1,4 +1,4 @@
-import { Timeline } from "@hellotimber/phone-core";
+import { Timeline } from "@heywood.dev/phone-core";
 import type { ShortcutChoiceModel } from "../display/widgets";
 import { timelineByName } from "../timelines";
 import type { Flow, Widget } from "./flow";

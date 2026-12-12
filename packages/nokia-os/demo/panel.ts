@@ -1,7 +1,7 @@
 // A demo panel: one feature's controls and wiring around the phone (demo/panels/<slug>.ts,
 // registered in demo/panels/index.ts). The shell (main.ts) owns the LCD, the keys and the
 // phone's lifecycle; panels add controls, contribute to the phone's config and hear about it.
-import type { Phone, ScreenModel } from "@hellotimber/phone-core";
+import type { Phone, ScreenModel } from "@heywood.dev/phone-core";
 import type { StockPhoneConfig } from "../src/index";
 
 /** Where a panel puts its elements. */

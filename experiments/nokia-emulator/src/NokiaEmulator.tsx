@@ -1,16 +1,16 @@
 import * as stylex from "@stylexjs/stylex";
-import { instrument } from "@hellotimber/ui/tokens/color.stylex";
-import { instrumentFont } from "@hellotimber/ui/tokens/font.stylex";
-import { instrumentStyles } from "@hellotimber/ui/controls/instrument";
+import { instrument } from "@heywood.dev/ui/tokens/color.stylex";
+import { instrumentFont } from "@heywood.dev/ui/tokens/font.stylex";
+import { instrumentStyles } from "@heywood.dev/ui/controls/instrument";
 import {
   Dock,
   Panel as DockPanel,
   PanelBar,
   panelToggleStyle,
-} from "@hellotimber/ui/controls/Dock";
-import { IconButton } from "@hellotimber/ui/controls/Button";
-import { Tabs, TabList, Tab, TabLabel, TabPanel, TabContent } from "@hellotimber/ui/controls/Tabs";
-import { Nokia3310Sketch } from "@hellotimber/phone-3d/sketch";
+} from "@heywood.dev/ui/controls/Dock";
+import { IconButton } from "@heywood.dev/ui/controls/Button";
+import { Tabs, TabList, Tab, TabLabel, TabPanel, TabContent } from "@heywood.dev/ui/controls/Tabs";
+import { Nokia3310Sketch } from "@heywood.dev/phone-3d/sketch";
 import { Globe, PanelRightClose, PanelRightOpen, ScanSearch, SunMedium } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import {
@@ -24,10 +24,10 @@ import {
   useSyncExternalStore,
 } from "react";
 import type { KeyboardEvent, ReactNode } from "react";
-import { StageBoundary } from "@hellotimber/browser-phone/StageBoundary";
-import { REVEAL_MS } from "@hellotimber/browser-phone/reveal";
-import type { PhoneRuntime } from "@hellotimber/browser-phone/runtime";
-import { Icon } from "@hellotimber/ui/controls/Icon";
+import { StageBoundary } from "@heywood.dev/browser-phone/StageBoundary";
+import { REVEAL_MS } from "@heywood.dev/browser-phone/reveal";
+import type { PhoneRuntime } from "@heywood.dev/browser-phone/runtime";
+import { Icon } from "@heywood.dev/ui/controls/Icon";
 import { Emulator } from "./emulator";
 import { Inspector } from "./Inspector";
 import {

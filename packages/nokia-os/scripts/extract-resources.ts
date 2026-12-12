@@ -1,6 +1,6 @@
 // Derive the stock resources from the committed goldens (plan 13, Task 7, D8):
 //
-//   mise exec -- vp run @hellotimber/nokia-os#extract-resources
+//   mise exec -- vp run @heywood.dev/nokia-os#extract-resources
 //
 // - fonts: plan-owned text runs (including generated tree OCR) and glyph resolutions,
 //   registered through PlanCaptureSet.resources;
@@ -21,7 +21,7 @@
 // - composer (plan 27): the Composer's periods, pitches and timings of scripts/composer-programs.ts,
 //   whose pitch goldens also join the sounds' volume tables (D4).
 //
-// Writes @hellotimber/nokia-kit's src/ui/resources/generated/*.ts. Idempotent. `extractResources` is also run in-process by
+// Writes @heywood.dev/nokia-kit's src/ui/resources/generated/*.ts. Idempotent. `extractResources` is also run in-process by
 // tests/resources.test.ts to prove the committed files are fresh. Runs under Node's type
 // stripping: imports only node:*, sibling scripts and import-free generated data, with .ts
 // extensions.

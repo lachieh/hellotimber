@@ -1,5 +1,5 @@
-import type { ScreenModel } from "@hellotimber/phone-core";
-import type { Framebuffer } from "@hellotimber/phone-screen";
+import type { ScreenModel } from "@heywood.dev/phone-core";
+import type { Framebuffer } from "@heywood.dev/phone-screen";
 import { BOOT_FRAMES } from "../resources";
 import { paintUnsupported } from "./unsupported";
 

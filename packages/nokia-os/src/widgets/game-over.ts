@@ -2,15 +2,15 @@
 // plain score note, or a new top score's fireworks followed by the note; Bantumi's won, draw and
 // lost endings come with plan 24b's resources. Parameterised by the ending and where the menu
 // returns.
-import type { PhoneKey } from "@hellotimber/phone-core";
-import type { GameOverModel } from "@hellotimber/nokia-kit/ui/display/widgets";
+import type { PhoneKey } from "@heywood.dev/phone-core";
+import type { GameOverModel } from "@heywood.dev/nokia-kit/ui/display/widgets";
 import {
   WIDGET_TIMELINE_BY_NAME,
   WIDGET_TIMELINES,
   type StockWidgetTimeline,
-} from "@hellotimber/nokia-kit/ui/resources";
-import type { Flow, Widget } from "@hellotimber/nokia-kit/ui/widgets/flow";
-import { Playback } from "@hellotimber/nokia-kit/ui/widgets/playback";
+} from "@heywood.dev/nokia-kit/ui/resources";
+import type { Flow, Widget } from "@heywood.dev/nokia-kit/ui/widgets/flow";
+import { Playback } from "@heywood.dev/nokia-kit/ui/widgets/playback";
 import type { StockGames } from "../firmware/features/games";
 
 /**

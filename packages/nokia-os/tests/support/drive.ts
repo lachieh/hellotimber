@@ -1,9 +1,9 @@
 // Real key presses to any node of the stock tree (plan 14 Task 13, D7): the generic tree
 // scenarios derive their navigation from the generated tree, starting at a settled standby in
 // the virgin-EEPROM state.
-import type { PhoneKey } from "@hellotimber/phone-core";
+import type { PhoneKey } from "@heywood.dev/phone-core";
 import { STOCK_TREE, type StockTreeNode } from "../../src/firmware/generated/stock-tree";
-import { WIDGET_TIMELINE_BY_NODE, WIDGET_TIMELINES } from "@hellotimber/nokia-kit/ui/resources";
+import { WIDGET_TIMELINE_BY_NODE, WIDGET_TIMELINES } from "@heywood.dev/nokia-kit/ui/resources";
 import type { Rig } from "./rig.ts";
 
 export type DriveStep = { readonly key: PhoneKey } | { readonly waitMs: number };

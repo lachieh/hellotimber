@@ -1,4 +1,4 @@
-import { hostStorage } from "@hellotimber/browser-phone/storage";
+import { hostStorage } from "@heywood.dev/browser-phone/storage";
 
 const origin =
   (import.meta.env.DEV && import.meta.env.VITE_INBOX_ORIGIN) || "https://inbox.heywood.dev";

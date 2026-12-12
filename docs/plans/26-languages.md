@@ -20,7 +20,7 @@ this plan only and are never imported. Task 0 writes this plan's captures to
 
 ## Goal
 
-Let `@hellotimber/nokia-os` run in every display language of the v6.39 PPM E pack, faithful in
+Let `@heywood.dev/nokia-os` run in every display language of the v6.39 PPM E pack, faithful in
 pixels and behaviour:
 
 - Settings › Phone settings › Language (6-2-1): all five choices work. The three placeholders
@@ -284,7 +284,7 @@ conventions (Node type stripping; `node:*` and sibling imports). No new dependen
 
 Task 1 writes these into `VISION.md`.
 
-### `@hellotimber/phone-core` (additive, type-only)
+### `@heywood.dev/phone-core` (additive, type-only)
 
 ```ts
 // ScreenModel
@@ -295,7 +295,7 @@ Task 1 writes these into `VISION.md`.
 The kernel never sets them. A host's wrapper or adapter may. Configs and models without them are
 unchanged.
 
-### `@hellotimber/nokia-os`
+### `@heywood.dev/nokia-os`
 
 Public API unchanged (D14). `paintStockScreen` draws D4's soft keys when present.
 
@@ -419,7 +419,7 @@ twice gives no diff.
   `git add .`, never `git stash`, never stage `TODOS.md`.
 - Never hand-edit `goldens/**`, `src/resources/generated/**`, `src/firmware/generated/**`,
   `src/firmware/languages/generated/**` or `scripts/generated/**`; change the generator, its tables
-  or its overrides and regenerate (`mise exec -- vp run @hellotimber/nokia-os#regenerate` for
+  or its overrides and regenerate (`mise exec -- vp run @heywood.dev/nokia-os#regenerate` for
   resources). Each generator runs twice with no diff before its commit.
 - Tests never read `$REF`. Generators that read `$REF` fail clearly when it is missing. Nothing
   from `$REF/extracted` enters the repository.
@@ -524,7 +524,7 @@ reading rule), `docs/specs/t9-behaviour.md` §13 (multi-tap follows the display 
       counts) and the text runs of the goldens Task 3 selects. Run twice, no diff. Record entry
       counts and file sizes here.
 - [ ] Rerun `import-tree` and check that the only diff is 6-2-1-4's `Готово`.
-- [ ] `mise exec -- vp run @hellotimber/nokia-os#test`, `mise exec -- vp check --fix`.
+- [ ] `mise exec -- vp run @heywood.dev/nokia-os#test`, `mise exec -- vp check --fix`.
 - [ ] Commit: `feat(nokia-os): per-language text catalogue from language replays (plan 26)`.
 
 ### Task 3 - Capture set, sampled goldens and Cyrillic glyphs (TDD)
@@ -545,7 +545,7 @@ line), `scripts/resource-inputs/26-languages.ts` (new), `tests/language-capture-
       fixtures, bytes, and new glyphs per face here.
 - [ ] TDD (resources): for every catalogue string and face it is drawn in, `missingStockGlyphs`
       returns `[]`; every typeable character of each language exists in `small` and `large`.
-- [ ] `mise exec -- vp run @hellotimber/nokia-os#test`, `mise exec -- vp check --fix`.
+- [ ] `mise exec -- vp run @heywood.dev/nokia-os#test`, `mise exec -- vp check --fix`.
 - [ ] Commit: `feat(nokia-os): Cyrillic glyphs and language goldens (plan 26)`.
 
 ### Task 4 - phone-core: optional standby and carousel soft keys (TDD)
@@ -560,7 +560,7 @@ line), `scripts/resource-inputs/26-languages.ts` (new), `tests/language-capture-
 - [ ] TDD (nokia-os): `softkey` absent paints today's pixels (existing goldens); present paints
       it centred at `SOFTKEY_TOP` (a literal `Меню`/`Выбрать` model against
       `languages/russian/standby` and `languages/russian/menu/01-phone-book.sub`).
-- [ ] `mise exec -- vp run @hellotimber/phone-core#test`, `mise exec -- vp run -r test`,
+- [ ] `mise exec -- vp run @heywood.dev/phone-core#test`, `mise exec -- vp run -r test`,
       `mise exec -- vp run website#build`, `mise exec -- vp check --fix`.
 - [ ] Commit: `feat(phone-core): optional standby and carousel soft keys`.
 
@@ -576,7 +576,7 @@ line), `scripts/resource-inputs/26-languages.ts` (new), `tests/language-capture-
 - [ ] TDD against the generated tables: `Done` → `Есть!`/`Готово`/`Заверше-\nно` (L2);
       `Settings\nrestored` → Russian three lines (L7); `Select` (softkey) → `Выбрать`; every
       ambiguous key listed in `context` has at least two nodes (no dead contexts).
-- [ ] `mise exec -- vp run @hellotimber/nokia-os#test`, `mise exec -- vp check --fix`.
+- [ ] `mise exec -- vp run @heywood.dev/nokia-os#test`, `mise exec -- vp check --fix`.
 - [ ] Commit: `feat(nokia-os): display language and text catalogue`.
 
 ### Task 6 - Localised screens and the language choices (TDD against goldens)
@@ -603,7 +603,7 @@ line), `scripts/resource-inputs/26-languages.ts` (new), `tests/language-capture-
       Add scenarios for the `flows/*`, `standby`, `menu/*` and `tree/*` language goldens; promote
       each to asserted as it passes.
 - [ ] TDD Restore: a Russian phone restores to Russian (`flows/<l>/restore-kept`).
-- [ ] `mise exec -- vp run @hellotimber/nokia-os#test`, `mise exec -- vp check --fix`.
+- [ ] `mise exec -- vp run @heywood.dev/nokia-os#test`, `mise exec -- vp check --fix`.
 - [ ] Commit: `feat(nokia-os): display languages on every stock screen (plan 26)`.
 
 ### Task 7 - Multi-tap per display language (TDD against goldens)
@@ -623,7 +623,7 @@ plan 18's editor key handler (one call: `multitapKeys(currentLanguage(settings))
 - [ ] Scenarios for `languages/<l>/text/*` and `messages/*` goldens; promote as they pass.
 - [ ] If Task 0 found a UCS2 count or payload: a Deviation and the counter rule here; plan 18's
       network port payload gains the coding (stop and report if that changes VISION).
-- [ ] `mise exec -- vp run @hellotimber/nokia-os#test`, `mise exec -- vp check --fix`.
+- [ ] `mise exec -- vp run @heywood.dev/nokia-os#test`, `mise exec -- vp check --fix`.
 - [ ] Commit: `feat(nokia-os): Cyrillic multi-tap text entry (plan 26)`.
 
 ### Task 8 - Boot, Restore, calculator and Snake II in every language (TDD against goldens)
@@ -636,7 +636,7 @@ plan 18's editor key handler (one call: `multitapKeys(currentLanguage(settings))
       `probe/accept-6-4-restore`, `calculator/*` and `game/snake/*` language goldens, through D2's
       choke points; promote as they pass. A failure means a missing field mapping or catalogue
       entry, not a scenario change.
-- [ ] `mise exec -- vp run @hellotimber/nokia-os#test`, `mise exec -- vp check --fix`.
+- [ ] `mise exec -- vp run @heywood.dev/nokia-os#test`, `mise exec -- vp check --fix`.
 - [ ] Commit: `test(nokia-os): boot, Restore, calculator and Snake II in every language`.
 
 ### Task 9 - Coverage guard (TDD)
@@ -649,7 +649,7 @@ plan 18's editor key handler (one call: `multitapKeys(currentLanguage(settings))
       needed fails.
 - [ ] Dynamic guard: every language golden's scenario runs strict (already the rig default); a
       test asserts the default.
-- [ ] `mise exec -- vp run @hellotimber/nokia-os#test`, `mise exec -- vp check --fix`.
+- [ ] `mise exec -- vp run @heywood.dev/nokia-os#test`, `mise exec -- vp check --fix`.
 - [ ] Commit: `test(nokia-os): language coverage guard`.
 
 ### Task 10 - Demo and README
@@ -658,7 +658,7 @@ plan 18's editor key handler (one call: `multitapKeys(currentLanguage(settings))
 
 - [ ] README: the four languages, Automatic = English (D1), how strings reach the catalogue,
       D9's convention, what 26b adds.
-- [ ] Verify with `mise exec -- vp run @hellotimber/nokia-os#demo` and `agent-browser` (headless:
+- [ ] Verify with `mise exec -- vp run @heywood.dev/nokia-os#demo` and `agent-browser` (headless:
       drive through the `[role=status]` line, Skip boot): Menu 6 2 1, Русский, the note and the
       page; the carousel in Russian; Write messages with Dictionary off types `абвг2abc` on key 2;
       reload: still Russian; Restore with `12345`: still Russian; back to English. Screenshots to
@@ -697,7 +697,7 @@ Not part of this plan; recorded so its scope is not lost.
   has no `bgwiki` list. Provisional: counts computed with the same MIT tool from a pinned bgwiki
   dump (statistics only, 18b's reasoning). Alternatives: Leipzig `bul_wikipedia` word lists if
   their CC BY 4.0 licence is confirmed. Rejected: hermitdave/FrequencyWords and wordfreq (CC BY-SA).
-- **Entry points:** `@hellotimber/nokia-os/t9-russian`, `/t9-bulgarian`; `StockPhoneConfig.t9`
+- **Entry points:** `@heywood.dev/nokia-os/t9-russian`, `/t9-bulgarian`; `StockPhoneConfig.t9`
   gains `russian?`, `bulgarian?` (18b D5's shape).
 - **Depends on:** 18b, 26.
 

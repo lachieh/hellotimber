@@ -1,5 +1,5 @@
-import { SubmenuEntry } from "@hellotimber/phone-core";
-import { Framebuffer } from "@hellotimber/phone-screen";
+import { SubmenuEntry } from "@heywood.dev/phone-core";
+import { Framebuffer } from "@heywood.dev/phone-screen";
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vite-plus/test";
@@ -36,16 +36,16 @@ import {
   WIDGET_TIMELINES,
   TEXT_TIMINGS,
   type StockFontName,
-} from "@hellotimber/nokia-kit/ui/resources";
-import { TEXT_DATA } from "@hellotimber/nokia-kit/ui/resources/generated/text";
-import { CLOCK_DATA } from "@hellotimber/nokia-kit/ui/resources/generated/clock";
-import { COMPOSER_DATA } from "@hellotimber/nokia-kit/ui/resources/generated/composer";
-import { BOOT_DATA } from "@hellotimber/nokia-kit/ui/resources/generated/boot";
-import { STOCK_FONT_DATA } from "@hellotimber/nokia-kit/ui/resources/generated/fonts";
-import { MENU_ICON_DATA } from "@hellotimber/nokia-kit/ui/resources/generated/menu-icons";
-import { STATUS_DATA } from "@hellotimber/nokia-kit/ui/resources/generated/status";
-import { WIDGET_DATA } from "@hellotimber/nokia-kit/ui/resources/generated/widgets";
-import { SOUND_DATA } from "@hellotimber/nokia-kit/ui/resources/generated/sounds";
+} from "@heywood.dev/nokia-kit/ui/resources";
+import { TEXT_DATA } from "@heywood.dev/nokia-kit/ui/resources/generated/text";
+import { CLOCK_DATA } from "@heywood.dev/nokia-kit/ui/resources/generated/clock";
+import { COMPOSER_DATA } from "@heywood.dev/nokia-kit/ui/resources/generated/composer";
+import { BOOT_DATA } from "@heywood.dev/nokia-kit/ui/resources/generated/boot";
+import { STOCK_FONT_DATA } from "@heywood.dev/nokia-kit/ui/resources/generated/fonts";
+import { MENU_ICON_DATA } from "@heywood.dev/nokia-kit/ui/resources/generated/menu-icons";
+import { STATUS_DATA } from "@heywood.dev/nokia-kit/ui/resources/generated/status";
+import { WIDGET_DATA } from "@heywood.dev/nokia-kit/ui/resources/generated/widgets";
+import { SOUND_DATA } from "@heywood.dev/nokia-kit/ui/resources/generated/sounds";
 import { parseSoundGolden, type SoundGolden, type SoundRow } from "../scripts/sound-format.ts";
 import { LEVEL_COVER_TONES, RINGING_TONE_NAMES, toneSlug } from "../scripts/sound-capture-set.ts";
 import { previewRows, renderProgram, type SoundProgramData } from "../scripts/sound-programs.ts";

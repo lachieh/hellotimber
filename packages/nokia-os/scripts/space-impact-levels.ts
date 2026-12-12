@@ -1,4 +1,4 @@
-import { SPACE_IMPACT_DATA } from "@hellotimber/nokia-kit/ui/resources/generated/space-impact";
+import { SPACE_IMPACT_DATA } from "@heywood.dev/nokia-kit/ui/resources/generated/space-impact";
 import { LEVEL_ZERO_OBJECTS, LEVEL_ZERO_READINGS } from "./space-impact-level-zero.ts";
 import {
   decodeSpaceImpact,

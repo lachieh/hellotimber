@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import type { PhoneRuntime } from "@hellotimber/browser-phone/runtime";
+import type { PhoneRuntime } from "@heywood.dev/browser-phone/runtime";
 
 /** What changes too often to publish through the emulator's state: sampled ten times a second. */
 export interface LiveReadings {

@@ -1,10 +1,10 @@
 // Dialling (plan 22 D2, D6, D8; docs/specs/stock/calls.md): standby number entry as phone-core's
 // standby entry application, what Call does with the characters, the codes `#` answers, and the
 // call screens a call shows (incoming ones through phone-core's interruption seam).
-import { PhoneApplication, type PhoneKey } from "@hellotimber/phone-core";
-import { CalculatorRate } from "@hellotimber/nokia-kit/apps/calculator/rate";
-import { dialOutcome, immediateCode } from "@hellotimber/phone-services/calls/dial-string";
-import type { StockCall, StockTelephone } from "@hellotimber/phone-services/calls/telephone";
+import { PhoneApplication, type PhoneKey } from "@heywood.dev/phone-core";
+import { CalculatorRate } from "@heywood.dev/nokia-kit/apps/calculator/rate";
+import { dialOutcome, immediateCode } from "@heywood.dev/phone-services/calls/dial-string";
+import type { StockCall, StockTelephone } from "@heywood.dev/phone-services/calls/telephone";
 import {
   afterDown,
   CALLING,
@@ -17,12 +17,12 @@ import {
   StockFlowApplication,
   type Flow,
   type Widget,
-} from "@hellotimber/nokia-kit/ui/widgets/flow";
-import { note } from "@hellotimber/nokia-kit/ui/widgets/note";
+} from "@heywood.dev/nokia-kit/ui/widgets/flow";
+import { note } from "@heywood.dev/nokia-kit/ui/widgets/note";
 import { serviceRequest } from "../../widgets/service-request";
-import { placeholderWidget } from "@hellotimber/nokia-kit/ui/widgets/placeholder";
+import { placeholderWidget } from "@heywood.dev/nokia-kit/ui/widgets/placeholder";
 import type { StockEeprom } from "../eeprom";
-import { timelineByName } from "@hellotimber/nokia-kit/ui/timelines";
+import { timelineByName } from "@heywood.dev/nokia-kit/ui/timelines";
 import type { StockFeature, StockServices } from "./feature";
 import { pickNumber, standbyList } from "../../phone-book/flows";
 import { inCallPhoneBook, savePhoneNumber } from "./phone-book";

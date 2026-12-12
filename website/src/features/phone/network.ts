@@ -1,8 +1,8 @@
-import type { StockIncomingSms, StockNetworkPort, StockStorage } from "@hellotimber/nokia-os";
+import type { StockIncomingSms, StockNetworkPort, StockStorage } from "@heywood.dev/nokia-os";
 import { apiOrigin } from "../../app/api";
 import { LACHLAN, personByNumber } from "../about/people";
 import { conversation } from "../contact/chat/conversation";
-import { hostTimestamp } from "@hellotimber/browser-phone/host-clock";
+import { hostTimestamp } from "@heywood.dev/browser-phone/host-clock";
 import { createThreads } from "./threads";
 import { sanitiseReply } from "./generate-reply";
 

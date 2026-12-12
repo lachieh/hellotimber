@@ -15,7 +15,7 @@ cp target/wasm32-unknown-unknown/release/chimera_wasm.wasm <here>/../../assets/c
 ```
 
 These files are not ours to restyle: the repo's formatter and linter skip this folder
-(`vite.config.ts`). Changes from the originals, each marked `hellotimber:` in the file:
+(`vite.config.ts`). Changes from the originals, each marked `heywood.dev:` in the file:
 
 - `wasm/chimera.ts`: `initChimera` needs the wasm's URL or bytes (CHIMERA bundles its own build).
 - `ui/mouthWords.ts`: takes `OverlayFn` from `ui/overlay.ts`, a new file holding that one type

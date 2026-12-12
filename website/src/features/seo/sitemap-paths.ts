@@ -1,4 +1,4 @@
-import { renderSitemap } from "@hellotimber/seo";
+import { renderSitemap } from "@heywood.dev/seo";
 import { ROUTED_SECTIONS } from "../sections/sections";
 import { site } from "../../app/site";
 import { POSTS, postPath } from "../writing/posts";

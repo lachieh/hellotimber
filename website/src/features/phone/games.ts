@@ -1,5 +1,5 @@
-import type { GameSandbox } from "@hellotimber/nokia-games-sandbox";
-import type { StockPhone } from "@hellotimber/nokia-os";
+import type { GameSandbox } from "@heywood.dev/nokia-games-sandbox";
+import type { StockPhone } from "@heywood.dev/nokia-os";
 import { GAMES } from "../games/content";
 import type { PackagedGameSection } from "../sections/section";
 
@@ -35,7 +35,7 @@ function browserSource(): GameSource {
       return response.text();
     },
     async install(text) {
-      sandbox ??= import("@hellotimber/nokia-games-sandbox").then((m) => m.createGameSandbox());
+      sandbox ??= import("@heywood.dev/nokia-games-sandbox").then((m) => m.createGameSandbox());
       return (await sandbox).install(text);
     },
   };

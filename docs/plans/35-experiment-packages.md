@@ -8,9 +8,9 @@ list. Lachlan approved this design on 2026-12-09, including a typed sub-route ro
 ## Shape
 
 ```
-packages/experiments/      @hellotimber/experiments — the contract: types, createExperimentRoute,
+packages/experiments/      @heywood.dev/experiments — the contract: types, createExperimentRoute,
                            the sub-route matcher. Uses TanStack Router Core as a peer.
-experiments/<slug>/        @hellotimber/experiment-<slug> — one experiment, a workspace member.
+experiments/<slug>/        @heywood.dev/experiment-<slug> — one experiment, a workspace member.
 experiments/font-secret-mask/  stays a standalone prototype outside the workspace.
 website/                   discovers experiment dependencies, routes and lists them.
 ```
@@ -18,7 +18,7 @@ website/                   discovers experiment dependencies, routes and lists t
 `pnpm-workspace.yaml` adds `experiments/*` and `!experiments/font-secret-mask` (check pnpm honours
 the exclusion; `vp install`, `vp check` and `vp run -r test` must still not touch the prototype).
 
-## The contract (`@hellotimber/experiments`)
+## The contract (`@heywood.dev/experiments`)
 
 ```ts
 export default createExperimentRoute({
@@ -37,7 +37,7 @@ export default createExperimentRoute({
 ```
 
 - `createExperimentRoute<const T extends ExperimentDefinition>(def: T): T` returns its input with
-  literal types kept. `slug` defaults to the package name without `@hellotimber/experiment-`; an
+  literal types kept. `slug` defaults to the package name without `@heywood.dev/experiment-`; an
   explicit `slug` overrides it.
 - `render(context)` runs on the client only. `context.element` is the experiment's to own;
   `context.signal` aborts when the page unmounts; the returned cleanup (sync or async) runs then
@@ -70,7 +70,7 @@ adapts its history to the experiment router. The matcher has unit tests and the 
 
 - A Vite plugin (beside `features/phone/build/local-games.ts`, same style) reads
   `website/package.json`, keeps dependencies whose `package.json` has
-  `"hellotimber": { "experiment": true }`, and serves `virtual:experiments`: each default export
+  `"heywood.dev": { "experiment": true }`, and serves `virtual:experiments`: each default export
   imported, keyed by slug. Duplicate slugs fail with a message naming both packages. Only existing
   files are watched.
 - `content/experiments.ts` derives the page entries and the LCD list from the registry. No hand

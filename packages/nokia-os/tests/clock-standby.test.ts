@@ -1,8 +1,8 @@
 // Plan 21 Task 7: standby's clock (12-hour mark) and indicators (D10) against the plan21 stills.
-import type { ScreenModel, StandbyIndicators } from "@hellotimber/phone-core";
-import { Framebuffer } from "@hellotimber/phone-screen";
+import type { ScreenModel, StandbyIndicators } from "@heywood.dev/phone-core";
+import { Framebuffer } from "@heywood.dev/phone-screen";
 import { describe, expect, it } from "vite-plus/test";
-import { paintStandby } from "@hellotimber/nokia-kit/ui/display/standby";
+import { paintStandby } from "@heywood.dev/nokia-kit/ui/display/standby";
 import { expectLcd } from "./support/golden.ts";
 import { goldenImage } from "./support/goldens.ts";
 import { standbyRig } from "./support/rig.ts";

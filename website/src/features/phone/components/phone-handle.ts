@@ -1,5 +1,5 @@
 import { createContext, use } from "react";
-import type { PhoneKey } from "@hellotimber/phone-core";
+import type { PhoneKey } from "@heywood.dev/phone-core";
 
 /** What the LCD and the keypad need of a live phone, whoever runs it. */
 export interface PhoneHandle {

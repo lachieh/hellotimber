@@ -14,7 +14,7 @@ architecture, written for this plan) and the goldens Task 2 imports from the dir
 
 ## Goal
 
-Give `@hellotimber/nokia-os` the v6.39 T9 predictive text, faithful in behaviour and pixels, with
+Give `@heywood.dev/nokia-os` the v6.39 T9 predictive text, faithful in behaviour and pixels, with
 an English dictionary built from an openly licensed word-frequency list:
 
 - a pure T9 engine: candidate lists ranked as the spec says (words, then stems, then user
@@ -152,13 +152,13 @@ with its suggested composition order. All rules are unit-tested against a hand-m
 dictionary (Task 4), independent of the shipped data.
 
 **D5 - The dictionary is a separate entry point that hosts pass in (contract change).**
-`@hellotimber/nokia-os/t9-english` exports `englishT9: T9Dictionary` (built from the generated
+`@heywood.dev/nokia-os/t9-english` exports `englishT9: T9Dictionary` (built from the generated
 string on first use). `StockPhoneConfig.t9?: { readonly english?: T9Dictionary }`. With an English
 dictionary, the virgin phone starts in T9 (D6). Without one, nokia-os behaves as after plan 18:
 `messages/dictionary` keeps its plan 18 virgin override (Dictionary off) and the English entry
 keeps its placeholder, now owned by `config` (documented in the README). Tests always pass a
 dictionary (the fixture or `englishT9`). The demo loads it with `await
-import("@hellotimber/nokia-os/t9-english")` before `createStockPhone`: Vite emits it as its own
+import("@heywood.dev/nokia-os/t9-english")` before `createStockPhone`: Vite emits it as its own
 chunk, fetched once, and hosts that never open Write messages can leave it out.
 
 **D6 - The virgin default is T9 English (completes plan 18 D3).** With `t9.english` present,
@@ -224,7 +224,7 @@ no I/O. The generated dictionary is data. phone-core does not change.
 
 Task 1 writes these into `VISION.md`.
 
-### `@hellotimber/nokia-os` (additive)
+### `@heywood.dev/nokia-os` (additive)
 
 ```ts
 /** Plan 18b: a T9 language dictionary (opaque; build it with `createT9Dictionary`). */
@@ -252,7 +252,7 @@ export interface StockPhoneConfig {
 ```
 
 ```ts
-// @hellotimber/nokia-os/t9-english (package.json "exports": "./t9-english": "./src/text/t9/english.ts")
+// @heywood.dev/nokia-os/t9-english (package.json "exports": "./t9-english": "./src/text/t9/english.ts")
 export const englishT9: T9Dictionary; // the generated string, indexed on first lookup
 ```
 
@@ -612,7 +612,7 @@ dictionary; `englishT9` where a golden needs it), `tests/acceptance.test.ts`.
       lists are the ones the open list shares).
 - [x] Coverage guard: no golden or placeholder names `18b`; delete `awaitsPlan18bScenario`.
 - [x] Every asserted golden passes (pixels exact; timelines ±2 ms). New `KNOWN_GAPS` need a reason.
-- [x] `mise exec -- vp run @hellotimber/nokia-os#test`, `vp run -r test`, `vp check --fix`. Report
+- [x] `mise exec -- vp run @heywood.dev/nokia-os#test`, `vp run -r test`, `vp check --fix`. Report
       the suite's run time.
 - [x] Commit: `test(nokia-os): drive T9 against its goldens`.
 
@@ -642,9 +642,9 @@ messages feature lists it in `restoreKeeps`, which now covers choices too.
 **Files:** `packages/nokia-os/{README.md,demo/main.ts}`, `docs/specs/nokia-3310.md`,
 `docs/plans/README.md`, this plan.
 
-- [x] Demo: `const { englishT9 } = await import("@hellotimber/nokia-os/t9-english")`, then
+- [x] Demo: `const { englishT9 } = await import("@heywood.dev/nokia-os/t9-english")`, then
       `createStockPhone({ ..., t9: { english: englishT9 } })`. Check with
-      `mise exec -- vp run @hellotimber/nokia-os#demo` and `agent-browser` (headless: drive
+      `mise exec -- vp run @heywood.dev/nokia-os#demo` and `agent-browser` (headless: drive
       through the `[role=status]` line, Skip boot): Write messages in T9, type `4 6 8 6`, `*`
       through the list, `0`, a no-match key and Spell, Insert word, Dictionary off and on. Report
       the dictionary chunk's size from `vp build` of the demo.
@@ -689,9 +689,9 @@ every promoted golden meanwhile (303 + the leaf, two known gaps). The bridge the
 repository root:
 
 ```sh
-mise exec -- vp run @hellotimber/nokia-os#import-captures <REF>   # twice: the second changes nothing
-mise exec -- vp run @hellotimber/nokia-os#regenerate              # the leaf's blink joins widgets.ts
-mise exec -- vp run @hellotimber/nokia-os#test
+mise exec -- vp run @heywood.dev/nokia-os#import-captures <REF>   # twice: the second changes nothing
+mise exec -- vp run @heywood.dev/nokia-os#regenerate              # the leaf's blink joins widgets.ts
+mise exec -- vp run @heywood.dev/nokia-os#test
 ```
 
 Expected flips: `goldens/index/18b.json` and the 303 `goldens/t9/**/*.lcd.txt` from `pending:18b`

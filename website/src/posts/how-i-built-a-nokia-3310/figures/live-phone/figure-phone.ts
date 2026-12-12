@@ -10,9 +10,9 @@ import {
   paintStockScreen,
   STOCK_FIRMWARE,
   type T9Dictionary,
-} from "@hellotimber/nokia-os";
-import type { Phone, PhoneKey } from "@hellotimber/phone-core";
-import type { ScreenPainter } from "@hellotimber/phone-screen";
+} from "@heywood.dev/nokia-os";
+import type { Phone, PhoneKey } from "@heywood.dev/phone-core";
+import type { ScreenPainter } from "@heywood.dev/phone-screen";
 import { homeFirmware } from "../../../../features/phone/firmware";
 import { HOME_SIM } from "../../../../features/phone/home-runtime";
 import { machineTree, type MachineNode } from "../state-machine/machine";

@@ -1,15 +1,15 @@
-# @hellotimber/nokia-os
+# @heywood.dev/nokia-os
 
 A strict reproduction of the stock Nokia 3310 firmware (v6.39, PPM E, English) on the generic
-`@hellotimber/phone-core` kernel, painted with `@hellotimber/phone-screen`'s LCD toolkit. Every
+`@heywood.dev/phone-core` kernel, painted with `@heywood.dev/phone-screen`'s LCD toolkit. Every
 pixel and timing step is checked against emulator captures of the real firmware.
 
 It is the firmware engine and the v6.39 snapshot (`src/firmware/**`: `composeFirmware`,
 `createFirmwarePhone`, the menu, features, handset and settings schema; the generated stock tree;
 goldens, generators, demo and tests). The widgets, painter, generated resources, text entry,
-system services and apps it composes live in `@hellotimber/nokia-kit`; the shared phone state
+system services and apps it composes live in `@heywood.dev/nokia-kit`; the shared phone state
 (SMS, chat, phone book, SIM, telephone, call log, network port) lives in
-`@hellotimber/phone-services`. The generators here write nokia-kit's generated modules.
+`@heywood.dev/phone-services`. The generators here write nokia-kit's generated modules.
 
 What it covers today (plans 13 and 14): the boot sequence, standby, the 12-entry main-menu
 carousel with its animated icons, and the whole v6.39 menu tree (279 nodes, depth 6) in order,
@@ -38,8 +38,8 @@ ownership".
 ## Usage
 
 ```ts
-import { createStockPhone, createSyntheticNetwork, paintStockScreen } from "@hellotimber/nokia-os";
-import { createScreenRenderer } from "@hellotimber/phone-screen";
+import { createStockPhone, createSyntheticNetwork, paintStockScreen } from "@heywood.dev/nokia-os";
+import { createScreenRenderer } from "@heywood.dev/phone-screen";
 
 const pad = (n: number) => String(n).padStart(2, "0");
 const phone = createStockPhone({
@@ -57,7 +57,7 @@ const phone = createStockPhone({
   sim: "sim-1", // the inserted SIM card, an id or a whole StockSimCard (default "sim-1", empty)
   network: createSyntheticNetwork(), // SMS in and out (the default; see "Text entry and SMS")
   // T9 English (see "T9 predictive text"); without it Write messages is multi-tap.
-  t9: { english: (await import("@hellotimber/nokia-kit/t9-english")).englishT9 },
+  t9: { english: (await import("@heywood.dev/nokia-kit/t9-english")).englishT9 },
 });
 
 const renderer = createScreenRenderer({ paint: paintStockScreen, scale: 6 });
@@ -77,14 +77,14 @@ setTimeout(() => phone.send({ type: "up", key: "power" }), 1000); // a long pres
 `missingStockGlyphs(text, font)` lists the characters a stock font cannot draw, so a host can
 validate an operator name before calling `createStockPhone`.
 
-With `@hellotimber/phone-3d`, pass `renderer.canvas` as the screen texture source, forward the
+With `@heywood.dev/phone-3d`, pass `renderer.canvas` as the screen texture source, forward the
 model's key callbacks to `phone.send(...)`, and drive its lights from the lights port (see
 "Lights and the keyguard"). nokia-os never imports phone-3d.
 
 ## Demo
 
 ```sh
-mise exec -- vp run @hellotimber/nokia-os#demo   # http://localhost:5173
+mise exec -- vp run @heywood.dev/nokia-os#demo   # http://localhost:5173
 ```
 
 Arrows ▲/▼, Enter Navi, Backspace or Escape C (hold it to return to standby), digits, `*`,
@@ -118,13 +118,13 @@ phone with a sample SIM (plan 30: three messages, one unread from a named sender
 text page, and a list whose `Office` asks to call; an IMEI and a preloaded Welcome note); the status
 line then reads each screen as plain text (`text: …`, `describeStockScreen`). The **games** controls
 (plan 28 D15; "Extra games" below) add games to Menu › Games after Pairs II. The **Extra games**
-box, ticked at first, adds 2048 (`@hellotimber/nokia-games`, a devDependency used by the demo
+box, ticked at first, adds 2048 (`@heywood.dev/nokia-games`, a devDependency used by the demo
 only), which runs in the page; unticked, the phone is the strict stock one. A user game is
 installed: a `nokia-game 1`
 package from a file, or from a URL the page fetches, is loaded into the game sandbox
-(`@hellotimber/nokia-games-sandbox`, a devDependency used by the demo only) and listed with
+(`@heywood.dev/nokia-games-sandbox`, a devDependency used by the demo only) and listed with
 **Remove**; packages are kept in the page's IndexedDB (`nokia-os-demo`, store `games`), so they
-survive a reload and Erase EEPROM. `mise exec -- vp run @hellotimber/nokia-os#demo-game <file>…`
+survive a reload and Erase EEPROM. `mise exec -- vp run @heywood.dev/nokia-os#demo-game <file>…`
 copies built packages into the gitignored `demo/public/games/`, served as `/games/<file>`
 (Doom: `packages/nokia-doom/README.md`, "On the phone"). **Sandbox self-test** probes that the
 browser denies the sandbox the network and shows the report in the status line, which also lists
@@ -158,17 +158,17 @@ change the script or its input tables and run it again (each run twice gives no 
 REF=/path/to/nokia-3310
 # 1. Import captures into goldens/ (84×48 '#'/'.' text grids with timings, plus one index per
 #    plan, goldens/index/<NN>.json).
-mise exec -- vp run @hellotimber/nokia-os#import-captures $REF
+mise exec -- vp run @heywood.dev/nokia-os#import-captures $REF
 # 2. Generate the stock menu tree (src/firmware/generated/stock-tree.ts) from tree.json and the
 #    corpus OCR, plus the harvester's text runs (scripts/generated/tree-text-runs.ts).
-mise exec -- vp run @hellotimber/nokia-os#import-tree $REF
+mise exec -- vp run @heywood.dev/nokia-os#import-tree $REF
 # 3. Derive fonts, icons, boot frames, status art, widget sprites and widget timelines, and
 #    Snake II's pictures, mazes and timings, into nokia-kit/src/ui/resources/generated/ (`regenerate` runs
 #    every generator that needs no $REF; resolve a conflict in generated files with it).
-mise exec -- vp run @hellotimber/nokia-os#regenerate
+mise exec -- vp run @heywood.dev/nokia-os#regenerate
 # 4. Test: pixel and timing acceptance against every asserted golden, the tree coverage guard,
 #    and freshness checks.
-mise exec -- vp run @hellotimber/nokia-os#test
+mise exec -- vp run @heywood.dev/nokia-os#test
 ```
 
 Each plan's capture set, `scripts/capture-sets/<NN>-<slug>.ts` (the menu tree's by rule in
@@ -272,7 +272,7 @@ in-memory one. nokia-os writes only keys starting with `STOCK_STORAGE_PREFIX` (`
 every change at once, as the phone's EEPROM does. A host erases the phone by removing those keys.
 
 ```ts
-import { createStockPhone, STOCK_STORAGE_PREFIX } from "@hellotimber/nokia-os";
+import { createStockPhone, STOCK_STORAGE_PREFIX } from "@heywood.dev/nokia-os";
 
 const phone = createStockPhone({ carrier: "Telstra", storage: window.localStorage });
 
@@ -361,14 +361,14 @@ defaults remain UNVERIFIED. See `docs/specs/stock/space-impact.md` and plan 24 f
 ## Extra games (plan 28, not stock)
 
 A host can add games to Menu › Games without touching the firmware. A game is a `GameModule` of
-`@hellotimber/nokia-games-sdk`: `localGame(definition)` for one that runs in the page, or what a
+`@heywood.dev/nokia-games-sdk`: `localGame(definition)` for one that runs in the page, or what a
 sandbox's `install` returns for a user package. nokia-os imports no game and no sandbox; the
 host passes them in.
 
 ```ts
-import { game2048 } from "@hellotimber/nokia-games";
-import { localGame } from "@hellotimber/nokia-games-sdk";
-import { createStockPhone, validateStockGame } from "@hellotimber/nokia-os";
+import { game2048 } from "@heywood.dev/nokia-games";
+import { localGame } from "@heywood.dev/nokia-games-sdk";
+import { createStockPhone, validateStockGame } from "@heywood.dev/nokia-os";
 
 const game = localGame(game2048);
 validateStockGame(game.manifest); // []: the problems the phone would refuse it for
@@ -444,7 +444,7 @@ tick plays the same as a fine one. nokia-os touches no audio API; phone-core's i
 event is not used.
 
 ```ts
-import { createStockPhone, type StockSoundEvent } from "@hellotimber/nokia-os";
+import { createStockPhone, type StockSoundEvent } from "@heywood.dev/nokia-os";
 
 const ctx = new AudioContext(); // create or resume it from a user gesture
 const voice = (type: OscillatorType) => {
@@ -576,7 +576,7 @@ while the phone is off land once it reaches standby. The default, `createSynthet
 accepts every send and never loops one back, as the emulator's network does:
 
 ```ts
-import { createStockPhone, createSyntheticNetwork } from "@hellotimber/nokia-os";
+import { createStockPhone, createSyntheticNetwork } from "@heywood.dev/nokia-os";
 
 const network = createSyntheticNetwork();
 const phone = createStockPhone({ carrier: "Telstra", network });
@@ -600,7 +600,7 @@ A host backs the port with its own service. A sketch over an HTTP endpoint (the 
 replies are the host's; `deliver` validates each field and throws naming a bad one):
 
 ```ts
-import type { StockIncomingSms, StockNetworkPort } from "@hellotimber/nokia-os";
+import type { StockIncomingSms, StockNetworkPort } from "@heywood.dev/nokia-os";
 
 function httpNetwork(endpoint: string): StockNetworkPort {
   return {
@@ -652,7 +652,7 @@ and is not stored in Inbox. An SMS from any other number lands in Inbox as usual
 gives the phone someone to chat with only answers SMS, for example:
 
 ```ts
-import { createStockPhone, createSyntheticNetwork } from "@hellotimber/nokia-os";
+import { createStockPhone, createSyntheticNetwork } from "@heywood.dev/nokia-os";
 
 const network = createSyntheticNetwork();
 const phone = createStockPhone({ network });
@@ -745,7 +745,7 @@ import {
   createStockPhone,
   createSyntheticNetwork,
   type StockNetworkPort,
-} from "@hellotimber/nokia-os";
+} from "@heywood.dev/nokia-os";
 
 const LINKS: Record<string, string> = { "448482": "https://github.com/lachieh" }; // "GITHUB"
 const sms = createSyntheticNetwork();
@@ -781,11 +781,11 @@ against 303 goldens of emulator captures (`t9/*`) and specified in
 virgin phone writes in T9, as the firmware does:
 
 ```ts
-import { createStockPhone } from "@hellotimber/nokia-os";
+import { createStockPhone } from "@heywood.dev/nokia-os";
 
 // A separate entry point: bundlers emit it as its own chunk (≈246 kB, ≈117 kB gzipped), fetched
 // once, and hosts that never open Write messages can leave it out.
-const { englishT9 } = await import("@hellotimber/nokia-kit/t9-english");
+const { englishT9 } = await import("@heywood.dev/nokia-kit/t9-english");
 const phone = createStockPhone({ carrier: "Telstra", t9: { english: englishT9 } });
 ```
 
@@ -830,7 +830,7 @@ phone memory): its id, its locations (default 50, the emulator SIM's), its name 
 and its initial entries, plus its service numbers. A host passes its own contacts:
 
 ```ts
-import { createStockPhone, type StockSimCard } from "@hellotimber/nokia-os";
+import { createStockPhone, type StockSimCard } from "@heywood.dev/nokia-os";
 
 const sim: StockSimCard = {
   id: "my-sim",
@@ -882,7 +882,7 @@ import {
   describeStockScreen,
   stockMenuFor,
   type StockSimCard,
-} from "@hellotimber/nokia-os";
+} from "@heywood.dev/nokia-os";
 
 const sim: StockSimCard = {
   id: "my-sim",
