@@ -177,6 +177,55 @@ No deployment is performed by the plans. After approval to merge and deploy:
 5. Smoke-test standby, each section route, a Contact link, Contact → Chat, both games in Games, a deep link
    and mobile after deployment.
 
+### Homepage live stats
+
+Set these on the website server. Restart the dev server after changing an environment variable.
+
+| Variable                | Purpose                                                                                                                                                                                                              |
+| ----------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `STATUS_INGEST_KEY`     | Secret bearer key for Home Assistant. Without it, status pushes return 503.                                                                                                                                          |
+| `STATUS_FILE`           | JSON path on a self-hosted server with a single website process. Defaults to `.data/status.json` relative to the server working directory. Mount that directory on persistent storage if the server can be replaced. |
+| `BLOB_READ_WRITE_TOKEN` | Read/write token for a **private** Vercel Blob store. When present, the website uses the Blob store instead of the local file.                                                                                       |
+
+Home Assistant sends `POST /api/status` with `Authorization: Bearer <STATUS_INGEST_KEY>` and
+a JSON body. A successful push returns 204. Invalid JSON or fields return 400, invalid auth
+returns 401, and the 61st authenticated request in a rolling hour returns 429 with
+`Retry-After` in seconds. A disabled or unavailable status store returns 503.
+
+```json
+{
+  "battery": { "level": 82, "charging": false },
+  "place": { "city": "Atlanta", "region": "GA", "country": "US" },
+  "sentAt": "2026-12-12T01:30:00Z"
+}
+```
+
+All three top-level fields are optional. Include both battery fields when sending battery data,
+and all three place fields when sending a place. Use a number from 0 to 100, a JSON boolean,
+an uppercase two-letter country code and, if supplied, an ISO timestamp with a time zone.
+Use the region name returned by Open-Meteo, or a US state abbreviation. The server merges by
+receipt time, preserving fields omitted from a push. The public homepage shows only the
+approved device readings and city-level place. Send city and region names from your geocoded
+location sensor.
+
+For example, configure the Home Assistant request to render this Jinja body, replacing the
+entity IDs and adjusting the geocoded location attribute names for your phone:
+
+```jinja
+{{ {
+  "battery": {
+    "level": states("sensor.phone_battery_level") | float,
+    "charging": is_state("sensor.phone_battery_state", "Charging")
+  },
+  "place": {
+    "city": state_attr("sensor.phone_geocoded_location", "Locality"),
+    "region": state_attr("sensor.phone_geocoded_location", "Administrative Area"),
+    "country": state_attr("sensor.phone_geocoded_location", "ISO Country Code")
+  },
+  "sentAt": utcnow().strftime("%Y-%m-%dT%H:%M:%SZ")
+} | tojson }}
+```
+
 The homepage phone's EEPROM and persona history persist under `hellotimber.home/…`, the
 emulator's under `hellotimber.exp.nokia-emulator/…`. Only master mute belongs to
 `hellotimber.settings`. Lights is a

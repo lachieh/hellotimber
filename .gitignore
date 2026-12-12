@@ -50,3 +50,6 @@ tmp/
 
 # Rust build output and render scratch (tools/chimera-band)
 /tools/*/target/
+
+# Local homepage status
+.data/

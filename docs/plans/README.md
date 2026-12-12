@@ -53,7 +53,7 @@ Each plan is self-contained: an agent assigned a task needs only `AGENTS.md`,
 | 34  | [Doom on the 3310](./34-doom.md)                                                               | the Doom engine and shareware episode as a Wasm game package (GPL, `@hellotimber/nokia-doom`)          | 28                             | done                                        |
 | 35  | [Experiments as packages](./35-experiment-packages.md)                                         | each experiment a workspace package with a typed `createExperimentRoute`; discovered from website deps | 34                             | done                                        |
 | 36  | [Workspace ownership](./36-workspace-ownership.md)                                             | Shared UI and SEO, website feature ownership                                                           | 34, 35                         | done                                        |
-| 37  | [Live stats](./37-live-stats.md) | Homepage status ingest, public sources and live spec rows | 36 | in progress |
+| 37  | [Live stats](./37-live-stats.md)                                                               | Homepage status ingest, public sources and live spec rows                                              | 36                             | website done (1–5)                          |
 
 Plans 01–04 are parallel-safe: no shared files, no cross-package imports at runtime
 (02 imports types from 01, which exist from 01's first task). Plan 09 is parallel-safe

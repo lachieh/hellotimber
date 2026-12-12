@@ -8,6 +8,9 @@ import { SpecSheet, Spec } from "@hellotimber/ui/layout/SpecSheet";
 import { color } from "@hellotimber/ui/tokens/color.stylex";
 import { ease, media } from "@hellotimber/ui/tokens/rhythm.stylex";
 import { SectionHeading } from "./SectionDetails";
+import type { LiveStats } from "./live-stats/functions";
+import { LiveStatsRows } from "./live-stats/LiveStatsRows";
+import { useLiveStats } from "./live-stats/use-live-stats";
 import { HomeViewContext } from "./view-context";
 
 // Turning a spread is a quick nudge; reduced motion keeps only the fade.
@@ -42,7 +45,8 @@ const INTRO = {
   ],
 };
 
-export function Spread() {
+export function Spread({ initialStats }: { initialStats: LiveStats }) {
+  const stats = useLiveStats(initialStats);
   const view = useContext(HomeViewContext);
   const section = view?.kind === "spread" ? view.section : undefined;
   if (section === undefined) {
@@ -50,12 +54,13 @@ export function Spread() {
       <article {...stylex.props(styles.spread)} key="intro">
         <Display>{INTRO.title}</Display>
         <Standfirst style={styles.standfirst}>{INTRO.standfirst}</Standfirst>
-        <SpecSheet label="The phone">
+        <SpecSheet label="Specifications">
           {INTRO.specs.map((spec) => (
             <Spec key={spec.label} term={spec.label}>
               {spec.value}
             </Spec>
           ))}
+          <LiveStatsRows stats={stats} />
         </SpecSheet>
       </article>
     );

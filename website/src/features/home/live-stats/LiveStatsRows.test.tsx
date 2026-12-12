@@ -1,0 +1,97 @@
+// @vitest-environment jsdom
+import { SpecSheet } from "@hellotimber/ui/layout/SpecSheet";
+import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { afterEach, expect, it, vi } from "vite-plus/test";
+import type { LiveStats } from "./functions";
+import { LiveStatsRows } from "./LiveStatsRows";
+import { useLiveStats } from "./use-live-stats";
+
+const refresh = vi.hoisted(() => vi.fn());
+vi.mock("./functions", () => ({ getLiveStats: refresh }));
+vi.mock("@tanstack/react-start", () => ({
+  useServerFn: (fn: unknown) => fn,
+}));
+
+const updatedAt = "2026-12-12T01:30:00.000Z";
+const publicRows: LiveStats = {
+  song: {
+    value: { track: "Go", artist: "The Chemical Brothers, Q-Tip", playing: false },
+    updatedAt,
+  },
+  contributions: { value: 12345, updatedAt },
+  place: undefined,
+  weather: undefined,
+  timeZone: undefined,
+  battery: undefined,
+};
+const fullRows: LiveStats = {
+  ...publicRows,
+  place: { value: { city: "Atlanta", region: "GA", country: "US" }, updatedAt },
+  timeZone: { value: "America/New_York", updatedAt },
+  weather: { value: { code: 0, temperature: 43, high: 54, low: 39 }, updatedAt },
+  battery: { value: { level: 82, charging: true }, updatedAt },
+};
+
+afterEach(() => {
+  cleanup();
+  vi.resetAllMocks();
+  vi.restoreAllMocks();
+  vi.useRealTimers();
+});
+
+function Rows() {
+  const stats = useLiveStats(publicRows);
+  return (
+    <SpecSheet label="Specifications">
+      <LiveStatsRows stats={stats} />
+    </SpecSheet>
+  );
+}
+
+it("shows supplied public data and refreshes push rows without a reload only while visible", async () => {
+  vi.useFakeTimers();
+  vi.setSystemTime(new Date(updatedAt));
+  let hidden = false;
+  vi.spyOn(document, "hidden", "get").mockImplementation(() => hidden);
+  refresh.mockResolvedValue(fullRows);
+  render(<Rows />);
+  expect(screen.getByText("Last song")).toBeDefined();
+  expect(screen.getByText("Go · The Chemical Brothers, Q-Tip")).toBeDefined();
+  expect(screen.getByText("12,345")).toBeDefined();
+  for (const label of ["Location", "Local time", "Battery"]) {
+    expect(screen.queryByText(label)).toBeNull();
+  }
+
+  hidden = true;
+  fireEvent(document, new Event("visibilitychange"));
+  await act(() => vi.advanceTimersByTimeAsync(60_000));
+  expect(refresh).not.toHaveBeenCalled();
+  hidden = false;
+  await act(async () => {
+    fireEvent(document, new Event("visibilitychange"));
+  });
+  expect(screen.getByText("Atlanta, GA")).toBeDefined();
+  expect(screen.getByText("82% · Charging")).toBeDefined();
+  const clock = screen.getByText(/8:31:00 PM EST/);
+  await act(() => vi.advanceTimersByTimeAsync(1000));
+  expect(clock.textContent).toBe("8:31:01 PM EST");
+  refresh.mockRejectedValue(new Error("offline"));
+  await act(() => vi.advanceTimersByTimeAsync(59_000));
+  expect(refresh).toHaveBeenCalledTimes(2);
+  expect(screen.getByText("82% · Charging")).toBeDefined();
+});
+
+it("describes the weather icon and opens its tooltip on focus", () => {
+  render(
+    <SpecSheet>
+      <LiveStatsRows stats={fullRows} />
+    </SpecSheet>,
+  );
+  const trigger = screen.getByRole("button", { name: "Weather" });
+  fireEvent.focus(trigger);
+  const tooltip = screen.getByRole("tooltip");
+  expect(trigger.getAttribute("aria-describedby")).toBe(tooltip.id);
+  expect(tooltip.textContent).toBe("Clear, 43°F. High 54°, low 39°.");
+  fireEvent.keyDown(trigger, { key: "Escape" });
+  expect(screen.queryByRole("tooltip")).toBeNull();
+});
