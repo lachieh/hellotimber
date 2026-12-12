@@ -52,6 +52,26 @@ export class WebAudioSound implements StockSoundPort {
       tone2: voice("sine"),
     };
   }
+  /**
+   * The page went out of view. The phone's clock stops with the frame loop, so a note that is
+   * sounding would never get its end: cut every voice and the vibrator now and park the context.
+   */
+  pause(): void {
+    this.#vibrate(false);
+    const audio = this.#audio;
+    if (!audio) return;
+    for (const voice of [audio.buzzer, audio.tone, audio.tone2]) {
+      voice.gain.gain.cancelScheduledValues(0);
+      voice.gain.gain.setValueAtTime(0, audio.ctx.currentTime);
+    }
+    void audio.ctx.suspend();
+  }
+
+  /** The page is back in view: sound resumes with the phone's next note. */
+  resume(): void {
+    if (this.#audio) void this.#audio.ctx.resume();
+  }
+
   set muted(value: boolean) {
     this.#muted = value;
     if (this.#audio) this.#audio.master.gain.value = value ? 0 : 1;

@@ -67,6 +67,9 @@ export async function startPhoneRuntime({ english, firmware, boot, ...config }: 
     frame = requestAnimationFrame(loop);
   };
   frame = requestAnimationFrame(loop);
+  // A hidden page stops the frame loop, and with it the phone's clock, so no note would end.
+  const visibility = () => (document.hidden ? sound.pause() : sound.resume());
+  document.addEventListener("visibilitychange", visibility);
   await new Promise<void>((resolve) => {
     window.setTimeout(() => {
       if (!stopped) {
@@ -93,6 +96,7 @@ export async function startPhoneRuntime({ english, firmware, boot, ...config }: 
     stop() {
       stopped = true;
       cancelAnimationFrame(frame);
+      document.removeEventListener("visibilitychange", visibility);
       unmute();
       sound.muted = true;
     },

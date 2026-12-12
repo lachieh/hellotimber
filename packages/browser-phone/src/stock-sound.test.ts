@@ -18,6 +18,7 @@ function audio() {
     currentTime: 10,
     destination: {},
     resume: vi.fn(async () => {}),
+    suspend: vi.fn(async () => {}),
     createGain: () => {
       const node = gain();
       gains.push(node);
@@ -120,4 +121,24 @@ it("schedules overdue firmware edges at audio now after a delayed animation fram
   sound.phoneNow = 2000;
   sound.change({ output: "buzzer", atMs: 1000, hz: null });
   expect(gains[1]?.gain.setValueAtTime).toHaveBeenLastCalledWith(0, 0);
+});
+
+it("cuts every sounding voice and the vibrator when the page is hidden, and resumes after", () => {
+  const { gains, ctx, vibrate } = audio();
+  const sound = new WebAudioSound();
+  sound.start();
+  sound.phoneNow = 1000;
+  sound.change({ output: "tone", atMs: 1000, hz: 697, hz2: 1209, volume: 0x9100 });
+  sound.change({ output: "buzzer", atMs: 1000, hz: 440, volume: 16 });
+  vibrate.mockClear();
+  sound.pause();
+  for (const voice of gains.slice(1)) {
+    expect(voice.gain.cancelScheduledValues).toHaveBeenCalledWith(0);
+    expect(voice.gain.setValueAtTime).toHaveBeenLastCalledWith(0, ctx.currentTime);
+  }
+  expect(vibrate).toHaveBeenCalledWith(0);
+  expect(ctx.suspend).toHaveBeenCalledOnce();
+  ctx.resume.mockClear();
+  sound.resume();
+  expect(ctx.resume).toHaveBeenCalledOnce();
 });
