@@ -18,10 +18,12 @@ export function contributionHistory(): Plugin {
     },
     async load(id) {
       if (id !== RESOLVED_ID) return null;
-      history ??= fetchContributionHistory().catch((error: unknown) => {
-        history = undefined;
-        throw new Error("GitHub contribution history is unavailable", { cause: error });
-      });
+      history ??= fetchContributionHistory(process.env.PROFILE_GITHUB_TOKEN).catch(
+        (error: unknown) => {
+          history = undefined;
+          throw new Error("GitHub contribution history is unavailable", { cause: error });
+        },
+      );
       return `export default ${JSON.stringify(await history)};`;
     },
   };

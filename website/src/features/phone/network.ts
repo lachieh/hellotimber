@@ -1,4 +1,5 @@
 import type { StockIncomingSms, StockNetworkPort, StockStorage } from "@hellotimber/nokia-os";
+import { apiOrigin } from "../../app/api";
 import { LACHLAN, personByNumber } from "../about/people";
 import { conversation } from "../contact/chat/conversation";
 import { hostTimestamp } from "@hellotimber/browser-phone/host-clock";
@@ -42,7 +43,7 @@ export function createPortfolioNetwork(options: NetworkOptions): StockNetworkPor
           return "sent";
         }
         const history = threads.read(number);
-        const response = await fetcher("/api/sms", {
+        const response = await fetcher(`${apiOrigin()}/api/sms`, {
           method: "POST",
           headers: { "content-type": "application/json" },
           body: JSON.stringify({ contactId: person.id, text, history }),

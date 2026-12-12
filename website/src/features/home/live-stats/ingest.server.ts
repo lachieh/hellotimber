@@ -1,7 +1,7 @@
 import "@tanstack/react-start/server-only";
 import { createHash, timingSafeEqual } from "node:crypto";
 import { mergePush, parsePush } from "./status";
-import { statusStore, type WritableStatusStore } from "./store.server";
+import type { WritableStatusStore } from "./store.server";
 
 const HOUR = 3_600_000;
 const REQUEST_LIMIT = 60;
@@ -16,7 +16,7 @@ export function statusIngest({
   now = Date.now,
 }: {
   key: string | undefined;
-  store: WritableStatusStore;
+  store: Pick<WritableStatusStore, "update">;
   now?: () => number;
 }) {
   return async ({ request }: { request: Request }) => {
@@ -59,8 +59,4 @@ export function statusIngest({
     if (!push) return Response.json({ error: "Invalid status payload" }, { status: 400 });
     return new Response(null, { status: 204 });
   };
-}
-
-export function postStatus(context: { request: Request }) {
-  return statusIngest({ key: process.env.STATUS_INGEST_KEY, store: statusStore() })(context);
 }

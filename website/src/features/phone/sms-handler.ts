@@ -17,6 +17,7 @@ const hits = new Map<string, number[]>();
 function rateLimited(ip: string): boolean {
   const now = Date.now();
   const recent = (hits.get(ip) ?? []).filter((t) => now - t < RATE_WINDOW_MS);
+  if (recent.length >= RATE_LIMIT) return true;
   recent.push(now);
   hits.set(ip, recent);
   if (hits.size > 1000) {
@@ -25,11 +26,12 @@ function rateLimited(ip: string): boolean {
       if (times.every((t) => now - t >= RATE_WINDOW_MS)) hits.delete(key);
     }
   }
-  return recent.length > RATE_LIMIT;
+  return false;
 }
 
 function clientIp(request: Request): string {
-  const forwarded = request.headers.get("x-forwarded-for");
+  const forwarded =
+    request.headers.get("cf-connecting-ip") ?? request.headers.get("x-forwarded-for");
   return forwarded?.split(",")[0]?.trim() || "local";
 }
 
