@@ -33,11 +33,12 @@ const styles = stylex.create({
       content: '""',
       width: "0.4375rem",
       height: "0.4375rem",
+      boxShadow: `inset 0 0 0 1px ${color.hairline}`,
     },
   },
   selected: {
     color: color.ink,
-    "::before": { backgroundColor: color.signal },
+    "::before": { backgroundColor: color.signal, boxShadow: "none" },
   },
   radio: {
     appearance: "none",
