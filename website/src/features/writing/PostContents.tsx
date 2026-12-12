@@ -23,12 +23,11 @@ const styles = stylex.create({
   body: {
     display: "grid",
     minHeight: 0,
-    boxShadow: `inset 0 1px ${color.ink}`,
   },
   scroll: {
     position: "relative",
     display: "grid",
-    gridTemplateColumns: "2px minmax(0, 1fr)",
+    gridTemplateColumns: "1px minmax(0, 1fr)",
     // One row as tall as the list, so the rail ends where the list does.
     alignContent: "start",
     alignItems: "stretch",
