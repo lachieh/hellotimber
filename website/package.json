@@ -21,6 +21,7 @@
     "@hellotimber/experiment-scatman-chimera": "workspace:*",
     "@hellotimber/experiments": "workspace:*",
     "@hellotimber/instrument-ui": "workspace:*",
+    "@hellotimber/seo": "workspace:*",
     "@hellotimber/nokia-games": "workspace:*",
     "@hellotimber/nokia-games-sandbox": "workspace:*",
     "@hellotimber/nokia-kit": "workspace:*",

@@ -5,12 +5,12 @@ import { lazy, Suspense, useEffect } from "react";
 import { RouteNotFound } from "../components/RouteError";
 import { site } from "../content/site";
 import { RETURN_VISIT_SCRIPT } from "../features/phone/return-visit";
-import { personJsonLd } from "../seo";
+import { personJsonLd } from "../features/seo/site";
 import { color, font } from "@hellotimber/instrument-ui/tokens.stylex";
 
 import globalCss from "../global.css?url";
 
-const PERSON_JSON_LD = JSON.stringify(personJsonLd());
+const PERSON_JSON_LD = personJsonLd().children;
 
 export const Route = createRootRoute({
   head: () => ({

@@ -114,7 +114,7 @@ it.each([true, false])(
       await Promise.all([
         import("../../content/games"),
         import("../../routeTree.gen"),
-        import("../../seo"),
+        import("../seo/sitemap-paths"),
         import("../phone/routes"),
       ]);
 

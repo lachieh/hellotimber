@@ -1,22 +1,23 @@
 import { describe, expect, it, vi } from "vite-plus/test";
-import { pageHead, personJsonLd, SITEMAP_PATHS } from "./seo";
-import { POSTS } from "./features/writing/posts";
+import { pageHead, personJsonLd } from "./site";
+import { SITEMAP_PATHS } from "./sitemap-paths";
+import { POSTS } from "../writing/posts";
 
 vi.mock("virtual:local-game-packages", () => ({ default: [] }));
 
 describe("seo", () => {
   it("builds a titled head with description meta", () => {
     const head = pageHead({ section: "Phone book", description: "Get in touch." });
-    expect(head.meta?.find((m) => "title" in m)).toEqual({
+    expect(head.meta?.find((m) => m && "title" in m)).toEqual({
       title: "Hellotimber — Phone book",
     });
-    expect(head.meta?.find((m) => m.name === "description")).toEqual({
+    expect(head.meta?.find((m) => m?.name === "description")).toEqual({
       name: "description",
       content: "Get in touch.",
     });
   });
   it("home head omits the dash suffix", () => {
-    expect(pageHead({ description: "Portfolio." }).meta?.find((m) => "title" in m)).toEqual({
+    expect(pageHead({ description: "Portfolio." }).meta?.find((m) => m && "title" in m)).toEqual({
       title: "Hellotimber",
     });
   });
@@ -35,7 +36,7 @@ describe("seo", () => {
     ]);
   });
   it("Person JSON-LD has the expected shape", () => {
-    const ld = personJsonLd();
+    const ld = JSON.parse(personJsonLd().children);
     expect(ld["@type"]).toBe("Person");
     expect(ld.name).toBe("Lachlan Heywood");
   });

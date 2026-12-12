@@ -4,7 +4,7 @@ import experiments from "virtual:experiments";
 import { ExperimentMount } from "../features/experiments/ExperimentMount";
 import { experimentFontLinks } from "../features/experiments/font-links";
 import { phoneAssetLinks } from "../features/phone/asset-links";
-import { pageHead } from "../seo";
+import { pageHead } from "../features/seo/site";
 
 export const Route = createFileRoute("/experiments/$experimentSlug/$")({
   loader: ({ params, location }) => {
