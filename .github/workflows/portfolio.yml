@@ -25,12 +25,14 @@ jobs:
         run: |
           cd website/.output/public
           test -f 404.html
-          for page in nokia-emulator scatman scatman-chimera website-2017 website-2017/canvas; do
+          for page in nokia-emulator website-2017 website-2017/canvas; do
             test -s "experiments/$page.html"
           done
           grep -q 'come back later in the same browser' contact/chat.html
           grep -q 'https://heywood.dev/contact/chat' sitemap.xml
           grep -q 'https://heywood.dev/writing/' rss.xml
+          test ! -e experiments/scatman.html
+          test ! -e experiments/scatman-chimera.html
           test ! -f _worker.js
           test -z "$(find . -type f -size +25M -print -quit)"
       - uses: actions/upload-artifact@v4

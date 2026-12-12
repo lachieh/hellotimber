@@ -19,7 +19,7 @@ export const EXPERIMENTS = {
   route: "/experiments",
   summary: "Interactive experiments you can try in your browser.",
   description:
-    "Play Lachlan Heywood's interactive experiments, from a Nokia 3310 emulator to simulated singers.",
+    "Play Lachlan Heywood's interactive experiments, including a Nokia 3310 emulator and his 2017 website.",
   specs: entries.map(({ title }, index) => ({ label: String(index + 1), value: title })),
   lcd: {
     kind: "list",

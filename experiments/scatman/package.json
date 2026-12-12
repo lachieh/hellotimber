@@ -37,6 +37,6 @@
     "three": "catalog:"
   },
   "heywood.dev": {
-    "experiment": true
+    "experiment": false
   }
 }
