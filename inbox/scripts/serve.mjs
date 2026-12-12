@@ -18,6 +18,7 @@ const bindings = [
 ];
 if (local) bindings.push("DEV_OWNER_TOKEN");
 const settings = {};
+if (!local && process.env.POSTHOG_KEY) settings.POSTHOG_KEY = process.env.POSTHOG_KEY;
 for (const key of bindings) {
   const value = process.env[key];
   if (value) settings[key] = value;

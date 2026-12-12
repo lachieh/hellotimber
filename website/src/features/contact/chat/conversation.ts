@@ -1,3 +1,4 @@
+import { reportError, track } from "../../shell/analytics";
 import { hostStorage } from "@heywood.dev/browser-phone/storage";
 
 const origin =
@@ -229,8 +230,12 @@ export function createConversation(
           body.message.text !== text
         )
           throw new Error("Missing message receipt");
+        track("chat sent");
         pending = undefined;
         if (current.messages.length === 0) update({ messages: [body.message], unavailable: false });
+      } catch (error) {
+        reportError(error);
+        throw error;
       } finally {
         void refresh();
       }

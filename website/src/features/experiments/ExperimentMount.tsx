@@ -1,3 +1,4 @@
+import { reportError } from "../shell/analytics";
 import { useEffect, useRef, useState } from "react";
 import * as stylex from "@stylexjs/stylex";
 import { useRouter } from "@tanstack/react-router";
@@ -75,6 +76,7 @@ export function ExperimentMount({
         else setStatus("ready");
       } catch (error) {
         if (controller.signal.aborted) return;
+        reportError(error);
         console.error(`Failed to mount experiment at ${basePath}`, error);
         setStatus("failed");
       }

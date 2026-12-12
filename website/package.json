@@ -29,6 +29,7 @@
     "@heywood.dev/phone-core": "workspace:*",
     "@heywood.dev/phone-screen": "workspace:*",
     "@heywood.dev/seo": "workspace:*",
+    "@heywood.dev/telemetry": "workspace:*",
     "@heywood.dev/ui": "workspace:*",
     "@react-three/drei": "catalog:",
     "@react-three/fiber": "catalog:",

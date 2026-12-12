@@ -1,7 +1,9 @@
+import { allowedHeaders } from "@heywood.dev/telemetry/worker";
 import { createRemoteJWKSet, jwtVerify } from "jose";
 
 export interface Env {
   INBOX: DurableObjectNamespace;
+  POSTHOG_KEY?: string;
   SITE_ORIGIN: string;
   INBOX_ORIGIN: string;
   ACCESS_TEAM: string;
@@ -77,7 +79,7 @@ export async function serve(request: Request, env: Env) {
     result.headers.set("access-control-allow-origin", env.SITE_ORIGIN);
     result.headers.set("access-control-allow-credentials", "true");
     result.headers.set("access-control-allow-methods", "GET, POST");
-    result.headers.set("access-control-allow-headers", "content-type");
+    result.headers.set("access-control-allow-headers", allowedHeaders);
     result.headers.set("vary", "Origin");
   }
   return result;

@@ -7,5 +7,7 @@ COPY dist/worker.mjs wrangler.json ./
 COPY --chmod=755 serve.sh ./
 RUN mkdir /data && chown 1000:1000 /data
 USER 1000:1000
+ARG POSTHOG_KEY
+ENV POSTHOG_KEY=$POSTHOG_KEY
 EXPOSE 8787
 ENTRYPOINT ["/app/serve.sh"]

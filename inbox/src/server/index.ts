@@ -1,8 +1,13 @@
+import { observeRequest, observeJob } from "@heywood.dev/telemetry/worker";
 import { DurableObject } from "cloudflare:workers";
 import { digest, empty, error, jsonObject, serve, visitorSession, type Env } from "./http";
 import { Notifications } from "./push";
 
-export default { fetch: serve } satisfies ExportedHandler<Env>;
+export default {
+  fetch(request, env, ctx) {
+    return observeRequest("inbox-api", env.POSTHOG_KEY, request, () => serve(request, env), ctx);
+  },
+} satisfies ExportedHandler<Env>;
 
 type Message = {
   id: number;
@@ -15,7 +20,7 @@ type Participant = { sender: "visitor"; source: string } | { sender: "owner" };
 
 export class Inbox extends DurableObject<Env> {
   private readonly sql = this.ctx.storage.sql;
-  private readonly notifications = new Notifications(this.sql, this.env);
+  private readonly notifications = new Notifications(this.sql, this.env, this.ctx);
 
   constructor(ctx: DurableObjectState, env: Env) {
     super(ctx, env);
@@ -236,6 +241,12 @@ export class Inbox extends DurableObject<Env> {
   }
 
   async alarm() {
-    await this.notifications.sendDue(this.ctx.storage);
+    await observeJob(
+      "inbox-api",
+      this.env.POSTHOG_KEY,
+      "push alarm",
+      () => this.notifications.sendDue(this.ctx.storage),
+      this.ctx,
+    );
   }
 }

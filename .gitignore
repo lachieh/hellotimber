@@ -59,3 +59,6 @@ tmp/
 .config/mise.lock
 .config/mise/
 **/.impeccable/hook.cache.json
+
+# This machine's age-encrypted 1Password service account token (scripts/bootstrap-fnox.sh)
+fnox.local.toml

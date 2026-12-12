@@ -13,11 +13,13 @@ allowBuilds:
   esbuild: true
   lightningcss: true
   workerd: false
+  core-js: false
 
 catalog:
   "@types/node": ^24
   typescript: ^5
   "@vercel/blob": ^2.9.0
+  posthog-js: ^1.458.9
   schema-dts: ^1.1.5
   # Pinned to 0.1.24 (2026-07): vite-plus published 0.2.x without a matching
   # @voidzero-dev/vite-plus-test 0.2.x (its latest is still 0.1.24) — the

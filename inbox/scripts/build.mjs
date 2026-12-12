@@ -12,4 +12,17 @@ export async function bundleWorker(outfile) {
   });
 }
 
-if (import.meta.main) await bundleWorker("dist/worker.mjs");
+if (import.meta.main) {
+  await bundleWorker("dist/worker.mjs");
+  await build({
+    entryPoints: ["sw.js"],
+    outfile: "dist/client/sw.js",
+    bundle: true,
+    format: "esm",
+    target: "es2022",
+    define: {
+      "import.meta.env.DEV": "false",
+      "import.meta.env.VITE_POSTHOG_KEY": JSON.stringify(process.env.VITE_POSTHOG_KEY ?? ""),
+    },
+  });
+}

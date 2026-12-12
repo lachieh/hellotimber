@@ -21,6 +21,7 @@ jobs:
         env:
           PROFILE_GITHUB_TOKEN: ${{ github.token }}
           BUILD_HASH: ${{ github.sha }}
+          VITE_POSTHOG_KEY: ${{ vars.POSTHOG_KEY }}
       - name: Check the static upload
         run: |
           cd website/.output/public
@@ -47,6 +48,7 @@ jobs:
       contents: read
       packages: write
     env:
+      POSTHOG_KEY: ${{ vars.POSTHOG_KEY }}
       IMAGE: ghcr.io/${{ github.repository }}-api:${{ github.event.pull_request.head.sha || github.sha }}
     steps:
       - uses: actions/checkout@v6
@@ -60,10 +62,10 @@ jobs:
         run: |
           mise exec -- vp test run api/worker.test.ts
           mise exec -- node api/build.mjs
-          docker build --platform linux/amd64 -t "$IMAGE" \
+          docker build --build-arg POSTHOG_KEY --platform linux/amd64 -t "$IMAGE" \
             --label "org.opencontainers.image.source=$GITHUB_SERVER_URL/$GITHUB_REPOSITORY" \
             --label "org.opencontainers.image.revision=${IMAGE##*:}" api
-          docker run -d --name api --read-only --tmpfs /tmp --tmpfs /data:uid=1000,gid=1000 \
+          docker run -d -e POSTHOG_KEY= --name api --read-only --tmpfs /tmp --tmpfs /data:uid=1000,gid=1000 \
             -p 127.0.0.1:8787:8787 -e STATUS_INGEST_KEY=smoke-test "$IMAGE"
           trap 'docker logs api; docker stop api' EXIT
           curl -fsS --retry 8 --retry-all-errors --retry-delay 1 http://127.0.0.1:8787/healthz | grep -qx ok

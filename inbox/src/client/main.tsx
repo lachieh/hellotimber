@@ -1,3 +1,4 @@
+import { start } from "./analytics";
 import { createRoot } from "react-dom/client";
 import { useState } from "react";
 import { Composer, time, Transcript } from "./Conversation";
@@ -67,7 +68,7 @@ function App() {
             Archive
           </button>
         </nav>
-        <div className="threads">
+        <div className="threads" data-private>
           {!visible && !error && (
             <p className="empty" role="status">
               Loading conversations…
@@ -108,7 +109,7 @@ function App() {
                   <path d="m11 5-7 7 7 7M4 12h16" />
                 </svg>
               </button>
-              <h2>{thread?.name ?? "Conversation"}</h2>
+              <h2 data-private>{thread?.name ?? "Conversation"}</h2>
               {thread && (
                 <div className="actions">
                   <button onClick={() => update({ archived: !thread.archived })} disabled={pending}>
@@ -148,6 +149,7 @@ function App() {
   );
 }
 
+void start();
 const root = createRoot(document.getElementById("root")!);
 accessDenied.addEventListener("denied", () => {
   document.title = "Inbox · heywood.dev";

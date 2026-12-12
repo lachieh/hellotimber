@@ -81,6 +81,7 @@ packages/
   experiments/      @heywood.dev/experiments — experiment metadata, mount contract and typed routes
   browser-phone/    @heywood.dev/browser-phone — browser runtime, settings and phone input shared with the emulator
   ui/                 @heywood.dev/ui — shared React and StyleX components, tokens and mounting
+  telemetry/          @heywood.dev/telemetry — browser and Worker telemetry for website and inbox
   seo/                @heywood.dev/seo — route head tags, JSON-LD, RSS and sitemap XML
 experiments/
   <slug>/           @heywood.dev/experiment-<slug> — four workspace experiments, discovered from website dependencies
@@ -111,7 +112,9 @@ use `"catalog:"` specifiers where a catalog entry exists.
 2. **Allowed internal dependency direction** (type-level or runtime):
 
    ```
-   website ──▶ nokia-os, nokia-kit, phone-services, phone-core (types/router bridge), phone-screen (renderer), phone-3d,
+   inbox ──▶ telemetry
+   telemetry ──▶ (no internal deps)
+   website ──▶ telemetry, nokia-os, nokia-kit, phone-services, phone-core (types/router bridge), phone-screen (renderer), phone-3d,
                nokia-games-sandbox, nokia-games (its built package files only, as URLs), dev-feedback (dev server only),
                experiments, browser-phone, ui, seo, experiment packages (through the registry),
                nokia-doom (its built package file only, by path when built or fetched by its `fetch` task

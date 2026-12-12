@@ -1,3 +1,4 @@
+import { observeJob } from "@heywood.dev/telemetry/worker";
 import { buildPushPayload } from "@block65/webcrypto-web-push";
 import { empty, error, isObject, type Env } from "./http";
 
@@ -26,7 +27,11 @@ export class Notifications {
   private readonly sql: SqlStorage;
   private readonly env: Env;
 
-  constructor(sql: SqlStorage, env: Env) {
+  constructor(
+    sql: SqlStorage,
+    env: Env,
+    private readonly ctx: DurableObjectState,
+  ) {
     this.sql = sql;
     this.env = env;
     sql.exec(`
@@ -110,29 +115,42 @@ export class Notifications {
   private async send(row: Delivery) {
     const { endpoint, p256dh, auth, thread, message, attempts } = row;
     try {
-      const payload = await buildPushPayload(
-        { data: { threadId: thread }, options: { ttl: 3600, topic: thread.slice(0, 32) } },
-        { endpoint, expirationTime: null, keys: { p256dh, auth } },
-        {
-          publicKey: this.env.VAPID_PUBLIC_KEY,
-          privateKey: this.env.VAPID_PRIVATE_KEY,
-          subject: this.env.VAPID_SUBJECT,
+      await observeJob(
+        "inbox-api",
+        this.env.POSTHOG_KEY,
+        "push delivery",
+        async () => {
+          const payload = await buildPushPayload(
+            { data: { threadId: thread }, options: { ttl: 3600, topic: thread.slice(0, 32) } },
+            { endpoint, expirationTime: null, keys: { p256dh, auth } },
+            {
+              publicKey: this.env.VAPID_PUBLIC_KEY,
+              privateKey: this.env.VAPID_PRIVATE_KEY,
+              subject: this.env.VAPID_SUBJECT,
+            },
+          );
+          const response = await fetch(endpoint, {
+            ...payload,
+            redirect: "manual",
+            signal: AbortSignal.timeout(10_000),
+          });
+          if (response.status === 404 || response.status === 410) {
+            this.sql.exec("DELETE FROM devices WHERE endpoint = ? AND auth = ?", endpoint, auth);
+            return;
+          }
+          if (response.ok) {
+            this.sql.exec(
+              "DELETE FROM pending WHERE endpoint = ? AND message = ?",
+              endpoint,
+              message,
+            );
+            return;
+          }
+          throw new Error("Push rejected");
         },
+        this.ctx,
       );
-      const response = await fetch(endpoint, {
-        ...payload,
-        redirect: "manual",
-        signal: AbortSignal.timeout(10_000),
-      });
-      if (response.status === 404 || response.status === 410) {
-        this.sql.exec("DELETE FROM devices WHERE endpoint = ? AND auth = ?", endpoint, auth);
-        return;
-      }
-      if (response.ok) {
-        this.sql.exec("DELETE FROM pending WHERE endpoint = ? AND message = ?", endpoint, message);
-        return;
-      }
-      console.warn("Push rejected", response.status);
+      return;
     } catch {
       console.warn("Push request failed");
     }

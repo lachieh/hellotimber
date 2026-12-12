@@ -1,3 +1,4 @@
+import { reportError, track } from "./analytics";
 import { useCallback, useEffect, useState } from "react";
 import { readMessages, readThreads, request, threadPath, type Message, type Thread } from "./api";
 import { useUpdates } from "./updates";
@@ -23,12 +24,13 @@ export function useInbox(id: string | null) {
       setError("");
     }
     void load().catch((cause: unknown) => {
-      if (active)
-        setError(
-          cause instanceof Error && cause.name === "Error"
-            ? cause.message
-            : "Couldn’t refresh the inbox.",
-        );
+      if (!active) return;
+      reportError(cause);
+      setError(
+        cause instanceof Error && cause.name === "Error"
+          ? cause.message
+          : "Couldn’t refresh the inbox.",
+      );
     });
     return () => {
       active = false;
@@ -43,7 +45,10 @@ export function useInbox(id: string | null) {
     if (!id || !lastId || !thread?.unread || document.hidden) return;
     void request(threadPath(id), "PATCH", { readThrough: lastId })
       .then(refresh)
-      .catch(() => setError("Couldn’t mark the conversation as read."));
+      .catch((error: unknown) => {
+        reportError(error);
+        setError("Couldn’t mark the conversation as read.");
+      });
   }, [id, messages, thread?.unread, refresh]);
 
   async function update(patch: { blocked: boolean } | { archived: boolean }) {
@@ -51,8 +56,11 @@ export function useInbox(id: string | null) {
     setPending(true);
     try {
       await request(threadPath(id), "PATCH", patch);
+      if ("archived" in patch) track(patch.archived ? "thread archived" : "thread restored");
+      else track(patch.blocked ? "thread blocked" : "thread unblocked");
       refresh();
-    } catch {
+    } catch (error) {
+      reportError(error);
       setError("Couldn’t update this conversation. Try again.");
     } finally {
       setPending(false);
