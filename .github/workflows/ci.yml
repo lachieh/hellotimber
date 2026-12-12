@@ -19,11 +19,21 @@ jobs:
         run: echo "node=$(mise exec -- node --version)" >> "$GITHUB_OUTPUT"
       - uses: actions/cache@v4
         with:
-          path: node_modules/.vite/task-cache
+          # Vite+ fingerprints directory listings too. Missing Vitest results or even an
+          # empty Vite config directory can invalidate a task on a fresh runner.
+          path: |
+            node_modules/.vite/task-cache
+            node_modules/.vite/vitest
+            */node_modules/.vite/vitest
+            packages/*/node_modules/.vite/vitest
+            experiments/*/node_modules/.vite/vitest
+            node_modules/.vite-temp
+            */node_modules/.vite-temp
+            packages/*/node_modules/.vite-temp
           key: tests-${{ runner.os }}-${{ runner.arch }}-${{ steps.runtime.outputs.node }}-${{ hashFiles('pnpm-lock.yaml') }}-${{ github.sha }}
           restore-keys: |
             tests-${{ runner.os }}-${{ runner.arch }}-${{ steps.runtime.outputs.node }}-${{ hashFiles('pnpm-lock.yaml') }}-
-      - run: mise exec -- vp run -r test
+      - run: mise exec -- vp run -rv test
       - run: mise exec -- vp run -r --no-cache build
 
   # Doom's package is one wasm32 module whose bytes follow from its inputs alone, so it is built
