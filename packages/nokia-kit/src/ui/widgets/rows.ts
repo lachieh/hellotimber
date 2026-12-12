@@ -1,4 +1,4 @@
-import { rowsWindowTop, type MenuIndicator, type PhoneKey } from "@hellotimber/phone-core";
+import { rowsWindowTop, type MenuIndicator, type PhoneKey } from "@heywood.dev/phone-core";
 import { VISIBLE_ROWS } from "../display/list-rows";
 
 /** A widget list's selection and circular window (D3), shared by option lists and multi-select. */

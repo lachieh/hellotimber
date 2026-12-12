@@ -1,4 +1,4 @@
-import type { PhoneKey } from "@hellotimber/phone-core";
+import type { PhoneKey } from "@heywood.dev/phone-core";
 
 /** Where an event came from: a key, the phone's screen, the World controls, the network, the host. */
 export type LogKind = "key" | "screen" | "world" | "net" | "system";

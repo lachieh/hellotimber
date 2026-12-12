@@ -7,7 +7,7 @@ import {
   wasmGame,
   type GameKey,
   type GameSession,
-} from "@hellotimber/nokia-games-sdk";
+} from "@heywood.dev/nokia-games-sdk";
 import { describe, expect, it } from "vite-plus/test";
 import { DOT_BLINK_MS, DOT_LENGTH_MS, DOT_START, dotTargets, type Point } from "../scripts/bot-dot";
 import {

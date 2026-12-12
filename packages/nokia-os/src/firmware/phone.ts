@@ -7,16 +7,16 @@ import {
   type PhoneKey,
   type PhoneSnapshot,
   type ScreenModel,
-} from "@hellotimber/phone-core";
-import { mixSeed, type GameModule } from "@hellotimber/nokia-games-sdk";
-import { gameSeed } from "@hellotimber/nokia-kit/apps/games/seed";
+} from "@heywood.dev/phone-core";
+import { mixSeed, type GameModule } from "@heywood.dev/nokia-games-sdk";
+import { gameSeed } from "@heywood.dev/nokia-kit/apps/games/seed";
 import type { StockServices } from "./features/feature";
 import { SDK_GAMES_RECORD } from "../games/sdk/record";
 import { createSdkShell } from "../games/sdk/session";
 import { stockGameProblems } from "../games/sdk/validate";
-import { VISIBLE_ROWS } from "@hellotimber/nokia-kit/ui/display/list-rows";
-import { BOOT_TIMELINE, missingStockGlyphs } from "@hellotimber/nokia-kit/ui/resources";
-import type { StockCueSink } from "@hellotimber/nokia-kit/system/cues";
+import { VISIBLE_ROWS } from "@heywood.dev/nokia-kit/ui/display/list-rows";
+import { BOOT_TIMELINE, missingStockGlyphs } from "@heywood.dev/nokia-kit/ui/resources";
+import type { StockCueSink } from "@heywood.dev/nokia-kit/system/cues";
 import { createMemoryStorage, StockEeprom, type EepromRecord, type StockStorage } from "./eeprom";
 import { composerOf } from "./features/composer";
 import { invalidShortcut } from "./leaves";
@@ -32,20 +32,20 @@ import type { Firmware } from "./firmware";
 import { firmwareRecords } from "./records";
 import { STOCK_FIRMWARE } from "./stock";
 import { openBox } from "../messages/read";
-import { StockFlowApplication } from "@hellotimber/nokia-kit/ui/widgets/flow";
+import { StockFlowApplication } from "@heywood.dev/nokia-kit/ui/widgets/flow";
 import { applyPreload, checkImei, checkPreload, type StockPreload } from "./preload";
 import {
   createSyntheticNetwork,
   type StockNetworkPort,
-} from "@hellotimber/phone-services/messaging/network";
+} from "@heywood.dev/phone-services/messaging/network";
 import { createStockGames, powerOffGames, powerOnGames } from "./features/games";
-import type { StockPorts } from "@hellotimber/nokia-kit/system/ports";
-import { STOCK_DEFAULT_SIM, StockSecurity } from "@hellotimber/nokia-kit/system/security";
+import type { StockPorts } from "@heywood.dev/nokia-kit/system/ports";
+import { STOCK_DEFAULT_SIM, StockSecurity } from "@heywood.dev/nokia-kit/system/security";
 import { standbyList } from "../phone-book/flows";
 import { normaliseSim, type StockSimCard } from "../phone-book/sim-card";
-import { StockPhoneBook } from "@hellotimber/phone-services/phone-book/store";
+import { StockPhoneBook } from "@heywood.dev/phone-services/phone-book/store";
 import { STANDBY_KEY_DELAY_MS } from "../phone-book/timings";
-import { stockBootGates } from "@hellotimber/nokia-kit/system/boot";
+import { stockBootGates } from "@heywood.dev/nokia-kit/system/boot";
 import {
   activationBeep,
   powerList,
@@ -59,26 +59,26 @@ import { phoneAlarm } from "./features/clock/alarm";
 import { phoneCountdown } from "./features/clock/countdown";
 import { phoneStopwatch } from "./features/clock/stopwatch";
 import { phoneReminders } from "./features/reminders/service";
-import { registerClock } from "@hellotimber/nokia-kit/system/clock/registry";
-import { StockClock } from "@hellotimber/nokia-kit/system/clock/service";
+import { registerClock } from "@heywood.dev/nokia-kit/system/clock/registry";
+import { StockClock } from "@heywood.dev/nokia-kit/system/clock/service";
 import { StockLightRules } from "./features/backlight";
-import { StockLights, type StockLightsPort } from "@hellotimber/nokia-kit/system/lights";
-import { KeyguardOverlay } from "@hellotimber/nokia-kit/system/keyguard";
-import type { StockSoundPort } from "@hellotimber/nokia-kit/ui/sound/port";
+import { StockLights, type StockLightsPort } from "@heywood.dev/nokia-kit/system/lights";
+import { KeyguardOverlay } from "@heywood.dev/nokia-kit/system/keyguard";
+import type { StockSoundPort } from "@heywood.dev/nokia-kit/ui/sound/port";
 import type { StockGames } from "./features/games";
 import { NO_T9_VIRGIN_CHOICES } from "../messages/bindings";
-import type { T9Dictionary } from "@hellotimber/nokia-kit/ui/text/t9/dictionary";
-import { stockT9 } from "@hellotimber/nokia-kit/system/t9/service";
-import { SoundSequencer } from "@hellotimber/nokia-kit/ui/sound/sequencer";
-import { StockSounder, type KeyDownOptions } from "@hellotimber/nokia-kit/system/sounder";
-import { Framebuffer } from "@hellotimber/phone-screen";
-import { attachDescription } from "@hellotimber/nokia-kit/ui/display/describe";
+import type { T9Dictionary } from "@heywood.dev/nokia-kit/ui/text/t9/dictionary";
+import { stockT9 } from "@heywood.dev/nokia-kit/system/t9/service";
+import { SoundSequencer } from "@heywood.dev/nokia-kit/ui/sound/sequencer";
+import { StockSounder, type KeyDownOptions } from "@heywood.dev/nokia-kit/system/sounder";
+import { Framebuffer } from "@heywood.dev/phone-screen";
+import { attachDescription } from "@heywood.dev/nokia-kit/ui/display/describe";
 import { describeFirmwareScreen, firmwarePainter } from "./display";
-import { StockCallLog } from "@hellotimber/phone-services/calls/log";
-import { StockTelephone } from "@hellotimber/phone-services/calls/telephone";
-import { STOCK_CALL_TONES } from "@hellotimber/nokia-kit/system/call-sounds";
-import { CallClock } from "@hellotimber/phone-services/calls/timestamp";
-import { WIDGET_SPRITES } from "@hellotimber/nokia-kit/ui/resources";
+import { StockCallLog } from "@heywood.dev/phone-services/calls/log";
+import { StockTelephone } from "@heywood.dev/phone-services/calls/telephone";
+import { STOCK_CALL_TONES } from "@heywood.dev/nokia-kit/system/call-sounds";
+import { CallClock } from "@heywood.dev/phone-services/calls/timestamp";
+import { WIDGET_SPRITES } from "@heywood.dev/nokia-kit/ui/resources";
 import { dialledStandbyList, missedCallsList } from "./features/call-register";
 import {
   incomingCallApplication,

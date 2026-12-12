@@ -3,7 +3,7 @@
 // package is a built file, and may hold data that is not ours to commit). nokia-os knows no
 // game: the files are whatever paths it is given.
 //
-//   vp run @hellotimber/nokia-os#demo-game packages/nokia-doom/dist/doom.nokia-game.json
+//   vp run @heywood.dev/nokia-os#demo-game packages/nokia-doom/dist/doom.nokia-game.json
 //
 // A path is taken from the repository root, or from the directory the script runs in.
 import fs from "node:fs";
@@ -15,7 +15,7 @@ const TARGET = path.join(PACKAGE, "demo/public/games");
 
 const files = process.argv.slice(2);
 if (files.length === 0) {
-  console.error("Usage: vp run @hellotimber/nokia-os#demo-game <package.nokia-game.json>…");
+  console.error("Usage: vp run @heywood.dev/nokia-os#demo-game <package.nokia-game.json>…");
   process.exit(1);
 }
 

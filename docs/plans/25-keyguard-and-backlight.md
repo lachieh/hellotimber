@@ -17,7 +17,7 @@ plan's captures to `$REF/captures/6.39/plan25/`. The planning probes in
 
 ## Goal
 
-Give `@hellotimber/nokia-os` the stock v6.39 keyguard and lights, pixel- and timing-faithful to
+Give `@heywood.dev/nokia-os` the stock v6.39 keyguard and lights, pixel- and timing-faithful to
 the captures, and let a host drive phone-3d's lights from them:
 
 - the keyguard: Menu then `*` locks (`Keypad locked`), the locked standby (key icon, `Unlock`),
@@ -308,7 +308,7 @@ sibling imports).
 
 Task 1 writes these into `VISION.md`. Names are fixed by Task 1; a change is a Deviation here.
 
-### `@hellotimber/nokia-os` (additive)
+### `@heywood.dev/nokia-os` (additive)
 
 ```ts
 /** Plan 25: one change of the phone's lights at kernel time `atMs`. */
@@ -336,7 +336,7 @@ never decreases; a light's consecutive events differ; both lights are off at pow
 boot lights them, and power-off emits `on: false` for each light that is on; a phone with no port
 behaves identically.
 
-### `@hellotimber/phone-3d` (additive)
+### `@heywood.dev/phone-3d` (additive)
 
 ```ts
 export interface Nokia3310Props {
@@ -637,7 +637,7 @@ writer; stop and report if it needs more), `tests/lights-format.test.ts` (new),
       completion note.
 - [x] The acceptance file lists the asserted goldens without a scenario through the split's
       pending-scenario mechanism (one entry, deleted in Task 10).
-- [x] `mise exec -- vp run @hellotimber/nokia-os#test`, `mise exec -- vp check --fix`.
+- [x] `mise exec -- vp run @heywood.dev/nokia-os#test`, `mise exec -- vp check --fix`.
 - [x] Commit: `feat(nokia-os): import keyguard and lights captures (plan 25)`.
 
 **Task 2 completion (2026-10-14).** Two commits: the shared tooling first (`feat(nokia-os): lights
@@ -680,7 +680,7 @@ types), `tests/lights-model.test.ts` (new).
       (on-release edges per Task 0's game section); `powerOff()` emits off for each lit light.
 - [x] TDD tick independence: advancing 1 ms at a time and in one 60 s jump emit the same events;
       `atMs` never exceeds the time reached and never decreases; no duplicate states.
-- [x] `mise exec -- vp run @hellotimber/nokia-os#test`, `mise exec -- vp check --fix`.
+- [x] `mise exec -- vp run @heywood.dev/nokia-os#test`, `mise exec -- vp check --fix`.
 - [x] Commit: `feat(nokia-os): the stock light timer`.
 
 Deviation: every file under `features/` must be a registered `StockFeature` (`tests/features.test.ts`),
@@ -710,7 +710,7 @@ with the kernel's power edges; the boot activity at the self-test's first frame)
       `lights/power-key/menu` from a rig powered on `power-on` ms before the first key, edges within
       `LIGHT_EDGE_TOLERANCE_MS` (Task 0's spread, provisionally 5 ms) after alignment; on edges
       against the key-down (D2: latency not reproduced, `KEY_LIGHT_LATENCY_MAX_MS` from Task 0).
-- [x] `mise exec -- vp run @hellotimber/nokia-os#test`, `mise exec -- vp check --fix`.
+- [x] `mise exec -- vp run @heywood.dev/nokia-os#test`, `mise exec -- vp check --fix`.
 - [x] Commit: `feat(nokia-os): lights port for the display and keypad LEDs`.
 
 **Task 4 completion.** `src/firmware/phone.ts` (shared) changed in exactly these places: the
@@ -751,7 +751,7 @@ Task 7), `tests/keyguard-engine.test.ts` (new).
 - [x] Every duration comes from a constant named after its golden, filled by the widget-timeline
       generator's per-plan registration (Task 6), never typed by hand; the engine test uses the
       generated values.
-- [x] `mise exec -- vp run @hellotimber/nokia-os#test`, `mise exec -- vp check --fix`.
+- [x] `mise exec -- vp run @heywood.dev/nokia-os#test`, `mise exec -- vp check --fix`.
 - [x] Commit: `feat(nokia-os): the keyguard state machine`.
 
 **Task 5 completion.** `KeyguardEngine` (`src/firmware/features/keyguard.ts`): states as D4,
@@ -794,7 +794,7 @@ per sprite set), `src/resources/generated/**` (regenerated), `tests/keyguard-pai
       `lock-note`, `hint`, `now-press`, `active-note`, `emergency`) painted against every still and
       every distinct timeline image of the keyguard goldens; measured tops and positions recorded
       in the spec. A text that does not fit throws in tests (plan 13 D10).
-- [x] `mise exec -- vp run @hellotimber/nokia-os#test`, `mise exec -- vp check --fix`.
+- [x] `mise exec -- vp run @heywood.dev/nokia-os#test`, `mise exec -- vp check --fix`.
 - [x] Commit: `feat(nokia-os): paint the keyguard screens`.
 
 **Task 6 completion.** `src/display/widgets/keyguard.ts` paints a `keyguard` widget model
@@ -830,7 +830,7 @@ case).
       todo in this plan's acceptance file).
 - [x] Power-off while locked: the next power-on is unlocked (Task 0 confirms; otherwise a
       Deviation).
-- [x] `mise exec -- vp run @hellotimber/nokia-os#test`, `mise exec -- vp check --fix`.
+- [x] `mise exec -- vp run @heywood.dev/nokia-os#test`, `mise exec -- vp check --fix`.
 - [x] Commit: `feat(nokia-os): the stock keyguard`.
 
 **Task 7 completion.** `KeyguardOverlay` (`src/firmware/features/keyguard.ts`) owns the engine,
@@ -880,7 +880,7 @@ Task 7's), `tests/lights-rules.test.ts` (new).
       over and top score per Task 0.
 - [x] `lights/screen-saver`: Screen saver On changes no light edge (D15).
 - [x] The `leds` column of every plan 25 LCD golden now matches (D10): delete Task 7's todo.
-- [x] `mise exec -- vp run @hellotimber/nokia-os#test`, `mise exec -- vp check --fix`.
+- [x] `mise exec -- vp run @heywood.dev/nokia-os#test`, `mise exec -- vp check --fix`.
 - [x] Commit: `feat(nokia-os): light the phone as the stock firmware does`.
 
 **Task 8 completion.** The keyguard's activity was wired in Task 7 (the wrapper lights a key-down
@@ -929,7 +929,7 @@ input only if a keyguard note sounds (`NOTE_SOUNDS` by quoted note text; regener
       alone, unlock and an emergency number.
 - [x] A locked key that the capture shows silent uses plan 16's `silent-key` cue path from the
       overlay; anything else the sounder cannot do: stop and report (D12).
-- [x] `mise exec -- vp run @hellotimber/nokia-os#test`, `mise exec -- vp check --fix`.
+- [x] `mise exec -- vp run @heywood.dev/nokia-os#test`, `mise exec -- vp check --fix`.
 - [x] Commit: `feat(nokia-os): keyguard beeps and tones`.
 
 **Task 9 completion.** The six keyguard sound goldens are asserted with scenarios
@@ -957,7 +957,7 @@ under the kernel.
       pending-scenario entry; the coverage guard fails for an asserted plan 25 golden without one.
 - [x] Known gaps, if any, are listed with their cause (the emergency Call until plan 22).
 - [x] Every other plan's goldens still pass.
-- [x] `mise exec -- vp run @hellotimber/nokia-os#test`, `mise exec -- vp run -r test`,
+- [x] `mise exec -- vp run @heywood.dev/nokia-os#test`, `mise exec -- vp run -r test`,
       `mise exec -- vp check --fix`. Report the file's run time.
 - [x] Commit: `test(nokia-os): drive every keyguard and lights golden`.
 
@@ -981,7 +981,7 @@ event's `hz`); fixed in this commit.
 
 - [x] A `StockLightsPort` in the demo: a `LCD` and a `KEYS` lamp beside `VIBRA`, and the LCD
       canvas dimmed (a CSS filter) while the display LEDs are off; the event log shows lights events.
-- [x] Verify with `mise exec -- vp run @hellotimber/nokia-os#demo` and `agent-browser`: a key lights
+- [x] Verify with `mise exec -- vp run @heywood.dev/nokia-os#demo` and `agent-browser`: a key lights
       both lamps; ≈14-16 s later both go dark; Menu then `*` shows `Keypad locked`; a digit shows the
       hint with the lamps dark; Unlock then `*` lights them. Screenshots in the completion note.
 - [x] README: the lights port (the phone-3d adapter from "Contract changes"), the light tick, the
@@ -1011,10 +1011,10 @@ Deviation: the demo's lights are a panel (`demo/panels/lights.ts` and one line i
       `LEGEND_GLOW_INTENSITY` against today's value (≥ 8×), the NaviKey bar included; the unlit
       state stays 0.
 - [x] `Key` reads the keypad light, the LCD the display light; the demo gets a second checkbox.
-- [x] Visual check: `mise exec -- vp run @hellotimber/phone-3d#dev` with `agent-browser` (headed if
+- [x] Visual check: `mise exec -- vp run @heywood.dev/phone-3d#dev` with `agent-browser` (headed if
       headless WebGL is unavailable); screenshots lit/unlit in the completion note, or Lachlan's
       sign-off requested there.
-- [x] `mise exec -- vp run @hellotimber/phone-3d#test`, `mise exec -- vp check --fix`.
+- [x] `mise exec -- vp run @heywood.dev/phone-3d#test`, `mise exec -- vp check --fix`.
 - [x] Commit: `feat(phone-3d): separate keypad light and brighter keypad`.
 
 **Task 12 completion.** `resolveLights` (`types.ts`); `Key` reads the keypad light, the LCD the
@@ -1036,7 +1036,7 @@ Verified headed (agent-browser; WebGL works headed, not headless):
       so the brightest texel equals today's lit tint), swapped with the unlit map when the display
       light is off; the green glow point light becomes three weak lights at the LED positions.
 - [x] Visual check as Task 12 (lit and unlit, straight on and at 30°).
-- [x] `mise exec -- vp run @hellotimber/phone-3d#test`, `mise exec -- vp check --fix`.
+- [x] `mise exec -- vp run @heywood.dev/phone-3d#test`, `mise exec -- vp check --fix`.
 - [x] Commit: `feat(phone-3d): light the LCD from three top LEDs`.
 
 **Task 13 completion.** `src/backlight.ts`: LEDs at 1/6, 1/2, 5/6 of the width, `LIT_FLOOR` = 0.7;
@@ -1062,7 +1062,7 @@ two-colour LCD image, since its old checkerboard colours all counted as ink for 
       the mask) a hair above it; the masks re-derive on each `screenVersion` bump. The host canvas's
       background is no longer drawn directly (the surround and lightmap are the background).
 - [x] Visual check as Task 12: ink sharp, shadow visible but subtle, lit and unlit.
-- [x] `mise exec -- vp run @hellotimber/phone-3d#test`, `mise exec -- vp run website#build`,
+- [x] `mise exec -- vp run @heywood.dev/phone-3d#test`, `mise exec -- vp run website#build`,
       `mise exec -- vp check --fix`.
 - [x] Commit: `feat(phone-3d): floating LCD ink with a drop shadow`.
 

@@ -2,7 +2,7 @@
 // `wasmGame` and `localGame`): compiling the module, a session's start (`update(0)`: the engine's
 // initialisation) and a tic with its frame.
 //
-//   mise exec -- vp run @hellotimber/nokia-doom#measure
+//   mise exec -- vp run @heywood.dev/nokia-doom#measure
 import { readFileSync } from "node:fs";
 import { DOOM_PACKAGE_URL } from "../src/index.ts";
 import { loadSdk } from "./sdk.ts";

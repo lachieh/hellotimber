@@ -1,15 +1,15 @@
 import * as stylex from "@stylexjs/stylex";
-import { instrumentStyles } from "@hellotimber/ui/controls/instrument";
-import { IconButton } from "@hellotimber/ui/controls/Button";
-import { Hint } from "@hellotimber/ui/controls/Hint";
+import { instrumentStyles } from "@heywood.dev/ui/controls/instrument";
+import { IconButton } from "@heywood.dev/ui/controls/Button";
+import { Hint } from "@heywood.dev/ui/controls/Hint";
 import { Play, RotateCcw } from "lucide-react";
 import { useState } from "react";
-import { REVEAL_MS } from "@hellotimber/browser-phone/reveal";
-import { Icon } from "@hellotimber/ui/controls/Icon";
-import { Knob } from "@hellotimber/ui/controls/Knob";
-import { Section } from "@hellotimber/ui/controls/Section";
-import { Slider } from "@hellotimber/ui/controls/Slider";
-import { Toggle } from "@hellotimber/ui/controls/Toggle";
+import { REVEAL_MS } from "@heywood.dev/browser-phone/reveal";
+import { Icon } from "@heywood.dev/ui/controls/Icon";
+import { Knob } from "@heywood.dev/ui/controls/Knob";
+import { Section } from "@heywood.dev/ui/controls/Section";
+import { Slider } from "@heywood.dev/ui/controls/Slider";
+import { Toggle } from "@heywood.dev/ui/controls/Toggle";
 import {
   DEFAULT_STAGE,
   LIGHT_ANGLE,

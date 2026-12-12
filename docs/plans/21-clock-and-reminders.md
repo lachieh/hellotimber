@@ -21,7 +21,7 @@ imported. Task 0 writes this plan's captures to `$REF/captures/6.39/plan21/`.
 
 ## Goal
 
-Give `@hellotimber/nokia-os` the stock v6.39 Clock (menu 11) and Reminders (menu 10), pixel- and
+Give `@heywood.dev/nokia-os` the stock v6.39 Clock (menu 11) and Reminders (menu 10), pixel- and
 timing-faithful to the captures, with the host clock as the time base:
 
 - **Clock settings** (11-2): Hide clock / Show clock on standby, Set the time, Time format (24-hour
@@ -341,7 +341,7 @@ ports and the kernel's `tick(nowMs)`. Scripts keep plan 13's conventions.
 
 Task 1 writes these into `VISION.md`; Task 4 implements phone-core's.
 
-### `@hellotimber/phone-core` (additive, opt-in)
+### `@heywood.dev/phone-core` (additive, opt-in)
 
 ```ts
 export interface StandbyIndicators {
@@ -383,7 +383,7 @@ contained (the poll's skip that tick, as `bootGates.open()`'s skip the gate); wh
 the boot or a wake activation runs, `interruption` is not polled; `wake` is not polled while on;
 configs without the seams produce identical models and snapshots.
 
-### `@hellotimber/nokia-os`
+### `@heywood.dev/nokia-os`
 
 ```ts
 export interface StockPhoneConfig {
@@ -541,7 +541,7 @@ Plan 14's `tree/11-clock/11-4.leaf`, plan 14's `probe/confirm-10-3-2-yes` and pl
   notes). Other agents may share the worktree.
 - Never hand-edit `goldens/**`, `src/resources/generated/**`, `src/firmware/generated/**` or
   `scripts/generated/**`; change the generator or its tables and run
-  `mise exec -- vp run @hellotimber/nokia-os#regenerate` (twice, no diff the second time) before
+  `mise exec -- vp run @heywood.dev/nokia-os#regenerate` (twice, no diff the second time) before
   the commit. On a merge conflict in a generated file, take either side and regenerate.
 - Tests never read `$REF`. Generators that read `$REF` fail clearly when it is missing.
 - No new dependencies.
@@ -791,7 +791,7 @@ the last), `goldens/**`.
       parses.
 - [x] Run `import-captures` twice; the second run changes nothing. Record counts and bytes in a
       completion note.
-- [x] `mise exec -- vp run @hellotimber/nokia-os#test`, `mise exec -- vp check --fix`.
+- [x] `mise exec -- vp run @heywood.dev/nokia-os#test`, `mise exec -- vp check --fix`.
 - [x] Commit: `feat(nokia-os): import clock and reminder goldens (plan 21)`.
 
 Deviation: alert recordings are imported whole, not trimmed: their scenarios move the host
@@ -826,7 +826,7 @@ postponed for 10 min` (its partial leading and trailing frames as `cut`/`edges` 
 - [x] TDD: freshness; every new sprite binary and inside its golden's ink; every string the clock
       and reminder screens draw renders in its face (`0:00:00.00`'s digits in `large`, the 12-hour
       forms in `digits`).
-- [x] Run `mise exec -- vp run @hellotimber/nokia-os#regenerate` twice; no diff.
+- [x] Run `mise exec -- vp run @heywood.dev/nokia-os#regenerate` twice; no diff.
 - [x] Commit: `feat(nokia-os): derive clock and reminder sprites, timelines and alert programs`.
 
 Deviation: plan 29's registrations replace `widget-sprites.ts` and the text-run tables: the crops,
@@ -858,7 +858,7 @@ tick timeline (its boot recording never returns to its parent).
       rule); if plan 18 Task 4 or plan 17 Task 4 has not landed, add `standbyIndicators` and
       `SubmenuOptions.label` exactly as those plans specify.
 - [x] Existing tests pass unchanged; configs without the seams produce identical models.
-- [x] `mise exec -- vp run @hellotimber/phone-core#test`, `vp run -r test`, `vp run website#build`,
+- [x] `mise exec -- vp run @heywood.dev/phone-core#test`, `vp run -r test`, `vp run website#build`,
       `vp check --fix`.
 - [x] Commit: `feat(phone-core): interruptions and wake applications`.
 
@@ -883,7 +883,7 @@ alerts), `src/firmware/features/clock.ts` (`records`), `tests/clock-time.test.ts
       `undefined` while hidden or unparsable; minute edges detected once per minute change at any
       tick rate (1 ms ticks and one 10 min jump agree on how many edges fire: one); a backwards
       jump fires none.
-- [x] `mise exec -- vp run @hellotimber/nokia-os#test`, `vp check --fix`.
+- [x] `mise exec -- vp run @heywood.dev/nokia-os#test`, `vp check --fix`.
 - [x] Commit: `feat(nokia-os): phone time over the host clock, with a stored offset`.
 
 Deviation: `StockClock` takes the host ports as `host` (no sounder or clock function yet: the
@@ -1107,7 +1107,7 @@ helpers for a scripted host clock, `minuteEdge(rig, hhmm)` and the Task 0 sectio
 - [x] Every asserted golden passes (pixels exact; timelines ±2 ms after alignment; probes and
       alerts that replay another recording's timing within `PROBE_TOLERANCE_MS`; sound within plan
       16's tolerances). New `knownGaps` need a reason. No golden is `pending:21`.
-- [x] `mise exec -- vp run @hellotimber/nokia-os#test`, `vp run -r test`, `vp check --fix`. Report the
+- [x] `mise exec -- vp run @heywood.dev/nokia-os#test`, `vp run -r test`, `vp check --fix`. Report the
       suite's run time.
 - [x] Commit: `test(nokia-os): drive the clock and reminders against their goldens`.
 
@@ -1136,7 +1136,7 @@ line), `packages/nokia-os/README.md`.
 - [x] Demo panel: the host clock follows the browser's local time (as today) plus a "host clock" control
       (+1 min, +10 min, +1 h, reset) so alarms and reminders can be tried without waiting; an alert
       log in the status line.
-- [x] Verify with `mise exec -- vp run @hellotimber/nokia-os#demo` and `agent-browser` (headless:
+- [x] Verify with `mise exec -- vp run @heywood.dev/nokia-os#demo` and `agent-browser` (headless:
       drive through the `[role=status]` line, Skip boot): set an alarm a minute ahead, +1 min, the
       alarm screen, Snooze; a reminder; a 1-minute countdown; the stopwatch; Hide clock; 12-hour.
 - [x] README: the clock contract (D1), alerts and wake (D2-D4), timers (D5), what is composed (D12).

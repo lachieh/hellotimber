@@ -1,14 +1,14 @@
-import { rhythm } from "@hellotimber/ui/tokens/rhythm.stylex";
-import { type as typography } from "@hellotimber/ui/tokens/font.stylex";
+import { rhythm } from "@heywood.dev/ui/tokens/rhythm.stylex";
+import { type as typography } from "@heywood.dev/ui/tokens/font.stylex";
 // The site's contents (website/DESIGN.md "Index"): the index beside the phone on wide screens,
 // and the disclosure the running head carries on narrow ones.
 import { useMatchRoute } from "@tanstack/react-router";
 import * as stylex from "@stylexjs/stylex";
-import { inkLabel } from "@hellotimber/ui/layout/InkLabel";
+import { inkLabel } from "@heywood.dev/ui/layout/InkLabel";
 import { RouteLink } from "./Link";
-import { focus } from "@hellotimber/ui/tokens/focus";
-import { color } from "@hellotimber/ui/tokens/color.stylex";
-import { media } from "@hellotimber/ui/tokens/rhythm.stylex";
+import { focus } from "@heywood.dev/ui/tokens/focus";
+import { color } from "@heywood.dev/ui/tokens/color.stylex";
+import { media } from "@heywood.dev/ui/tokens/rhythm.stylex";
 import { contentsDisclosure } from "./contents.stylex";
 import { useRef, type KeyboardEvent, type MouseEvent } from "react";
 import { SECTIONS } from "../sections/sections";

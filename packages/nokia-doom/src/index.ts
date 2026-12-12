@@ -1,6 +1,6 @@
 // Doom as a game package (plan 34). A host receives `dist/doom.nokia-game.json` as data and never
 // imports this module: it is for the build script and the tests.
-import type { GameManifest, GameSplash } from "@hellotimber/nokia-games-sdk";
+import type { GameManifest, GameSplash } from "@heywood.dev/nokia-games-sdk";
 import { SPLASH_FRAMES } from "./splash.generated.ts";
 
 /** The episode's maps in the order of the Map list: option `n` starts E1M`n + 1`. */
@@ -66,7 +66,7 @@ export const DOOM_MANIFEST: GameManifest = {
   storageBytes: 0,
 };
 
-/** The built module. Absent until `vp run @hellotimber/nokia-doom#build` has run. */
+/** The built module. Absent until `vp run @heywood.dev/nokia-doom#build` has run. */
 export const DOOM_WASM_URL = new URL("../dist/doom.wasm", import.meta.url);
 /** The built `nokia-game 1` package: the manifest and the module. */
 export const DOOM_PACKAGE_URL = new URL("../dist/doom.nokia-game.json", import.meta.url);

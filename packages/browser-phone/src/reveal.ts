@@ -1,5 +1,5 @@
 // From the three-free entry: the homepage and the posts time the reveal before three.js loads.
-import { wipeLine, type FormPose } from "@hellotimber/phone-3d/sketch";
+import { wipeLine, type FormPose } from "@heywood.dev/phone-3d/sketch";
 import type { EasingConfig } from "dialkit/store";
 import { computeClipState, computeStaticTimeline, parseTimelineConfig } from "dialkit/timeline";
 import type { TimelineConfig } from "dialkit/timeline";

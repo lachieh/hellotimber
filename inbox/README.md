@@ -10,7 +10,7 @@ To check delivery, close the app and send a message to Lachlan from the
 
 Build from the repository root with `docker build -f inbox/Dockerfile -t heywood-inbox .`.
 The Inbox image workflow smoke-tests the container and publishes
-`ghcr.io/lachieh/hellotimber-inbox:<commit>`. Pin the verified image digest in the homelab.
+`ghcr.io/lachieh/heywood.dev-inbox:<commit>`. Pin the verified image digest in the homelab.
 Run one container on port 8787. Mount persistent storage writable by UID 1000 at
 `/data`. Stop the old instance before starting a replacement. Back up the entire volume
 with a consistent snapshot, including the SQLite write-ahead logs. Keep the Worker name,

@@ -1,6 +1,6 @@
 // Plan 18's message screens: the Inbox and Outbox lists and a message's pages.
-import type { MenuIndicator } from "@hellotimber/phone-core";
-import type { Framebuffer } from "@hellotimber/phone-screen";
+import type { MenuIndicator } from "@heywood.dev/phone-core";
+import type { Framebuffer } from "@heywood.dev/phone-screen";
 import { missingStockGlyphs, STOCK_FONTS, WIDGET_SPRITES } from "../../resources";
 import { smsDrawn } from "../../text/sms";
 import { paintIndicator } from "../indicator";

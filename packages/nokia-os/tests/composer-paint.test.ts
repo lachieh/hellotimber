@@ -1,7 +1,7 @@
 // Plan 27 Task 7: the Composer painter against the editor stills. Each still's model is its case's
 // keys through the engine (Task 3) and the layout, the cursor in its shown phase (Task 0 aligned
 // every editor still on it).
-import { Framebuffer } from "@hellotimber/phone-screen";
+import { Framebuffer } from "@heywood.dev/phone-screen";
 import { describe, expect, it } from "vite-plus/test";
 import {
   COMPOSER_CASES,
@@ -9,7 +9,7 @@ import {
   stillFixtureOf,
 } from "../scripts/capture-sets/27-composer.ts";
 import { EMPTY_COMPOSER } from "../src/composer/editor";
-import { paintWidget } from "@hellotimber/nokia-kit/ui/display/widgets";
+import { paintWidget } from "@heywood.dev/nokia-kit/ui/display/widgets";
 import { composerModel, replayComposerView } from "./support/composer";
 import { expectLcd } from "./support/golden.ts";
 import { goldenImage } from "./support/goldens.ts";

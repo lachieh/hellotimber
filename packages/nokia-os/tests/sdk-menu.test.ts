@@ -9,7 +9,7 @@ import {
   type MenuIndicator,
   type Phone,
   type PhoneMenu,
-} from "@hellotimber/phone-core";
+} from "@heywood.dev/phone-core";
 import {
   encodeBase64,
   GAME_DIGITS,
@@ -19,11 +19,11 @@ import {
   unpackFrame,
   type GameManifest,
   type GameModule,
-} from "@hellotimber/nokia-games-sdk";
-import { VISIBLE_ROWS } from "@hellotimber/nokia-kit/ui/display/list-rows";
-import { GAME_FRAME_BYTES } from "@hellotimber/nokia-kit/ui/display/widgets/game-frame";
-import { SNAKE_SPRITES, STOCK_FONT_DATA } from "@hellotimber/nokia-kit/ui/resources";
-import type { Widget } from "@hellotimber/nokia-kit/ui/widgets/flow";
+} from "@heywood.dev/nokia-games-sdk";
+import { VISIBLE_ROWS } from "@heywood.dev/nokia-kit/ui/display/list-rows";
+import { GAME_FRAME_BYTES } from "@heywood.dev/nokia-kit/ui/display/widgets/game-frame";
+import { SNAKE_SPRITES, STOCK_FONT_DATA } from "@heywood.dev/nokia-kit/ui/resources";
+import type { Widget } from "@heywood.dev/nokia-kit/ui/widgets/flow";
 import { describe, expect, it } from "vite-plus/test";
 import { createMemoryStorage, StockEeprom, type StockStorage } from "../src/firmware/eeprom";
 import { createStockGames } from "../src/firmware/features/games";

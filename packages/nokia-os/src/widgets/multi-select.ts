@@ -1,14 +1,14 @@
-import type { PhoneKey } from "@hellotimber/phone-core";
-import type { MultiModel } from "@hellotimber/nokia-kit/ui/display/widgets";
+import type { PhoneKey } from "@heywood.dev/phone-core";
+import type { MultiModel } from "@heywood.dev/nokia-kit/ui/display/widgets";
 import type { StockSettings } from "../firmware/settings";
-import { confirmQuery } from "@hellotimber/nokia-kit/ui/widgets/confirm";
-import type { Flow, Widget } from "@hellotimber/nokia-kit/ui/widgets/flow";
+import { confirmQuery } from "@heywood.dev/nokia-kit/ui/widgets/confirm";
+import type { Flow, Widget } from "@heywood.dev/nokia-kit/ui/widgets/flow";
 import {
   moveRows,
   openRows,
   rowsIndicator,
   type RowsCursor,
-} from "@hellotimber/nokia-kit/ui/widgets/rows";
+} from "@heywood.dev/nokia-kit/ui/widgets/rows";
 
 export interface MultiSelectOptions {
   /** The setting's key in `settings` (its tree slug path). */

@@ -1,4 +1,4 @@
-import { SubmenuEntry, type MenuEntry, type PhoneMenu } from "@hellotimber/phone-core";
+import { SubmenuEntry, type MenuEntry, type PhoneMenu } from "@heywood.dev/phone-core";
 
 /** One menu entry, for the Inspector's tree. */
 export interface TreeNode {

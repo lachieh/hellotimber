@@ -1,8 +1,8 @@
 // Renders views of a Doom session for judging the LCD conversion by eye (plan 34 Task 3).
 //
-//   mise exec -- vp run @hellotimber/nokia-doom#review
+//   mise exec -- vp run @heywood.dev/nokia-doom#review
 //       the scenes below, to docs/plans/assets/34/
-//   mise exec -- vp run @hellotimber/nokia-doom#review --keys "…" --at 1000,2500 [--out dir] [--level n]
+//   mise exec -- vp run @heywood.dev/nokia-doom#review --keys "…" --at 1000,2500 [--out dir] [--level n]
 //       any moments of any session, to .cache/review/
 //
 // Each moment gives `<name>.png` (the LCD, 84×48), `<name>-6x.png` and `<name>-sheet.png`: the
@@ -221,7 +221,7 @@ function main(): void {
   try {
     wasm = new Uint8Array(readFileSync(DOOM_WASM_URL));
   } catch {
-    throw new Error("dist/doom.wasm is absent: run `vp run @hellotimber/nokia-doom#build` first");
+    throw new Error("dist/doom.wasm is absent: run `vp run @heywood.dev/nokia-doom#build` first");
   }
   const here = (path: string): string => fileURLToPath(new URL(path, import.meta.url));
 

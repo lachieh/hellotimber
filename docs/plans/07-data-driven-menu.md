@@ -46,7 +46,7 @@ website/src/routes/_phone/$.tsx    ONE dynamic route: resolve splat → panel + 
 
   ```ts
   // website/src/content/types.ts (additions)
-  import type { MenuNode } from "@hellotimber/phone-core";
+  import type { MenuNode } from "@heywood.dev/phone-core";
 
   /** Website-side wrapper: MenuNode shape + web metadata. Children are SiteNodes. */
   export type SiteNode = (
@@ -104,7 +104,7 @@ Port the tree from `nokia-menu.ts` **verbatim first**, then apply these correcti
 
 ## Contract changes (update VISION.md in Task 1, before any code)
 
-1. **Remove from `@hellotimber/phone-core` public surface:** `nokia3310Menu`,
+1. **Remove from `@heywood.dev/phone-core` public surface:** `nokia3310Menu`,
    `Nokia3310Content`, `ContentItem`, `ChatLine`, `DivertTarget`. Note in VISION that the
    3310 tree is website content (`website/src/content/menu.ts`) typed against `MenuNode`.
 2. **No other package contracts change.** `MenuNode`, `Phone`, `navigate/subscribe` are
@@ -186,7 +186,7 @@ Port the tree from `nokia-menu.ts` **verbatim first**, then apply these correcti
 - [x] Write `website/src/phone/site-tree.ts`:
 
       ```ts
-      import type { MenuNode } from "@hellotimber/phone-core";
+      import type { MenuNode } from "@heywood.dev/phone-core";
       import type { SiteNode } from "../content/types";
 
       /** Strip web metadata → the phone's MenuNode[] (deep). */

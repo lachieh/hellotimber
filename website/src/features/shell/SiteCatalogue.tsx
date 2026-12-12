@@ -1,16 +1,16 @@
-import { fields, rhythm } from "@hellotimber/ui/tokens/rhythm.stylex";
-import { type as typography } from "@hellotimber/ui/tokens/font.stylex";
+import { fields, rhythm } from "@heywood.dev/ui/tokens/rhythm.stylex";
+import { type as typography } from "@heywood.dev/ui/tokens/font.stylex";
 import * as stylex from "@stylexjs/stylex";
 import type { StyleXStyles } from "@stylexjs/stylex";
 import type { ReactNode } from "react";
 import { REPOSITORIES } from "./links";
-import { updateSettings, useSettings } from "@hellotimber/browser-phone/settings";
-import { color } from "@hellotimber/ui/tokens/color.stylex";
-import { media } from "@hellotimber/ui/tokens/rhythm.stylex";
+import { updateSettings, useSettings } from "@heywood.dev/browser-phone/settings";
+import { color } from "@heywood.dev/ui/tokens/color.stylex";
+import { media } from "@heywood.dev/ui/tokens/rhythm.stylex";
 import { Catalogue, Masthead } from "./Catalogue";
 import { Contents, ContentsMenu } from "./Contents";
 import { TextLink } from "./Link";
-import { SoundSwitch } from "@hellotimber/ui/controls/SoundSwitch";
+import { SoundSwitch } from "@heywood.dev/ui/controls/SoundSwitch";
 
 const styles = stylex.create({
   page: {

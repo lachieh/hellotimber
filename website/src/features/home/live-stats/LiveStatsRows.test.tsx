@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { SpecSheet } from "@hellotimber/ui/layout/SpecSheet";
+import { SpecSheet } from "@heywood.dev/ui/layout/SpecSheet";
 import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { renderToString } from "react-dom/server";
 import { afterEach, expect, it, vi } from "vite-plus/test";

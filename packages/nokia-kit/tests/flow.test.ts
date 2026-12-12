@@ -4,8 +4,8 @@ import type {
   PhoneApplicationSession,
   PhoneKey,
   ScreenModel,
-} from "@hellotimber/phone-core";
-import { Framebuffer } from "@hellotimber/phone-screen";
+} from "@heywood.dev/phone-core";
+import { Framebuffer } from "@heywood.dev/phone-screen";
 import { describe, expect, it } from "vite-plus/test";
 import { paintWidget, type WidgetModel } from "../src/ui/display/widgets";
 import { StockFlowApplication, type Flow, type Widget } from "../src/ui/widgets/flow";

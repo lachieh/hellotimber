@@ -1,5 +1,5 @@
-import { fields, rhythm } from "@hellotimber/ui/tokens/rhythm.stylex";
-import { type as typography } from "@hellotimber/ui/tokens/font.stylex";
+import { fields, rhythm } from "@heywood.dev/ui/tokens/rhythm.stylex";
+import { type as typography } from "@heywood.dev/ui/tokens/font.stylex";
 // A post's reading layout (plan 32 D10, D16; website/DESIGN.md "Reading layout"): the catalogue's
 // running head, the post's details in the index column with the way back to the phone, and the
 // post in a 68ch column. No phone docks here.
@@ -7,13 +7,13 @@ import * as stylex from "@stylexjs/stylex";
 import { useRef } from "react";
 import { Catalogue, CatalogueMain, Masthead } from "../shell/Catalogue";
 import { ContentsMenu } from "../shell/Contents";
-import { Display, Standfirst } from "@hellotimber/ui/layout/Display";
+import { Display, Standfirst } from "@heywood.dev/ui/layout/Display";
 import { RouteLink, TextLink } from "../shell/Link";
-import { SpecSheet, Spec } from "@hellotimber/ui/layout/SpecSheet";
-import { ProseBody } from "@hellotimber/ui/layout/Prose";
-import { sideMarker } from "@hellotimber/ui/layout/Reading.stylex";
-import { color } from "@hellotimber/ui/tokens/color.stylex";
-import { ease, media, page } from "@hellotimber/ui/tokens/rhythm.stylex";
+import { SpecSheet, Spec } from "@heywood.dev/ui/layout/SpecSheet";
+import { ProseBody } from "@heywood.dev/ui/layout/Prose";
+import { sideMarker } from "@heywood.dev/ui/layout/Reading.stylex";
+import { color } from "@heywood.dev/ui/tokens/color.stylex";
+import { ease, media, page } from "@heywood.dev/ui/tokens/rhythm.stylex";
 import { POST_BODIES } from "./bodies";
 import { PostContents } from "./PostContents";
 import { POST_COMPONENTS } from "./mdx-components";
@@ -223,7 +223,7 @@ export function PostPage({ post }: { post: Post }) {
           </div>
           <footer {...stylex.props(styles.foot)}>
             <p {...stylex.props(styles.footText)}>
-              <RouteLink to="/">Hellotimber</RouteLink> ·{" "}
+              <RouteLink to="/">heywood.dev</RouteLink> ·{" "}
               <RouteLink to="/writing">More writing</RouteLink> ·{" "}
               <TextLink href="/rss.xml">RSS</TextLink>
             </p>

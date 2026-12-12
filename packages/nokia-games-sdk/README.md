@@ -1,4 +1,4 @@
-# @hellotimber/nokia-games-sdk
+# @heywood.dev/nokia-games-sdk
 
 What a game for the 84×48 phone and its hosts share: the game contract, the screen, drawing
 helpers, the game digits, the seeded generator, the host limits, manifest validation, in-process
@@ -12,7 +12,7 @@ A game is a manifest (plain data, so a host can build its menu before any game c
 `create` function. The instance has no fixed tick: every call returns when it next needs waking.
 
 ```ts
-import { sdk, type GameDefinition } from "@hellotimber/nokia-games-sdk";
+import { sdk, type GameDefinition } from "@heywood.dev/nokia-games-sdk";
 
 const splash = sdk.createScreen();
 sdk.drawNumber(splash, 2048, 66, 16, { scale: 3, align: "right" });
@@ -93,7 +93,7 @@ costs the host nothing: an idle board makes no calls.
 `GameSession`, driven synchronously with the host's session time in whole, non-decreasing ms:
 
 ```ts
-import { GAME_DIGITS, localGame } from "@hellotimber/nokia-games-sdk";
+import { GAME_DIGITS, localGame } from "@heywood.dev/nokia-games-sdk";
 import { counter } from "./counter";
 
 const session = localGame(counter).start(
@@ -130,7 +130,7 @@ import {
   parseReplay,
   recordReplay,
   serializeReplay,
-} from "@hellotimber/nokia-games-sdk";
+} from "@heywood.dev/nokia-games-sdk";
 
 const replay = recordReplay(module, start, "400:6 900:2 2600:8+ 2750:8-", 30_000, { note: "…" });
 const text = serializeReplay(replay); // commit this as a golden
@@ -159,7 +159,7 @@ menu the code declares.
 
 `parseGamePackage(dataOrJsonText)` validates a package and returns it with the manifest frozen and
 a Wasm module decoded to bytes. It refuses unknown fields. Running the package is the host's job:
-a browser host gives it to `@hellotimber/nokia-games-sandbox`; a test evaluates the script with
+a browser host gives it to `@heywood.dev/nokia-games-sandbox`; a test evaluates the script with
 `(0, eval)(pkg.js)` or passes the bytes to `wasmGame`.
 
 ## The Wasm ABI (v1)
@@ -220,12 +220,12 @@ their lengths, the splash's frames and durations, the length of the instructions
 wakes. A package has no size limit and a Wasm module's memory has no cap (both were dropped on
 2026-11-10); a host that keeps packages picks storage that holds them. `localGame` enforces the
 same limits as a sandbox, so a game that passes in process passes there. Whether a label can be
-drawn in the host's fonts is the host's check (`validateStockGame` in `@hellotimber/nokia-os`).
+drawn in the host's fonts is the host's check (`validateStockGame` in `@heywood.dev/nokia-os`).
 
 ## Tests
 
 ```sh
-mise exec -- vp run @hellotimber/nokia-games-sdk#test
+mise exec -- vp run @heywood.dev/nokia-games-sdk#test
 ```
 
 ## Game keyboard bindings

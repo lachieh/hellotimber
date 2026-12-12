@@ -3,7 +3,7 @@
 // from their models; a stock widget's `custom` frame carries the text its flow attached when it
 // painted the frame (`attachDescription`), so snapshots and their equality do not change and
 // phone-core does not change. Accessibility and QA text, not pixels: no golden asserts it.
-import type { MenuIndicator, ScreenModel } from "@hellotimber/phone-core";
+import type { MenuIndicator, ScreenModel } from "@heywood.dev/phone-core";
 import type { ScreenDisplay } from "./screen-display";
 import { CUT_MARK } from "./list-rows";
 import type { CallBody, WidgetModel } from "./widgets";

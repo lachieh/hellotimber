@@ -1,5 +1,5 @@
 {
-  "name": "@hellotimber/nokia-games-sandbox",
+  "name": "@heywood.dev/nokia-games-sandbox",
   "version": "0.0.0",
   "private": true,
   "type": "module",
@@ -12,7 +12,7 @@
     "generate": "node scripts/ses-source.ts && node scripts/bundle-worker.ts"
   },
   "dependencies": {
-    "@hellotimber/nokia-games-sdk": "workspace:*",
+    "@heywood.dev/nokia-games-sdk": "workspace:*",
     "ses": "catalog:"
   },
   "devDependencies": {

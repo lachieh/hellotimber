@@ -145,7 +145,7 @@ native-v5.79 comparison in [the stock spec](../specs/stock/chat-and-content.md#r
 
 These are the transferred design, subject to captures and current API reconciliation.
 
-### `@hellotimber/nokia-os` (additive)
+### `@heywood.dev/nokia-os` (additive)
 
 ```ts
 /** Plan 18d: a picture message's picture: 28 rows of 72 characters, `#` = ink, `.` = blank. */

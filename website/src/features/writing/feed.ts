@@ -1,5 +1,5 @@
 // The Writing feed (RSS 2.0): every published post, newest first.
-import { renderRss } from "@hellotimber/seo";
+import { renderRss } from "@heywood.dev/seo";
 import { site } from "../../app/site";
 import { postPath, type Post } from "./posts";
 

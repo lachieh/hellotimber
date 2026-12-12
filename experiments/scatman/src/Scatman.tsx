@@ -8,9 +8,9 @@ import type { Song } from "./Stage";
 import { Tracks } from "./tracks";
 import type { TracksFile } from "./tracks";
 import { Transport } from "./transport";
-import { instrument } from "@hellotimber/ui/tokens/color.stylex";
-import { instrumentFont } from "@hellotimber/ui/tokens/font.stylex";
-import { instrumentStyles } from "@hellotimber/ui/controls/instrument";
+import { instrument } from "@heywood.dev/ui/tokens/color.stylex";
+import { instrumentFont } from "@heywood.dev/ui/tokens/font.stylex";
+import { instrumentStyles } from "@heywood.dev/ui/controls/instrument";
 
 import bandUrl from "../assets/band.mp3?url";
 import tracksUrl from "../assets/tracks.json?url";

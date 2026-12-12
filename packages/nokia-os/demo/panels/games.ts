@@ -1,19 +1,19 @@
 // Extra and user games (plan 28 D15): the games the phone gets in Menu › Games after Pairs II.
 // First-party games run in the page; a user's `nokia-game 1` package (a file, or a URL this page
-// fetches) is installed into the sandbox (`@hellotimber/nokia-games-sandbox`, a devDependency of
+// fetches) is installed into the sandbox (`@heywood.dev/nokia-games-sandbox`, a devDependency of
 // the demo only), where each session runs in a worker with no network. Installed packages are
 // kept in IndexedDB (`../games-store`). The menu is built with the phone, so every change
-// restarts it. The one game this file names is 2048 (`@hellotimber/nokia-games`, a devDependency
+// restarts it. The one game this file names is 2048 (`@heywood.dev/nokia-games`, a devDependency
 // of the demo only), the extra game; every other, Doom (plan 34) included, is a package a user
 // installs.
-import { game2048 } from "@hellotimber/nokia-games";
+import { game2048 } from "@heywood.dev/nokia-games";
 import {
   localGame,
   recording,
   type GameModule,
   type GameSession,
-} from "@hellotimber/nokia-games-sdk";
-import { createGameSandbox, type GameSandbox } from "@hellotimber/nokia-games-sandbox";
+} from "@heywood.dev/nokia-games-sdk";
+import { createGameSandbox, type GameSandbox } from "@heywood.dev/nokia-games-sandbox";
 import { validateStockGame } from "../../src/index";
 import { forgetGame, storeGame, storedGames, type StoredGame } from "../games-store";
 import { byId, html, type DemoHost, type DemoPanel } from "../panel";
@@ -363,7 +363,7 @@ export const gamesPanel: DemoPanel = {
           session of an extra game as <code>game-replay 1</code> text: saved as
           <code>packages/nokia-games/goldens/2048/&lt;name&gt;.input.txt</code>, it becomes a
           golden.
-          Files copied with <code>vp run @hellotimber/nokia-os#demo-game &lt;file&gt;</code> are
+          Files copied with <code>vp run @heywood.dev/nokia-os#demo-game &lt;file&gt;</code> are
           served under <code>/games/</code>.
         </p>
       </div>`);

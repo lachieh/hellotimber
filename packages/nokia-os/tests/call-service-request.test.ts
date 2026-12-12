@@ -5,7 +5,7 @@ import { expect, it } from "vite-plus/test";
 import {
   ServiceRequest,
   type StockServiceControl,
-} from "@hellotimber/phone-services/calls/services";
+} from "@heywood.dev/phone-services/calls/services";
 
 it("waits for an explicit host outcome and applies it on a tick", () => {
   let control: StockServiceControl | undefined;

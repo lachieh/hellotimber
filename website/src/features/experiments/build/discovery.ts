@@ -4,7 +4,7 @@ import type { Plugin } from "vite-plus";
 import { registerExperiments } from "../registry.ts";
 
 const ID = "virtual:experiments";
-const PREFIX = "@hellotimber/experiment-";
+const PREFIX = "@heywood.dev/experiment-";
 
 function experimentPackages(manifest: string, watch?: (path: string) => void) {
   const require = createRequire(manifest);
@@ -23,10 +23,10 @@ function experimentPackages(manifest: string, watch?: (path: string) => void) {
       );
     }
     if (!existsSync(path)) return false;
-    const { hellotimber } = JSON.parse(readFileSync(path, "utf8")) as {
-      hellotimber?: { experiment?: boolean };
+    const { "heywood.dev": config } = JSON.parse(readFileSync(path, "utf8")) as {
+      "heywood.dev"?: { experiment?: boolean };
     };
-    if (hellotimber?.experiment !== true) return false;
+    if (config?.experiment !== true) return false;
     watch?.(path);
     return true;
   });
@@ -48,7 +48,7 @@ export function experimentPages(manifest: string) {
 
 export function discoverExperiments(manifest: string): Plugin {
   return {
-    name: "hellotimber:experiments",
+    name: "heywood.dev:experiments",
     resolveId: (id) => (id === ID ? `\0${ID}` : null),
     load(id) {
       if (id !== `\0${ID}`) return null;

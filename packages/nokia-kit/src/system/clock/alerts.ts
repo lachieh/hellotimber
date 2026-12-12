@@ -1,7 +1,7 @@
 // The clock's alerts (plan 21 D3, Task 0): the alarm, the countdown's expiry, reminders and
 // Auto update's notes wait in a queue and show one at a time when the phone is at standby (v6.39
 // shows none over a menu, a note, an editor or a game), through phone-core's `interruption`.
-import type { PhoneApplication } from "@hellotimber/phone-core";
+import type { PhoneApplication } from "@heywood.dev/phone-core";
 import type { AlertModel } from "../../ui/display/widgets";
 import { StockFlowApplication, type Flow, type Widget } from "../../ui/widgets/flow";
 import type { StockClock } from "./service";

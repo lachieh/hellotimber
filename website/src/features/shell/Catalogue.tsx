@@ -1,15 +1,15 @@
-import { CatalogueMainContext } from "@hellotimber/ui/layout/Display";
+import { CatalogueMainContext } from "@heywood.dev/ui/layout/Display";
 // The catalogue page (website/DESIGN.md): one grid every page of the site sets its columns on, the
 // running head across its top, and the column the page's own content reads in.
 import * as stylex from "@stylexjs/stylex";
 import type { StyleXStyles, CompiledStyles } from "@stylexjs/stylex";
 import { lazy, Suspense, type ComponentProps, type ReactNode } from "react";
 import { site } from "../../app/site";
-import { color } from "@hellotimber/ui/tokens/color.stylex";
-import { media, page } from "@hellotimber/ui/tokens/rhythm.stylex";
+import { color } from "@heywood.dev/ui/tokens/color.stylex";
+import { media, page } from "@heywood.dev/ui/tokens/rhythm.stylex";
 import { ClientOnly } from "@tanstack/react-router";
-import { rhythm } from "@hellotimber/ui/tokens/rhythm.stylex";
-import { type as typography } from "@hellotimber/ui/tokens/font.stylex";
+import { rhythm } from "@heywood.dev/ui/tokens/rhythm.stylex";
+import { type as typography } from "@heywood.dev/ui/tokens/font.stylex";
 import { RouteLink } from "./Link";
 
 const GridOverlay = import.meta.env.DEV ? lazy(() => import("./GridOverlay")) : null;

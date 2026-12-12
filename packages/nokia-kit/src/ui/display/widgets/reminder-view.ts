@@ -1,7 +1,7 @@
 // Plan 21: one reminder on its own screen (plan21 reminders/view-*, erase-one*): its number top
 // left and its alarm (`hh:mm dd.mm`) top right in the digits face, the alarm or note icon, the
 // text in the thin face, and the soft key (`Options`, `Erase`).
-import { textWidth, type Framebuffer } from "@hellotimber/phone-screen";
+import { textWidth, type Framebuffer } from "@heywood.dev/phone-screen";
 import { STOCK_FONTS, WIDGET_SPRITES } from "../../resources";
 import { SOFTKEY_TOP } from "../standby";
 

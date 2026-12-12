@@ -1,5 +1,5 @@
-import { rowsWindowTop, type ScreenModel } from "@hellotimber/phone-core";
-import type { Framebuffer, ScreenPainter } from "@hellotimber/phone-screen";
+import { rowsWindowTop, type ScreenModel } from "@heywood.dev/phone-core";
+import type { Framebuffer, ScreenPainter } from "@heywood.dev/phone-screen";
 import { STOCK_FONTS } from "../resources";
 import { paintBoot } from "./boot";
 import { paintCarousel } from "./carousel";

@@ -1,4 +1,4 @@
-# hellotimber
+# heywood.dev
 
 Lachlan Heywood's portfolio — a working Nokia 3310 in your browser, built with
 three.js / react-three-fiber and TanStack Start. The phone's menus _are_ the site:

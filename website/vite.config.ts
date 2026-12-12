@@ -26,9 +26,9 @@ const config = defineConfig(async ({ command, isPreview }) => {
       { devIngestKey },
     ] = await Promise.all([
       import("@tanstack/devtools-vite"),
-      import("@hellotimber/dev-feedback/vite"),
+      import("@heywood.dev/dev-feedback/vite"),
       import("./src/features/dev/editorial-mdx.ts"),
-      import("@hellotimber/dev-feedback/thread"),
+      import("@heywood.dev/dev-feedback/thread"),
       import("./src/features/dev/ingest-key.ts"),
     ]);
     if (!process.env.STATUS_INGEST_KEY) {
@@ -69,16 +69,16 @@ const config = defineConfig(async ({ command, isPreview }) => {
     ssr: {
       // Workspace packages export raw TypeScript and must be bundled for Node.
       noExternal: [
-        /^@hellotimber\/experiment(?:s|-)/,
-        "@hellotimber/ui",
-        "@hellotimber/browser-phone",
-        "@hellotimber/phone-core",
-        "@hellotimber/phone-screen",
-        "@hellotimber/phone-3d",
-        "@hellotimber/nokia-os",
-        "@hellotimber/nokia-kit",
-        "@hellotimber/phone-services",
-        "@hellotimber/dev-feedback",
+        /^@heywood\.dev\/experiment(?:s|-)/,
+        "@heywood.dev/ui",
+        "@heywood.dev/browser-phone",
+        "@heywood.dev/phone-core",
+        "@heywood.dev/phone-screen",
+        "@heywood.dev/phone-3d",
+        "@heywood.dev/nokia-os",
+        "@heywood.dev/nokia-kit",
+        "@heywood.dev/phone-services",
+        "@heywood.dev/dev-feedback",
       ],
     },
     plugins: [
@@ -97,7 +97,7 @@ const config = defineConfig(async ({ command, isPreview }) => {
           file: fileURLToPath(
             new URL("../packages/nokia-doom/dist/doom.nokia-game.json", import.meta.url),
           ),
-          build: "vp run @hellotimber/nokia-doom#fetch, or #build with zig",
+          build: "vp run @heywood.dev/nokia-doom#fetch, or #build with zig",
         },
       ]),
       writingFrontmatter(),

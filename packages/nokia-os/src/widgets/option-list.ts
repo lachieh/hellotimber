@@ -1,14 +1,14 @@
-import type { PhoneKey, ShortcutLevel } from "@hellotimber/phone-core";
-import type { OptionsModel } from "@hellotimber/nokia-kit/ui/display/widgets";
+import type { PhoneKey, ShortcutLevel } from "@heywood.dev/phone-core";
+import type { OptionsModel } from "@heywood.dev/nokia-kit/ui/display/widgets";
 import type { StockSettings } from "../firmware/settings";
-import type { Flow, Widget } from "@hellotimber/nokia-kit/ui/widgets/flow";
+import type { Flow, Widget } from "@heywood.dev/nokia-kit/ui/widgets/flow";
 import {
   moveRows,
   openRows,
   rowsIndicator,
   type ListNumbering,
   type RowsCursor,
-} from "@hellotimber/nokia-kit/ui/widgets/rows";
+} from "@heywood.dev/nokia-kit/ui/widgets/rows";
 
 /** Shown instead of the soft key while nothing is selected (P10). */
 const UNSET_SOFTKEY = "Quit";

@@ -1,6 +1,6 @@
 // The security code (plan 15 D6, D10): one EEPROM record shared by the boot gate and every
 // in-menu prompt, with the captured rules of Task 0 (A2-A5 entry, A3 lockout, B3 SIM, B4 change).
-import type { EepromRecord, RecordStore } from "@hellotimber/phone-services/storage";
+import type { EepromRecord, RecordStore } from "@heywood.dev/phone-services/storage";
 import type { StockSettings } from "./settings";
 
 /** Phone security (6-3-5): a single choice behind the security code (the security feature). */

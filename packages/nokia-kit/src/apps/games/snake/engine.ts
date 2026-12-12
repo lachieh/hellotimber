@@ -2,7 +2,7 @@
 // firmware tick. Time is the session's: it calls `stepSnake` at the level's period, the grace
 // after a blocked step, and `blinkSnake` along the death steps. The rules follow the RE notes'
 // tick order, each confirmed by Task 0's captures (tests/snake-engine.test.ts).
-import type { PhoneKey } from "@hellotimber/phone-core";
+import type { PhoneKey } from "@heywood.dev/phone-core";
 import type { StockCue } from "../../../system/cues";
 import { SNAKE_DATA } from "../../../ui/resources/generated/snake";
 import { headingFor, opposite } from "./keys";

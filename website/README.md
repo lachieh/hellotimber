@@ -1,4 +1,4 @@
-# hellotimber website
+# heywood.dev website
 
 The TanStack Start app composes the homepage firmware (`src/features/phone/firmware.ts`), the section
 content records (`src/features/*/content.ts`), the canvas renderer and the 3D handset. The phone stage lives
@@ -68,12 +68,12 @@ A test sits beside the file it tests (`view.ts`, `view.test.ts`).
 - **Portfolio copy:** the owning feature's `content.ts`.
 - **What a route that fails shows:** `src/features/shell/RouteError.tsx`, the router's default error
   component (`src/router.tsx`). A route that needs its own sets `errorComponent`.
-- **How a piece of UI looks:** its component. Shared, site-agnostic components live in `@hellotimber/ui`. Site chrome lives in the shell. Other components live with the feature that uses them.
+- **How a piece of UI looks:** its component. Shared, site-agnostic components live in `@heywood.dev/ui`. Site chrome lives in the shell. Other components live with the feature that uses them.
 - **The homepage phone's menu or behaviour:** `src/features/phone/firmware.ts`. In that folder,
-  `home-runtime.ts` starts the homepage phone with `@hellotimber/browser-phone/runtime`.
+  `home-runtime.ts` starts the homepage phone with `@heywood.dev/browser-phone/runtime`.
 - **A post:** `src/posts/<slug>/post.mdx`. A figure only that post uses sits beside it and
   the post imports it. Shared StyleX tokens and instrument controls live in
-  `@hellotimber/ui`. Tags a post doesn't import (`<Gallery>`, `<Screenshot>`, `<TLDR>`, links,
+  `@heywood.dev/ui`. Tags a post doesn't import (`<Gallery>`, `<Screenshot>`, `<TLDR>`, links,
   headings) come from `src/features/writing/mdx-components.ts`.
 - **A new post:** a new folder under `src/posts/` with a `post.mdx`. Its folder name is its slug.
 - **An experiment:** add a marked workspace package from `../experiments/` to this app’s dependencies.
@@ -83,9 +83,9 @@ A test sits beside the file it tests (`view.ts`, `view.test.ts`).
 
 1. **Routes import local modules from features.** A feature may use `app`,
    `features/sections` and `features/shell`. Use the supplying feature’s public modules for other cross-feature imports. The import-boundary test checks both rules.
-2. **Reusable UI lives in `@hellotimber/ui`.** It has no internal dependencies or router.
+2. **Reusable UI lives in `@heywood.dev/ui`.** It has no internal dependencies or router.
    React and StyleX are peers. The website and experiments share these controls and tokens.
-   `@hellotimber/seo` also has no internal dependencies. It uses `schema-dts` and TanStack
+   `@heywood.dev/seo` also has no internal dependencies. It uses `schema-dts` and TanStack
    head types through a type-only peer. Site policy lives in `features/seo`.
 3. **Compose, don't configure.** A component takes children rather than a list of options. Parts
    that share state get it from a provider their root renders (`<CatalogueMain>` tells a
@@ -110,8 +110,8 @@ Every element is styled by its own StyleX classes, written beside its markup
 ```tsx
 import * as stylex from "@stylexjs/stylex";
 import type { StyleXStyles } from "@stylexjs/stylex";
-import { color } from "@hellotimber/ui/tokens/color.stylex";
-import { media, page } from "@hellotimber/ui/tokens/rhythm.stylex";
+import { color } from "@heywood.dev/ui/tokens/color.stylex";
+import { media, page } from "@heywood.dev/ui/tokens/rhythm.stylex";
 
 const styles = stylex.create({
   label: {
@@ -182,7 +182,7 @@ verified run on the deployment host. Use a clean directory so the upload include
 only the public files. Keep the Pages credential on that host.
 
 ```sh
-gh run download "$RUN_ID" --repo lachieh/hellotimber --name heywood-pages --dir public
+gh run download "$RUN_ID" --repo lachieh/heywood.dev --name heywood-pages --dir public
 wrangler pages deploy public --project-name=heywood-dev --branch=main --commit-hash="$COMMIT"
 ```
 
@@ -192,7 +192,7 @@ The standard `website#build` and local development server still serve their own 
 
 ### Homelab API
 
-Run one `ghcr.io/lachieh/hellotimber-api:<commit>` instance pinned to its tested
+Run one `ghcr.io/lachieh/heywood.dev-api:<commit>` instance pinned to its tested
 digest. Stop the previous instance before attaching its volume. Mount a backed-up
 directory at `/data` writable by UID 1000, and a temporary filesystem at `/tmp`.
 Use Cloudflare Tunnel to route `api.heywood.dev` to port 8787. Check `/healthz`
@@ -253,9 +253,9 @@ entity IDs and adjusting the geocoded location attribute names for your phone:
 } | tojson }}
 ```
 
-The homepage phone's EEPROM and persona history persist under `hellotimber.home/…`, the
-emulator's under `hellotimber.exp.nokia-emulator/…`. Only master mute belongs to
-`hellotimber.settings`. Lights is a
+The homepage phone's EEPROM and persona history persist under `heywood.dev.home/…`, the
+emulator's under `heywood.dev.exp.nokia-emulator/…`. Only master mute belongs to
+`heywood.dev.settings`. Lights is a
 session-only output gate and follows the firmware's timeout when enabled.
 
 The plan 32 record (homepage firmware, section routes, emulator) is in

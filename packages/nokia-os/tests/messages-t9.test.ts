@@ -2,18 +2,18 @@
 // across a power cycle, Insert number and Insert symbol, on a stock phone: what the goldens do
 // not show. The goldens themselves are the acceptance's (tests/support/t9.ts `t9Scenario`;
 // before their promotion, tests/t9-promotion.test.ts).
-import { Framebuffer } from "@hellotimber/phone-screen";
+import { Framebuffer } from "@heywood.dev/phone-screen";
 import { describe, expect, it } from "vite-plus/test";
 import { DICTIONARY_KEY } from "../src/messages/bindings";
 import { StockEeprom } from "../src/firmware/eeprom";
 import { createStockSettings } from "../src/firmware/settings";
 import { createMemoryStorage } from "../src/index";
-import { englishT9 } from "@hellotimber/nokia-kit/ui/text/t9/english";
-import { T9_USER_RECORD } from "@hellotimber/nokia-kit/system/t9/user";
-import { paintWidget } from "@hellotimber/nokia-kit/ui/display/widgets";
-import { emptyText, type TextState } from "@hellotimber/nokia-kit/ui/text/multitap";
-import type { T9Display } from "@hellotimber/nokia-kit/ui/text/t9";
-import { editorModel } from "@hellotimber/nokia-kit/ui/widgets/editor";
+import { englishT9 } from "@heywood.dev/nokia-kit/ui/text/t9/english";
+import { T9_USER_RECORD } from "@heywood.dev/nokia-kit/system/t9/user";
+import { paintWidget } from "@heywood.dev/nokia-kit/ui/display/widgets";
+import { emptyText, type TextState } from "@heywood.dev/nokia-kit/ui/text/multitap";
+import type { T9Display } from "@heywood.dev/nokia-kit/ui/text/t9";
+import { editorModel } from "@heywood.dev/nokia-kit/ui/widgets/editor";
 import { expectLcd } from "./support/golden.ts";
 import { goldenImage } from "./support/goldens.ts";
 import { keys } from "./support/probes.ts";

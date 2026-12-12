@@ -1,4 +1,4 @@
-import { textWidth, type Framebuffer } from "@hellotimber/phone-screen";
+import { textWidth, type Framebuffer } from "@heywood.dev/phone-screen";
 import { STOCK_FONTS } from "../resources";
 
 const LINE_TOPS = [7, 16, 25] as const;

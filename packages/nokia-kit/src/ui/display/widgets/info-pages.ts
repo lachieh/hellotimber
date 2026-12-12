@@ -1,5 +1,5 @@
-import type { MenuIndicator } from "@hellotimber/phone-core";
-import type { Framebuffer } from "@hellotimber/phone-screen";
+import type { MenuIndicator } from "@heywood.dev/phone-core";
+import type { Framebuffer } from "@heywood.dev/phone-screen";
 import { STOCK_FONTS } from "../../resources";
 import { paintIndicator } from "../indicator";
 import { paintPage } from "../list-pages";

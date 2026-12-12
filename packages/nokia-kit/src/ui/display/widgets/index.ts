@@ -1,5 +1,5 @@
 import { paintSpaceImpact, type SpaceImpactModel } from "./space-impact";
-import type { Framebuffer } from "@hellotimber/phone-screen";
+import type { Framebuffer } from "@heywood.dev/phone-screen";
 import { paintBootFrame } from "../boot";
 import { placeholderFrame } from "../placeholder";
 import { paintStandby } from "../standby";

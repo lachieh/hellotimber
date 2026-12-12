@@ -1,10 +1,10 @@
 import { describe, expect, it } from "vite-plus/test";
-import { createGameRandom } from "@hellotimber/nokia-kit/apps/games/random";
+import { createGameRandom } from "@heywood.dev/nokia-kit/apps/games/random";
 import {
   newSpaceImpactGame,
   stepSpaceImpact,
   spaceImpactKey,
-} from "@hellotimber/nokia-kit/apps/games/space-impact/engine";
+} from "@heywood.dev/nokia-kit/apps/games/space-impact/engine";
 import { loadGolden } from "./support/goldens";
 import { observedSpaceImpactInput } from "../scripts/space-impact-delivery";
 import { deliverSpaceImpactEvent } from "./support/space-impact-replay";

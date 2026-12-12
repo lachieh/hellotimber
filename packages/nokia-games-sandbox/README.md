@@ -1,4 +1,4 @@
-# @hellotimber/nokia-games-sandbox
+# @heywood.dev/nokia-games-sandbox
 
 Runs user-supplied games for the [game SDK](../nokia-games-sdk) in a browser, where they can
 compute and draw and do nothing else. A game is a `nokia-game 1` package: a manifest plus a
@@ -6,8 +6,8 @@ script or a Wasm module. The sandbox gives back an ordinary `GameModule`, so a h
 game exactly as it plays a first-party one.
 
 ```ts
-import { createGameSandbox } from "@hellotimber/nokia-games-sandbox";
-import { GAME_DIGITS } from "@hellotimber/nokia-games-sdk";
+import { createGameSandbox } from "@heywood.dev/nokia-games-sandbox";
+import { GAME_DIGITS } from "@heywood.dev/nokia-games-sdk";
 
 const sandbox = createGameSandbox();
 
@@ -91,8 +91,8 @@ the worker, fails the self-test and refuses user games.
 ## Development
 
 ```sh
-vp run @hellotimber/nokia-games-sandbox#test       # Node: worker threads stand in for workers
-vp run @hellotimber/nokia-games-sandbox#generate   # src/generated/{ses-source,worker-runtime}.ts
+vp run @heywood.dev/nokia-games-sandbox#test       # Node: worker threads stand in for workers
+vp run @heywood.dev/nokia-games-sandbox#generate   # src/generated/{ses-source,worker-runtime}.ts
 ```
 
 `src/generated/ses-source.ts` is the text of `ses/dist/ses.umd.min.js`, and

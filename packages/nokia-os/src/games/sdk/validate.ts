@@ -2,10 +2,10 @@
 // structure; this checks what only the host knows: that every label is drawable in the stock face
 // its screen uses and fits where that screen puts it, and that the game's id is free in the
 // Games menu. It bounds nothing else a game may choose.
-import { validateManifest, type GameManifest } from "@hellotimber/nokia-games-sdk";
-import { ROW_TEXT_WIDTH } from "@hellotimber/nokia-kit/ui/display/list-rows";
-import { missingStockGlyphs, type StockFontName } from "@hellotimber/nokia-kit/ui/resources";
-import { textWidth } from "@hellotimber/nokia-kit/ui/text/layout";
+import { validateManifest, type GameManifest } from "@heywood.dev/nokia-games-sdk";
+import { ROW_TEXT_WIDTH } from "@heywood.dev/nokia-kit/ui/display/list-rows";
+import { missingStockGlyphs, type StockFontName } from "@heywood.dev/nokia-kit/ui/resources";
+import { textWidth } from "@heywood.dev/nokia-kit/ui/text/layout";
 import { STOCK_TREE } from "../../firmware/generated/stock-tree";
 
 /** A note's lines run across the whole LCD in the large face, and it holds three. */

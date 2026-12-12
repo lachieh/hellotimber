@@ -1,4 +1,4 @@
-import { sdk } from "@hellotimber/nokia-games-sdk";
+import { sdk } from "@heywood.dev/nokia-games-sdk";
 import { describe, expect, it } from "vite-plus/test";
 import { createState, type BoardSize } from "../src/2048/engine";
 import { draw2048, drawTile, tileOrigin } from "../src/2048/view";

@@ -1,6 +1,6 @@
 // The playtest page (plan 34): the built package on a canvas, with a keypad and the sounder as a
-// square wave. Build the package first: `vp run @hellotimber/nokia-doom#build`.
-import { unpackFrame, type GameKey } from "@hellotimber/nokia-games-sdk";
+// square wave. Build the package first: `vp run @heywood.dev/nokia-doom#build`.
+import { unpackFrame, type GameKey } from "@heywood.dev/nokia-games-sdk";
 import packageUrl from "../dist/doom.nokia-game.json?url";
 import type { FromWorker, ToWorker } from "./worker.ts";
 

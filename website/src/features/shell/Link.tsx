@@ -1,4 +1,4 @@
-import { TextLink as StyledTextLink, type TextLinkProps } from "@hellotimber/ui/text-link";
+import { TextLink as StyledTextLink, type TextLinkProps } from "@heywood.dev/ui/text-link";
 import { createLink } from "@tanstack/react-router";
 import type { SiteLink } from "./links";
 import type { Spec } from "../sections/section";

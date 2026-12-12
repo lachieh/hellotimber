@@ -24,7 +24,7 @@ this plan only, never imported. Task 0 writes the canonical captures to `$REF/ca
 
 ## Goal
 
-Give `@hellotimber/nokia-os` the stock v6.39 Profiles, pixel- and timing-faithful to the captures:
+Give `@heywood.dev/nokia-os` the stock v6.39 Profiles, pixel- and timing-faithful to the captures:
 
 - **Activate** (12-n-1): the `Selected profile:` note, then standby showing the active profile's
   name under the operator and, for Silent, the standby icon;
@@ -219,7 +219,7 @@ and plan 18's `textInput`; nothing imports it except the registrations below.
 
 Task 1 writes these into `VISION.md`.
 
-### `@hellotimber/phone-core` (additive, opt-in)
+### `@heywood.dev/phone-core` (additive, opt-in)
 
 ```ts
 export interface StandbyIndicators {
@@ -277,7 +277,7 @@ Plan 18 already shipped `standbyIndicators` and the standby application activati
 open })`); Task 4 reuses both (the power application is a second standby application, with the
 notice's exit rules).
 
-### `@hellotimber/nokia-os`
+### `@heywood.dev/nokia-os`
 
 Public API unchanged. Internal: `src/firmware/features/profiles.ts` (below).
 
@@ -500,7 +500,7 @@ todo shim, `goldens/**`.
 - [x] Acceptance: asserted goldens without a scenario are todos (`awaitsPlan17Scenario`; Task 9
       deletes it).
 - [x] Run `import-captures` twice; the second changes nothing. Record counts and bytes.
-- [x] `mise exec -- vp run @hellotimber/nokia-os#test`, `mise exec -- vp check --fix`.
+- [x] `mise exec -- vp run @heywood.dev/nokia-os#test`, `mise exec -- vp check --fix`.
 - [x] Commit: `feat(nokia-os): import profile goldens (plan 17)`.
 
 Deviation: **Task 2 (paths, plan 29 conventions):** the table is `scripts/capture-sets/17-profiles.ts`
@@ -585,7 +585,7 @@ tests `standby-line.test.ts`, `submenu-label.test.ts`, `standby-power.test.ts` (
 - [x] TDD `ApplicationContext.powerOff()`: deactivates with `power-off`, the phone is off; stale
       activations are no-ops.
 - [x] `StandbyIndicators.silent` (and the reader if plan 18 Task 4 has not landed).
-- [x] `mise exec -- vp run @hellotimber/phone-core#test`, `vp run -r test`, `vp run website#build`,
+- [x] `mise exec -- vp run @heywood.dev/phone-core#test`, `vp run -r test`, `vp run website#build`,
       `vp check --fix`.
 - [x] Commit: `feat(phone-core): standby line, submenu labels, power key application and powerOff`.
 
@@ -614,7 +614,7 @@ on the power key's down (Task 0 B6). A blank label from the reader throws from
       beyond), empty → default; Restore: General active, names reset, slot 6 `(empty)`.
 - [x] Pinned record keys gain `profiles/active`; every existing settings, sound and acceptance test
       still passes (General active = plan 14's alias).
-- [x] `mise exec -- vp run @hellotimber/nokia-os#test`, `mise exec -- vp check --fix`.
+- [x] `mise exec -- vp run @heywood.dev/nokia-os#test`, `mise exec -- vp check --fix`.
 - [x] Commit: `feat(nokia-os): the active profile and profile names`.
 
 Deviation: **Task 5 (files, the per-plan split):** `src/firmware/bindings.ts` no longer exists;
@@ -759,7 +759,7 @@ aligns on the key (trigger-frame 0: at the limit the key changes nothing).
       only by a `pending:17` golden.
 - [x] Every asserted golden passes (pixels exact; timelines ±2 ms, or a stated tolerance where a
       scenario replays another recording's timing). New `KNOWN_GAPS` need a reason.
-- [x] `mise exec -- vp run @hellotimber/nokia-os#test`, `mise exec -- vp run -r test`,
+- [x] `mise exec -- vp run @heywood.dev/nokia-os#test`, `mise exec -- vp run -r test`,
       `mise exec -- vp check --fix`. Report the suite's run time.
 - [x] Commit: `test(nokia-os): drive profiles against their goldens`.
 
@@ -774,7 +774,7 @@ captures' navigation, `cutRecordingScenario`, `toleratedTreeScenario`, `ACTIVATE
 file): `standby-carousel-c` (the key return's operator-less redraw), `power-general-held` (the
 kernel's 800 ms long press), `sound/profiles/power-general-power-keys` (the list's power key beeps
 121-123 ms after its down), `rename-open-12-3` (a stray cursor column), and four Rename blink
-phases. `mise exec -- vp run @hellotimber/nokia-os#test`: 75 files, 4517 passed, 28 expected
+phases. `mise exec -- vp run @heywood.dev/nokia-os#test`: 75 files, 4517 passed, 28 expected
 failures, 276 todos (other plans' pending goldens), 48 s wall; `vp run -r test` passes in every
 workspace.
 
@@ -784,7 +784,7 @@ workspace.
 `docs/plans/README.md`, this plan.
 
 - [x] Demo: the status line shows the active profile. Verify with
-      `mise exec -- vp run @hellotimber/nokia-os#demo` and `agent-browser` (headless, Skip boot,
+      `mise exec -- vp run @heywood.dev/nokia-os#demo` and `agent-browser` (headless, Skip boot,
       through `[role=status]`): Activate Silent (note, standby line), Tones › Keypad tones shows
       Silent's, the power key's list, choose General, Rename Loud, power cycle.
 - [x] README: profiles as settings plus names, the active profile's alias, what later plans read.

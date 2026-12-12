@@ -1,5 +1,5 @@
-import packageUrl from "@hellotimber/nokia-games/examples/2048.nokia-game.json?url";
-import { manifest } from "@hellotimber/nokia-games/examples/2048.nokia-game.json";
+import packageUrl from "@heywood.dev/nokia-games/examples/2048.nokia-game.json?url";
+import { manifest } from "@heywood.dev/nokia-games/examples/2048.nokia-game.json";
 import { directions, keyboardGuide } from "./keyboard-guide";
 import type { PackagedGameSection } from "../sections/section";
 

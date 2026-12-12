@@ -1,6 +1,6 @@
 // Transcribe plan 18c Task 0's capture command logs for its acceptance scenarios.
 //
-//   mise exec -- vp run @hellotimber/nokia-os#content-scripts /path/to/nokia-3310
+//   mise exec -- vp run @heywood.dev/nokia-os#content-scripts /path/to/nokia-3310
 //
 // Reads `captures/scripts/v639-plan18c-<section>.cap` (the exact command stream each capture
 // section sent; `gen_v639_plan18c.py`) and writes `scripts/generated/content-scripts.ts`: each

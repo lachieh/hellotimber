@@ -2,8 +2,8 @@
 // Chat, Games) composed with the stock handset and stock features remounted to its numbers boots,
 // shows its carousel (About with its own graphic) and opens the stock Chat and Snake II flows from
 // their new places, pixel for pixel as the stock phone draws them.
-import { Timeline, type ScreenModel } from "@hellotimber/phone-core";
-import { bitmapFromArt } from "@hellotimber/phone-screen";
+import { Timeline, type ScreenModel } from "@heywood.dev/phone-core";
+import { bitmapFromArt } from "@heywood.dev/phone-screen";
 import { describe, expect, it } from "vite-plus/test";
 import { chatFeature } from "../src/firmware/features/chat";
 import type { StockFeature } from "../src/firmware/features/feature";
@@ -16,7 +16,7 @@ import { STOCK_HANDSET } from "../src/firmware/handset";
 import { firmwareRecords } from "../src/firmware/records";
 import { settingsRecordKeys, virginSettings } from "../src/firmware/settings";
 import { STOCK_FIRMWARE } from "../src/firmware/stock";
-import { STOCK_MENU_ICONS, WIDGET_TIMELINE_BY_NODE } from "@hellotimber/nokia-kit/ui/resources";
+import { STOCK_MENU_ICONS, WIDGET_TIMELINE_BY_NODE } from "@heywood.dev/nokia-kit/ui/resources";
 import {
   composeFirmware,
   createFirmwarePhone,
@@ -95,7 +95,7 @@ const describeScreen = (screen: ScreenModel) => describeFirmwareScreen(FIRMWARE,
 function rig(seed?: number, sim?: { id: string; toolkit: StockSimToolkit }): Rig {
   const internals = { firmware: FIRMWARE, ...(seed === undefined ? {} : { seed }) };
   const config = {
-    carrier: "hellotimber",
+    carrier: "heywood.dev",
     boot: "skip",
     t9: {},
     ...(sim === undefined ? {} : { sim }),
@@ -123,7 +123,7 @@ function art(rig: Rig): string {
 
 describe("a custom firmware", () => {
   it("boots to standby (`createFirmwarePhone`)", () => {
-    const phone = createFirmwarePhone(FIRMWARE, { carrier: "hellotimber", boot: "skip", t9: {} });
+    const phone = createFirmwarePhone(FIRMWARE, { carrier: "heywood.dev", boot: "skip", t9: {} });
     let now = 0;
     const until = (end: number) => {
       while (now < end) phone.tick(++now);
@@ -318,7 +318,7 @@ describe("a firmware whose tree lists none of the handset's settings", () => {
   function handsetPath(firmware?: Firmware) {
     const network = createSyntheticNetwork();
     const config = {
-      carrier: "hellotimber",
+      carrier: "heywood.dev",
       boot: "skip",
       t9: {},
       network,

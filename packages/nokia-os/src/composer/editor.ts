@@ -1,7 +1,7 @@
 // The Composer's note editor (plan 27 D1, D2, K3-K6): pure rules over a list of tokens and a
 // cursor (the number of tokens before it). Keys act on key-down; holds are timed by the widget,
 // which calls `composerHeld` when a key has been down long enough. No widget, timer or storage.
-import type { PhoneKey } from "@hellotimber/phone-core";
+import type { PhoneKey } from "@heywood.dev/phone-core";
 import {
   COMPOSER_LIMIT,
   NOTE_PITCHES,

@@ -1,5 +1,5 @@
-import type { MenuIndicator } from "@hellotimber/phone-core";
-import { textWidth, type Framebuffer } from "@hellotimber/phone-screen";
+import type { MenuIndicator } from "@heywood.dev/phone-core";
+import { textWidth, type Framebuffer } from "@heywood.dev/phone-screen";
 import { STOCK_FONTS } from "../resources";
 
 /** The three dots shown while a shortcut digit is awaited (menu/01-phone-book.anim). */

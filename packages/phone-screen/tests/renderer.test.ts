@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { afterEach, describe, expect, it, vi } from "vite-plus/test";
-import type { ScreenModel } from "@hellotimber/phone-core";
+import type { ScreenModel } from "@heywood.dev/phone-core";
 import { Framebuffer } from "../src/index";
 import type { ScreenPainter } from "../src/index";
 import { createScreenRenderer } from "../src/renderer";

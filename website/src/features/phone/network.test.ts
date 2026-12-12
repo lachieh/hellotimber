@@ -3,13 +3,13 @@ import {
   createFirmwarePhone,
   createMemoryStorage,
   describeFirmwareScreen,
-} from "@hellotimber/nokia-os";
-import type { ScreenModel } from "@hellotimber/phone-core";
+} from "@heywood.dev/nokia-os";
+import type { ScreenModel } from "@heywood.dev/phone-core";
 import { homeFirmware } from "./firmware";
 import { HOME_SIM } from "./home-runtime";
 import { createPortfolioNetwork, NO_ANSWER_MS } from "./network";
 import { createThreads } from "./threads";
-import type { PhoneKey } from "@hellotimber/phone-core";
+import type { PhoneKey } from "@heywood.dev/phone-core";
 import { generateReply, validateSmsRequest } from "./generate-reply";
 import { LACHLAN, PERSONAS } from "../about/people";
 import { createConversation } from "../contact/chat/conversation";

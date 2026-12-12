@@ -12,7 +12,7 @@ let path: string;
 let time: number;
 
 beforeEach(async () => {
-  dir = await mkdtemp(join(tmpdir(), "hellotimber-status-"));
+  dir = await mkdtemp(join(tmpdir(), "heywood.dev-status-"));
   path = join(dir, "status.json");
   time = Date.parse("2026-12-12T01:30:00Z");
 });

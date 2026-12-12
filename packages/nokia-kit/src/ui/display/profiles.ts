@@ -1,7 +1,7 @@
 // Plan 17's standby additions: the active profile's line under the operator and the silent icon
 // (D5, D6), drawn by the stock standby painter.
-import type { ScreenModel } from "@hellotimber/phone-core";
-import type { Framebuffer } from "@hellotimber/phone-screen";
+import type { ScreenModel } from "@heywood.dev/phone-core";
+import type { Framebuffer } from "@heywood.dev/phone-screen";
 import { STOCK_FONTS, WIDGET_SPRITES } from "../resources";
 import { paintStandby } from "./standby";
 

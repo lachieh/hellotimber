@@ -1,4 +1,4 @@
-import type { Framebuffer } from "@hellotimber/phone-screen";
+import type { Framebuffer } from "@heywood.dev/phone-screen";
 
 const RAIL_X = 81;
 const RAIL_TOP = 7;

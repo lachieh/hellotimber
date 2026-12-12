@@ -1,5 +1,5 @@
 import { MessageChannel, Worker, type MessagePort } from "node:worker_threads";
-import type { GameConnection, GamePort } from "@hellotimber/nokia-games-sdk";
+import type { GameConnection, GamePort } from "@heywood.dev/nokia-games-sdk";
 
 /**
  * All a `node:worker_threads` worker lacks to run a sandbox worker script unchanged: the scope's

@@ -1,14 +1,14 @@
 import type { StyleXStyles } from "@stylexjs/stylex";
 import * as stylex from "@stylexjs/stylex";
-import { color } from "@hellotimber/ui/tokens/color.stylex";
+import { color } from "@heywood.dev/ui/tokens/color.stylex";
 import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { COMPARISONS, LCD_WIDTH, goldenPixels, type Comparison } from "./manual-vs-golden";
-import { Figure } from "@hellotimber/ui/figures/Figure";
-import { Gallery, GalleryItem } from "@hellotimber/ui/figures/Gallery";
-import { focus } from "@hellotimber/ui/tokens/focus";
+import { Figure } from "@heywood.dev/ui/figures/Figure";
+import { Gallery, GalleryItem } from "@heywood.dev/ui/figures/Gallery";
+import { focus } from "@heywood.dev/ui/tokens/focus";
 import { PixelLcd } from "../../../../features/phone/components/Lcd";
-import { rhythm } from "@hellotimber/ui/tokens/rhythm.stylex";
-import { type } from "@hellotimber/ui/tokens/font.stylex";
+import { rhythm } from "@heywood.dev/ui/tokens/rhythm.stylex";
+import { type } from "@heywood.dev/ui/tokens/font.stylex";
 
 const TRACK = "0.1875rem";
 const THUMB = "0.75rem";

@@ -4,11 +4,11 @@
 // turn it searches DEPTH moves on with the real spawns. It stops once the win blink has run.
 // The recorder (`replays`) then records `win.replay.txt` from the input like any other.
 //
-//   mise exec -- vp run @hellotimber/nokia-games#win-input
+//   mise exec -- vp run @heywood.dev/nokia-games#win-input
 import { writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { createRandom } from "@hellotimber/nokia-games-sdk";
+import { createRandom } from "@heywood.dev/nokia-games-sdk";
 import { move, spawn, start, type Direction, type State2048 } from "../src/2048/engine";
 import { BLINK_MS, BLINK_TOGGLES } from "../src/2048/game";
 import { DIGIT_KEYS } from "./bot-2048";

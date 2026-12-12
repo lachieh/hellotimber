@@ -22,9 +22,9 @@ shareware WAD. The SDK's Wasm memory cap and package size limit were removed for
 
 ## Decisions
 
-**D1 - One package, `packages/nokia-doom` (`@hellotimber/nokia-doom`), GPL-2.0-or-later.** It has
+**D1 - One package, `packages/nokia-doom` (`@heywood.dev/nokia-doom`), GPL-2.0-or-later.** It has
 its own `LICENSE` and its `package.json` says `"license": "GPL-2.0-or-later"`. No other package's
-`src/` or `tests/` imports it, and it imports only `@hellotimber/nokia-games-sdk` (a devDependency:
+`src/` or `tests/` imports it, and it imports only `@heywood.dev/nokia-games-sdk` (a devDependency:
 the build script and the tests use `wasmGame`, `localGame`, replays and the manifest check). A host
 receives Doom as package data at run time, never as an import. This keeps the GPL inside the
 package and makes the later move to its own repository a directory move.
@@ -49,7 +49,7 @@ a small shim in `platform/libc/` (memory, strings, formatted printing, a bump or
 allocator, and a read-only `FILE` over the embedded WAD). Writes (config, savegames) fail quietly.
 
 **D5 - Built files are not committed.** `dist/doom.wasm` and `dist/doom.nokia-game.json` are
-gitignored (they hold the WAD). `vp run @hellotimber/nokia-doom#build` makes them and is
+gitignored (they hold the WAD). `vp run @heywood.dev/nokia-doom#build` makes them and is
 idempotent: with the cache present it needs no network. Tests that need the module are skipped
 with a stated reason when `dist/doom.wasm` is absent, so `vp run -r test` passes on a machine
 without zig or a network. Everything that does not need the module (the manifest, the build
@@ -159,7 +159,7 @@ packages/nokia-doom/
   Task 6 expects. The instance's memory is 12,255,232 bytes after `update(0)` and the same after
   ten minutes of play: the engine's 6 MiB zone is allocated once.
 - **D11** (Node 22.22.3, Apple M1, through `wasmGame` and `localGame`;
-  `vp run @hellotimber/nokia-doom#measure`): `update(0)` takes a median of 2.7 ms and at most
+  `vp run @heywood.dev/nokia-doom#measure`): `update(0)` takes a median of 2.7 ms and at most
   13 ms (the first start, when V8 compiles the functions) over 20 starts. A tic with its frame
   takes a median of 0.16 ms, a 99th percentile of 0.4 ms and at most 1.6 ms over 60 s of play.
   Both are far inside the targets, so initialisation is not split across wakes.
@@ -204,10 +204,10 @@ packages/nokia-doom/
 
 **For Tasks 3 and 4.**
 
-- Rebuild after a change in `platform/`: `vp run @hellotimber/nokia-doom#build` (about 1 s; a
+- Rebuild after a change in `platform/`: `vp run @heywood.dev/nokia-doom#build` (about 1 s; a
   changed header recompiles everything, about 7 s). Platform files compile with
   `-Wall -Wextra -Werror`, the engine with `-w`.
-- Frames: `vp run @hellotimber/nokia-doom#frames --until 5000 --keys "1000:2+ 3000:2-"` writes
+- Frames: `vp run @heywood.dev/nokia-doom#frames --until 5000 --keys "1000:2+ 3000:2-"` writes
   PNGs to `.cache/frames/` (`--every 0` for every distinct frame, `--scale`, `--level`, `--out`).
   Pass the options without a `--` before them.
 - In tests, `playSession(game, start, parseKeys(keys), until, fonts)` from `scripts/session.ts`
@@ -259,7 +259,7 @@ packages/nokia-doom/
   most 1.2 ms over 60 s (`measure`, Node 22, Apple M1); it was 0.16 ms with the threshold.
   `dist/doom.wasm` is 5,788,143 bytes.
 - **Review PNGs** in `docs/plans/assets/34/`, written by
-  `vp run @hellotimber/nokia-doom#review` (`scripts/review.ts` holds the keys of each scene):
+  `vp run @heywood.dev/nokia-doom#review` (`scripts/review.ts` holds the keys of each scene):
   `first-room`, `corridor`, `doorway`, `fight-far`, `fight`, `hurt` (the damage flash) and
   `automap`, each as `<name>.png` (84×48), `<name>-6x.png` and `<name>-sheet.png` (the engine's
   frame in grey, Task 2's threshold of it, the LCD). `first-room-threshold*.png` is the before
@@ -406,7 +406,7 @@ touch `platform/{lcd,hud}.c`.
     and a step back, the fist and a punch, the pistol again and two taps of fire, a turn, two
     seconds of fire into a wall, the automap with a turn under it, and use on nothing. Holds,
     taps (`17200:5`), `#`, `up`, `down` and `*` are all in it.
-  - _One command_ records it again: `mise exec -- vp run @hellotimber/nokia-doom#replay`. It
+  - _One command_ records it again: `mise exec -- vp run @heywood.dev/nokia-doom#replay`. It
     plays the session through `recording(localGame(wasmGame(…)))`, takes `lastReplay()`, adds
     the note and writes the file, or says the file is already what the module does.
   - _The test_, `tests/replay.test.ts`: `checkReplay`; `checkReplay` with `advanceMs: 17`; the
@@ -437,7 +437,7 @@ touch `platform/{lcd,hud}.c`.
   - The code and data sections are byte for byte as long as before (255,056 and 4,352,926
     bytes): only the debug sections went, and 15 bytes of `producers`. The module is 4,621,829 bytes, down from 5,810,431,
     and the package 6,163,832, down from 7,748,636. Task 6's "7.7 MB as JSON" is now 6.2 MB.
-- **D11, final** (Node 22.22.3, Apple M1, `vp run @hellotimber/nokia-doom#measure`, three runs):
+- **D11, final** (Node 22.22.3, Apple M1, `vp run @heywood.dev/nokia-doom#measure`, three runs):
   - `update(0)`: median 2.7 ms, at most 9.0 ms (the first start) over 20 starts. Target 250 ms.
   - A tic with its frame: median 0.37 ms, 99th percentile 0.42 ms, at most 1.1 ms over 60 s
     (2100 tics). Target 10 ms.
@@ -472,7 +472,7 @@ touch `platform/{lcd,hud}.c`.
   and scaled to the palette's span, so a tinted palette draws the same lines. `tests/lcd.test.ts`
   has the case, and the golden was regenerated (only its frame hash changed). The flash itself no
   longer shows on the automap.
-- **The review scenes are out of date.** `vp run @hellotimber/nokia-doom#review` now writes
+- **The review scenes are out of date.** `vp run @heywood.dev/nokia-doom#review` now writes
   other pictures than the committed ones for every scene but `first-room`: `fight` is a blank
   wall. The committed PNGs match the keys at walking speed, so they were most likely rendered
   before Task 3 was put on top of Task 4, where run is always on. They still show what the
@@ -497,9 +497,9 @@ of it that Doom needs (plan 28, the note under Task 12).
 
 ```sh
 mise install && mise exec -- vp install
-mise exec -- vp run @hellotimber/nokia-doom#build
-mise exec -- vp run @hellotimber/nokia-os#demo-game packages/nokia-doom/dist/doom.nokia-game.json
-mise exec -- vp run @hellotimber/nokia-os#demo      # http://localhost:5173
+mise exec -- vp run @heywood.dev/nokia-doom#build
+mise exec -- vp run @heywood.dev/nokia-os#demo-game packages/nokia-doom/dist/doom.nokia-game.json
+mise exec -- vp run @heywood.dev/nokia-os#demo      # http://localhost:5173
 ```
 
 In the page: **Install from URL** (the field's placeholder is `/games/doom.nokia-game.json`),
@@ -517,7 +517,7 @@ Enter (Navi) pauses.
   phone's EEPROM stays in localStorage, so Erase EEPROM leaves the games installed. A package the
   browser will not keep stays for the page's life and the list says `not saved`.
 - **The file reaches the page as a copy the demo serves.** `vp run
-@hellotimber/nokia-os#demo-game <file>…` (`packages/nokia-os/scripts/demo-game.ts`) copies any
+@heywood.dev/nokia-os#demo-game <file>…` (`packages/nokia-os/scripts/demo-game.ts`) copies any
   `nokia-game 1` package into `packages/nokia-os/demo/public/games/`, which Vite serves as
   `/games/<file>` and the root `.gitignore` excludes (the copy holds the WAD). The script takes
   paths and knows no game; nokia-os neither imports nor depends on nokia-doom, and
@@ -662,10 +662,10 @@ sandbox as built).
 **Recorded (2026-12-07).**
 
 **The build in a fresh checkout.** The 85 tests skipped in the 2048 thread were skipped only
-because `dist/` was empty. `mise install` (zig 0.15.2) and `vp run @hellotimber/nokia-doom#build`
+because `dist/` was empty. `mise install` (zig 0.15.2) and `vp run @heywood.dev/nokia-doom#build`
 fetched doomgeneric at the pinned commit and the WAD (from the first mirror), checked both and
 compiled 90 units in 15.9 s. The module is 4,621,927 bytes, the package 6,163,964, and the
-committed splash and replay needed no change. Then `vp run @hellotimber/nokia-doom#test`: 108
+committed splash and replay needed no change. Then `vp run @heywood.dev/nokia-doom#test`: 108
 passed, none skipped. (This record first said CI has no zig. It has: `jdx/mise-action`
 installs every tool of `.config/mise.toml`. But `ci.yml` ran on pushes to `master`, which this
 repository does not have, so it had never run; it now runs on `main`.)

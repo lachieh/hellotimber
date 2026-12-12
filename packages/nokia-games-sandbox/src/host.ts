@@ -12,7 +12,7 @@ import {
   type GamePackage,
   type HostMessage,
   type RemoteGameModule,
-} from "@hellotimber/nokia-games-sdk";
+} from "@heywood.dev/nokia-games-sdk";
 import { SANDBOX_HTML } from "./sandbox-html";
 import { SANDBOX_PROBES, runSelfTest, type SandboxSelfTest } from "./self-test";
 import { GAME_WORKER_SOURCE } from "./worker-source";

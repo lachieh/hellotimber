@@ -3,7 +3,7 @@
  * Five frames over 2250 ms, built with the SDK when the factory runs.
  */
 
-import type { GameScreen, GameSdk, GameSplash } from "@hellotimber/nokia-games-sdk";
+import type { GameScreen, GameSdk, GameSplash } from "@heywood.dev/nokia-games-sdk";
 import { drawTile } from "./view";
 
 const TILE_Y = 20;

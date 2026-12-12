@@ -29,7 +29,7 @@ scratch harness), and the canonical captures Task 0 writes to `$REF/captures/6.3
 
 ## Goal
 
-Give `@hellotimber/nokia-os` the stock v6.39 telephone, pixel- and timing-faithful to the
+Give `@heywood.dev/nokia-os` the stock v6.39 telephone, pixel- and timing-faithful to the
 captures, with the network simulated by the host:
 
 - **standby number entry**: digits, `*` (`*`, `+`, `p`, `w`), `#`, the two layouts as the number
@@ -341,7 +341,7 @@ gains no dependency, touches no network or audio API, and reaches the network on
 
 Task 1 writes these into `VISION.md`.
 
-### `@hellotimber/phone-core` (additive, opt-in)
+### `@heywood.dev/phone-core` (additive, opt-in)
 
 ```ts
 export interface PhoneConfig<Metadata = unknown> {
@@ -373,7 +373,7 @@ Rules (Task 4 pins each): configs without `standbyEntry` produce identical model
 consulted during boot, a boot gate or an interruption (plan 21's). Plan 21's `interruption` is used
 as plan 21 specifies it (D4).
 
-### `@hellotimber/nokia-os` (additive)
+### `@heywood.dev/nokia-os` (additive)
 
 ```ts
 /** Plan 22: the host's side of one call; the phone calls these. */
@@ -552,7 +552,7 @@ file. Sources are under `$REF/captures/6.39/plan22/`.
 -A`/`git add .`, never `git stash`. Never stage `TODOS.md` (Lachlan's untracked notes).
 - Never hand-edit `goldens/**`, `src/resources/generated/**`, `src/firmware/generated/**` or
   `scripts/generated/**`; change the generator or its tables and regenerate
-  (`mise exec -- vp run @hellotimber/nokia-os#regenerate`). Each generator runs twice with no diff
+  (`mise exec -- vp run @heywood.dev/nokia-os#regenerate`). Each generator runs twice with no diff
   before its commit.
 - Tests never read `$REF`. Generators that read `$REF` fail clearly when it is missing.
 - No new dependencies.
@@ -786,7 +786,7 @@ erased`); "Needs incoming traffic": the harness can inject calls; 4-5's values c
 - [x] Run `import-captures` twice; the second run changes nothing. Record fixture counts, images
       and bytes (budget guide: ≤ 3 MB of new text grids; stills for entry lengths, timelines only
       where timing matters).
-- [x] `mise exec -- vp run @hellotimber/nokia-os#test`, `mise exec -- vp check --fix`.
+- [x] `mise exec -- vp run @heywood.dev/nokia-os#test`, `mise exec -- vp check --fix`.
 - [x] Commit: `feat(nokia-os): import number entry, call and register goldens (plan 22)`.
 
 Deviation (Task 2): plan 29's pending workflow. Every plan 22 golden is imported `pending:22` and
@@ -854,7 +854,7 @@ as those plans specify (D14), each with that plan's tests.
 - [x] If Task 0 I shows Snake II suspended by a call: the optional `onInterrupted?()` hook on plan
       21's interruption (called once on the held session when an interruption starts), with tests.
 - [x] Existing tests pass unchanged; configs without the seams produce identical models.
-- [x] `mise exec -- vp run @hellotimber/phone-core#test`, `vp run -r test`, `vp run website#build`,
+- [x] `mise exec -- vp run @heywood.dev/phone-core#test`, `vp run -r test`, `vp run website#build`,
       `vp check --fix`.
 - [x] Commit: `feat(phone-core): standby entry and key hand-over`.
 
@@ -874,7 +874,7 @@ as those plans specify (D14), each with that plan's tests.
       `stopRing()`; the ringback, the network-end beeps and the Volume beep as `callSound(name)`.
 - [x] `sound/keypad/keys` and `sound/keypad/hold` need the entry to set the DTMF mode at standby, so
       they are flipped in Task 7; here the DTMF mode is tested directly on the sounder.
-- [x] `mise exec -- vp run @hellotimber/nokia-os#test`, `vp check --fix`.
+- [x] `mise exec -- vp run @heywood.dev/nokia-os#test`, `vp check --fix`.
 - [x] Commit: `feat(nokia-os): DTMF, ringing alert types and call sounds`.
 
 ### Task 6 - Dial strings, the call log and the network's call half (pure, TDD)
@@ -897,7 +897,7 @@ as those plans specify (D14), each with that plan's tests.
       booting or in a call (D5 rules).
 - [x] `timestamp.ts`: the call stamp (plan 21's phone time plus the counted seconds, or the parsed
       host strings, D11) and Time of call's format (both Time formats per Task 0 R).
-- [x] `mise exec -- vp run @hellotimber/nokia-os#test`, `vp check --fix`.
+- [x] `mise exec -- vp run @heywood.dev/nokia-os#test`, `vp check --fix`.
 - [x] Commit: `feat(nokia-os): dial strings, the call log record and the network's calls`.
 
 ### Task 7 - Standby number entry and the key hand-over (TDD against goldens)
@@ -926,7 +926,7 @@ phone number`, emergency, a service string → a placeholder owned by `22b`.
       line each in `tree-capture-set.ts`, `game-capture-set.ts`, `sound-capture-set.ts`), add their
       scenarios to plans 14, 16 and 23's acceptance files by one spread line each, rerun
       `import-captures` (only their index statuses change).
-- [x] `mise exec -- vp run @hellotimber/nokia-os#test`, `vp check --fix`.
+- [x] `mise exec -- vp run @heywood.dev/nokia-os#test`, `vp check --fix`.
 - [x] Commit: `feat(nokia-os): standby number entry and DTMF`.
 
 ### Task 8 - Calls: dialling, ringing and the in-call screens (TDD against goldens)
@@ -953,7 +953,7 @@ numbers` → Missed calls.
       plan 19's acceptance file).
 - [x] TDD through keys and the synthetic network against `calls/dial-*`, `net-end-*`, `in-call-*`,
       `ring-*`, `missed-*`, `interrupt-*` and the sound goldens.
-- [x] `mise exec -- vp run @hellotimber/nokia-os#test`, `vp check --fix`.
+- [x] `mise exec -- vp run @heywood.dev/nokia-os#test`, `vp check --fix`.
 - [x] Commit: `feat(nokia-os): dialling, incoming calls and the in-call screens`.
 
 ### Task 9 - The call register (TDD against goldens)
@@ -973,7 +973,7 @@ dialled numbers` (D3); flip plan 19's `phone-book/standby-up` (as Task 8's flips
       4-5-5's accepted flow (plan 15) also zeroes the durations.
 - [x] TDD through keys against `calls/list-*`, `options-*`, `erase-*`, `duration-*`, `persist-*` and
       plan 19's `standby-up`; plan 14's empty-register goldens still pass.
-- [x] `mise exec -- vp run @hellotimber/nokia-os#test`, `vp check --fix`.
+- [x] `mise exec -- vp run @heywood.dev/nokia-os#test`, `vp check --fix`.
 - [x] Commit: `feat(nokia-os): the call register and standby ▲`.
 
 ### Task 10 - Acceptance and the coverage guard
@@ -991,7 +991,7 @@ network), `tests/support/rig.ts` (a `network` option, if plans 18/19 did not add
 - [x] Every asserted golden passes (pixels exact; timelines ±2 ms after alignment, or the stated
       tolerance where a scenario replays another recording's timing). New `KNOWN_GAPS` need a
       reason.
-- [x] `mise exec -- vp run @hellotimber/nokia-os#test`, `vp run -r test`, `vp check --fix`. Report the
+- [x] `mise exec -- vp run @heywood.dev/nokia-os#test`, `vp run -r test`, `vp check --fix`. Report the
       suite's run time.
 - [x] Commit: `test(nokia-os): drive number entry, calls and the register against their goldens`.
 
@@ -1002,7 +1002,7 @@ network), `tests/support/rig.ts` (a `network` option, if plans 18/19 did not add
 
 - [ ] Demo panel: "Incoming call" (number), "Far end hangs up", the dialled numbers the network saw;
       the phone uses `createSyntheticNetwork()`. Verify with
-      `mise exec -- vp run @hellotimber/nokia-os#demo` and `agent-browser` (headless: drive through
+      `mise exec -- vp run @heywood.dev/nokia-os#demo` and `agent-browser` (headless: drive through
       the `[role=status]` line, Skip boot): type a number, ▲/▼ soft keys, Call, End; an incoming call
       over a menu, Answer, End, back to the menu; a missed call, `List`; Call register lists and Time
       of call; standby ▲; DTMF in the event log.

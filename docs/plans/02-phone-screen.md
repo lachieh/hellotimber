@@ -1,12 +1,12 @@
-# Plan 02 — `@hellotimber/phone-screen`
+# Plan 02 — `@heywood.dev/phone-screen`
 
 > **For agentic workers:** execute task-by-task; tick checkboxes; commit per task. If this plan contradicts VISION.md contracts or the code, STOP and report.
 
-**Goal:** Build `@hellotimber/phone-screen` — the rasterizer that turns a phone-core `ScreenModel` into an 84×48 monochrome framebuffer (one byte per pixel, row-major, 0/1) and presents it on a 2D canvas, implementing the VISION.md `createScreenRenderer` contract verbatim: pixel font, status bars, menu icons, boot animation, and every screen kind.
+**Goal:** Build `@heywood.dev/phone-screen` — the rasterizer that turns a phone-core `ScreenModel` into an 84×48 monochrome framebuffer (one byte per pixel, row-major, 0/1) and presents it on a 2D canvas, implementing the VISION.md `createScreenRenderer` contract verbatim: pixel font, status bars, menu icons, boot animation, and every screen kind.
 
 **Architecture:** A pure-TS `Framebuffer` class (84×48 `Uint8Array`, one byte per pixel, 0 = background / 1 = ink) is the only drawing surface; a 5×7 string-art pixel font, string-art icons, and one renderer function per `ScreenModel` kind draw into it — all fully node-testable with zero DOM, asserted pixel-by-pixel against ASCII-art expectations. `createScreenRenderer` is the only DOM-touching code: it creates an `HTMLCanvasElement` (84×48 logical, × `opts.scale`), dispatches `render(screen)` to the right renderer, diffs the framebuffer against the previously painted frame, and only then repaints via `putImageData` (classic green LCD palette) and bumps `version`.
 
-**Tech stack:** TypeScript (`catalog:`), Vite+ (`vp`) for test/lint/typecheck, Vitest via `vite-plus/test` in node environment (one jsdom test file for the canvas wrapper, via a `@vitest-environment jsdom` docblock). **Type-only** imports from `@hellotimber/phone-core` — declared as a devDependency `workspace:*`, never a runtime dependency (AGENTS.md boundary rule 2). `jsdom` as a devDependency for the wrapper test.
+**Tech stack:** TypeScript (`catalog:`), Vite+ (`vp`) for test/lint/typecheck, Vitest via `vite-plus/test` in node environment (one jsdom test file for the canvas wrapper, via a `@vitest-environment jsdom` docblock). **Type-only** imports from `@heywood.dev/phone-core` — declared as a devDependency `workspace:*`, never a runtime dependency (AGENTS.md boundary rule 2). `jsdom` as a devDependency for the wrapper test.
 
 **Files at completion:**
 
@@ -53,7 +53,7 @@ packages/phone-screen/
 
 ## Contract deviations
 
-`src/renderer.ts` implements the VISION.md `@hellotimber/phone-screen` contract (`ScreenRenderer`, `createScreenRenderer`) verbatim, with these deviations and interpretations (flag if any is wrong):
+`src/renderer.ts` implements the VISION.md `@heywood.dev/phone-screen` contract (`ScreenRenderer`, `createScreenRenderer`) verbatim, with these deviations and interpretations (flag if any is wrong):
 
 1. **`welcomeText` added to `createScreenRenderer` opts** (optional, default `"Welcome!"`). The boot `ScreenModel` variant (`{ kind: "boot"; phase: "welcome"; frame }`) carries **no text field**, yet spec §3 step 5 says the welcome note text is shown. Minimal fix: the host passes the text to the renderer. Ideally the contract's boot variant would carry it — flagged for a VISION update.
 2. **Boot frame mapping:** `boot.frame` is an unbounded 200 ms counter (plan 01: `frame = floor(elapsed / 200)`) and the model carries no total/duration. The renderer maps it onto 4 hand-animation frames via `min(floor(frame / 3), 3)` (≈600 ms per art frame), holding the final "clasped" frame however long boot lasts.
@@ -67,7 +67,7 @@ packages/phone-screen/
 ## Conventions for every task
 
 - Package dir: `packages/phone-screen`. All paths below are repo-relative.
-- Test command (from repo root): `mise exec -- vp run @hellotimber/phone-screen#test`.
+- Test command (from repo root): `mise exec -- vp run @heywood.dev/phone-screen#test`.
 - Tests import from `vite-plus/test`, **never** `vitest`.
 - **Prerequisite:** `packages/phone-core` must exist with its `src/types.ts` (plan 01 Tasks 1–2) — this package's `workspace:*` devDependency and `import type { ScreenModel }` resolve against it. If `packages/phone-core/src/types.ts` is missing, STOP and report.
 - Before the first task: `mise install` then `mise exec -- vp install` from the repo root (one-time setup, see AGENTS.md).
@@ -78,7 +78,7 @@ packages/phone-screen/
 
 ### Task 1: Package scaffold
 
-Write the scaffold files directly (per AGENTS.md "Creating a new package" — `vp create` fetches a template we'd immediately rewrite). Key boundary decision encoded here: `@hellotimber/phone-core` is a **devDependency only** (`workspace:*`) because this package imports **types only** from it (`import type { ScreenModel } ...`); type imports are erased at compile time, so there is no runtime edge — exactly what AGENTS.md boundary rule 2 requires. Do NOT add a `dependencies` field at all.
+Write the scaffold files directly (per AGENTS.md "Creating a new package" — `vp create` fetches a template we'd immediately rewrite). Key boundary decision encoded here: `@heywood.dev/phone-core` is a **devDependency only** (`workspace:*`) because this package imports **types only** from it (`import type { ScreenModel } ...`); type imports are erased at compile time, so there is no runtime edge — exactly what AGENTS.md boundary rule 2 requires. Do NOT add a `dependencies` field at all.
 
 **Files**
 
@@ -93,7 +93,7 @@ Write the scaffold files directly (per AGENTS.md "Creating a new package" — `v
 
   ```json
   {
-    "name": "@hellotimber/phone-screen",
+    "name": "@heywood.dev/phone-screen",
     "version": "0.0.0",
     "private": true,
     "type": "module",
@@ -105,7 +105,7 @@ Write the scaffold files directly (per AGENTS.md "Creating a new package" — `v
       "test": "vp test run"
     },
     "devDependencies": {
-      "@hellotimber/phone-core": "workspace:*",
+      "@heywood.dev/phone-core": "workspace:*",
       "jsdom": "^28",
       "typescript": "catalog:",
       "vite-plus": "catalog:"
@@ -153,7 +153,7 @@ Write the scaffold files directly (per AGENTS.md "Creating a new package" — `v
   ```
 
 - [x] **Step 5: Verify the prerequisite:** check that `packages/phone-core/src/types.ts` exists. If it does not, STOP and report (plan 01 Tasks 1–2 must land first).
-- [x] **Step 6: Link the package into the workspace:** run `mise exec -- vp install` from the repo root. Expect success with `@hellotimber/phone-screen` listed as a workspace project.
+- [x] **Step 6: Link the package into the workspace:** run `mise exec -- vp install` from the repo root. Expect success with `@heywood.dev/phone-screen` listed as a workspace project.
 - [x] **Step 7: Verify lint/typecheck:** run `mise exec -- vp check --fix` from the repo root. Expect pass. (No test files exist yet — do not run the test command.)
 - [x] **Step 8: Commit:**
 
@@ -340,12 +340,12 @@ The core abstraction. `Framebuffer` wraps an `Uint8Array` of one byte per pixel 
   });
   ```
 
-- [x] **Step 3: Run & expect FAIL** (no `src/bitmap.ts` / `src/framebuffer.ts`): `mise exec -- vp run @hellotimber/phone-screen#test`
+- [x] **Step 3: Run & expect FAIL** (no `src/bitmap.ts` / `src/framebuffer.ts`): `mise exec -- vp run @heywood.dev/phone-screen#test`
 - [x] **Step 4: Write `packages/phone-screen/src/bitmap.ts`:**
 
   ```ts
   /**
-   * Same shape and encoding as @hellotimber/phone-core's Bitmap: monochrome,
+   * Same shape and encoding as @heywood.dev/phone-core's Bitmap: monochrome,
    * row-major, ONE BYTE per pixel (pixels.length === width * height);
    * 0 = clear, 1 = set. Declared locally so drawing code never needs a
    * phone-core import; phone-core's Bitmap is structurally assignable.
@@ -448,7 +448,7 @@ The core abstraction. `Framebuffer` wraps an `Uint8Array` of one byte per pixel 
   export { Framebuffer } from "./framebuffer";
   ```
 
-- [x] **Step 7: Run & expect PASS:** `mise exec -- vp run @hellotimber/phone-screen#test`
+- [x] **Step 7: Run & expect PASS:** `mise exec -- vp run @heywood.dev/phone-screen#test`
 - [x] **Step 8: Commit:**
 
   ```sh
@@ -534,7 +534,7 @@ Nokia-style 5×7 glyphs + 1 px advance gap (spec §2 best guess: 14 chars per 84
   });
   ```
 
-- [x] **Step 2: Run & expect FAIL** (no font modules): `mise exec -- vp run @hellotimber/phone-screen#test`
+- [x] **Step 2: Run & expect FAIL** (no font modules): `mise exec -- vp run @heywood.dev/phone-screen#test`
 - [x] **Step 3: Write `packages/phone-screen/src/font/glyphs.ts`** — actual glyph data, exactly as below (each entry is 7 rows × 5 chars; Task 4 appends more entries before the closing brace):
 
   ```ts
@@ -636,7 +636,7 @@ Nokia-style 5×7 glyphs + 1 px advance gap (spec §2 best guess: 14 chars per 84
   export { GLYPHS } from "./font/glyphs";
   ```
 
-- [x] **Step 6: Run & expect PASS:** `mise exec -- vp run @hellotimber/phone-screen#test`
+- [x] **Step 6: Run & expect PASS:** `mise exec -- vp run @heywood.dev/phone-screen#test`
 - [x] **Step 7: Commit:**
 
   ```sh
@@ -673,7 +673,7 @@ The rest of the glyph set: a–z, the punctuation set `. , : ; ! ? ' " ( ) + - *
   });
   ```
 
-- [x] **Step 2: Run & expect FAIL** (glyphs missing): `mise exec -- vp run @hellotimber/phone-screen#test`
+- [x] **Step 2: Run & expect FAIL** (glyphs missing): `mise exec -- vp run @heywood.dev/phone-screen#test`
 - [x] **Step 3: Append the new glyph entries** to the `GLYPHS` object in `packages/phone-screen/src/font/glyphs.ts` — insert this block directly before the closing `};`, exactly as written:
 
   ```ts
@@ -730,7 +730,7 @@ The rest of the glyph set: a–z, the punctuation set `. , : ; ! ? ' " ( ) + - *
     "▼": [".....", ".....", "#####", ".###.", "..#..", ".....", "....."],
   ```
 
-- [x] **Step 4: Run & expect PASS:** `mise exec -- vp run @hellotimber/phone-screen#test`
+- [x] **Step 4: Run & expect PASS:** `mise exec -- vp run @heywood.dev/phone-screen#test`
 - [x] **Step 5: Commit:**
 
   ```sh
@@ -848,7 +848,7 @@ The rest of the glyph set: a–z, the punctuation set `. , : ; ! ? ' " ( ) + - *
 
   > Note: the third test's expected art derives mechanically: a 7×9 filled rect with the `I` glyph (`.###.`/`..#..`…) punched out in color 0 at offset (1,1). If the assertion fails, print `regionToArt(fb, 0, 0, 7, 9)` and check it against the `I` art — do not silently accept the actual output.
 
-- [x] **Step 2: Run & expect FAIL** (`drawText` is not a function): `mise exec -- vp run @hellotimber/phone-screen#test`
+- [x] **Step 2: Run & expect FAIL** (`drawText` is not a function): `mise exec -- vp run @heywood.dev/phone-screen#test`
 - [x] **Step 3: Add the text methods to `packages/phone-screen/src/framebuffer.ts`.** First extend the imports at the top of the file:
 
   ```ts
@@ -895,7 +895,7 @@ The rest of the glyph set: a–z, the punctuation set `. , : ; ! ? ' " ( ) + - *
     }
   ```
 
-- [x] **Step 4: Run & expect PASS:** `mise exec -- vp run @hellotimber/phone-screen#test`
+- [x] **Step 4: Run & expect PASS:** `mise exec -- vp run @heywood.dev/phone-screen#test`
 - [x] **Step 5: Commit:**
 
   ```sh
@@ -1045,7 +1045,7 @@ Fixed geometry (constants in the module): rung `i` (0 = bottom) occupies `y = 27
   });
   ```
 
-- [x] **Step 2: Run & expect FAIL** (no `src/icons/status.ts`): `mise exec -- vp run @hellotimber/phone-screen#test`
+- [x] **Step 2: Run & expect FAIL** (no `src/icons/status.ts`): `mise exec -- vp run @heywood.dev/phone-screen#test`
 - [x] **Step 3: Write `packages/phone-screen/src/icons/status.ts`:**
 
   ```ts
@@ -1122,7 +1122,7 @@ Fixed geometry (constants in the module): rung `i` (0 = bottom) occupies `y = 27
   } from "./icons/status";
   ```
 
-- [x] **Step 5: Run & expect PASS:** `mise exec -- vp run @hellotimber/phone-screen#test`
+- [x] **Step 5: Run & expect PASS:** `mise exec -- vp run @heywood.dev/phone-screen#test`
 - [x] **Step 6: Commit:**
 
   ```sh
@@ -1198,7 +1198,7 @@ Fixed geometry (constants in the module): rung `i` (0 = bottom) occupies `y = 27
   });
   ```
 
-- [x] **Step 2: Run & expect FAIL** (no `src/icons/menu-icons.ts`): `mise exec -- vp run @hellotimber/phone-screen#test`
+- [x] **Step 2: Run & expect FAIL** (no `src/icons/menu-icons.ts`): `mise exec -- vp run @heywood.dev/phone-screen#test`
 - [x] **Step 3: Write `packages/phone-screen/src/icons/menu-icons.ts`** — first half (the file is completed in Step 4; write Steps 3+4 as ONE file in one go):
 
   ```ts
@@ -1486,7 +1486,7 @@ Fixed geometry (constants in the module): rung `i` (0 = bottom) occupies `y = 27
   export { FALLBACK_ICON, MENU_ICONS, menuIcon } from "./icons/menu-icons";
   ```
 
-- [x] **Step 6: Run & expect PASS:** `mise exec -- vp run @hellotimber/phone-screen#test`
+- [x] **Step 6: Run & expect PASS:** `mise exec -- vp run @heywood.dev/phone-screen#test`
 - [x] **Step 7: Commit:**
 
   ```sh
@@ -1599,7 +1599,7 @@ Two things land here. First, `src/render/layout.ts`: the shared zone constants a
   });
   ```
 
-- [x] **Step 2: Run & expect FAIL** (modules missing): `mise exec -- vp run @hellotimber/phone-screen#test`
+- [x] **Step 2: Run & expect FAIL** (modules missing): `mise exec -- vp run @heywood.dev/phone-screen#test`
 - [x] **Step 3: Write `packages/phone-screen/src/render/layout.ts`:**
 
   ```ts
@@ -1746,7 +1746,7 @@ Two things land here. First, `src/render/layout.ts`: the shared zone constants a
 - [x] **Step 5: Write `packages/phone-screen/src/render/boot.ts`:**
 
   ```ts
-  import type { ScreenModel } from "@hellotimber/phone-core";
+  import type { ScreenModel } from "@heywood.dev/phone-core";
   import { FONT, textWidth } from "../font/font";
   import type { Framebuffer } from "../framebuffer";
   import { HANDS_FRAMES } from "../icons/boot";
@@ -1797,7 +1797,7 @@ Two things land here. First, `src/render/layout.ts`: the shared zone constants a
   } from "./render/layout";
   ```
 
-- [x] **Step 7: Run & expect PASS:** `mise exec -- vp run @hellotimber/phone-screen#test`
+- [x] **Step 7: Run & expect PASS:** `mise exec -- vp run @heywood.dev/phone-screen#test`
 - [x] **Step 8: Commit:**
 
   ```sh
@@ -1823,7 +1823,7 @@ Spec §4, exactly four elements: operator name (the 2×-scaled "larger/bolder va
 
   ```ts
   import { describe, expect, it } from "vite-plus/test";
-  import type { ScreenModel } from "@hellotimber/phone-core";
+  import type { ScreenModel } from "@heywood.dev/phone-core";
   import { FONT, textWidth } from "../src/font/font";
   import { Framebuffer } from "../src/framebuffer";
   import { renderStandby } from "../src/render/standby";
@@ -1887,11 +1887,11 @@ Spec §4, exactly four elements: operator name (the 2×-scaled "larger/bolder va
   });
   ```
 
-- [x] **Step 2: Run & expect FAIL** (no `src/render/standby.ts`): `mise exec -- vp run @hellotimber/phone-screen#test`
+- [x] **Step 2: Run & expect FAIL** (no `src/render/standby.ts`): `mise exec -- vp run @heywood.dev/phone-screen#test`
 - [x] **Step 3: Write `packages/phone-screen/src/render/standby.ts`:**
 
   ```ts
-  import type { ScreenModel } from "@hellotimber/phone-core";
+  import type { ScreenModel } from "@heywood.dev/phone-core";
   import { FONT } from "../font/font";
   import type { Framebuffer } from "../framebuffer";
   import { drawBatteryLevel, drawSignalLevel } from "../icons/status";
@@ -1923,7 +1923,7 @@ Spec §4, exactly four elements: operator name (the 2×-scaled "larger/bolder va
   export { renderStandby } from "./render/standby";
   ```
 
-- [x] **Step 5: Run & expect PASS:** `mise exec -- vp run @hellotimber/phone-screen#test`
+- [x] **Step 5: Run & expect PASS:** `mise exec -- vp run @heywood.dev/phone-screen#test`
 - [x] **Step 6: Commit:**
 
   ```sh
@@ -1949,7 +1949,7 @@ Spec §5 presentation: one top-level menu at a time as a full-screen page — me
 
   ```ts
   import { describe, expect, it } from "vite-plus/test";
-  import type { ScreenModel } from "@hellotimber/phone-core";
+  import type { ScreenModel } from "@heywood.dev/phone-core";
   import { FONT } from "../src/font/font";
   import { Framebuffer } from "../src/framebuffer";
   import { menuIcon } from "../src/icons/menu-icons";
@@ -2025,11 +2025,11 @@ Spec §5 presentation: one top-level menu at a time as a full-screen page — me
   });
   ```
 
-- [x] **Step 2: Run & expect FAIL** (no `src/render/carousel.ts`): `mise exec -- vp run @hellotimber/phone-screen#test`
+- [x] **Step 2: Run & expect FAIL** (no `src/render/carousel.ts`): `mise exec -- vp run @heywood.dev/phone-screen#test`
 - [x] **Step 3: Write `packages/phone-screen/src/render/carousel.ts`:**
 
   ```ts
-  import type { ScreenModel } from "@hellotimber/phone-core";
+  import type { ScreenModel } from "@heywood.dev/phone-core";
   import { FONT } from "../font/font";
   import type { Framebuffer } from "../framebuffer";
   import { menuIcon } from "../icons/menu-icons";
@@ -2058,7 +2058,7 @@ Spec §5 presentation: one top-level menu at a time as a full-screen page — me
   export { renderCarousel } from "./render/carousel";
   ```
 
-- [x] **Step 5: Run & expect PASS:** `mise exec -- vp run @hellotimber/phone-screen#test`
+- [x] **Step 5: Run & expect PASS:** `mise exec -- vp run @heywood.dev/phone-screen#test`
 - [x] **Step 6: Commit:**
 
   ```sh
@@ -2084,7 +2084,7 @@ Lists (submenus, item lists): title row top, up to 3 item rows, the selected ite
 
   ```ts
   import { describe, expect, it } from "vite-plus/test";
-  import type { ScreenModel } from "@hellotimber/phone-core";
+  import type { ScreenModel } from "@heywood.dev/phone-core";
   import { FONT } from "../src/font/font";
   import { Framebuffer } from "../src/framebuffer";
   import { renderList, renderReader } from "../src/render/list";
@@ -2203,11 +2203,11 @@ Lists (submenus, item lists): title row top, up to 3 item rows, the selected ite
   });
   ```
 
-- [x] **Step 2: Run & expect FAIL** (no `src/render/list.ts`): `mise exec -- vp run @hellotimber/phone-screen#test`
+- [x] **Step 2: Run & expect FAIL** (no `src/render/list.ts`): `mise exec -- vp run @heywood.dev/phone-screen#test`
 - [x] **Step 3: Write `packages/phone-screen/src/render/list.ts`:**
 
   ```ts
-  import type { ScreenModel } from "@hellotimber/phone-core";
+  import type { ScreenModel } from "@heywood.dev/phone-core";
   import { FONT } from "../font/font";
   import type { Framebuffer } from "../framebuffer";
   import { drawScrollIndicator, drawSoftkey, drawTitle, truncate } from "./layout";
@@ -2269,7 +2269,7 @@ Lists (submenus, item lists): title row top, up to 3 item rows, the selected ite
   export { renderList, renderReader } from "./render/list";
   ```
 
-- [x] **Step 5: Run & expect PASS:** `mise exec -- vp run @hellotimber/phone-screen#test`
+- [x] **Step 5: Run & expect PASS:** `mise exec -- vp run @heywood.dev/phone-screen#test`
 - [x] **Step 6: Commit:**
 
   ```sh
@@ -2296,7 +2296,7 @@ Editor (spec §2/§6): title top-left, the input-mode indicator (`abc`/`Abc`/`12
 
   ```ts
   import { describe, expect, it } from "vite-plus/test";
-  import type { ScreenModel } from "@hellotimber/phone-core";
+  import type { ScreenModel } from "@heywood.dev/phone-core";
   import { FONT, textWidth } from "../src/font/font";
   import { Framebuffer } from "../src/framebuffer";
   import { renderConfirm, renderEditor } from "../src/render/editor";
@@ -2412,11 +2412,11 @@ Editor (spec §2/§6): title top-left, the input-mode indicator (`abc`/`Abc`/`12
   });
   ```
 
-- [x] **Step 2: Run & expect FAIL** (modules missing): `mise exec -- vp run @hellotimber/phone-screen#test`
+- [x] **Step 2: Run & expect FAIL** (modules missing): `mise exec -- vp run @heywood.dev/phone-screen#test`
 - [x] **Step 3: Write `packages/phone-screen/src/render/editor.ts`:**
 
   ```ts
-  import type { ScreenModel } from "@hellotimber/phone-core";
+  import type { ScreenModel } from "@heywood.dev/phone-core";
   import { FONT } from "../font/font";
   import type { Framebuffer } from "../framebuffer";
   import { drawSoftkey, drawTextRight, LINE_CHARS, truncate, wrapText } from "./layout";
@@ -2471,7 +2471,7 @@ Editor (spec §2/§6): title top-left, the input-mode indicator (`abc`/`Abc`/`12
 - [x] **Step 4: Write `packages/phone-screen/src/render/index.ts`** — the dispatcher:
 
   ```ts
-  import type { ScreenModel } from "@hellotimber/phone-core";
+  import type { ScreenModel } from "@heywood.dev/phone-core";
   import type { Framebuffer } from "../framebuffer";
   import { renderBoot } from "./boot";
   import { renderCarousel } from "./carousel";
@@ -2527,7 +2527,7 @@ Editor (spec §2/§6): title top-left, the input-mode indicator (`abc`/`Abc`/`12
   export type { RenderOptions } from "./render";
   ```
 
-- [x] **Step 6: Run & expect PASS:** `mise exec -- vp run @hellotimber/phone-screen#test`
+- [x] **Step 6: Run & expect PASS:** `mise exec -- vp run @heywood.dev/phone-screen#test`
 - [x] **Step 7: Commit:**
 
   ```sh
@@ -2554,7 +2554,7 @@ The VISION.md contract surface, verbatim (`ScreenRenderer` with `canvas`/`render
   ```ts
   // @vitest-environment jsdom
   import { afterEach, describe, expect, it, vi } from "vite-plus/test";
-  import type { ScreenModel } from "@hellotimber/phone-core";
+  import type { ScreenModel } from "@heywood.dev/phone-core";
   import { createScreenRenderer } from "../src/renderer";
 
   interface FakeImageData {
@@ -2674,11 +2674,11 @@ The VISION.md contract surface, verbatim (`ScreenRenderer` with `canvas`/`render
   });
   ```
 
-- [x] **Step 2: Run & expect FAIL** (no `src/renderer.ts`): `mise exec -- vp run @hellotimber/phone-screen#test`
+- [x] **Step 2: Run & expect FAIL** (no `src/renderer.ts`): `mise exec -- vp run @heywood.dev/phone-screen#test`
 - [x] **Step 3: Write `packages/phone-screen/src/renderer.ts`:**
 
   ```ts
-  import type { ScreenModel } from "@hellotimber/phone-core";
+  import type { ScreenModel } from "@heywood.dev/phone-core";
   import { Framebuffer } from "./framebuffer";
   import { renderScreen } from "./render";
 
@@ -2779,7 +2779,7 @@ The VISION.md contract surface, verbatim (`ScreenRenderer` with `canvas`/`render
   export type { ScreenRenderer, ScreenRendererOptions } from "./renderer";
   ```
 
-- [x] **Step 5: Run & expect PASS:** `mise exec -- vp run @hellotimber/phone-screen#test` (the jsdom file runs in jsdom via its docblock; everything else stays in node)
+- [x] **Step 5: Run & expect PASS:** `mise exec -- vp run @heywood.dev/phone-screen#test` (the jsdom file runs in jsdom via its docblock; everything else stays in node)
 - [x] **Step 6: Run `mise exec -- vp check --fix`** — expect pass (fix any reported lint nits without changing behavior).
 - [x] **Step 7: Commit:**
 
@@ -2799,22 +2799,22 @@ The VISION.md contract surface, verbatim (`ScreenRenderer` with `canvas`/`render
 
 **Steps**
 
-- [x] **Step 1: Run the package suite:** `mise exec -- vp run @hellotimber/phone-screen#test` — expect ALL tests green.
+- [x] **Step 1: Run the package suite:** `mise exec -- vp run @heywood.dev/phone-screen#test` — expect ALL tests green.
 - [x] **Step 2: Run the workspace suite:** `mise exec -- vp run -r test` — expect green (other packages' suites must be unaffected).
 - [x] **Step 3: Run `mise exec -- vp check --fix`** — expect pass.
 - [x] **Step 4: Write `packages/phone-screen/README.md`** (standalone usage — rule: every package works outside this repo):
 
   ````md
-  # @hellotimber/phone-screen
+  # @heywood.dev/phone-screen
 
-  Rasterizes a Nokia 3310 `ScreenModel` (from `@hellotimber/phone-core`, **types
+  Rasterizes a Nokia 3310 `ScreenModel` (from `@heywood.dev/phone-core`, **types
   only** — no runtime dependency) into an 84×48 monochrome framebuffer and
   presents it on a 2D canvas with the classic green LCD palette.
 
   ## Usage
 
   ```ts
-  import { createScreenRenderer } from "@hellotimber/phone-screen";
+  import { createScreenRenderer } from "@heywood.dev/phone-screen";
 
   const renderer = createScreenRenderer({
     scale: 1, // canvas stays 84×48; upscale with CSS image-rendering: pixelated
@@ -2844,7 +2844,7 @@ The VISION.md contract surface, verbatim (`ScreenRenderer` with `canvas`/`render
   row-major, 0/1):
 
   ```ts
-  import { FONT, Framebuffer, renderScreen } from "@hellotimber/phone-screen";
+  import { FONT, Framebuffer, renderScreen } from "@heywood.dev/phone-screen";
 
   const fb = new Framebuffer(); // 84×48
   renderScreen(

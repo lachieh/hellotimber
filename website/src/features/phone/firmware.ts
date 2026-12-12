@@ -11,7 +11,7 @@ import {
   type FirmwareNode,
   type StockFeature,
   type StockTreeNode,
-} from "@hellotimber/nokia-os";
+} from "@heywood.dev/nokia-os";
 import { CHAT } from "../contact/chat/content";
 import { CONTACT } from "../contact/content";
 import { GAMES } from "../games/content";

@@ -62,7 +62,7 @@ describe("the source check", () => {
   it("allows type imports, the game's own files and plain code", () => {
     expect(
       check(`
-        import type { GameContext } from "@hellotimber/nokia-games-sdk";
+        import type { GameContext } from "@heywood.dev/nokia-games-sdk";
         import { move } from "./engine";
         import { type State2048, spawn } from "./engine";
         export type { Direction } from "./engine";
@@ -84,7 +84,7 @@ describe("the source check", () => {
   });
 
   it("reports each kind of runtime import", () => {
-    const sdk = '"@hellotimber/nokia-games-sdk"';
+    const sdk = '"@heywood.dev/nokia-games-sdk"';
     expect(check(`import { sdk } from ${sdk};`)).toEqual([`sample.ts:1 runtime import of ${sdk}`]);
     expect(check(`import { type GameContext } from ${sdk};`)).toHaveLength(1);
     expect(check(`import ${sdk};`)).toHaveLength(1);

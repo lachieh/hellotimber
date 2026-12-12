@@ -2,7 +2,7 @@
 // the order added, each with its case as typed, in one EEPROM record (plan 15 D2). It is written
 // at once, so user words survive a power cycle (D7: a deliberate deviation from the emulator,
 // Open question 5), and Restore factory settings keeps it (UNVERIFIED).
-import type { EepromRecord } from "@hellotimber/phone-services/storage";
+import type { EepromRecord } from "@heywood.dev/phone-services/storage";
 
 export interface T9UserState {
   /** Oldest first. */

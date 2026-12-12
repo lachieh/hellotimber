@@ -1,6 +1,6 @@
 import * as stylex from "@stylexjs/stylex";
-import { media } from "@hellotimber/ui/tokens/rhythm.stylex";
-import { Nokia3310Sketch } from "@hellotimber/phone-3d/sketch";
+import { media } from "@heywood.dev/ui/tokens/rhythm.stylex";
+import { Nokia3310Sketch } from "@heywood.dev/phone-3d/sketch";
 import { ClientOnly } from "@tanstack/react-router";
 import {
   lazy,
@@ -13,9 +13,9 @@ import {
   useState,
   useSyncExternalStore,
 } from "react";
-import { StageBoundary } from "@hellotimber/browser-phone/StageBoundary";
+import { StageBoundary } from "@heywood.dev/browser-phone/StageBoundary";
 import { hasWebGL } from "./webgl";
-import { DRAWN } from "@hellotimber/browser-phone/reveal";
+import { DRAWN } from "@heywood.dev/browser-phone/reveal";
 import { getRevealFrame, playReveal, subscribeReveal } from "./reveal-player";
 import { DESK_FIT, MOBILE_FIT } from "./stage-frame";
 import { loadHomeRuntime } from "./home-runtime";

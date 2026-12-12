@@ -3,7 +3,7 @@
 // prompt shows its reciprocal, but conversions use the typed value (Task 0: Domestic 3 shows
 // Foreign 0.3333333, yet 10 In domestic is 3.3333333). This is a reproduction storage design;
 // the firmware's EEPROM representation is UNVERIFIED.
-import type { EepromRecord, RecordStore } from "@hellotimber/phone-services/storage";
+import type { EepromRecord, RecordStore } from "@heywood.dev/phone-services/storage";
 import { calculate, parseDecimal, type CalcResult } from "./decimal";
 
 export type RateDirection = "foreign" | "domestic";

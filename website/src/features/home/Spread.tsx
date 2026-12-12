@@ -1,12 +1,12 @@
-import { fields, rhythm } from "@hellotimber/ui/tokens/rhythm.stylex";
-import { type as typography } from "@hellotimber/ui/tokens/font.stylex";
+import { fields, rhythm } from "@heywood.dev/ui/tokens/rhythm.stylex";
+import { type as typography } from "@heywood.dev/ui/tokens/font.stylex";
 import * as stylex from "@stylexjs/stylex";
 import { useContext } from "react";
-import { Display, Standfirst } from "@hellotimber/ui/layout/Display";
+import { Display, Standfirst } from "@heywood.dev/ui/layout/Display";
 import { RouteLink, SpecValue } from "../shell/Link";
-import { SpecSheet, Spec } from "@hellotimber/ui/layout/SpecSheet";
-import { color } from "@hellotimber/ui/tokens/color.stylex";
-import { ease, media } from "@hellotimber/ui/tokens/rhythm.stylex";
+import { SpecSheet, Spec } from "@heywood.dev/ui/layout/SpecSheet";
+import { color } from "@heywood.dev/ui/tokens/color.stylex";
+import { ease, media } from "@heywood.dev/ui/tokens/rhythm.stylex";
 import { SectionHeading } from "./SectionDetails";
 import type { LiveStats } from "./live-stats/functions";
 import { LiveStatsRows } from "./live-stats/LiveStatsRows";
@@ -37,7 +37,7 @@ const styles = stylex.create({
 
 /** The homepage's own opening spread. Its words are this page's alone, not the site's metadata. */
 const INTRO = {
-  title: "Hellotimber",
+  title: "heywood.dev",
   standfirst: "The website of Lachlan Heywood",
   specs: [
     { label: "Model", value: "Nokia 3310" },

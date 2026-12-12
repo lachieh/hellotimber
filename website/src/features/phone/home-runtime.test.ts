@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import * as nokia from "@hellotimber/nokia-os";
+import * as nokia from "@heywood.dev/nokia-os";
 import { afterEach, expect, it, vi } from "vite-plus/test";
 import {
   getHomeRuntime,
@@ -11,16 +11,16 @@ import {
   waitForHomeGame,
 } from "./home-runtime";
 const { audioStart } = vi.hoisted(() => ({ audioStart: vi.fn() }));
-vi.mock("@hellotimber/nokia-kit/t9-english", async () => {
-  const { createT9Dictionary } = await import("@hellotimber/nokia-os");
+vi.mock("@heywood.dev/nokia-kit/t9-english", async () => {
+  const { createT9Dictionary } = await import("@heywood.dev/nokia-os");
   return { englishT9: createT9Dictionary("english", "#0\nhello\nworld") };
 });
 const lcd = vi.hoisted(() => ({
   render: vi.fn(),
   paint: undefined as undefined | ((fb: unknown, screen: unknown) => void),
 }));
-vi.mock("@hellotimber/phone-screen", async (original) => ({
-  ...(await original<typeof import("@hellotimber/phone-screen")>()),
+vi.mock("@heywood.dev/phone-screen", async (original) => ({
+  ...(await original<typeof import("@heywood.dev/phone-screen")>()),
   createScreenRenderer: ({ paint }: { paint: (fb: unknown, screen: unknown) => void }) => {
     lcd.paint = paint;
     return { canvas: document.createElement("canvas"), version: 0, render: lcd.render };
@@ -30,7 +30,7 @@ const { loadSiteGames } = vi.hoisted(() => ({
   loadSiteGames: vi.fn(async (_add: (game: unknown) => void) => {}),
 }));
 vi.mock("./games", () => ({ loadSiteGames, SITE_PACKAGES: [{ id: "2048" }] }));
-vi.mock("@hellotimber/browser-phone/stock-sound", () => ({
+vi.mock("@heywood.dev/browser-phone/stock-sound", () => ({
   WebAudioSound: class {
     muted = false;
     phoneNow = 0;
@@ -76,7 +76,7 @@ it("creates one homepage runtime on its own EEPROM, with the personas' SIM and r
   await expect(waitForHomeGame("2048")).resolves.toBe(true);
   // The site's own mute setting and the older visit's key aside, everything is the phone's.
   const keys = Object.keys(localStorage).filter(
-    (key) => key !== "nokia-os/settings" && key !== "hellotimber.settings",
+    (key) => key !== "nokia-os/settings" && key !== "heywood.dev.settings",
   );
   expect(keys.length).toBeGreaterThan(0);
   expect(keys.filter((key) => !key.startsWith(HOME_STORAGE_PREFIX))).toEqual([]);
@@ -92,7 +92,7 @@ it("reads the battery bars the site sets on every tick and repaints the standby 
   vi.stubGlobal("fetch", vi.fn());
   vi.stubGlobal("matchMedia", () => ({ matches: true }));
   vi.stubGlobal("requestIdleCallback", vi.fn());
-  const { Framebuffer } = await import("@hellotimber/phone-screen");
+  const { Framebuffer } = await import("@heywood.dev/phone-screen");
   // A fresh document: the first test left its runtime in the menu.
   vi.resetModules();
   const { loadHomeRuntime, setHomeBattery } = await import("./home-runtime");

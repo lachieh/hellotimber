@@ -1,4 +1,4 @@
-import { textWidth, type Framebuffer } from "@hellotimber/phone-screen";
+import { textWidth, type Framebuffer } from "@heywood.dev/phone-screen";
 import { STOCK_FONTS, WIDGET_SPRITES } from "../resources";
 
 /** Rows on screen; createStockPhone's `rowsWindow` and the widget lists use the same count. */

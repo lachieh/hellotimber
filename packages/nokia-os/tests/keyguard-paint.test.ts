@@ -1,14 +1,14 @@
 // The keyguard's screens (plan 25 Task 6) painted against every distinct image of the keyguard
 // goldens they cover, through the stock widget painter (`paintWidget`).
-import type { ScreenModel } from "@hellotimber/phone-core";
-import { Framebuffer } from "@hellotimber/phone-screen";
+import type { ScreenModel } from "@heywood.dev/phone-core";
+import { Framebuffer } from "@heywood.dev/phone-screen";
 import { describe, expect, it } from "vite-plus/test";
-import { paintWidget, type KeyguardModel } from "@hellotimber/nokia-kit/ui/display/widgets";
+import { paintWidget, type KeyguardModel } from "@heywood.dev/nokia-kit/ui/display/widgets";
 import {
   WIDGET_SPRITES,
   WIDGET_TIMELINE_BY_NAME,
   WIDGET_TIMELINES,
-} from "@hellotimber/nokia-kit/ui/resources";
+} from "@heywood.dev/nokia-kit/ui/resources";
 import { expectLcd } from "./support/golden.ts";
 import { goldenImage, loadGolden } from "./support/goldens.ts";
 

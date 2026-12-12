@@ -1,5 +1,5 @@
-import { parseGamePackage, validateManifest } from "@hellotimber/nokia-games-sdk";
-import { encodeBase64 } from "@hellotimber/nokia-games-sdk";
+import { parseGamePackage, validateManifest } from "@heywood.dev/nokia-games-sdk";
+import { encodeBase64 } from "@heywood.dev/nokia-games-sdk";
 import { describe, expect, it } from "vite-plus/test";
 import {
   ENGINE,

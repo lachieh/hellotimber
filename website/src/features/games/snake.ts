@@ -1,4 +1,4 @@
-import { SNAKE_KEYBOARD } from "@hellotimber/nokia-os";
+import { SNAKE_KEYBOARD } from "@heywood.dev/nokia-os";
 import { directions, keyboardGuide } from "./keyboard-guide";
 import type { GameSection } from "../sections/section";
 

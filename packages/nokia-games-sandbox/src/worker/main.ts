@@ -2,7 +2,7 @@
 // this file, the SDK included, into `src/generated/worker-runtime.ts`; the worker runs it after
 // the SES shim, which defines `lockdown`, `harden` and `Compartment` as globals.
 
-import { GameScreen, sdk, serveGame, type GamePort } from "@hellotimber/nokia-games-sdk";
+import { GameScreen, sdk, serveGame, type GamePort } from "@heywood.dev/nokia-games-sdk";
 import type {} from "ses";
 import { loadGame } from "./load";
 

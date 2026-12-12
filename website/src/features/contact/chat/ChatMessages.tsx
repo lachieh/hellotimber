@@ -1,9 +1,9 @@
 import { useEffect, useRef, useSyncExternalStore } from "react";
 import * as stylex from "@stylexjs/stylex";
-import { InkLabel } from "@hellotimber/ui/layout/InkLabel";
-import { rhythm } from "@hellotimber/ui/tokens/rhythm.stylex";
-import { type as typography } from "@hellotimber/ui/tokens/font.stylex";
-import { color } from "@hellotimber/ui/tokens/color.stylex";
+import { InkLabel } from "@heywood.dev/ui/layout/InkLabel";
+import { rhythm } from "@heywood.dev/ui/tokens/rhythm.stylex";
+import { type as typography } from "@heywood.dev/ui/tokens/font.stylex";
+import { color } from "@heywood.dev/ui/tokens/color.stylex";
 import { RouteLink } from "../../shell/Link";
 import { CHAT } from "./content";
 import { conversation } from "./conversation";

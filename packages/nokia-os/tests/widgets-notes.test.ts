@@ -1,6 +1,6 @@
-import { Framebuffer } from "@hellotimber/phone-screen";
+import { Framebuffer } from "@heywood.dev/phone-screen";
 import { describe, expect, it } from "vite-plus/test";
-import { paintWidget } from "@hellotimber/nokia-kit/ui/display/widgets";
+import { paintWidget } from "@heywood.dev/nokia-kit/ui/display/widgets";
 import { noteTimelineId, NOTE_STYLES, optionListNumbering, SCREENS } from "../src/firmware/stock";
 import type {
   StockLeafScreen,
@@ -12,12 +12,12 @@ import {
   WIDGET_TIMELINE_BY_NAME,
   WIDGET_TIMELINES,
   type StockWidgetTimeline,
-} from "@hellotimber/nokia-kit/ui/resources";
-import { confirmQuery } from "@hellotimber/nokia-kit/ui/widgets/confirm";
-import type { Flow, Widget } from "@hellotimber/nokia-kit/ui/widgets/flow";
-import { note, type NoteEnd } from "@hellotimber/nokia-kit/ui/widgets/note";
+} from "@heywood.dev/nokia-kit/ui/resources";
+import { confirmQuery } from "@heywood.dev/nokia-kit/ui/widgets/confirm";
+import type { Flow, Widget } from "@heywood.dev/nokia-kit/ui/widgets/flow";
+import { note, type NoteEnd } from "@heywood.dev/nokia-kit/ui/widgets/note";
 import { settingOptionList } from "../src/widgets/option-list";
-import { progress } from "@hellotimber/nokia-kit/ui/widgets/progress";
+import { progress } from "@heywood.dev/nokia-kit/ui/widgets/progress";
 import { expectLcd } from "./support/golden.ts";
 import { expectFlowTimeline, flowRig, recordFlow } from "./support/flow-rig.ts";
 import { goldenImage, loadGolden } from "./support/goldens.ts";

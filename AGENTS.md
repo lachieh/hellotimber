@@ -14,7 +14,7 @@ Before editing files for a substantial task:
 
 # AGENTS.md — Operating Manual for Implementation Agents
 
-This repo is **hellotimber**: Lachlan Heywood's portfolio website, built around a faithful,
+This repo is **heywood.dev**: Lachlan Heywood's portfolio website, built around a faithful,
 working Nokia 3310 rendered in three.js. The homepage phone runs Lachlan's own firmware (the
 stock look and behaviour with his sections as the menu); each top-level item is one route
 (`/about`, `/writing`, `/experiments`, `/contact`, `/games`) whose page and LCD read
@@ -67,23 +67,23 @@ exists for future npm publishing only; do not add `build` scripts to packages.
 ```
 website/            TanStack Start app — the ONLY place everything is wired together
 packages/
-  phone-core/       @hellotimber/phone-core   — pure-TS phone kernel, menu model and Timeline
-  phone-screen/     @hellotimber/phone-screen — LCD framebuffer, bitmap/font toolkit and canvas renderer
-  phone-3d/         @hellotimber/phone-3d     — R3F <Nokia3310/> 3D model (body, keys, screen mesh)
-  phone-services/   @hellotimber/phone-services — shared phone state: SMS, chat, phone book, SIM, telephone, call log, network port
-  nokia-kit/        @hellotimber/nokia-kit    — the modular Nokia OS: ui (widgets, painter, resources, text, sound), system, apps
-  nokia-games-sdk/  @hellotimber/nokia-games-sdk — what games and hosts share: contract, screen, sessions, replays (plan 28)
-  nokia-games/      @hellotimber/nokia-games  — first-party games (2048) and example user packages (plan 28)
-  nokia-games-sandbox/ @hellotimber/nokia-games-sandbox — browser sandbox for user games: iframe, CSP, SES worker, watchdog (plan 28)
-  nokia-doom/       @hellotimber/nokia-doom   — the Doom engine as a Wasm game package; GPL, built with zig, WAD and engine fetched (plan 34)
-  nokia-os/         @hellotimber/nokia-os     — stock v6.39 firmware engine and snapshot (menu, features, tree, goldens, demo)
-  dev-feedback/     @hellotimber/dev-feedback — dev-server feedback picker and editorial review (React, StyleX, a Vite plugin)
-  experiments/      @hellotimber/experiments — experiment metadata, mount contract and typed routes
-  browser-phone/    @hellotimber/browser-phone — browser runtime, settings and phone input shared with the emulator
-  ui/                 @hellotimber/ui — shared React and StyleX components, tokens and mounting
-  seo/                @hellotimber/seo — route head tags, JSON-LD, RSS and sitemap XML
+  phone-core/       @heywood.dev/phone-core   — pure-TS phone kernel, menu model and Timeline
+  phone-screen/     @heywood.dev/phone-screen — LCD framebuffer, bitmap/font toolkit and canvas renderer
+  phone-3d/         @heywood.dev/phone-3d     — R3F <Nokia3310/> 3D model (body, keys, screen mesh)
+  phone-services/   @heywood.dev/phone-services — shared phone state: SMS, chat, phone book, SIM, telephone, call log, network port
+  nokia-kit/        @heywood.dev/nokia-kit    — the modular Nokia OS: ui (widgets, painter, resources, text, sound), system, apps
+  nokia-games-sdk/  @heywood.dev/nokia-games-sdk — what games and hosts share: contract, screen, sessions, replays (plan 28)
+  nokia-games/      @heywood.dev/nokia-games  — first-party games (2048) and example user packages (plan 28)
+  nokia-games-sandbox/ @heywood.dev/nokia-games-sandbox — browser sandbox for user games: iframe, CSP, SES worker, watchdog (plan 28)
+  nokia-doom/       @heywood.dev/nokia-doom   — the Doom engine as a Wasm game package; GPL, built with zig, WAD and engine fetched (plan 34)
+  nokia-os/         @heywood.dev/nokia-os     — stock v6.39 firmware engine and snapshot (menu, features, tree, goldens, demo)
+  dev-feedback/     @heywood.dev/dev-feedback — dev-server feedback picker and editorial review (React, StyleX, a Vite plugin)
+  experiments/      @heywood.dev/experiments — experiment metadata, mount contract and typed routes
+  browser-phone/    @heywood.dev/browser-phone — browser runtime, settings and phone input shared with the emulator
+  ui/                 @heywood.dev/ui — shared React and StyleX components, tokens and mounting
+  seo/                @heywood.dev/seo — route head tags, JSON-LD, RSS and sitemap XML
 experiments/
-  <slug>/           @hellotimber/experiment-<slug> — four workspace experiments, discovered from website dependencies
+  <slug>/           @heywood.dev/experiment-<slug> — four workspace experiments, discovered from website dependencies
   font-secret-mask/ standalone prototype, excluded from the workspace
 tools/
   chimera-band/     Rust: renders a plan of timed events on CHIMERA voices (the Scatman experiments' stems)
@@ -104,7 +104,7 @@ use `"catalog:"` specifiers where a catalog entry exists.
 
 1. **The phone must not know about the router.** No package under `packages/` may
    depend on anything from `website/`. Phone packages have no routing concepts or
-   `@tanstack/*` dependencies. The separate `@hellotimber/experiments` contract may use
+   `@tanstack/*` dependencies. The separate `@heywood.dev/experiments` contract may use
    the framework-agnostic TanStack Router Core. The phone
    is _controlled_ through its own public API (`navigate(path)` / `subscribe(...)`);
    `website/` owns the URL↔phone bridging code.
@@ -130,7 +130,7 @@ use `"catalog:"` specifiers where a catalog entry exists.
    ```
 
    Anything else is a boundary violation. Packages import each other only by package
-   specifier (`@hellotimber/nokia-kit/ui/resources`), never by a relative path into a sibling
+   specifier (`@heywood.dev/nokia-kit/ui/resources`), never by a relative path into a sibling
    (`tests/package-boundaries.test.ts`). Inside nokia-kit, `apps/<app>` may
    import its own app, `system` and `ui`; `system` imports `ui`; `ui` imports only `ui`, phone-core
    and phone-screen (`packages/nokia-kit/tests/layers.test.ts`). `phone-3d` receives a ready-made
@@ -177,7 +177,7 @@ approves zig (through mise) as its compiler.
 
    ```json
    {
-     "name": "@hellotimber/<name>",
+     "name": "@heywood.dev/<name>",
      "version": "0.0.0",
      "private": true,
      "type": "module",
@@ -195,7 +195,7 @@ approves zig (through mise) as its compiler.
    the template from `docs/specs/integration-notes.md` §1.
 5. `mise exec -- vp install` from the repo root to link it into the workspace.
 
-The consuming side declares `"@hellotimber/<name>": "workspace:*"`.
+The consuming side declares `"@heywood.dev/<name>": "workspace:*"`.
 
 ## Stock firmware goldens (nokia-os)
 
@@ -203,9 +203,9 @@ The consuming side declares `"@hellotimber/<name>": "workspace:*"`.
 v6.39 firmware. The capture corpus (`nokia-3310/` in the main checkout, called `$REF` in
 plan 13) is gitignored and **never committed**; nothing from `$REF/extracted` is ever copied.
 
-- `vp run @hellotimber/nokia-os#import-captures <REF>` turns captures into committed text-grid
+- `vp run @heywood.dev/nokia-os#import-captures <REF>` turns captures into committed text-grid
   fixtures under `packages/nokia-os/goldens/` plus one index per plan, `goldens/index/<NN>.json`.
-- `vp run @hellotimber/nokia-os#regenerate` regenerates nokia-kit's `src/ui/resources/generated/` (fonts, icons,
+- `vp run @heywood.dev/nokia-os#regenerate` regenerates nokia-kit's `src/ui/resources/generated/` (fonts, icons,
   boot frames, status art, widgets, game modules, sounds) from those goldens; the generators
   find nokia-kit through its workspace link (`scripts/kit-paths.ts`).
 - Plans register dedicated modules through `PlanCaptureSet.resources.generatedModules`: each
@@ -220,8 +220,8 @@ plan 13) is gitignored and **never committed**; nothing from `$REF/extracted` is
 `/experiments/scatman` (twelve 3310s) and `/experiments/scatman-chimera` (eight of CHIMERA's own
 3D heads) play audio rendered from their scores in `experiments/scatman/src/score/` and
 `experiments/scatman-chimera/src/score.ts`. After changing a score, rerun
-`mise exec -- vp run @hellotimber/experiment-scatman#render` or
-`mise exec -- vp run @hellotimber/experiment-scatman-chimera#render`. Both tasks need `cargo`
+`mise exec -- vp run @heywood.dev/experiment-scatman#render` or
+`mise exec -- vp run @heywood.dev/experiment-scatman-chimera#render`. Both tasks need `cargo`
 and `ffmpeg` and write to the experiment's `assets/` directory. Commit the generated assets with
 the score. The tests beside each score verify the render matches it. In the twelve-phone version
 the page plays the phone's riff live from `score/riff.ts`, which the test checks against the
@@ -298,7 +298,7 @@ knownGaps, timeoutsMs })` once and registers no other tests; it runs the goldens
    outputs use multiple declarations. Keep one export block per module in nokia-kit's `src/ui/resources/index.ts`.
    Never hand-edit generated files or add plan-specific output cases to shared extraction.
    Shared generated resources remain outputs of every contributing plan's goldens. On a merge conflict there, take either side, merge the inputs, then run
-   `mise exec -- vp run @hellotimber/nokia-os#regenerate` (deterministic; the resources test fails
+   `mise exec -- vp run @heywood.dev/nokia-os#regenerate` (deterministic; the resources test fails
    while a file differs from what it writes). Conflicts in `goldens/index/<NN>.json` only arise
    within one plan: rerun `import-captures`.
 5. **Specs:** firmware facts go in `docs/specs/stock/<area>.md` (foundation, menu-depth,

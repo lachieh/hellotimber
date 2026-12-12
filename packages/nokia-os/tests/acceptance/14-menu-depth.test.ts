@@ -1,7 +1,7 @@
 // Plan 14's acceptance (docs/plans/14-menu-depth-and-stock-widgets.md "Coverage guard", Task
 // 13): the generated tree goldens run the generic tree scenario (tests/support/acceptance.ts);
 // the Task 0 probes (S7) run the hand-written scenarios below.
-import type { PhoneKey } from "@hellotimber/phone-core";
+import type { PhoneKey } from "@heywood.dev/phone-core";
 import { StockEeprom } from "../../src/firmware/eeprom";
 import { createStockSettings } from "../../src/firmware/settings";
 import { acceptancePlan, type Scenario } from "../support/acceptance.ts";

@@ -1,7 +1,7 @@
 import { formatDate } from "../sections/date";
 import type { ReactNode } from "react";
-import { fields, rhythm } from "@hellotimber/ui/tokens/rhythm.stylex";
-import { type as typography } from "@hellotimber/ui/tokens/font.stylex";
+import { fields, rhythm } from "@heywood.dev/ui/tokens/rhythm.stylex";
+import { type as typography } from "@heywood.dev/ui/tokens/font.stylex";
 import type { PageBlock, Section } from "../sections/section";
 import * as stylex from "@stylexjs/stylex";
 import {
@@ -12,15 +12,15 @@ import {
   EntryDate,
   EntryWhen,
   EntryBody,
-} from "@hellotimber/ui/layout/DatedEntries";
-import { Kbd } from "@hellotimber/ui/controls/Kbd";
+} from "@heywood.dev/ui/layout/DatedEntries";
+import { Kbd } from "@heywood.dev/ui/controls/Kbd";
 import { PageLink, RouteLink, SpecValue, TextLink } from "../shell/Link";
-import { RuledList, RuledItem } from "@hellotimber/ui/layout/RuledList";
-import { SpecSheet, Spec } from "@hellotimber/ui/layout/SpecSheet";
-import { color } from "@hellotimber/ui/tokens/color.stylex";
-import { media } from "@hellotimber/ui/tokens/rhythm.stylex";
+import { RuledList, RuledItem } from "@heywood.dev/ui/layout/RuledList";
+import { SpecSheet, Spec } from "@heywood.dev/ui/layout/SpecSheet";
+import { color } from "@heywood.dev/ui/tokens/color.stylex";
+import { media } from "@heywood.dev/ui/tokens/rhythm.stylex";
 import { SectionHeading } from "./SectionDetails";
-import { InkLabel } from "@hellotimber/ui/layout/InkLabel";
+import { InkLabel } from "@heywood.dev/ui/layout/InkLabel";
 
 const styles = stylex.create({
   page: {

@@ -8,7 +8,7 @@ import {
   type GameStart,
   type RemoteGameOptions,
   type RemoteGameSession,
-} from "@hellotimber/nokia-games-sdk";
+} from "@heywood.dev/nokia-games-sdk";
 import { GAME_WORKER_SOURCE } from "../../src/worker-source";
 import { connectNodeWorker } from "./node-worker";
 

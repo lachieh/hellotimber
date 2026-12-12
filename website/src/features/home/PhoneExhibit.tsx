@@ -1,9 +1,9 @@
-import { rhythm } from "@hellotimber/ui/tokens/rhythm.stylex";
-import { type as typography } from "@hellotimber/ui/tokens/font.stylex";
+import { rhythm } from "@heywood.dev/ui/tokens/rhythm.stylex";
+import { type as typography } from "@heywood.dev/ui/tokens/font.stylex";
 import * as stylex from "@stylexjs/stylex";
-import { color } from "@hellotimber/ui/tokens/color.stylex";
-import { media, page } from "@hellotimber/ui/tokens/rhythm.stylex";
-import { HANDSET } from "@hellotimber/phone-3d/sketch";
+import { color } from "@heywood.dev/ui/tokens/color.stylex";
+import { media, page } from "@heywood.dev/ui/tokens/rhythm.stylex";
+import { HANDSET } from "@heywood.dev/phone-3d/sketch";
 import { ClientOnly } from "@tanstack/react-router";
 import { Suspense, useEffect, useState } from "react";
 import { ScreenMirror } from "../phone/components/ScreenMirror";

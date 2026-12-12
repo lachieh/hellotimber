@@ -6,7 +6,7 @@ import { expect, it, vi } from "vite-plus/test";
 import { GoldenViewer } from "./GoldenViewer";
 import { GOLDEN_CHOICES } from "./goldens";
 
-vi.mock("@hellotimber/phone-screen", () => ({
+vi.mock("@heywood.dev/phone-screen", () => ({
   createScreenRenderer: () => ({ canvas: document.createElement("canvas"), render: vi.fn() }),
 }));
 

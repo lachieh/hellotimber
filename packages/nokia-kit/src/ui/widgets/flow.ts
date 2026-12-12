@@ -1,6 +1,6 @@
 // The stock widget host (plan 14 D1): a nokia-os application that runs a small stack of widgets
 // (an option list, the note it replaces itself with, a query it pushes) and paints the top one.
-import { PhoneApplication } from "@hellotimber/phone-core";
+import { PhoneApplication } from "@heywood.dev/phone-core";
 import type {
   ApplicationContext,
   MenuIndicator,
@@ -9,8 +9,8 @@ import type {
   PhoneKey,
   ScreenModel,
   ShortcutLevel,
-} from "@hellotimber/phone-core";
-import { Framebuffer } from "@hellotimber/phone-screen";
+} from "@heywood.dev/phone-core";
+import { Framebuffer } from "@heywood.dev/phone-screen";
 import { paintWidget, type WidgetModel } from "../display/widgets";
 import { attachDescription, describeWidget } from "../display/describe";
 

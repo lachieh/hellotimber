@@ -1,6 +1,6 @@
 // Plan 32 Phase 1: the host's signal and battery ports leave the captured standby alone by default.
-import type { Phone, StatusLevel } from "@hellotimber/phone-core";
-import { Framebuffer } from "@hellotimber/phone-screen";
+import type { Phone, StatusLevel } from "@heywood.dev/phone-core";
+import { Framebuffer } from "@heywood.dev/phone-screen";
 import { describe, expect, it } from "vite-plus/test";
 import { createStockPhone, paintStockScreen, type StockPhoneConfig } from "../src/index";
 import { expectLcd } from "./support/golden.ts";

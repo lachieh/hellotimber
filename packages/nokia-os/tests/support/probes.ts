@@ -6,7 +6,7 @@
 //
 // Timing: the timeline is anchored on the trigger key and compared by the fidelity standard
 // (golden.ts, AGENTS.md). Pixels are always exact.
-import type { PhoneKey } from "@hellotimber/phone-core";
+import type { PhoneKey } from "@heywood.dev/phone-core";
 import { expect } from "vite-plus/test";
 import { expectLcd, expectTimeline, FRAME_MS, lcdMismatch } from "./golden.ts";
 import { goldenImage, loadGolden } from "./goldens.ts";

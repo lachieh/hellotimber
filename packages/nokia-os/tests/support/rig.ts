@@ -1,9 +1,9 @@
 // A stock phone driven on a virtual clock, for acceptance scenarios against timeline goldens
 // (plan 13 "Scenario harness and coverage guard").
-import type { PhoneKey, ScreenModel } from "@hellotimber/phone-core";
-import { Framebuffer } from "@hellotimber/phone-screen";
-import { WELCOME_NOTE_KEY } from "@hellotimber/nokia-kit/system/boot";
-import { PHONE_SECURITY_KEY } from "@hellotimber/nokia-kit/system/security";
+import type { PhoneKey, ScreenModel } from "@heywood.dev/phone-core";
+import { Framebuffer } from "@heywood.dev/phone-screen";
+import { WELCOME_NOTE_KEY } from "@heywood.dev/nokia-kit/system/boot";
+import { PHONE_SECURITY_KEY } from "@heywood.dev/nokia-kit/system/security";
 import { StockEeprom } from "../../src/firmware/eeprom";
 import {
   createStockPhoneWith,

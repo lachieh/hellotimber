@@ -1,7 +1,7 @@
 // The phone's sounder (plan 16 D5): the stock firmware's use of the buzzer, the tone generator
 // and the vibrator, over one sequencer and the phone's settings. The phone wrapper tells it about
 // keys and power; widgets reach it through `LeafBinder` (previews, note tones).
-import type { PhoneKey } from "@hellotimber/phone-core";
+import type { PhoneKey } from "@heywood.dev/phone-core";
 import type { StockCue, StockCueSink } from "./cues";
 import type { StockSettings } from "./settings";
 import { LEVEL_REPEAT } from "../ui/widgets/key-repeat";

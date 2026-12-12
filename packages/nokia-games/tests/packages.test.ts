@@ -7,7 +7,7 @@ import {
   parseReplay,
   sdk,
   type GameFactory,
-} from "@hellotimber/nokia-games-sdk";
+} from "@heywood.dev/nokia-games-sdk";
 import { describe, expect, it } from "vite-plus/test";
 import {
   DOT_MODULE_FILE,
@@ -76,7 +76,7 @@ describe("the 2048 package's script", () => {
   it("has no import, no require and no SDK path", () => {
     expect(script).not.toMatch(/\bimport\b/);
     expect(script).not.toMatch(/\brequire\b/);
-    expect(script).not.toMatch(/@hellotimber|nokia-games-sdk|node_modules/);
+    expect(script).not.toMatch(/@heywood\.dev|nokia-games-sdk|node_modules/);
   });
 
   it("holds nothing a SES compartment refuses to evaluate", () => {

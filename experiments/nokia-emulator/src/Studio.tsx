@@ -1,14 +1,14 @@
 import * as stylex from "@stylexjs/stylex";
-import { instrumentStyles } from "@hellotimber/ui/controls/instrument";
+import { instrumentStyles } from "@heywood.dev/ui/controls/instrument";
 import { useFrame } from "@react-three/fiber";
-import { PhoneStage, type Nokia3310Key } from "@hellotimber/phone-3d";
-import { Nokia3310Sketch } from "@hellotimber/phone-3d/sketch";
+import { PhoneStage, type Nokia3310Key } from "@heywood.dev/phone-3d";
+import { Nokia3310Sketch } from "@heywood.dev/phone-3d/sketch";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import * as THREE from "three";
-import type { StageDrift } from "@hellotimber/phone-3d";
-import { attachKeyboard } from "@hellotimber/browser-phone/keyboard";
-import { REVEAL_MS, revealAt, WIPE_MS } from "@hellotimber/browser-phone/reveal";
-import type { PhoneRuntime } from "@hellotimber/browser-phone/runtime";
+import type { StageDrift } from "@heywood.dev/phone-3d";
+import { attachKeyboard } from "@heywood.dev/browser-phone/keyboard";
+import { REVEAL_MS, revealAt, WIPE_MS } from "@heywood.dev/browser-phone/reveal";
+import type { PhoneRuntime } from "@heywood.dev/browser-phone/runtime";
 import type { Emulator } from "./emulator";
 import { shadowUnder } from "./floor-shadow";
 import {

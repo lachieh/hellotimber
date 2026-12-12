@@ -1,6 +1,6 @@
 // Re-runs every generator whose inputs are committed (goldens, scripts' tables), in order:
 //
-//   mise exec -- vp run @hellotimber/nokia-os#regenerate
+//   mise exec -- vp run @heywood.dev/nokia-os#regenerate
 //
 // Generated files are shared outputs harvested across every plan's goldens: a merge conflict in
 // one is resolved by taking either side and running this (after the inputs merged). Each

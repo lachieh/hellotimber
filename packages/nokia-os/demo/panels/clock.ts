@@ -2,7 +2,7 @@
 // +10 min, +1 h, reset), so alarms, reminders and the countdown can be tried without waiting. The
 // phone reads it as its real-time clock (`StockPhoneConfig.clock`/`date`) on every tick; the
 // status line shows it and logs the alerts (a screen over standby that keeps the path `standby`).
-import type { ScreenModel } from "@hellotimber/phone-core";
+import type { ScreenModel } from "@heywood.dev/phone-core";
 import { html, type DemoPanel } from "../panel";
 
 /** How many alerts the status line lists. */

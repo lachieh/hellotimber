@@ -2,21 +2,21 @@
 // characters typed at standby, the `*` cycle and its commit, C and held C, ▲/▼ cycling the soft
 // key (`Call`, `Save`, `Convert`), held `1` (the voice mailbox), `#` answering location numbers
 // and codes at once, DTMF while a key is held, and Call.
-import type { PhoneKey } from "@hellotimber/phone-core";
+import type { PhoneKey } from "@heywood.dev/phone-core";
 import {
   appendDial,
   DIAL_CYCLE,
   immediateCode,
   starCycle,
-} from "@hellotimber/phone-services/calls/dial-string";
+} from "@heywood.dev/phone-services/calls/dial-string";
 import type {
   DialEntryModel,
   StandbyDrawModel,
   WidgetModel,
-} from "@hellotimber/nokia-kit/ui/display/widgets";
-import type { StockSounder } from "@hellotimber/nokia-kit/system/sounder";
-import type { Flow, Widget } from "@hellotimber/nokia-kit/ui/widgets/flow";
-import { LEVEL_REPEAT } from "@hellotimber/nokia-kit/ui/widgets/key-repeat";
+} from "@heywood.dev/nokia-kit/ui/display/widgets";
+import type { StockSounder } from "@heywood.dev/nokia-kit/system/sounder";
+import type { Flow, Widget } from "@heywood.dev/nokia-kit/ui/widgets/flow";
+import { LEVEL_REPEAT } from "@heywood.dev/nokia-kit/ui/widgets/key-repeat";
 
 /**
  * The entry's timings, from its first redraw (the key's latency is not reproduced): the `*`

@@ -2,30 +2,30 @@
 // page opens a flow of stock widgets read from the tree and the firmware's tables (`firmware.ts`), a
 // screen a feature implements, or the placeholder of the plan that owns it. Timelines and layouts are resolved when the menu is built, so a missing binding fails
 // there and names its node.
-import { PhoneApplication } from "@hellotimber/phone-core";
+import { PhoneApplication } from "@heywood.dev/phone-core";
 import type {
   ApplicationContext,
   PhoneApplicationSession,
   PhoneKey,
-} from "@hellotimber/phone-core";
-import type { StockWidgetTimeline } from "@hellotimber/nokia-kit/ui/resources";
-import { confirmQuery } from "@hellotimber/nokia-kit/ui/widgets/confirm";
+} from "@heywood.dev/phone-core";
+import type { StockWidgetTimeline } from "@heywood.dev/nokia-kit/ui/resources";
+import { confirmQuery } from "@heywood.dev/nokia-kit/ui/widgets/confirm";
 import {
   StockFlowApplication,
   type Flow,
   type Widget,
-} from "@hellotimber/nokia-kit/ui/widgets/flow";
-import { infoPages, type InfoPage } from "@hellotimber/nokia-kit/ui/widgets/info-pages";
-import { infoScreen } from "@hellotimber/nokia-kit/ui/widgets/info-screen";
+} from "@heywood.dev/nokia-kit/ui/widgets/flow";
+import { infoPages, type InfoPage } from "@heywood.dev/nokia-kit/ui/widgets/info-pages";
+import { infoScreen } from "@heywood.dev/nokia-kit/ui/widgets/info-screen";
 import { levelBar } from "../widgets/level-bar";
 import { multiSelect } from "../widgets/multi-select";
-import { note, type NoteEnd, type NoteOptions } from "@hellotimber/nokia-kit/ui/widgets/note";
+import { note, type NoteEnd, type NoteOptions } from "@heywood.dev/nokia-kit/ui/widgets/note";
 import { OptionListWidget } from "../widgets/option-list";
-import { progress } from "@hellotimber/nokia-kit/ui/widgets/progress";
-import { shortcutChoice } from "@hellotimber/nokia-kit/ui/widgets/shortcut-choice";
-import { promptFromLayout, type PromptLayout } from "@hellotimber/nokia-kit/ui/widgets/prompt";
-import { splashIntro } from "@hellotimber/nokia-kit/ui/widgets/splash";
-import { textPages } from "@hellotimber/nokia-kit/ui/widgets/text-pages";
+import { progress } from "@heywood.dev/nokia-kit/ui/widgets/progress";
+import { shortcutChoice } from "@heywood.dev/nokia-kit/ui/widgets/shortcut-choice";
+import { promptFromLayout, type PromptLayout } from "@heywood.dev/nokia-kit/ui/widgets/prompt";
+import { splashIntro } from "@heywood.dev/nokia-kit/ui/widgets/splash";
+import { textPages } from "@heywood.dev/nokia-kit/ui/widgets/text-pages";
 import { composerOf } from "./features/composer";
 import type { LeadEntry, ScreenPlace, StockServices } from "./features/feature";
 import type {
@@ -38,9 +38,9 @@ import type {
 } from "./generated/stock-tree";
 import type { Firmware } from "./firmware";
 import { PlaceholderApplication } from "./placeholder";
-import { timelineById, timelineByName } from "@hellotimber/nokia-kit/ui/timelines";
+import { timelineById, timelineByName } from "@heywood.dev/nokia-kit/ui/timelines";
 import { settingKey, slugOf } from "./tree";
-import type { StockSounder } from "@hellotimber/nokia-kit/system/sounder";
+import type { StockSounder } from "@heywood.dev/nokia-kit/system/sounder";
 
 /** The soft key of Instructions pages (P12; the tree records only their text). */
 const TEXT_PAGES_SOFTKEY = "More";

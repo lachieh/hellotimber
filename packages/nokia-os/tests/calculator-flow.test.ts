@@ -1,17 +1,17 @@
 // Plan 20 Task 6: the calculator's widgets as a stock flow (D4, D5, D7, D8) and node 9 on the
 // stock phone. Pixels come from the calculator painter (its goldens: tests/calculator-paint).
-import type { PhoneKey } from "@hellotimber/phone-core";
-import { Framebuffer } from "@hellotimber/phone-screen";
+import type { PhoneKey } from "@heywood.dev/phone-core";
+import { Framebuffer } from "@heywood.dev/phone-screen";
 import { describe, expect, it } from "vite-plus/test";
-import { CalculatorRate } from "@hellotimber/nokia-kit/apps/calculator/rate";
-import { paintWidget, type WidgetModel } from "@hellotimber/nokia-kit/ui/display/widgets";
+import { CalculatorRate } from "@heywood.dev/nokia-kit/apps/calculator/rate";
+import { paintWidget, type WidgetModel } from "@heywood.dev/nokia-kit/ui/display/widgets";
 import { createMemoryStorage, StockEeprom } from "../src/firmware/eeprom";
-import { timelineById, timelineByName } from "@hellotimber/nokia-kit/ui/timelines";
+import { timelineById, timelineByName } from "@heywood.dev/nokia-kit/ui/timelines";
 import {
   CALCULATOR_HOLD_MS,
   calculator,
   type CalculatorServices,
-} from "@hellotimber/nokia-kit/apps/calculator/widget";
+} from "@heywood.dev/nokia-kit/apps/calculator/widget";
 import { flowRig, type FlowRig } from "./support/flow-rig.ts";
 import { FRAME_MS } from "./support/golden.ts";
 import { play } from "./support/calculator.ts";

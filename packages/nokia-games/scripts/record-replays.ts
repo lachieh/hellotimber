@@ -3,7 +3,7 @@
 // game. An input file is a replay's header (start, `input`, `until`, `note`); a replay copied
 // from the demo becomes a golden by saving it as `<name>.input.txt` and running this.
 //
-//   mise exec -- vp run @hellotimber/nokia-games#replays
+//   mise exec -- vp run @heywood.dev/nokia-games#replays
 import { mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -17,7 +17,7 @@ import {
   type GameManifest,
   type GameReplay,
   type GameStart,
-} from "@hellotimber/nokia-games-sdk";
+} from "@heywood.dev/nokia-games-sdk";
 import { game2048 } from "../src/index";
 import { SCROLL_KEYS, botRun, type BotOptions, type BotRun } from "./bot-2048";
 

@@ -10,7 +10,7 @@ import {
   type GameKey,
   type GameModule,
   type GameSession,
-} from "@hellotimber/nokia-games-sdk";
+} from "@heywood.dev/nokia-games-sdk";
 
 export type ToWorker =
   | { readonly type: "load"; readonly package: unknown }

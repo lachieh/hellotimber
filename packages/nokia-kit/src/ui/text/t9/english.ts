@@ -1,4 +1,4 @@
-// @hellotimber/nokia-kit/t9-english (plan 18b D5): the English T9 dictionary, built from the open
+// @heywood.dev/nokia-kit/t9-english (plan 18b D5): the English T9 dictionary, built from the open
 // word list (generated/english.ts; provenance and licence in THIRD_PARTY.md). A separate entry
 // point, so hosts load it as its own chunk (`await import(...)`) and pass it as
 // `StockPhoneConfig.t9.english`; it is indexed on its first lookup.

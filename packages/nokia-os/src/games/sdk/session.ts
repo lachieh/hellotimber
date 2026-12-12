@@ -4,7 +4,7 @@
 // shows the session's newest frame, plays its effects through the games' cue sink and writes its
 // saves. Navi and C suspend the game (or quit one that does not suspend); `over` and a failure
 // hand the screen to the stock end screens.
-import type { PhoneKey } from "@hellotimber/phone-core";
+import type { PhoneKey } from "@heywood.dev/phone-core";
 import {
   MAX_SESSION_MS,
   type GameEffect,
@@ -14,15 +14,15 @@ import {
   type GameModule,
   type GameSession,
   type GameStart,
-} from "@hellotimber/nokia-games-sdk";
+} from "@heywood.dev/nokia-games-sdk";
 import {
   GAME_FRAME_BYTES,
   gameFrame,
   type GameFrameModel,
-} from "@hellotimber/nokia-kit/ui/display/widgets/game-frame";
-import { timelineById } from "@hellotimber/nokia-kit/ui/timelines";
-import type { Flow, Widget } from "@hellotimber/nokia-kit/ui/widgets/flow";
-import { note } from "@hellotimber/nokia-kit/ui/widgets/note";
+} from "@heywood.dev/nokia-kit/ui/display/widgets/game-frame";
+import { timelineById } from "@heywood.dev/nokia-kit/ui/timelines";
+import type { Flow, Widget } from "@heywood.dev/nokia-kit/ui/widgets/flow";
+import { note } from "@heywood.dev/nokia-kit/ui/widgets/note";
 import type { StockEeprom } from "../../firmware/eeprom";
 import type { StockGames } from "../../firmware/features/games";
 import { gameOver } from "../../widgets/game-over";

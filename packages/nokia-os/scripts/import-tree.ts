@@ -1,6 +1,6 @@
 // Generate the stock menu tree data from the v6.39 crawl (plan 14 Task 3, D4, D13).
 //
-//   mise exec -- vp run @hellotimber/nokia-os#import-tree /path/to/nokia-3310
+//   mise exec -- vp run @heywood.dev/nokia-os#import-tree /path/to/nokia-3310
 //
 // Reads `$REF/captures/6.39/tree.json`, `plan14/text.json` (Task 0's OCR) and the plan 14 PNGs,
 // and writes `src/firmware/generated/stock-tree.ts` (types and data, import-free) and

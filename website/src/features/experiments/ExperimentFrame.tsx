@@ -1,9 +1,9 @@
-import { rhythm } from "@hellotimber/ui/tokens/rhythm.stylex";
-import { type as typography } from "@hellotimber/ui/tokens/font.stylex";
+import { rhythm } from "@heywood.dev/ui/tokens/rhythm.stylex";
+import { type as typography } from "@heywood.dev/ui/tokens/font.stylex";
 import * as stylex from "@stylexjs/stylex";
-import { instrument } from "@hellotimber/ui/tokens/color.stylex";
-import { instrumentFont } from "@hellotimber/ui/tokens/font.stylex";
-import { instrumentStyles } from "@hellotimber/ui/controls/instrument";
+import { instrument } from "@heywood.dev/ui/tokens/color.stylex";
+import { instrumentFont } from "@heywood.dev/ui/tokens/font.stylex";
+import { instrumentStyles } from "@heywood.dev/ui/controls/instrument";
 import { Link, useRouter } from "@tanstack/react-router";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import { useEffect, useState, type MouseEvent, type ReactNode } from "react";

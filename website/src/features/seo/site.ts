@@ -1,6 +1,6 @@
 import type { RootRouteOptions } from "@tanstack/react-router";
 import globalCss from "../../app/global.css?url";
-import { jsonLd, openGraphArticle, openGraphWebsite, titleAndDescription } from "@hellotimber/seo";
+import { jsonLd, openGraphArticle, openGraphWebsite, titleAndDescription } from "@heywood.dev/seo";
 import { site } from "../../app/site";
 import type { Section } from "../sections/section";
 import { postPath, type Post } from "../writing/posts";

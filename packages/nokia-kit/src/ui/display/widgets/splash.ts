@@ -1,4 +1,4 @@
-import { Framebuffer } from "@hellotimber/phone-screen";
+import { Framebuffer } from "@heywood.dev/phone-screen";
 import { WIDGET_SPRITES, type WidgetFrame } from "../../resources";
 import { paintPartial } from "./note";
 

@@ -13,7 +13,7 @@ import {
   type GameModule,
   type GameStart,
   type GameWake,
-} from "@hellotimber/nokia-games-sdk";
+} from "@heywood.dev/nokia-games-sdk";
 
 /** One call a fixture's instance got. */
 export type FixtureCall =

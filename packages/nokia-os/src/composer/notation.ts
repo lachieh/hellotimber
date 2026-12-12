@@ -5,7 +5,7 @@ import type {
   ComposerToken,
   NotePitch,
   NoteValue,
-} from "@hellotimber/phone-services/messaging/ringtone";
+} from "@heywood.dev/phone-services/messaging/ringtone";
 
 export type { ComposerToken, NotePitch, NoteValue };
 

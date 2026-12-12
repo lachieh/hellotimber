@@ -1,4 +1,4 @@
-import type { StockStorage } from "@hellotimber/nokia-os";
+import type { StockStorage } from "@heywood.dev/nokia-os";
 
 /** A storage that keeps its keys under `prefix` in `base`, and can forget all of them. */
 export interface ScopedStorage extends StockStorage {

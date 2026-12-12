@@ -1,4 +1,4 @@
-import type { PhoneKey } from "@hellotimber/phone-core";
+import type { PhoneKey } from "@heywood.dev/phone-core";
 import type { NoteModel } from "../display/widgets";
 import type { StockWidgetTimeline } from "../resources";
 import type { Flow, Widget } from "./flow";

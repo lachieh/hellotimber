@@ -1,7 +1,7 @@
 import * as stylex from "@stylexjs/stylex";
-import { Nokia3310 } from "@hellotimber/phone-3d";
-import type { Nokia3310Key } from "@hellotimber/phone-3d";
-import { Framebuffer } from "@hellotimber/phone-screen";
+import { Nokia3310 } from "@heywood.dev/phone-3d";
+import type { Nokia3310Key } from "@heywood.dev/phone-3d";
+import { Framebuffer } from "@heywood.dev/phone-screen";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { Suspense, useEffect, useMemo, useRef, useState } from "react";
 import * as THREE from "three";

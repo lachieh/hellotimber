@@ -2,24 +2,24 @@
 // on`/`Alarm off`, `Reminder date:`, `Reminder time:`, `Reminder set`), the memory full query,
 // View all (one reminder a screen, ▲/▼ round, Options: Erase, Edit, Send), Erase › One by one and
 // Erase › All.
-import type { PhoneKey } from "@hellotimber/phone-core";
-import { textWidth } from "@hellotimber/phone-screen";
-import { STOCK_FONTS } from "@hellotimber/nokia-kit/ui/resources";
-import type { ReminderViewModel } from "@hellotimber/nokia-kit/ui/display/widgets";
+import type { PhoneKey } from "@heywood.dev/phone-core";
+import { textWidth } from "@heywood.dev/phone-screen";
+import { STOCK_FONTS } from "@heywood.dev/nokia-kit/ui/resources";
+import type { ReminderViewModel } from "@heywood.dev/nokia-kit/ui/display/widgets";
 import { pickNumber } from "../../../phone-book/flows";
-import { confirmQuery } from "@hellotimber/nokia-kit/ui/widgets/confirm";
-import type { Flow, Widget } from "@hellotimber/nokia-kit/ui/widgets/flow";
-import { interlude, softkeyAlone } from "@hellotimber/nokia-kit/ui/widgets/interlude";
-import { note } from "@hellotimber/nokia-kit/ui/widgets/note";
-import { numberEntry } from "@hellotimber/nokia-kit/ui/widgets/number-entry";
+import { confirmQuery } from "@heywood.dev/nokia-kit/ui/widgets/confirm";
+import type { Flow, Widget } from "@heywood.dev/nokia-kit/ui/widgets/flow";
+import { interlude, softkeyAlone } from "@heywood.dev/nokia-kit/ui/widgets/interlude";
+import { note } from "@heywood.dev/nokia-kit/ui/widgets/note";
+import { numberEntry } from "@heywood.dev/nokia-kit/ui/widgets/number-entry";
 import { OptionListWidget } from "../../../widgets/option-list";
-import { Playback } from "@hellotimber/nokia-kit/ui/widgets/playback";
-import type { ListNumbering } from "@hellotimber/nokia-kit/ui/widgets/rows";
-import { textInput } from "@hellotimber/nokia-kit/ui/widgets/text-input";
-import { timelineByName } from "@hellotimber/nokia-kit/ui/timelines";
+import { Playback } from "@heywood.dev/nokia-kit/ui/widgets/playback";
+import type { ListNumbering } from "@heywood.dev/nokia-kit/ui/widgets/rows";
+import { textInput } from "@heywood.dev/nokia-kit/ui/widgets/text-input";
+import { timelineByName } from "@heywood.dev/nokia-kit/ui/timelines";
 import { clockEntry, clockNote, entryBlink, needsClock } from "../clock";
-import { phoneClock } from "@hellotimber/nokia-kit/system/clock/registry";
-import { formatDate, type PhoneTime } from "@hellotimber/nokia-kit/system/clock/time";
+import { phoneClock } from "@heywood.dev/nokia-kit/system/clock/registry";
+import { formatDate, type PhoneTime } from "@heywood.dev/nokia-kit/system/clock/time";
 import type { StockServices } from "../feature";
 import { phoneReminders } from "./service";
 import { REMINDER_TEXT_LIMIT, type Reminder } from "./store";

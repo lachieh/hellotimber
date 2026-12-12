@@ -1,4 +1,4 @@
-# Plan 09 — `@hellotimber/phone-3d` model v2: procedural Nokia 3310, per-key light & depress
+# Plan 09 — `@heywood.dev/phone-3d` model v2: procedural Nokia 3310, per-key light & depress
 
 > **For agentic workers:** execute task-by-task; tick checkboxes; commit per task.
 > If this plan contradicts VISION.md contracts or the code, STOP and report.
@@ -101,7 +101,7 @@ DELETED: hotspots.ts, calibration.ts, CalibrationPanel.tsx,
 ## Conventions for every task
 
 - Repo root; `mise exec --` prefix. After each task: `mise exec -- vp check --fix` +
-  `mise exec -- vp run @hellotimber/phone-3d#test` green.
+  `mise exec -- vp run @heywood.dev/phone-3d#test` green.
 - Visual gates run the package demo: `cd packages/phone-3d && mise exec -- vp dev`
   (needs a WebGL browser — **headless Chromium on this machine has no WebGL**; use a
   headed browser). Stop the server after verifying.

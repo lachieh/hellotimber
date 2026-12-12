@@ -1,4 +1,4 @@
-import { createExperimentRoute } from "@hellotimber/experiments";
+import { createExperimentRoute } from "@heywood.dev/experiments";
 
 export default createExperimentRoute({
   title: "Scatman for eight voices",

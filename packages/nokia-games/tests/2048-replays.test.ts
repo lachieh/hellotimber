@@ -1,5 +1,5 @@
 import { readdirSync, readFileSync } from "node:fs";
-import { checkReplay, localGame, parseReplay } from "@hellotimber/nokia-games-sdk";
+import { checkReplay, localGame, parseReplay } from "@heywood.dev/nokia-games-sdk";
 import { describe, expect, it } from "vite-plus/test";
 import {
   GOLDENS_DIR,

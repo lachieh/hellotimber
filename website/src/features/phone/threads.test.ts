@@ -1,5 +1,5 @@
 import { expect, it } from "vite-plus/test";
-import { createMemoryStorage } from "@hellotimber/nokia-os";
+import { createMemoryStorage } from "@heywood.dev/nokia-os";
 import { createThreads } from "./threads";
 
 it("persists only the last twelve turns and isolates SIMs and numbers", () => {
@@ -16,7 +16,7 @@ it("persists only the last twelve turns and isolates SIMs and numbers", () => {
 });
 it("ignores corrupt storage and tolerates unavailable storage", () => {
   const storage = createMemoryStorage();
-  storage.setItem("hellotimber.threads", '{"sim":{"123":[{"who":"me","text":3}]}}');
+  storage.setItem("heywood.dev.threads", '{"sim":{"123":[{"who":"me","text":3}]}}');
   expect(createThreads(storage, "sim").read("123")).toEqual([]);
   const unavailable = {
     getItem() {

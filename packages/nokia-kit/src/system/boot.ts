@@ -1,7 +1,7 @@
 // The stock phone's boot gates (plan 15 D9, Task 0 A1/A6): the power-on security code when
 // Phone security asks for it, and the welcome note, which the firmware shows instead of the
 // hands. Both hold phone-core's boot at the end of the self-test.
-import type { BootGate } from "@hellotimber/phone-core";
+import type { BootGate } from "@heywood.dev/phone-core";
 import type { WidgetModel } from "../ui/display/widgets";
 import {
   BOOT_TIMELINE,

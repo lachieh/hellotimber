@@ -1,7 +1,7 @@
 // The game SDK for a Node script. Its sources import each other without extensions, which Node
 // does not resolve alone (tests get this from Vite).
 import { registerHooks } from "node:module";
-import type * as Sdk from "@hellotimber/nokia-games-sdk";
+import type * as Sdk from "@heywood.dev/nokia-games-sdk";
 
 export type { Sdk };
 
@@ -21,5 +21,5 @@ export async function loadSdk(): Promise<typeof Sdk> {
       },
     });
   }
-  return (await import("@hellotimber/nokia-games-sdk")) as typeof Sdk;
+  return (await import("@heywood.dev/nokia-games-sdk")) as typeof Sdk;
 }

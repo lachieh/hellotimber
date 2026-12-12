@@ -1,14 +1,14 @@
 // Plan 21 Task 6: the stock time and date entry (D6) against the clock's entry goldens: the
 // painter from literal models, then the widget in a flow, keys pressed on the rows their redraw
 // starts (plan 14 D8: no redraw latency).
-import type { PhoneKey } from "@hellotimber/phone-core";
-import { Framebuffer } from "@hellotimber/phone-screen";
+import type { PhoneKey } from "@heywood.dev/phone-core";
+import { Framebuffer } from "@heywood.dev/phone-screen";
 import { describe, expect, it } from "vite-plus/test";
 import { CLOCK_RECORDINGS } from "../scripts/capture-sets/21-clock-and-reminders.ts";
-import { paintWidget, type PromptModel } from "@hellotimber/nokia-kit/ui/display/widgets";
-import { timelineById, timelineByName } from "@hellotimber/nokia-kit/ui/timelines";
-import { WIDGET_TIMELINE_BY_NODE } from "@hellotimber/nokia-kit/ui/resources";
-import { note } from "@hellotimber/nokia-kit/ui/widgets/note";
+import { paintWidget, type PromptModel } from "@heywood.dev/nokia-kit/ui/display/widgets";
+import { timelineById, timelineByName } from "@heywood.dev/nokia-kit/ui/timelines";
+import { WIDGET_TIMELINE_BY_NODE } from "@heywood.dev/nokia-kit/ui/resources";
+import { note } from "@heywood.dev/nokia-kit/ui/widgets/note";
 import { accepts, timeEntry, validValue, type EntryMask } from "../src/widgets/time-entry";
 import { expectLcd } from "./support/golden.ts";
 import { expectFlowTimeline, flowRig } from "./support/flow-rig.ts";

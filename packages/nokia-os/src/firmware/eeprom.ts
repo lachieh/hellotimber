@@ -3,10 +3,10 @@ import {
   RecordStore,
   type EepromRecord,
   type StockStorage,
-} from "@hellotimber/phone-services/storage";
+} from "@heywood.dev/phone-services/storage";
 import { STOCK_RECORDS } from "./records";
 
-export * from "@hellotimber/phone-services/storage";
+export * from "@heywood.dev/phone-services/storage";
 
 export class StockEeprom extends RecordStore {
   constructor(storage: StockStorage, records: readonly EepromRecord<unknown>[] = STOCK_RECORDS) {

@@ -2,7 +2,7 @@
 // box are the prompt's; the text is a multi-tap entry (`TextEntry`) drawn large in the box, the
 // header shows the pen and the entry's mode. OK gives the text; C on the empty text goes back;
 // * opens the symbol table (`text/input`: Send by set › Set 1 › Alphanumeric's Routing address).
-import type { PhoneKey } from "@hellotimber/phone-core";
+import type { PhoneKey } from "@heywood.dev/phone-core";
 import type { PromptModel } from "../display/widgets";
 import type { StockWidgetTimeline } from "../resources";
 import { shownMode, type TextMode, type TextState } from "../text/multitap";

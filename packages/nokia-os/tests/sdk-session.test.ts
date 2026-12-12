@@ -2,7 +2,7 @@
 // game gets and the ms they carry are exact, D11), suspend and Continue, the stock end screens,
 // the effects through the sounder and the record, a session whose answers arrive late, and
 // `StockPhoneConfig.games`.
-import type { PhoneKey } from "@hellotimber/phone-core";
+import type { PhoneKey } from "@heywood.dev/phone-core";
 import {
   CONFORMANCE_JS,
   CONFORMANCE_MANIFEST,
@@ -20,11 +20,11 @@ import {
   type GameFactory,
   type GameModule,
   type GameSession,
-} from "@hellotimber/nokia-games-sdk";
-import type { StockCue } from "@hellotimber/nokia-kit/system/cues";
-import { GAME_NOTE_VOLUME } from "@hellotimber/nokia-kit/system/sounder";
-import { timelineById } from "@hellotimber/nokia-kit/ui/timelines";
-import { note } from "@hellotimber/nokia-kit/ui/widgets/note";
+} from "@heywood.dev/nokia-games-sdk";
+import type { StockCue } from "@heywood.dev/nokia-kit/system/cues";
+import { GAME_NOTE_VOLUME } from "@heywood.dev/nokia-kit/system/sounder";
+import { timelineById } from "@heywood.dev/nokia-kit/ui/timelines";
+import { note } from "@heywood.dev/nokia-kit/ui/widgets/note";
 import { describe, expect, it } from "vite-plus/test";
 import { StockEeprom } from "../src/firmware/eeprom";
 import { createSdkShell, GAME_ERROR_LINES, SESSION_STEP_MAX_MS } from "../src/games/sdk/session";

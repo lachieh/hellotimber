@@ -46,7 +46,7 @@ Router/R3F documentation. Plan files embed the relevant parts; this is the refer
 
 ```json
 {
-  "name": "@hellotimber/phone-core",
+  "name": "@heywood.dev/phone-core",
   "version": "0.0.0",
   "private": true,
   "type": "module",
@@ -78,7 +78,7 @@ resolve: {
 ssr: {
   // raw .ts exports can't be require()'d by Node at SSR runtime;
   // force-bundle workspace source into the server build
-  noExternal: ["@hellotimber/phone-core", "@hellotimber/phone-screen", "@hellotimber/phone-3d"],
+  noExternal: ["@heywood.dev/phone-core", "@heywood.dev/phone-screen", "@heywood.dev/phone-3d"],
 },
 ```
 
@@ -115,7 +115,7 @@ no JSX). `vp check` (tsgolint, typeAware+typeCheck on) picks up per-package tsco
 
 ---
 
-## 2. R3F library packaging (`@hellotimber/phone-3d`)
+## 2. R3F library packaging (`@heywood.dev/phone-3d`)
 
 **peerDependencies** (singletons owned by the host app) + devDependencies repeating
 them (so the package type-checks/tests standalone; the catalog makes pnpm resolve the
@@ -201,7 +201,7 @@ import { Outlet, createFileRoute, ClientOnly } from "@tanstack/react-router";
 import { lazy, Suspense } from "react";
 
 const PhoneStage = lazy(() =>
-  import("@hellotimber/phone-3d").then((m) => ({ default: m.PhoneStage })),
+  import("@heywood.dev/phone-3d").then((m) => ({ default: m.PhoneStage })),
 );
 
 export const Route = createFileRoute("/_home")({ component: PhoneLayout });

@@ -1,11 +1,11 @@
-# Plan 04 — `@hellotimber/snake`: Snake II engine + bitmap rasterizer
+# Plan 04 — `@heywood.dev/snake`: Snake II engine + bitmap rasterizer
 
 > **For agentic workers:** execute task-by-task; tick checkboxes; commit per task. If
 > this plan contradicts VISION.md contracts or the code, STOP and report.
 
 ## Contract deviations
 
-The implementation matches the `@hellotimber/snake` contract in VISION.md
+The implementation matches the `@heywood.dev/snake` contract in VISION.md
 (`createSnake` / `SnakeGame` / `SnakeState` / `SnakeInput` / `renderSnakeFrame` /
 `Bitmap`) with these **additive** choices, made because the contract elides them:
 
@@ -25,7 +25,7 @@ Report these four deviations when the plan is complete.
 
 ## Goal
 
-Build `@hellotimber/snake`: a pure-TypeScript, **zero-dependency** (no internal, no
+Build `@heywood.dev/snake`: a pure-TypeScript, **zero-dependency** (no internal, no
 external deps) Snake II rules engine plus a pure rasterizer that turns a `SnakeState`
 into an 84×48 1bpp `Bitmap`. Fully deterministic (seeded PRNG, no clocks, no
 `Math.random`), fully unit-tested, usable standalone outside this repo. Gameplay
@@ -170,7 +170,7 @@ the package afterwards, stop and report.
 
   ```json
   {
-    "name": "@hellotimber/snake",
+    "name": "@heywood.dev/snake",
     "version": "0.0.0",
     "private": true,
     "type": "module",
@@ -2255,7 +2255,7 @@ Score: width = digits·4−1, x = ⌊(84−width)/2⌋, y = 28.
 - [x] Write `packages/snake/README.md`:
 
   ````markdown
-  # @hellotimber/snake
+  # @heywood.dev/snake
 
   Nokia Snake II as a pure TypeScript library: a deterministic rules engine plus a
   rasterizer that draws any game state to an 84×48 1-bit bitmap. Zero dependencies,
@@ -2269,7 +2269,7 @@ Score: width = digits·4−1, x = ⌊(84−width)/2⌋, y = 28.
   ## Usage
 
   ```ts
-  import { createSnake, renderSnakeFrame, tickIntervalMs, MAZE_NAMES } from "@hellotimber/snake";
+  import { createSnake, renderSnakeFrame, tickIntervalMs, MAZE_NAMES } from "@heywood.dev/snake";
 
   const game = createSnake({ speed: 9, maze: 1, seed: 1234 });
   game.dispatch("up"); // queue a turn ("up" | "down" | "left" | "right")
@@ -2293,7 +2293,7 @@ Score: width = digits·4−1, x = ⌊(84−width)/2⌋, y = 28.
   `node play.mjs`. Arrow keys steer, `q` quits:
 
   ```js
-  import { createSnake, renderSnakeFrame, tickIntervalMs } from "@hellotimber/snake";
+  import { createSnake, renderSnakeFrame, tickIntervalMs } from "@heywood.dev/snake";
 
   const game = createSnake({ speed: 7, maze: 1, seed: Date.now() >>> 0 });
   game.dispatch("right");
@@ -2351,6 +2351,6 @@ Score: width = digits·4−1, x = ⌊(84−width)/2⌋, y = 28.
 
 - `mise exec -- vp run -r test` and `mise exec -- vp check --fix` pass from the root.
 - `packages/snake` has no `dependencies` and imports nothing from other workspace
-  packages (`grep -r "from \"@hellotimber" packages/snake/src` returns nothing).
+  packages (`grep -r "from \"@heywood.dev" packages/snake/src` returns nothing).
 - The public surface exactly covers the VISION contract plus the four deviations
   listed at the top — report those deviations to whoever assigned this plan.

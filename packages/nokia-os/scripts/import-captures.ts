@@ -1,6 +1,6 @@
 // Import REF emulator captures as committed LCD golden fixtures.
 //
-//   mise exec -- vp run @hellotimber/nokia-os#import-captures /path/to/nokia-3310
+//   mise exec -- vp run @heywood.dev/nokia-os#import-captures /path/to/nokia-3310
 //
 // Executes every plan's capture set (scripts/capture-sets/index.ts: LCD goldens, tick fixtures and
 // sound goldens, plan 25's lights goldens), writes goldens/<id>.lcd.txt, <id>.ticks.txt,

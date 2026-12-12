@@ -46,18 +46,18 @@ The homepage firmware (`website/src/features/phone/firmware.ts`) is a hand-writt
 `composeFirmware` over the stock handset; Chat and Snake II are the stock features remounted
 to their places. Each top-level item is one section and one route:
 
-| Menu | Item        | LCD                                               | Route           | Page                                                                                |
-| ---- | ----------- | ------------------------------------------------- | --------------- | ----------------------------------------------------------------------------------- |
-| —    | Standby     | Operator `LACHLAN` and US Eastern time            | `/`             | The spread of the highlighted item (an intro at standby)                            |
-| 1    | About       | Bio, jobs and projects; each opens reader pages   | `/about`        | Bio, jobs and projects with years and links                                         |
-| 2    | Writing     | A list of posts; Select opens `/writing/<slug>`   | `/writing`      | The post index                                                                      |
-| 3    | Experiments | A list of experiments; Select opens the demo      | `/experiments`  | The Nokia 3310 emulator, the 2017 Hellotimber website, and both Scatman experiments |
-| 4    | Contact     | GitHub, LinkedIn, Bluesky, X, Hours and Chat      | `/contact`      | Links, Chat and hours                                                               |
-| 4-6  | Chat        | Stock Chat with Lachlan or two fictional contacts | `/contact/chat` | Contact numbers and the visitor's conversation with Lachlan                         |
-| 5    | Games       | A list of games                                   | `/games`        | Game links                                                                          |
-| 5-1  | Snake       | Stock Snake II                                    | `/games/snake`  | Key guide beside the phone                                                          |
-| 5-2  | 2048        | Slide and merge matching tiles                    | `/games/2048`   | Key guide beside the phone                                                          |
-| 5-3  | Doom        | Doom, where its package was built (plan 34)       | `/games/doom`   | Doom shareware episode and key guide                                                |
+| Menu | Item        | LCD                                               | Route           | Page                                                                             |
+| ---- | ----------- | ------------------------------------------------- | --------------- | -------------------------------------------------------------------------------- |
+| —    | Standby     | Operator `LACHLAN` and US Eastern time            | `/`             | The spread of the highlighted item (an intro at standby)                         |
+| 1    | About       | Bio, jobs and projects; each opens reader pages   | `/about`        | Bio, jobs and projects with years and links                                      |
+| 2    | Writing     | A list of posts; Select opens `/writing/<slug>`   | `/writing`      | The post index                                                                   |
+| 3    | Experiments | A list of experiments; Select opens the demo      | `/experiments`  | The Nokia 3310 emulator, the 2017 personal website, and both Scatman experiments |
+| 4    | Contact     | GitHub, LinkedIn, Bluesky, X, Hours and Chat      | `/contact`      | Links, Chat and hours                                                            |
+| 4-6  | Chat        | Stock Chat with Lachlan or two fictional contacts | `/contact/chat` | Contact numbers and the visitor's conversation with Lachlan                      |
+| 5    | Games       | A list of games                                   | `/games`        | Game links                                                                       |
+| 5-1  | Snake       | Stock Snake II                                    | `/games/snake`  | Key guide beside the phone                                                       |
+| 5-2  | 2048        | Slide and merge matching tiles                    | `/games/2048`   | Key guide beside the phone                                                       |
+| 5-3  | Doom        | Doom, where its package was built (plan 34)       | `/games/doom`   | Doom shareware episode and key guide                                             |
 
 The phone follows the route of the section it is in (`website/src/features/phone/routes.ts`).
 Opening Chat or a game goes to its nested route. Backing out returns to Contact or Games.
@@ -136,20 +136,20 @@ snake (standalone package; unused by the website after cutover)
 
 | Package                     | Responsibility                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           | Dependencies                                                                   |
 | --------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------ |
-| `@hellotimber/phone-core`   | The "firmware": menu tree model, navigation state machine, key handling (press/long-press), app hosting, path serialization, sound _events_                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              | none                                                                           |
-| `@hellotimber/phone-screen` | LCD framebuffer, bitmap/font primitives and canvas renderer; the host supplies the painter                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               | `phone-core` (type-only)                                                       |
-| `@hellotimber/phone-3d`     | The physical phone in three.js: body, keypad with pressable meshes, screen mesh textured from a provided canvas, backlight                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               | peers: `react`, `three`, `@react-three/fiber`, `@react-three/drei`             |
-| `@hellotimber/nokia-os`     | Strict reproduction of the stock 3310 v6.39 firmware on the phone-core kernel: stock menu, SMS through a host network port (plan 18), T9 English (open dictionary, plan 18b), number entry, calls and the call register over the same port (plan 22), the SIM card port with its phone book (plan 19), clock and alerts (plan 21), SIM content and SIM services (SIM-stored SMS, sender names, the SIM Toolkit's Menu 14, IMEI, preload, screen text; plan 30), placeholder applications, stock painter, fonts/icons/boot frames derived from committed LCD goldens, buzzer/tone/vibrator events from sound goldens, keyguard and display/keypad LED events on the light tick (plan 25), standalone demo | `nokia-kit`, `phone-services`, `phone-core`, `phone-screen`, `nokia-games-sdk` |
+| `@heywood.dev/phone-core`   | The "firmware": menu tree model, navigation state machine, key handling (press/long-press), app hosting, path serialization, sound _events_                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              | none                                                                           |
+| `@heywood.dev/phone-screen` | LCD framebuffer, bitmap/font primitives and canvas renderer; the host supplies the painter                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               | `phone-core` (type-only)                                                       |
+| `@heywood.dev/phone-3d`     | The physical phone in three.js: body, keypad with pressable meshes, screen mesh textured from a provided canvas, backlight                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               | peers: `react`, `three`, `@react-three/fiber`, `@react-three/drei`             |
+| `@heywood.dev/nokia-os`     | Strict reproduction of the stock 3310 v6.39 firmware on the phone-core kernel: stock menu, SMS through a host network port (plan 18), T9 English (open dictionary, plan 18b), number entry, calls and the call register over the same port (plan 22), the SIM card port with its phone book (plan 19), clock and alerts (plan 21), SIM content and SIM services (SIM-stored SMS, sender names, the SIM Toolkit's Menu 14, IMEI, preload, screen text; plan 30), placeholder applications, stock painter, fonts/icons/boot frames derived from committed LCD goldens, buzzer/tone/vibrator events from sound goldens, keyguard and display/keypad LED events on the light tick (plan 25), standalone demo | `nokia-kit`, `phone-services`, `phone-core`, `phone-screen`, `nokia-games-sdk` |
 
-| `@hellotimber/phone-services` | Shared SMS, chat, phone book, SIM, telephone, call log and network state | none |
-| `@hellotimber/nokia-kit` | Modular Nokia UI, system and apps | `phone-services`, `phone-core`, `phone-screen` |
-| `@hellotimber/nokia-games-sdk` | Plan 28: game contracts, drawing, sessions, replays and protocol | none at runtime; dev: `watr` |
-| `@hellotimber/nokia-games` | Plan 28: first-party games and example user packages | `nokia-games-sdk`; dev: `watr` |
-| `@hellotimber/nokia-games-sandbox` | Plan 28: browser sandbox, worker watchdog and self-test | `nokia-games-sdk`, `ses` |
+| `@heywood.dev/phone-services` | Shared SMS, chat, phone book, SIM, telephone, call log and network state | none |
+| `@heywood.dev/nokia-kit` | Modular Nokia UI, system and apps | `phone-services`, `phone-core`, `phone-screen` |
+| `@heywood.dev/nokia-games-sdk` | Plan 28: game contracts, drawing, sessions, replays and protocol | none at runtime; dev: `watr` |
+| `@heywood.dev/nokia-games` | Plan 28: first-party games and example user packages | `nokia-games-sdk`; dev: `watr` |
+| `@heywood.dev/nokia-games-sandbox` | Plan 28: browser sandbox, worker watchdog and self-test | `nokia-games-sdk`, `ses` |
 
 The homepage creates one runtime per session (`website/src/features/phone/home-runtime.ts`) running the
 homepage firmware through `createFirmwarePhone`, with a SIM holding the personas, a Snake II
-level preload, its own localStorage EEPROM prefix (`hellotimber.home/`, so stock-firmware state
+level preload, its own localStorage EEPROM prefix (`heywood.dev.home/`, so stock-firmware state
 from older visits can't reach it), the network, sound, lights, Eastern clock and build-derived
 IMEI. `firmwarePainter(firmware)` draws its screens. The emulator runs the stock firmware
 through the same runtime (`website/src/features/phone/runtime.ts`) on its own prefix. The website's
@@ -171,7 +171,7 @@ given — it doesn't know phone-core exists.
 These interfaces are the seams between work streams. Plans must conform to them;
 changing a contract requires updating this document first.
 
-### `@hellotimber/phone-core`
+### `@heywood.dev/phone-core`
 
 ```ts
 export type PhoneKey =
@@ -823,10 +823,10 @@ navigation. Stock text entry belongs to nokia-os.
 kebab-case and joined by `/`. Application IDs, graphics, labels, order, and metadata never
 influence URLs. `navigate()` to an unknown path falls back to `standby`.
 
-### `@hellotimber/phone-screen`
+### `@heywood.dev/phone-screen`
 
 ```ts
-import type { ScreenModel } from "@hellotimber/phone-core"; // type-only
+import type { ScreenModel } from "@heywood.dev/phone-core"; // type-only
 
 export interface ScreenRenderer {
   readonly canvas: HTMLCanvasElement; // 84×48 logical px, scaled by opts.scale
@@ -849,11 +849,11 @@ export function createScreenRenderer(opts: ScreenRendererOptions): ScreenRendere
 The toolkit has no built-in screen layouts. nokia-os supplies stock pixels; the website
 passes its painter to the canvas renderer.
 
-### `@hellotimber/nokia-os`
+### `@heywood.dev/nokia-os`
 
 ```ts
-import type { Phone, PhoneMenu, ScreenModel } from "@hellotimber/phone-core";
-import type { ScreenPainter } from "@hellotimber/phone-screen";
+import type { Phone, PhoneMenu, ScreenModel } from "@heywood.dev/phone-core";
+import type { ScreenPainter } from "@heywood.dev/phone-screen";
 
 export interface StockPhoneConfig {
   /** Operator line. Every glyph must exist in the stock small font (validated; throws). */
@@ -1174,7 +1174,7 @@ keyguard (Menu then `*`) is nokia-os's own standby mode; phone-core does not cha
 [stock keyguard and lights](docs/specs/stock/keyguard-and-backlight.md).
 
 **T9 (plan 18b).** The English T9 dictionary is a separate entry point,
-`@hellotimber/nokia-kit/t9-english` (`export const englishT9: T9Dictionary`, indexed on first
+`@heywood.dev/nokia-kit/t9-english` (`export const englishT9: T9Dictionary`, indexed on first
 lookup), generated from the MIT-licensed IlyaSemenov/wikipedia-word-frequency list by a committed
 build script (provenance and licence in `packages/nokia-os/src/text/t9/THIRD_PARTY.md`). Hosts
 pass it as `StockPhoneConfig.t9.english`, typically after `await import(...)` so bundlers emit it
@@ -1279,7 +1279,7 @@ under `STOCK_STORAGE_PREFIX` and touches no other key. Empty storage is the virg
 state every golden asserts. Restore factory settings writes the factory state. See
 `docs/plans/15-storage-and-settings.md`.
 
-### `@hellotimber/phone-3d`
+### `@heywood.dev/phone-3d`
 
 ```tsx
 // Defines its OWN key union (same literals as phone-core's PhoneKey) — no internal dep.
@@ -1365,7 +1365,7 @@ agents. Milestone 5 depends on 1–3; milestone 6 on 5 (snake plugs in whenever 
 
 Decisions made without blocking on input — flag if any is wrong:
 
-- **Package scope** `@hellotimber/*` (repo name); packages `private` for now,
+- **Package scope** `@heywood.dev/*` (repo name); packages `private` for now,
   publishable later.
 - **Portfolio copy** (bio, roles, project list) isn't known yet; plans build the
   content _structure_ in `website/src/features/` with clearly-marked sample data for
@@ -1386,7 +1386,7 @@ and Safari fail closed if their self-test does not pass.
 
 Extra games are opt-in through `games`, after Pairs II: stock games keep 8-1…8-4, extras take 8-5 onward, and Settings stays 8-6 with zero or one extra, then becomes 8-(5+n). Their gameplay and composed error note are non-stock screens. Games request wakes on the kernel session clock, which stops during suspension. D19 limits only protect the host: 504-byte frames, 1024-byte storage, 64 effects and 8192 notes per reply, 1000/5000 ms play/load watchdogs, 10 ms minimum wakes, i32 time and scores, and labels that fit stock glyphs and widgets; other counts and durations belong to the game. A package has no size limit and a Wasm module exports its own memory with no cap (2026-11-10).
 
-### `@hellotimber/nokia-games-sdk` (new)
+### `@heywood.dev/nokia-games-sdk` (new)
 
 ```ts
 export const SCREEN_WIDTH = 84;
@@ -1615,7 +1615,7 @@ export function recording(module: GameModule): GameModule & { lastReplay(): stri
 // base64 (an SES compartment has no btoa/atob): encodeBase64, decodeBase64
 ```
 
-### `@hellotimber/nokia-games` (new)
+### `@heywood.dev/nokia-games` (new)
 
 ```ts
 export const factory2048: GameFactory;
@@ -1624,7 +1624,7 @@ export const dotWasm: Uint8Array; // the Wasm example's bytes (generated)
 export const EXAMPLE_PACKAGES: { readonly "2048": unknown; readonly dot: unknown }; // `nokia-game 1` JSON
 ```
 
-### `@hellotimber/nokia-games-sandbox` (new)
+### `@heywood.dev/nokia-games-sandbox` (new)
 
 ```ts
 export interface GameSandboxOptions {
@@ -1647,7 +1647,7 @@ export const SANDBOX_HTML: string;
 export const SANDBOX_CSP: string;
 ```
 
-### `@hellotimber/nokia-os` (additive)
+### `@heywood.dev/nokia-os` (additive)
 
 ```ts
 export interface StockPhoneConfig {
