@@ -3,7 +3,7 @@ import { Component, type ReactNode } from "react";
 export class StageBoundary extends Component<{
   children: ReactNode;
   fallback?: ReactNode;
-  onError?: () => void;
+  onError?: (error: unknown) => void;
 }> {
   state = { failed: false };
 
@@ -11,8 +11,8 @@ export class StageBoundary extends Component<{
     return { failed: true };
   }
 
-  componentDidCatch() {
-    this.props.onError?.();
+  componentDidCatch(error: Error) {
+    this.props.onError?.(error);
   }
 
   render() {

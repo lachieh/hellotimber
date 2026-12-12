@@ -191,11 +191,11 @@ it("denies unauthorized reads, cross-origin writes, arbitrary push targets and i
     headers: {
       origin: site,
       "access-control-request-method": "POST",
-      "access-control-request-headers": "content-type",
+      "access-control-request-headers": "content-type,x-posthog-session-id",
     },
   });
   expect(preflight.status).toBe(204);
-  expect(preflight.headers.get("access-control-allow-headers")).toBe("content-type");
+  expect(preflight.headers.get("access-control-allow-headers")).toContain("x-posthog-session-id");
   expect((await visitor("", "messages", message("No session"))).status).toBe(401);
   const cookie = await session();
   expect((await visitor(cookie, "messages", message(" "))).status).toBe(400);

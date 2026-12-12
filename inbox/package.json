@@ -10,6 +10,7 @@
   },
   "dependencies": {
     "@block65/webcrypto-web-push": "2.0.0",
+    "@heywood.dev/telemetry": "workspace:*",
     "jose": "^6.1.0",
     "react": "catalog:",
     "react-dom": "catalog:",

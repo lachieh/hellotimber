@@ -1,3 +1,4 @@
+import { reportError, track } from "./analytics";
 import { useLayoutEffect, useRef, useState, type FormEvent } from "react";
 import { request, threadPath, type Message, type Thread } from "./api";
 
@@ -17,7 +18,7 @@ export function Transcript({ messages, name }: { messages: Message[]; name: stri
   }, [last?.id]);
 
   return (
-    <div className="transcript" role="log" aria-label="Messages" ref={list}>
+    <div data-private className="transcript" role="log" aria-label="Messages" ref={list}>
       {messages.map((message, index) => {
         const previous = messages[index - 1];
         const day = date.format(message.createdAt);
@@ -74,13 +75,15 @@ export function Composer({ thread, sent }: { thread?: Thread; sent: () => void }
     setFailed(undefined);
     try {
       await request(threadPath(id) + "/messages", "POST", draft);
+      track("reply sent");
       setDrafts((current) => {
         const next = { ...current };
         delete next[id];
         return next;
       });
       sent();
-    } catch {
+    } catch (error) {
+      reportError(error);
       setFailed(id);
     } finally {
       setSending(undefined);
@@ -88,7 +91,7 @@ export function Composer({ thread, sent }: { thread?: Thread; sent: () => void }
   }
 
   return (
-    <form onSubmit={send} className="composer">
+    <form data-private onSubmit={send} className="composer">
       {thread.blocked ? (
         <p>Unblock this visitor to reply.</p>
       ) : (

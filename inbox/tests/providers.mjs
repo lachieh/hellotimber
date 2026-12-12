@@ -27,9 +27,19 @@ export default {
     const p256dh = encode(await crypto.subtle.exportKey("raw", device.publicKey));
     const auth = encode(crypto.getRandomValues(new Uint8Array(16)));
     const subscription = { endpoint, keys: { p256dh, auth } };
+    const telemetry = [];
     let received = false;
     globalThis.fetch = async (url, init) => {
       const request = new Request(url, init);
+      if (new URL(request.url).hostname === "us.i.posthog.com") {
+        const payload = await request.text();
+        assert(
+          !payload.includes(endpoint) && !payload.includes(owner) && !payload.includes(p256dh),
+          "Private data in telemetry",
+        );
+        telemetry.push(JSON.parse(payload));
+        return new Response(null, { status: 200 });
+      }
       if (request.url === issuer + "/cdn-cgi/access/certs") return Response.json({ keys: [jwk] });
       assert(request.url === endpoint, "Unexpected request");
       assert(request.headers.get("content-encoding") === "aes128gcm", "Missing encryption");
@@ -90,6 +100,21 @@ export default {
     assert(sent.ok, "Message rejected");
     for (let i = 0; i < 30 && !received; i++)
       await new Promise((resolve) => setTimeout(resolve, 50));
+    assert(
+      telemetry.some((payload) => payload.resourceLogs),
+      "Missing Worker logs",
+    );
+    assert(
+      telemetry.some((payload) =>
+        payload.batch?.some(
+          (item) =>
+            item.event === "visitor message accepted" &&
+            item.properties.operation === "POST /api/visitor/messages" &&
+            item.properties.status === 200,
+        ),
+      ),
+      "Missing visitor request event",
+    );
     assert(received, "The push service did not receive a valid request");
   },
 };

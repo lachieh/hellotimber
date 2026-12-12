@@ -42,3 +42,15 @@ Run `vp run inbox#test` from the repository root. Tests use temporary databases,
 sessions and generated signing keys. The provider test intercepts outbound requests.
 Run `vp run inbox#build` to build both the owner app and the Worker. The website's
 development server accepts `VITE_INBOX_ORIGIN` for a local visitor API.
+
+## Telemetry
+
+The [PostHog setup](../website/README.md#posthog) covers the owner app, the
+notification service worker and the visitor and owner APIs. CI passes
+`--build-arg POSTHOG_KEY` to the image build. A local image built without it
+has telemetry disabled. A runtime override affects only the workerd service.
+
+The browser reports thread opens, replies, archive and block changes, and
+notification settings. The service worker reports notification display and
+open attempts. The server records requests, push alarms and delivery attempts.
+Keep names, transcripts, previews and drafts in `data-private` containers.

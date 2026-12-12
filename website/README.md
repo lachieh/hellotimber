@@ -260,3 +260,29 @@ session-only output gate and follows the firmware's timeout when enabled.
 
 The plan 32 record (homepage firmware, section routes, emulator) is in
 `docs/plans/32-catalogue-homepage-emulator-and-writing.md`.
+
+## PostHog
+
+The [telemetry package](../packages/telemetry/README.md) covers the portfolio,
+inbox and both workerd services. PostHog US holds the replay and Web Vitals
+settings. Use `service` to filter for `website`, `website-server`, `api`,
+`inbox`, `inbox-api` or `inbox-sw`. Replay runs in the two browser apps.
+Worker events and logs link back to the session when tracing headers are present.
+
+1Password holds the public ingestion key in
+`op://project-heywood.dev/posthog-project-key/credential`. The project service
+account reads it through fnox as `POSTHOG_PROJECT_KEY`. After rotation,
+sync the GitHub Actions repository variable from a bootstrapped checkout.
+
+```sh
+mise exec -- fnox exec -- sh -eu -c 'case "$POSTHOG_PROJECT_KEY" in phc_*) printf %s "$POSTHOG_PROJECT_KEY" | gh variable set POSTHOG_KEY ;; *) exit 1 ;; esac'
+```
+
+Rebuild both images and the Pages artifact. Roll out the API and inbox
+before the Pages upload so cross-origin requests can send the tracing headers.
+The images default to the public build key. An empty runtime `POSTHOG_KEY`
+disables server reporting. The separate Nitro server also reads this variable.
+The static Pages upload has no server runtime.
+
+Both browser builds read `VITE_POSTHOG_KEY`. Leave it unset for local work.
+Never supply a personal PostHog API key to a build or container.

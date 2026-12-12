@@ -6,6 +6,7 @@ import { lazy, Suspense, useEffect } from "react";
 import { RETURN_VISIT_SCRIPT } from "../phone/return-visit";
 import { UnreadReply } from "../contact/chat/ChatMessages";
 import { personJsonLd } from "../seo/site";
+import { start } from "./analytics";
 import { color } from "@heywood.dev/ui/tokens/color.stylex";
 import { font } from "@heywood.dev/ui/tokens/font.stylex";
 
@@ -46,6 +47,9 @@ const SiteDevtools = __SITE_DEVTOOLS__ ? lazy(() => import("../dev/SiteDevtools"
 
 export function RootDocument({ children }: { children: React.ReactNode }) {
   useStyleXHotReload();
+  useEffect(() => {
+    void start();
+  }, []);
   return (
     // The return-visit script marks <html> before hydration.
     <html lang="en" suppressHydrationWarning {...stylex.props(styles.html)}>

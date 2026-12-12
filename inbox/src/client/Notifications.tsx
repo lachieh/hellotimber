@@ -1,3 +1,4 @@
+import { reportError, track } from "./analytics";
 import { useEffect, useRef, useState } from "react";
 import { request } from "./api";
 
@@ -57,7 +58,7 @@ export function Notifications() {
         setStatus("unsupported");
         return;
       }
-      await navigator.serviceWorker.register("/sw.js");
+      await navigator.serviceWorker.register("/sw.js", { type: "module" });
       if (Notification.permission === "denied") {
         setStatus("denied");
         return;
@@ -67,7 +68,10 @@ export function Notifications() {
       if (subscription) await request("/push", "POST", subscription);
       setStatus(subscription ? "on" : "off");
     }
-    void check().catch(() => setStatus("unavailable"));
+    void check().catch((error: unknown) => {
+      reportError(error);
+      setStatus("unavailable");
+    });
   }, []);
 
   async function toggle() {
@@ -76,16 +80,19 @@ export function Notifications() {
     try {
       if (status === "on") {
         await disableAlerts();
+        track("alerts disabled");
         setStatus("off");
       } else {
         const permission = await Notification.requestPermission();
         if (permission === "denied") setStatus("denied");
         if (permission === "granted") {
           await registerAlerts();
+          track("alerts enabled");
           setStatus("on");
         }
       }
-    } catch {
+    } catch (error) {
+      reportError(error);
       setError("Couldn’t update notifications. Try again.");
     } finally {
       setBusy(false);
@@ -97,7 +104,8 @@ export function Notifications() {
     try {
       const registration = await navigator.serviceWorker.ready;
       await registration.showNotification("Inbox test", { icon: "/icon-192.png" });
-    } catch {
+    } catch (error) {
+      reportError(error);
       setError("Check notification permissions on this device.");
     }
   }

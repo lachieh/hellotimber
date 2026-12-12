@@ -4,10 +4,13 @@ RUN corepack enable
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
 COPY patches/ patches/
 COPY inbox/package.json inbox/
-RUN pnpm --filter inbox install --frozen-lockfile --ignore-scripts
+COPY packages/telemetry/package.json packages/telemetry/
+RUN pnpm --filter inbox... install --frozen-lockfile --ignore-scripts
+COPY packages/telemetry/src/ packages/telemetry/src/
 WORKDIR /app/inbox
 COPY inbox/ ./
-RUN pnpm run build && node -e "require('node:fs').copyFileSync(require('workerd').default, '/workerd')"
+ARG POSTHOG_KEY
+RUN VITE_POSTHOG_KEY="$POSTHOG_KEY" pnpm run build && node -e "require('node:fs').copyFileSync(require('workerd').default, '/workerd')"
 
 FROM node:22-bookworm-slim
 COPY --from=build /etc/ssl/certs/ca-certificates.crt /etc/ssl/certs/ca-certificates.crt
@@ -18,5 +21,7 @@ COPY inbox/wrangler.json ./
 COPY inbox/scripts/serve.mjs scripts/
 RUN mkdir /data && chown node:node /data
 USER node
+ARG POSTHOG_KEY
+ENV POSTHOG_KEY=$POSTHOG_KEY
 EXPOSE 8787
 CMD ["node", "scripts/serve.mjs"]

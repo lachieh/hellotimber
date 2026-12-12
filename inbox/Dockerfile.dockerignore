@@ -4,6 +4,8 @@
 !pnpm-workspace.yaml
 !patches/**
 !inbox/**
+!packages/telemetry/package.json
+!packages/telemetry/src/**
 inbox/node_modules
 inbox/dist
 inbox/.env*

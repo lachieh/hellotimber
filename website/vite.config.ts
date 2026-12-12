@@ -71,6 +71,7 @@ const config = defineConfig(async ({ command, isPreview }) => {
       noExternal: [
         /^@heywood\.dev\/experiment(?:s|-)/,
         "@heywood.dev/ui",
+        "@heywood.dev/telemetry",
         "@heywood.dev/browser-phone",
         "@heywood.dev/phone-core",
         "@heywood.dev/phone-screen",

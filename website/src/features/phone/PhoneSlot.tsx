@@ -1,3 +1,4 @@
+import { reportError, track } from "../shell/analytics";
 import * as stylex from "@stylexjs/stylex";
 import { media } from "@heywood.dev/ui/tokens/rhythm.stylex";
 import { Nokia3310Sketch } from "@heywood.dev/phone-3d/sketch";
@@ -56,7 +57,8 @@ export default function PhoneSlot() {
   const [failed, setFailed] = useState(false);
   useEffect(() => {
     let mounted = true;
-    const fail = () => {
+    const fail = (error?: unknown) => {
+      if (error) reportError(error);
       if (mounted) setFailed(true);
     };
     if (!hasWebGL()) fail();
@@ -65,7 +67,7 @@ export default function PhoneSlot() {
     };
     mark("page")();
     void loadStage().then(mark("stage"), fail);
-    void loadHomeRuntime().then(mark("firmware"));
+    void loadHomeRuntime().then(mark("firmware"), fail);
     return () => {
       mounted = false;
     };
@@ -78,11 +80,13 @@ export default function PhoneSlot() {
       );
 
   const startReveal = useCallback(() => {
+    track("phone ready");
     setFormed(true);
     playReveal();
   }, []);
 
-  const onStageError = useCallback(() => {
+  const onStageError = useCallback((error: unknown) => {
+    reportError(error);
     setFailed(true);
   }, []);
 

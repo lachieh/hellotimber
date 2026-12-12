@@ -57,6 +57,7 @@ Each plan is self-contained: an agent assigned a task needs only `AGENTS.md`,
 | 38  | [Personal inbox](./38-personal-inbox.md)                                                       | Nokia Chat, private mobile inbox and Web Push on heywood.dev                                           | 36                             | in progress                                 |
 | 39  | [Static portfolio](./39-static-portfolio.md)                                                   | Cloudflare Pages and self-hosted APIs                                                                  | 37, 38                         | in progress                                 |
 | 40  | [Test performance](./40-test-performance.md)                                                   | Workspace test caching and firmware replay performance                                                 | 36                             | done                                        |
+| 41  | [PostHog telemetry](./41-telemetry.md)                                                         | Website, API, inbox and workers                                                                        | 38, 39                         | done                                        |
 
 Plans 01–04 are parallel-safe: no shared files, no cross-package imports at runtime
 (02 imports types from 01, which exist from 01's first task). Plan 09 is parallel-safe

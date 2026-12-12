@@ -1,3 +1,4 @@
+import { track } from "./analytics";
 import { useEffect, useState } from "react";
 
 export function useUpdates(refresh: () => void) {
@@ -65,6 +66,10 @@ export function useUpdates(refresh: () => void) {
 export function useSelection() {
   const selected = () => new URL(location.href).searchParams.get("thread");
   const [id, setId] = useState(selected);
+
+  useEffect(() => {
+    if (id) track("thread opened");
+  }, [id]);
 
   function select(next: string | null) {
     const url = new URL("/", location.origin);

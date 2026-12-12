@@ -3,9 +3,10 @@ import { fields, rhythm } from "@heywood.dev/ui/tokens/rhythm.stylex";
 import { type as typography } from "@heywood.dev/ui/tokens/font.stylex";
 import * as stylex from "@stylexjs/stylex";
 import { useRouter, type ErrorComponentProps } from "@tanstack/react-router";
-import { use, useId, useState, type ReactNode } from "react";
+import { use, useEffect, useId, useState, type ReactNode } from "react";
 import { color } from "@heywood.dev/ui/tokens/color.stylex";
 import { ease, media } from "@heywood.dev/ui/tokens/rhythm.stylex";
+import { reportError } from "./analytics";
 import { CatalogueMain } from "./Catalogue";
 import { Display, Standfirst } from "@heywood.dev/ui/layout/Display";
 import { focus } from "@heywood.dev/ui/tokens/focus";
@@ -82,6 +83,7 @@ export function RouteError({ error }: ErrorComponentProps) {
   const router = useRouter();
   const detailId = useId();
   const [expanded, setExpanded] = useState(false);
+  useEffect(() => reportError(error), [error]);
   return (
     <ErrorPage>
       <div role="alert" {...stylex.props(styles.error)}>

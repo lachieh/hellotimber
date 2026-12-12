@@ -16,6 +16,7 @@ it("validates Access identities and sends encrypted push notifications in worker
     const publicKey = await crypto.subtle.exportKey("raw", keys.publicKey);
     const privateKey = await crypto.subtle.exportKey("jwk", keys.privateKey);
     config.vars = {
+      POSTHOG_KEY: "phc_test",
       SITE_ORIGIN: "https://example.org",
       INBOX_ORIGIN: "https://inbox.example.org",
       ACCESS_TEAM: "test.cloudflareaccess.com",
