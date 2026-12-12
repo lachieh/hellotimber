@@ -84,7 +84,7 @@ const styles = stylex.create({
     transitionTimingFunction: ease.out,
     outlineOffset: { default: null, ":focus-visible": 2 },
   },
-  current: { color: color.ink, fontWeight: 650 },
+  current: { color: color.ink },
 });
 
 /** How far down the window counts as "reading here". */

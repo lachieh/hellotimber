@@ -34,7 +34,7 @@ const styles = stylex.create({
     borderTopColor: color.hairline,
     backgroundColor: "transparent",
     backgroundPosition: "0px 0px",
-    color: color.ink,
+    color: { default: color.ink2, ":hover": color.ink },
     fontFamily: font.sans,
     fontSize: "1rem",
     fontWeight: 500,
@@ -48,7 +48,7 @@ const styles = stylex.create({
     borderTopWidth: 2,
     borderTopColor: color.ink,
     paddingTop: "calc(0.5rem - 1px)",
-    fontWeight: 650,
+    color: color.ink,
   },
   label: {
     textDecorationLine: {

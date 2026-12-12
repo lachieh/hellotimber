@@ -325,6 +325,9 @@ knownGaps, timeoutsMs })` once and registers no other tests; it runs the goldens
   command must pass. For website tasks, `mise exec -- vp run website#build` must pass.
 - **Commit per completed task**, message format: `feat(phone-core): <what>` /
   `fix(website): <what>` / `docs: <what>`. The pre-commit hook runs `vp check --fix`.
+- **No interaction state may change a font weight** (current, selected, hover, focus, active): it
+  shifts the text. Use colour or a marker. `website/README.md` ("Styling: StyleX") has the rule
+  and `website/src/styles.test.ts` enforces it.
 - **Authenticity is a requirement, not a vibe.** Behavior of the phone (menu order,
   key handling, timings, pixel layout) follows the authenticity spec referenced by
   `VISION.md`. When in doubt, do what a real Nokia 3310 does.

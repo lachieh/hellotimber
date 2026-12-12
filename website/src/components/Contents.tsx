@@ -80,7 +80,6 @@ const styles = stylex.create({
     minHeight: rhythm.seven,
     alignItems: "center",
   },
-  current: { fontWeight: 650 },
   number: { color: color.ink2, fontWeight: 400, fontVariantNumeric: "tabular-nums" },
   summary: {
     display: "flex",
@@ -140,7 +139,6 @@ function SectionLinks({
                 styles.link,
                 inMenu && styles.menuLink,
                 !inMenu && index === 0 && styles.firstLink,
-                current && styles.current,
               ]}
               activeProps={{ "aria-current": "page" }}
               onClick={onSelect}

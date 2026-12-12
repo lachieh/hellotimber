@@ -32,7 +32,6 @@ const styles = stylex.create({
   // The catalogue's signal square marks the highlighted item or current screen.
   focused: {
     color: color.ink,
-    fontWeight: 650,
     "::before": {
       content: '""',
       position: "absolute",

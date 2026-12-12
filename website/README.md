@@ -144,6 +144,11 @@ export function Label({
   `stylex.defineMarker()` that the parent applies.
 - **State is a condition in JavaScript** (`checked && styles.on`), not an attribute selector.
   Pseudo-classes and media queries are conditions inside the property's value.
+- **No state changes a font weight.** Bold text is wider, so a current, chosen, hovered or focused
+  item that gets heavier moves its own text and its neighbours'. Mark state with colour or a
+  marker instead. `src/styles.test.ts` fails on a weight under a pseudo-class or in a namespace
+  applied by a condition; a weight that marks what an element is, never its state, goes in its
+  `WEIGHT_VARIANTS`.
 - **Use the [catalogue grid](DESIGN.md#layout).** The website tokens define the type scale, field widths and baseline steps. Shared palette, margins and gutters come from Instrument UI. Variables a single feature needs go in a `*.stylex.ts`
   beside it (`defineVars` and `defineConsts` must be named exports of such a file). No
   `var(--name)` strings for tokens.
