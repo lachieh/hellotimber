@@ -109,7 +109,9 @@ export function SectionPage({ section }: { section: Section }) {
             ))}
           </RuledList>
         )}
-        {section.kind === "phone" && (
+        {section.kind === "phone" &&
+          section.page?.map((block, i) => <Block key={i} block={block} />)}
+        {section.kind === "phone" && section.page === undefined && (
           <>
             <SpecSheet label="Keys" style={styles.table}>
               {section.guide.map((key) => (

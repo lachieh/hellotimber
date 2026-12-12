@@ -1,20 +1,29 @@
 import { PEOPLE } from "../../about/people";
 import type { PhoneSection } from "../../sections/section";
 
+/** A phone-book number, spaced as it's read. */
+const spaced = (number: string) => number.replace(/^(\d{4})(\d{3})(\d{3})$/, "$1 $2 $3");
+
 /** Lachlan's persona number on the phone, spaced as it's read. */
-export const LACHLAN_NUMBER = PEOPLE[0].number.replace(/^(\d{4})(\d{3})(\d{3})$/, "$1 $2 $3");
+export const LACHLAN_NUMBER = spaced(PEOPLE[0].number);
+
+/** Everyone in the phone book, by name and number. */
+const CONTACTS = PEOPLE.map((person) => ({ label: person.name, value: spaced(person.number) }));
 
 export const CHAT = {
   kind: "phone",
   id: "chat",
   label: "Chat",
   route: "/contact/chat",
-  summary: "Text Lachlan from the phone. Replies arrive as SMS.",
+  summary: "txt me! or maybe ur 2 boring?",
   description: "Text Lachlan Heywood, or a recruiter from 2000, from a working Nokia 3310.",
-  specs: [
-    { label: "Lachlan", value: LACHLAN_NUMBER },
-    { label: "Replies", value: "One SMS, 160 characters" },
-    { label: "Also on", value: "Recruiter Rachel, Y2K Support" },
+  specs: CONTACTS,
+  page: [
+    {
+      kind: "text",
+      text: "I've set this up so anyone can send me a message. Give it a go! If you're still online, you'll see my reply. If you're still on the site you'll hear back but if not, check back later on the same device and you should see my reply.",
+    },
+    { kind: "specs", specs: CONTACTS },
   ],
   guide: [
     { label: "Search", value: "Pick Lachlan from the phone book" },

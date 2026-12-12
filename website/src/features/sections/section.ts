@@ -78,6 +78,8 @@ export interface PageSection extends SectionBase {
 export interface PhoneSection extends SectionBase {
   readonly kind: "phone";
   readonly guide: readonly Spec[];
+  /** The page's own blocks, shown instead of the key guide and the specs. */
+  readonly page?: readonly PageBlock[];
 }
 
 export interface GameSection extends PhoneSection {

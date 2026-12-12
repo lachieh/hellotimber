@@ -11,6 +11,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { afterEach, expect, it, vi } from "vite-plus/test";
 import { GAME_2048 } from "../games/2048";
 import { ABOUT } from "../about/content";
+import { CHAT } from "../contact/chat/content";
 import { CONTACT } from "../contact/content";
 import { EXPERIMENTS } from "../experiments/content";
 import { WRITING } from "../writing/content";
@@ -170,4 +171,20 @@ it("shows 2048's movement bindings from the packaged manifest", async () => {
   html.innerHTML = await serverHtml(<SectionPage section={GAME_2048} />);
   const keys = within(within(html).getByLabelText("Keys"));
   expect(keys.getByText("↓ / Numpad 2")).toBeDefined();
+});
+
+it("shows Chat as a note and one contact list, without the key guide", async () => {
+  const html = document.createElement("div");
+  html.innerHTML = await serverHtml(<SectionPage section={CHAT} />);
+  const page = within(html);
+  expect(page.getByText("txt me! or maybe ur 2 boring?")).toBeTruthy();
+  expect(page.getByText(/anyone can send me a message/)).toBeTruthy();
+  expect(page.queryByRole("list", { name: "Keys" })).toBeNull();
+  expect(page.queryByText("Middle key (Enter), then type with 0-9")).toBeNull();
+  expect(page.getAllByRole("term").map((term) => term.textContent)).toEqual([
+    "Lachlan",
+    "Recruiter Rachel",
+    "Y2K Support",
+  ]);
+  expect(page.getByText("0491 570 006")).toBeTruthy();
 });
