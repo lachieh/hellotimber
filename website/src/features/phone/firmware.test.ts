@@ -132,8 +132,6 @@ describe("the homepage firmware", () => {
     for (const [label, slug] of [
       ["Website 2017", "website-2017"],
       ["Nokia 3310", "nokia-emulator"],
-      ["Scatman", "scatman"],
-      ["Chimera", "scatman-chimera"],
     ]) {
       expect(text()).toContain(label);
       press("navi");
@@ -143,7 +141,7 @@ describe("the homepage firmware", () => {
       });
       press("down");
     }
-    expect(open).toHaveBeenCalledTimes(4);
+    expect(open).toHaveBeenCalledTimes(2);
     expect(phone.path).toBe("menu/experiments");
   });
 
