@@ -37,25 +37,41 @@ describe("section records", () => {
   it("fit their LCD forms on the stock LCD", () => {
     const topLevelSections: readonly Section[] = SECTIONS;
     for (const section of topLevelSections) {
-      expect(missingStockGlyphs(section.label, "large")).toEqual([]);
-      expect(textWidth(STOCK_FONTS.large, section.label)).toBeLessThanOrEqual(CAROUSEL_TITLE_WIDTH);
+      expect(missingStockGlyphs(section.label, "large"), `${section.id}: title glyphs`).toEqual([]);
+      expect(
+        textWidth(STOCK_FONTS.large, section.label),
+        `${section.id}: title width in pixels`,
+      ).toBeLessThanOrEqual(CAROUSEL_TITLE_WIDTH);
       if (section.kind === "games") {
         for (const game of section.entries) {
-          expect(missingStockGlyphs(game.label, "small")).toEqual([]);
-          expect(textWidth(STOCK_FONTS.small, game.label)).toBeLessThanOrEqual(ROW_TEXT_WIDTH);
+          expect(missingStockGlyphs(game.label, "small"), `${game.label}: glyphs`).toEqual([]);
+          expect(
+            textWidth(STOCK_FONTS.small, game.label),
+            `${game.label}: row width in pixels`,
+          ).toBeLessThanOrEqual(ROW_TEXT_WIDTH);
         }
       }
       if (section.kind !== "page") continue;
       const { lcd } = section;
       if (lcd.kind === "reader") {
-        expect(readerPages(lcd.text).length).toBeLessThanOrEqual(4);
+        expect(readerPages(lcd.text).length, `${section.id} reader pages`).toBeLessThanOrEqual(4);
         continue;
       }
       for (const item of lcd.items) {
-        expect(missingStockGlyphs(item.label, "small")).toEqual([]);
-        expect(textWidth(STOCK_FONTS.small, item.label)).toBeLessThanOrEqual(ROW_TEXT_WIDTH);
+        const where = `${section.id} › ${item.label}`;
+        expect(
+          missingStockGlyphs(item.label, "small"),
+          `${where}: glyphs missing from the stock font`,
+        ).toEqual([]);
+        expect(
+          textWidth(STOCK_FONTS.small, item.label),
+          `${where}: row width in pixels; shorten it with the entry's \`row\``,
+        ).toBeLessThanOrEqual(ROW_TEXT_WIDTH);
         if (item.opens.kind === "reader") {
-          expect(readerPages(item.opens.text).length).toBeLessThanOrEqual(3);
+          expect(
+            readerPages(item.opens.text).length,
+            `${where}: reader pages for "${item.opens.text}"`,
+          ).toBeLessThanOrEqual(3);
         }
       }
     }

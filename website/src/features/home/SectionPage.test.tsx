@@ -28,55 +28,34 @@ async function serverHtml(node: ReactNode): Promise<string> {
   return renderToStaticMarkup(<RouterProvider router={router} />);
 }
 
-it("renders the bio, career and projects together on About", async () => {
+it("renders About's copy and each of its spec sheets, linking entries where they live", async () => {
   const html = document.createElement("div");
   html.innerHTML = await serverHtml(<SectionPage section={ABOUT} />);
   const page = within(html);
   expect(page.getByRole("heading", { level: 1 }).textContent).toBe("1 About");
   expect(page.getByText(/Hi, I'm Lachlan/)).toBeDefined();
-  for (const title of [
-    "Tambo",
-    "Cosmonic",
-    "RealTheory",
-    "Open Source",
-    "herdr-plugin-cmux",
-    "hellotimber",
-  ]) {
-    expect(page.getByText(title, { exact: true })).toBeDefined();
-  }
-  expect(page.queryByRole("link", { name: "Freelance" })).toBeNull();
-  const work = within(page.getByLabelText("Work"));
-  expect(work.getAllByRole("term").map((term) => term.textContent)).toEqual([
-    "Tambo",
-    "Cosmonic",
-    "RealTheory",
-    "DigitalCrafts",
-    "Morrison",
-    "Freelance",
-  ]);
-  expect(work.getByText("2025–now")).toBeDefined();
-  const projects = within(page.getByLabelText("Projects"));
-  expect(projects.getAllByRole("term").map((term) => term.textContent)).toEqual([
-    "hellotimber",
-    "Bubsie",
-    "Railway provider",
-    "Mise for Raycast",
-    "fontsecret",
-    "skills",
-    "Webhook Delivery Builder",
-    "herdr-plugin-cmux",
-    "Open Source",
-  ]);
-  expect(projects.getByText("A shared baby log: feeds, sleep and diapers in a tap")).toBeDefined();
-  expect(projects.queryByText("2026")).toBeNull();
-  expect(projects.getByText(/^Algolia, Meta, .*wasmCloud$/)).toBeDefined();
   expect(page.getByRole("link", { name: "Tambo" }).getAttribute("href")).toBe("https://tambo.co");
-  expect(page.getByRole("link", { name: "Webhook Delivery Builder" }).getAttribute("href")).toBe(
-    "https://github.com/lachieh/ha-webhook-delivery-builder",
+  expect(page.getByRole("link", { name: "Bubsie" }).getAttribute("href")).toBe(
+    "https://bubsie.app",
   );
-  expect(page.getByRole("link", { name: "hellotimber" }).getAttribute("href")).toBe(
-    "https://github.com/lachieh/hellotimber",
-  );
+  const sheets = ABOUT.page.filter((block) => block.kind === "specs");
+  expect(sheets.map((sheet) => sheet.title)).toEqual(["Work", "Projects"]);
+  for (const sheet of sheets) {
+    const rendered = within(page.getByLabelText(sheet.title));
+    expect(rendered.getAllByRole("term").map((term) => term.textContent)).toEqual(
+      sheet.specs.map((spec) => spec.label),
+    );
+    expect(rendered.getAllByRole("definition").map((value) => value.textContent)).toEqual(
+      sheet.specs.map((spec) => spec.value),
+    );
+    for (const spec of sheet.specs) {
+      const link = rendered.queryByRole("link", { name: spec.label });
+      expect(link?.getAttribute("href") ?? null, spec.label).toBe(
+        ("labelLink" in spec && spec.labelLink?.href) || null,
+      );
+      if (link) expect(link.getAttribute("target"), spec.label).toBe("_blank");
+    }
+  }
 });
 
 it("puts the experiment links in the HTML without starting the phone", async () => {

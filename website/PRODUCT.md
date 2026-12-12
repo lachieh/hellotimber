@@ -42,7 +42,8 @@ against emulator captures of the real firmware.
 - Routes: `/` (the phone and the spread of the highlighted menu item), `/about`,
   `/writing`, `/experiments`, `/contact` and `/games` (section pages with the phone docked
   beside their content). Contact links to Chat at `/contact/chat`, and Games links to Snake
-  at `/games/snake` and 2048 at `/games/2048`. Chat and the game pages show a key guide.
+  at `/games/snake` and 2048 at `/games/2048`. The game pages show a key guide.
+  Chat lists who you can text and shows your conversation with Lachlan in the same browser.
   Entering a section on the phone changes the URL, and a deep link opens the phone there.
   Back from Chat returns to Contact. Back from a game returns to Games. Back from a top-level section returns to `/` with the carousel
   on that item. Old `/menu/...` URLs return 404. `/work` redirects to `/about` and `/snake`
@@ -51,8 +52,10 @@ against emulator captures of the real firmware.
   page's long form, so they can't drift apart.
 - A contents column of plain links to each top-level section is always present, keyboard-first and
   works without JavaScript.
-- Contact's LCD list opens GitHub, LinkedIn, Bluesky and X in a new tab; Writing's list opens
-  the post's page. Contact opens Chat, which texts the personas through `/api/sms`; Games has Snake II and 2048.
+- Contact's LCD list opens GitHub, LinkedIn, Bluesky, X, Threads and Instagram in a new tab; its
+  page lists the same profiles, then Txt, which opens Chat. Messages to Lachlan go to
+  `inbox.heywood.dev`. Recruiter Rachel and Y2K Support reply through `/api/sms`.
+  Writing's list opens the post's page. Games has Snake II and 2048.
 - Writing: each post is a folder with its MDX, figures and images (`website/src/posts/<slug>/`). `/writing` lists them beside the
   docked phone; `/writing/<slug>` is a full reading layout without the phone, with a link back to
   it, and its interactive figures run the real firmware, painter and reveal (a live LCD with its
@@ -81,7 +84,11 @@ against emulator captures of the real firmware.
 
 - Portfolio content is real and sourced from Lachlan's public GitHub profile and history or
   supplied directly by him. The site uses heywood.dev and his real social handles.
-- There is no public email or CV yet. Contact links lead to GitHub, LinkedIn, Bluesky and X.
+- About's work history comes from Lachlan's unpublished résumé. The site keeps his email
+  address and personal phone number private. Contact links lead to GitHub, LinkedIn,
+  Bluesky, X, Threads and Instagram.
+- Standby's spread shows live stats Lachlan's Home Assistant pushes to `/api/status` (location and
+  weather, local time, battery), plus his last song and GitHub contributions.
 - Recruiter Rachel and Y2K Support remain fictional personas.
 
 ## Product Principles

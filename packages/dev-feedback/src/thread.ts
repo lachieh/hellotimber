@@ -12,7 +12,17 @@ export interface FeedbackThread {
 export function feedbackThreadFrom(env: Record<string, string | undefined>): FeedbackThread | null {
   const thread = env.FEEDBACK_THREAD ?? env.T3CODE_THREAD_ID;
   if (!thread || thread === "off") return null;
-  return { thread, cli: env.T3CODE_CLI_PATH ?? "t3" };
+  return { thread, cli: env.T3CODE_CLI_PATH ?? bundledCli(env) };
+}
+
+/**
+ * The `t3` T3 Code installs beside the app, which always matches the running server; a `t3` from
+ * npm refuses to run against a server of another version, and shells such as a Herdr pane may not
+ * have T3 Code's directory on PATH.
+ */
+function bundledCli(env: Record<string, string | undefined>): string {
+  const home = env.T3CODE_HOME ?? (env.HOME ? `${env.HOME}/.t3` : undefined);
+  return home ? `${home}/bin/t3` : "t3";
 }
 
 export function feedbackMessage(line: string): string {
