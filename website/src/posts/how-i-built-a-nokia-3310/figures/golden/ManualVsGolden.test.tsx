@@ -16,7 +16,12 @@ vi.mock("@hellotimber/phone-screen", () => ({
   },
 }));
 
+// Load the captures while collecting, so a busy worker's cold import can't outlast the test's
+// waits; each render then gets them on the next microtask.
+const sources = await Promise.all(COMPARISONS.map((screen) => screen.load()));
+
 afterEach(() => {
+  vi.restoreAllMocks();
   renderers.length = 0;
   cleanup();
   vi.unstubAllGlobals();
@@ -33,6 +38,7 @@ it("wipes both gallery slides together", async () => {
   onTestFinished(() => {
     Reflect.deleteProperty(Element.prototype, "scrollTo");
   });
+  COMPARISONS.forEach((screen, i) => vi.spyOn(screen, "load").mockResolvedValue(sources[i]!));
   const figure = render(<ManualVsGolden caption="Screen comparison" />);
   const gallery = within(figure.getByRole("group", { name: "Screen comparisons" }));
   const messages = within(gallery.getByRole("group", { name: "1 of 2: Messages menu" }));
@@ -46,9 +52,7 @@ it("wipes both gallery slides together", async () => {
     renderers.map(
       (render) => (render.mock.calls.at(-1)![0] as { frame: { pixels: Uint8Array } }).frame.pixels,
     );
-  const captured = await Promise.all(
-    COMPARISONS.map(async (screen) => goldenPixels(await screen.load(), screen.golden)),
-  );
+  const captured = COMPARISONS.map((screen, i) => goldenPixels(sources[i]!, screen.golden));
 
   expect(frames()).toEqual(
     COMPARISONS.map((screen, i) =>
