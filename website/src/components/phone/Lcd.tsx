@@ -65,10 +65,12 @@ const LOADING_TEXT: Record<PhoneHandle["status"], string> = {
 export function LcdScreen({
   label,
   interactive = true,
+  paneRef,
   style,
 }: {
   label: string;
   interactive?: boolean;
+  paneRef?: Ref<HTMLDivElement>;
   style?: StyleXStyles;
 }) {
   const phone = usePhone();
@@ -84,6 +86,7 @@ export function LcdScreen({
     <div {...stylex.props(styles.lcd, style)} data-status={phone.status}>
       <div
         {...stylex.props(focus.ring, styles.pane)}
+        ref={paneRef}
         role="group"
         aria-label={label}
         tabIndex={interactive && phone.status === "ready" ? 0 : -1}

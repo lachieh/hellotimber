@@ -31,6 +31,8 @@ import { focus } from "../../../components/focus";
 import { VisuallyHidden } from "../../../components/VisuallyHidden";
 import { PixelLcd } from "../../../components/phone/Lcd";
 
+import { useMidpointAutoplay } from "./use-midpoint-autoplay";
+
 const styles = stylex.create({
   // Wide enough that "Play", "Pause" and "Play again" don't move what's beside it.
   play: {
@@ -327,13 +329,12 @@ function GoldenViewerBody() {
   const [failed, setFailed] = useState(false);
   const [ms, setMs] = useState(0);
   const [playing, setPlaying] = useState(false);
-  const lcdRef = useRef<HTMLDivElement>(null);
-  const autoplayConsumed = useRef(false);
+  const { lcdRef, cancelAutoplay } = useMidpointAutoplay(() => setPlaying(true));
   const msRef = useRef(0);
   msRef.current = ms;
 
   const choose = (id: string) => {
-    autoplayConsumed.current = true;
+    cancelAutoplay();
     setPick((now) =>
       id === now.choice && !failed ? now : { choice: id, attempt: now.attempt + 1, play: true },
     );
@@ -363,39 +364,6 @@ function GoldenViewerBody() {
       current = false;
     };
   }, [choice, attempt, play]);
-
-  useEffect(() => {
-    const lcd = lcdRef.current;
-    if (lcd === null || typeof IntersectionObserver === "undefined") return;
-    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
-    if (motion.matches) return;
-
-    let observer: IntersectionObserver | undefined;
-    const observeMidpoint = () => {
-      observer?.disconnect();
-      if (autoplayConsumed.current) return;
-      // IntersectionObserver resolves percentage margins against the root's width.
-      const inset = -document.documentElement.clientHeight / 2;
-      const midpoint = new IntersectionObserver(
-        (entries) => {
-          if (autoplayConsumed.current || motion.matches) return;
-          if (!entries.some((entry) => entry.isIntersecting)) return;
-          autoplayConsumed.current = true;
-          midpoint.disconnect();
-          setPlaying(true);
-        },
-        { rootMargin: `${inset}px 0px`, threshold: 0 },
-      );
-      observer = midpoint;
-      midpoint.observe(lcd);
-    };
-    observeMidpoint();
-    window.addEventListener("resize", observeMidpoint);
-    return () => {
-      observer?.disconnect();
-      window.removeEventListener("resize", observeMidpoint);
-    };
-  }, []);
 
   const showing = loaded?.id === choice ? loaded : null;
   const playback = showing?.playback ?? null;
@@ -457,7 +425,7 @@ function GoldenViewerBody() {
                 style={styles.play}
                 disabled={playback === null}
                 onClick={() => {
-                  autoplayConsumed.current = true;
+                  cancelAutoplay();
                   setPlaying((now) => !now);
                 }}
               >
@@ -473,7 +441,7 @@ function GoldenViewerBody() {
               playback={playback}
               ms={ms}
               onSeek={(next) => {
-                autoplayConsumed.current = true;
+                cancelAutoplay();
                 setPlaying(false);
                 setMs(next);
               }}

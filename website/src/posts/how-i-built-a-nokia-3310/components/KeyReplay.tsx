@@ -11,6 +11,8 @@ import { keyName } from "@hellotimber/browser-phone/keyboard";
 import { FigurePhoneProvider, useFigurePhoneContext } from "./use-figure-phone";
 import { PhoneFrame, PhoneExplanation } from "../../../components/phone/PhoneFrame";
 
+import { useMidpointAutoplay } from "./use-midpoint-autoplay";
+
 const styles = stylex.create({
   side: { display: "grid", gap: "1rem", alignContent: "start" },
   keys: {
@@ -52,6 +54,7 @@ function KeyReplayBody({ keys }: { keys: string }) {
     (current: typeof REPLAY_START, action: ReplayAction) => replay(current, action, steps.length),
     REPLAY_START,
   );
+  const { lcdRef, cancelAutoplay } = useMidpointAutoplay(() => dispatch("play"), steps.length > 0);
   // Stepping onto a wait lets its time pass before Step can press the next key.
   const [waiting, setWaiting] = useState(false);
   const ready = phone.status === "ready";
@@ -69,6 +72,7 @@ function KeyReplayBody({ keys }: { keys: string }) {
   };
   const step = () => {
     if (state.next >= steps.length) return;
+    cancelAutoplay();
     take(state.next);
     dispatch("step");
   };
@@ -87,6 +91,7 @@ function KeyReplayBody({ keys }: { keys: string }) {
   }, [state.playing, state.next, ready]);
 
   const reset = () => {
+    cancelAutoplay();
     dispatch("reset");
     phone.reset();
   };
@@ -94,7 +99,11 @@ function KeyReplayBody({ keys }: { keys: string }) {
   return (
     <PhoneExplanation ref={phone.frameRef}>
       <PhoneFrame>
-        <LcdScreen label="A Nokia 3310 screen replaying key presses" interactive={false} />
+        <LcdScreen
+          label="A Nokia 3310 screen replaying key presses"
+          interactive={false}
+          paneRef={lcdRef}
+        />
       </PhoneFrame>
       <div {...stylex.props(styles.side)}>
         <ol {...stylex.props(styles.keys)} aria-label="The key presses">
@@ -130,6 +139,7 @@ function KeyReplayBody({ keys }: { keys: string }) {
           <FigureButton
             disabled={!ready}
             onClick={() => {
+              cancelAutoplay();
               if (atEnd) reset();
               dispatch(state.playing ? "pause" : "play");
             }}
