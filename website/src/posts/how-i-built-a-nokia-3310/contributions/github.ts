@@ -42,7 +42,7 @@ export function parseContributionCalendar(html: string): ContributionDay[] {
 
 export async function fetchContributionHistory(profileToken?: string) {
   const signal = AbortSignal.timeout(20_000);
-  const headers = { "user-agent": "hellotimber-contribution-figure", accept: "application/json" };
+  const headers = { "user-agent": "heywood.dev-contribution-figure", accept: "application/json" };
   const profile = await fetch("https://api.github.com/users/lachieh", {
     headers: profileToken ? { ...headers, authorization: `Bearer ${profileToken}` } : headers,
     signal,

@@ -76,7 +76,7 @@ it("creates one homepage runtime on its own EEPROM, with the personas' SIM and r
   await expect(waitForHomeGame("2048")).resolves.toBe(true);
   // The site's own mute setting and the older visit's key aside, everything is the phone's.
   const keys = Object.keys(localStorage).filter(
-    (key) => key !== "nokia-os/settings" && key !== "hellotimber.settings",
+    (key) => key !== "nokia-os/settings" && key !== "heywood.dev.settings",
   );
   expect(keys.length).toBeGreaterThan(0);
   expect(keys.filter((key) => !key.startsWith(HOME_STORAGE_PREFIX))).toEqual([]);

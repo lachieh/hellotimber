@@ -223,7 +223,7 @@ export function PostPage({ post }: { post: Post }) {
           </div>
           <footer {...stylex.props(styles.foot)}>
             <p {...stylex.props(styles.footText)}>
-              <RouteLink to="/">Hellotimber</RouteLink> ·{" "}
+              <RouteLink to="/">heywood.dev</RouteLink> ·{" "}
               <RouteLink to="/writing">More writing</RouteLink> ·{" "}
               <TextLink href="/rss.xml">RSS</TextLink>
             </p>

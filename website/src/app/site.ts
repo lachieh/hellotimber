@@ -2,7 +2,7 @@ import type { SiteMeta } from "../features/sections/types";
 
 export const site: SiteMeta = {
   url: "https://heywood.dev",
-  name: "Hellotimber",
+  name: "heywood.dev",
   authorName: "Lachlan Heywood",
   jobTitle: "AI Engineering Leader",
   description:

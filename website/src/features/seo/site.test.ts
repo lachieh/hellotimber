@@ -9,7 +9,7 @@ describe("seo", () => {
   it("builds a titled head with description meta", () => {
     const head = pageHead({ section: "Phone book", description: "Get in touch." });
     expect(head.meta?.find((m) => m && "title" in m)).toEqual({
-      title: "Hellotimber — Phone book",
+      title: "heywood.dev — Phone book",
     });
     expect(head.meta?.find((m) => m?.name === "description")).toEqual({
       name: "description",
@@ -18,7 +18,7 @@ describe("seo", () => {
   });
   it("home head omits the dash suffix", () => {
     expect(pageHead({ description: "Portfolio." }).meta?.find((m) => m && "title" in m)).toEqual({
-      title: "Hellotimber",
+      title: "heywood.dev",
     });
   });
   it("lists the homepage, its sections in menu order and the posts, and nothing else (D15)", () => {

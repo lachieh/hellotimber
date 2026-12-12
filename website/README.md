@@ -1,4 +1,4 @@
-# hellotimber website
+# heywood.dev website
 
 The TanStack Start app composes the homepage firmware (`src/features/phone/firmware.ts`), the section
 content records (`src/features/*/content.ts`), the canvas renderer and the 3D handset. The phone stage lives
@@ -250,9 +250,9 @@ entity IDs and adjusting the geocoded location attribute names for your phone:
 } | tojson }}
 ```
 
-The homepage phone's EEPROM and persona history persist under `hellotimber.home/…`, the
-emulator's under `hellotimber.exp.nokia-emulator/…`. Only master mute belongs to
-`hellotimber.settings`. Lights is a
+The homepage phone's EEPROM and persona history persist under `heywood.dev.home/…`, the
+emulator's under `heywood.dev.exp.nokia-emulator/…`. Only master mute belongs to
+`heywood.dev.settings`. Lights is a
 session-only output gate and follows the firmware's timeout when enabled.
 
 The plan 32 record (homepage firmware, section routes, emulator) is in

@@ -3,7 +3,7 @@ import { hostStorage } from "@hellotimber/browser-phone/storage";
 const origin =
   (import.meta.env.DEV && import.meta.env.VITE_INBOX_ORIGIN) || "https://inbox.heywood.dev";
 const api = new URL("/api/visitor/", origin);
-const readKey = "hellotimber.chat.read";
+const readKey = "heywood.dev.chat.read";
 
 export interface Message {
   id: number;
@@ -92,7 +92,7 @@ export function createConversation(
 
   async function establishSession() {
     const establish = () => request("session", {});
-    if (navigator.locks) await navigator.locks.request("hellotimber.chat.session", establish);
+    if (navigator.locks) await navigator.locks.request("heywood.dev.chat.session", establish);
     else await establish();
   }
 

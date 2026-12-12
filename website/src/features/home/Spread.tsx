@@ -37,7 +37,7 @@ const styles = stylex.create({
 
 /** The homepage's own opening spread. Its words are this page's alone, not the site's metadata. */
 const INTRO = {
-  title: "Hellotimber",
+  title: "heywood.dev",
   standfirst: "The website of Lachlan Heywood",
   specs: [
     { label: "Model", value: "Nokia 3310" },

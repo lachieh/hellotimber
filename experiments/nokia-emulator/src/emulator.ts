@@ -27,7 +27,7 @@ import { hostStorage, scopedStorage } from "@hellotimber/browser-phone/storage";
 /** The emulator keeps its EEPROM apart from the homepage phone's. */
 declare const __BUILD_HASH__: string | undefined;
 
-export const EMULATOR_STORAGE_PREFIX = "hellotimber.exp.nokia-emulator/";
+export const EMULATOR_STORAGE_PREFIX = "heywood.dev.exp.nokia-emulator/";
 
 /** What the phone is doing, as the Inspector reads it. */
 export interface MachineState {

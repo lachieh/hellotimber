@@ -1,7 +1,7 @@
 // Whether the phone has already formed in this tab. A reload (the dev server reconnecting, a
 // mobile browser discarding the tab in the background) brings the phone back at rest, not
 // through the loading bar and the reveal again; a new tab gets the full entrance.
-const KEY = "hellotimber.phone-formed";
+const KEY = "heywood.dev.phone-formed";
 
 /** Runs in the head before first paint: marks `<html data-phone-formed>` on a return visit, so
  *  the server-rendered drawing hides its loading bar (global.css). */
@@ -23,7 +23,7 @@ export function markFormed(): void {
   }
 }
 
-const BOOT_KEY = "hellotimber.phone-started";
+const BOOT_KEY = "heywood.dev.phone-started";
 
 export function hasStartedThisSession(): boolean {
   try {

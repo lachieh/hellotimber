@@ -149,7 +149,7 @@ snake (standalone package; unused by the website after cutover)
 
 The homepage creates one runtime per session (`website/src/features/phone/home-runtime.ts`) running the
 homepage firmware through `createFirmwarePhone`, with a SIM holding the personas, a Snake II
-level preload, its own localStorage EEPROM prefix (`hellotimber.home/`, so stock-firmware state
+level preload, its own localStorage EEPROM prefix (`heywood.dev.home/`, so stock-firmware state
 from older visits can't reach it), the network, sound, lights, Eastern clock and build-derived
 IMEI. `firmwarePainter(firmware)` draws its screens. The emulator runs the stock firmware
 through the same runtime (`website/src/features/phone/runtime.ts`) on its own prefix. The website's

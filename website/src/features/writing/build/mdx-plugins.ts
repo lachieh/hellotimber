@@ -14,7 +14,7 @@ const FRONTMATTER_QUERY = "?frontmatter";
 
 export function writingFrontmatter(): Plugin {
   return {
-    name: "hellotimber:writing-frontmatter",
+    name: "heywood.dev:writing-frontmatter",
     enforce: "pre",
     async load(id) {
       if (!id.endsWith(`.mdx${FRONTMATTER_QUERY}`)) return null;

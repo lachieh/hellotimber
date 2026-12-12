@@ -14,7 +14,7 @@ const ID = "virtual:local-game-packages";
  */
 export function localGamePackages(files: readonly { file: string; build: string }[]): Plugin {
   return {
-    name: "hellotimber:local-game-packages",
+    name: "heywood.dev:local-game-packages",
     resolveId: (id) => (id === ID ? `\0${ID}` : null),
     load(id) {
       if (id !== `\0${ID}`) return null;

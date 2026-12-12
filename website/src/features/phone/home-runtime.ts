@@ -17,11 +17,11 @@ import { hostStorage, scopedStorage } from "@hellotimber/browser-phone/storage";
 import { homeFirmware } from "./firmware";
 import { loadSiteGames, SITE_PACKAGES } from "./games";
 
-export const HOME_STORAGE_PREFIX = "hellotimber.home/";
+export const HOME_STORAGE_PREFIX = "heywood.dev.home/";
 
 /** The SIM: the contacts in the phone book, so Chat's Search finds them. */
 export const HOME_SIM = {
-  id: "hellotimber-home",
+  id: "heywood.dev-home",
   phoneBook: { entries: PEOPLE.map(({ name, number }) => ({ name, number })) },
 };
 
