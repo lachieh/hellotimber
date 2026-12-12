@@ -11,7 +11,7 @@ export interface Comparison {
   readonly label: string;
   readonly golden: string;
   readonly manual: Uint8Array;
-  /** The golden's text, loaded only when it's picked. */
+  /** The golden's text, loaded when the comparison mounts. */
   readonly load: () => Promise<string>;
 }
 

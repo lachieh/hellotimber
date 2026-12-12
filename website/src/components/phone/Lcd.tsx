@@ -27,6 +27,16 @@ const styles = stylex.create({
   screen: { width: "100%", aspectRatio: "84 / 57.6" },
   canvas: { display: "block", width: "100%", height: "100%", imageRendering: "pixelated" },
   pixels: { position: "relative" },
+  divider: (left: string) => ({
+    position: "absolute",
+    insetBlock: 0,
+    left,
+    width: "1px",
+    backgroundColor: color.ink,
+    outline: `1px solid ${color.paper}`,
+    pointerEvents: "none",
+    zIndex: 1,
+  }),
   highlights: { position: "absolute", inset: 0, width: "100%", height: "100%", fill: "#c0293f" },
   status: {
     position: "absolute",
@@ -99,6 +109,7 @@ export function LcdScreen({
 export function PixelLcd({
   pixels,
   highlights,
+  dividerPercent,
   label,
   status = null,
   paneStyle,
@@ -107,6 +118,7 @@ export function PixelLcd({
 }: {
   pixels: Uint8Array | null;
   highlights?: Uint8Array;
+  dividerPercent?: number;
   label: string;
   status?: string | null;
   paneStyle?: StyleXStyles;
@@ -150,6 +162,9 @@ export function PixelLcd({
     <div {...stylex.props(styles.lcd, style)}>
       <div {...stylex.props(styles.pane, paneStyle)} ref={paneRef} role="img" aria-label={label}>
         <div {...stylex.props(styles.screen, styles.pixels)} ref={screenRef}>
+          {dividerPercent !== undefined && (
+            <span aria-hidden="true" {...stylex.props(styles.divider(`${dividerPercent}%`))} />
+          )}
           {highlightPath !== "" && (
             <svg
               {...stylex.props(styles.highlights)}

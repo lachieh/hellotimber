@@ -1,64 +1,44 @@
 // @vitest-environment jsdom
-import { fireEvent, within } from "@testing-library/dom";
-import { act } from "react";
-import { createRoot } from "react-dom/client";
+import { fireEvent, render, within } from "@testing-library/react";
 import { expect, it, vi } from "vite-plus/test";
 import { ManualVsGolden } from "./ManualVsGolden";
-import { COMPARISONS } from "./manual-vs-golden";
+import { COMPARISONS, goldenPixels } from "./manual-vs-golden";
+
+const { renderPixels } = vi.hoisted(() => ({ renderPixels: vi.fn() }));
 
 vi.mock("@hellotimber/phone-screen", () => ({
-  createScreenRenderer: () => ({ canvas: document.createElement("canvas"), render: vi.fn() }),
+  createScreenRenderer: () => ({ canvas: document.createElement("canvas"), render: renderPixels }),
 }));
 
-it("shows the difference first and switches the single LCD between versions", async () => {
-  await Promise.all(COMPARISONS.map((comparison) => comparison.load()));
-  vi.stubGlobal("IS_REACT_ACT_ENVIRONMENT", true);
-  const host = document.createElement("div");
-  const root = createRoot(host);
-  const figure = within(host);
+it("wipes both screens together and highlights differences at either end", async () => {
+  const figure = render(<ManualVsGolden caption="Screen comparison" />);
+  const lcds = await Promise.all([
+    figure.findByRole("img", { name: /Messages menu.*50%/ }),
+    figure.findByRole("img", { name: /Standby.*50%/ }),
+  ]);
+  const slider = figure.getByRole("slider", { name: "Compare screen versions" });
+  const toggle = figure.getByRole("switch", { name: "Highlight diff" });
+  const paths = () => lcds.map((lcd) => lcd.querySelector("svg path")?.getAttribute("d"));
+  const frames = () => renderPixels.mock.calls.slice(-2).map(([screen]) => screen.frame.pixels);
+  const captured = await Promise.all(
+    COMPARISONS.map(async (screen) => goldenPixels(await screen.load(), screen.golden)),
+  );
 
-  try {
-    await act(async () => root.render(<ManualVsGolden caption="Screen comparison" />));
-    const view = figure.getByRole("group", { name: "View" });
-    const picker = within(view);
-    const lcd = figure.getByRole("img");
-    const caption = figure.getByText("Screen comparison");
-    expect(lcd.compareDocumentPosition(view)).toBe(Node.DOCUMENT_POSITION_FOLLOWING);
-    expect(view.compareDocumentPosition(caption)).toBe(Node.DOCUMENT_POSITION_FOLLOWING);
-    expect(picker.getAllByRole("radio")).toEqual([
-      picker.getByRole("radio", { name: "Recreated" }),
-      picker.getByRole("radio", { name: "Difference", checked: true }),
-      picker.getByRole("radio", { name: "Captured" }),
-    ]);
-    expect(figure.getByRole("img").getAttribute("aria-label")).toBe(
-      "Difference between the recreated and captured screens",
-    );
-
-    await act(async () => fireEvent.click(picker.getByRole("radio", { name: "Recreated" })));
-    expect(picker.getByRole("radio", { checked: true })).toBe(
-      picker.getByRole("radio", { name: "Recreated" }),
-    );
-    expect(figure.getByRole("img").getAttribute("aria-label")).toBe(
-      "Messages menu, recreated from screenshots",
-    );
-
-    await act(async () => fireEvent.click(picker.getByRole("radio", { name: "Captured" })));
-    expect(picker.getByRole("radio", { checked: true })).toBe(
-      picker.getByRole("radio", { name: "Captured" }),
-    );
-    expect(figure.getByRole("img").getAttribute("aria-label")).toBe(
-      "Messages menu, captured from the v6.39 firmware",
-    );
-
-    await act(async () => fireEvent.click(figure.getByRole("radio", { name: "Standby" })));
-    expect(picker.getByRole("radio", { checked: true })).toBe(
-      picker.getByRole("radio", { name: "Captured" }),
-    );
-    expect(figure.getByRole("img").getAttribute("aria-label")).toBe(
-      "Standby, captured from the v6.39 firmware",
-    );
-  } finally {
-    await act(async () => root.unmount());
-    vi.unstubAllGlobals();
-  }
+  expect(frames()).toEqual(
+    COMPARISONS.map((screen, i) =>
+      screen.manual.map((pixel, index) => (index % 84 < 42 ? pixel : captured[i]![index]!)),
+    ),
+  );
+  expect(paths()).toEqual([undefined, undefined]);
+  fireEvent.change(slider, { target: { value: "100" } });
+  expect(frames()).toEqual(captured);
+  fireEvent.click(toggle);
+  const highlights = paths();
+  expect(highlights.every(Boolean)).toBe(true);
+  fireEvent.change(slider, { target: { value: "0" } });
+  expect(frames()).toEqual(COMPARISONS.map((screen) => screen.manual));
+  expect(paths()).toEqual(highlights);
+  fireEvent.click(toggle);
+  expect(paths()).toEqual([undefined, undefined]);
+  expect(within(figure.getByRole("figure")).getByText("Screen comparison")).toBeTruthy();
 });
