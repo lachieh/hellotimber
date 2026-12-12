@@ -28,9 +28,9 @@ const ENTRIES: readonly AboutEntry[] = [
   },
   {
     slug: "real-theory",
-    title: "Real Theory",
+    title: "RealTheory",
     body: "Before Cosmonic.",
-    lcd: "Real Theory. Before Cosmonic.",
+    lcd: "RealTheory. Before Cosmonic.",
   },
   {
     slug: "open-source",

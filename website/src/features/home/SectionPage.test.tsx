@@ -37,14 +37,14 @@ it("renders the bio, career and projects together on About", async () => {
   for (const title of [
     "tambo",
     "Cosmonic",
-    "Real Theory",
+    "RealTheory",
     "Open source",
     "herdr-plugin-cmux",
     "hellotimber",
   ]) {
     expect(page.getByText(title, { exact: true })).toBeDefined();
   }
-  expect(within(page.getByRole("heading", { name: "Real Theory" })).queryByRole("link")).toBeNull();
+  expect(within(page.getByRole("heading", { name: "RealTheory" })).queryByRole("link")).toBeNull();
   expect(page.getByRole("link", { name: "tambo" }).getAttribute("href")).toBe(
     "https://github.com/tambo-ai/tambo",
   );
