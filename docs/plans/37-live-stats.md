@@ -1,7 +1,9 @@
 # 37 — Live stats on the homepage
 
 The homepage spread's spec sheet (Model, Display) gains rows about Lachlan that update while the
-page is open. Starts after plan 36, which moves the files this plan touches.
+page is open. The spread is `website/src/features/home/Spread.tsx` and shares the
+`packages/ui/src/layout/SpecSheet.tsx` primitives with the section pages. The homepage loader is
+`website/src/routes/_home/index.tsx`.
 
 ## Rows
 
@@ -67,13 +69,15 @@ example template; the plugin knows nothing about this site.
 
 ## Tasks
 
-1. Status store interface, file adapter, Blob adapter, tests for both (Blob mocked).
-2. `POST /api/status`: auth, validation, partial merge, rate limit; tests for each.
+1. Status store interface, file adapter, Blob adapter, tests for both (Blob mocked) in
+   `website/src/features/home/live-stats/`.
+2. `website/src/routes/api/status.ts` wires `POST /api/status`: auth, validation, partial merge, rate limit; tests for each.
 3. Sources: ListenBrainz client, Open-Meteo geocoding + weather client (with time zone),
-   contributions reuse; each cached, each tested against recorded responses.
+   contributions reuse from `website/src/posts/how-i-built-a-nokia-3310/contributions/server.ts`;
+   each cached, each tested against recorded responses.
 4. The stats server function and the spread rows (weather icon + tooltip, ticking clock, battery,
    song, contributions); component tests by role/label/text.
-5. Docs: env vars (`STATUS_INGEST_KEY`, `STATUS_FILE`, `BLOB_READ_WRITE_TOKEN`) in website/README
+5. Docs: env vars (`STATUS_INGEST_KEY`, `STATUS_FILE`, `BLOB_READ_WRITE_TOKEN`) in `website/README.md`
    "Deployment readiness"; the payload and an example Home Assistant template.
 6. The Home Assistant plugin repo (separate task, separate repo).
 
