@@ -121,7 +121,7 @@ Paper and ink, a grey for secondary text, a grey for hairlines, and one signal. 
 | Body and entry titles            | 1rem / 1.0625rem | 1.5rem      | 4     |
 | Labels, captions and code blocks | 0.8125rem        | 1.125rem    | 3     |
 
-Weights step 400 → 500 (index links) → 600 (headings, labels) → 650 (the current page in the index). Headings use `text-wrap: balance`, prose `pretty`.
+Weights step 400 → 500 (index links) → 600 (headings, labels) → 650 (the current page in the index). Headings and prose inherit `text-wrap: pretty` where supported and otherwise use browser defaults.
 
 ### Named Rules
 
