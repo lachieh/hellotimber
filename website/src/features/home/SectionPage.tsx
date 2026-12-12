@@ -19,6 +19,7 @@ import { SpecSheet, Spec } from "@hellotimber/ui/layout/SpecSheet";
 import { color } from "@hellotimber/ui/tokens/color.stylex";
 import { media } from "@hellotimber/ui/tokens/rhythm.stylex";
 import { SectionHeading } from "./SectionDetails";
+import { InkLabel } from "@hellotimber/ui/layout/InkLabel";
 
 const styles = stylex.create({
   page: {
@@ -36,6 +37,7 @@ const styles = stylex.create({
     lineHeight: rhythm.five,
   },
   table: { marginBottom: rhythm.three },
+  group: { display: "grid", gap: rhythm.step },
   key: { fontKerning: "auto" },
   keyRow: { gridTemplateColumns: "5rem minmax(0, 1fr)" },
   keyTerm: { color: color.ink },
@@ -55,13 +57,27 @@ function Block({ block }: { block: PageBlock }) {
       );
     case "specs":
       return (
-        <SpecSheet style={styles.table}>
-          {block.specs.map((spec) => (
-            <Spec key={spec.label} term={spec.label}>
-              <SpecValue spec={spec} />
-            </Spec>
-          ))}
-        </SpecSheet>
+        <div {...stylex.props(styles.group)}>
+          {block.title !== undefined && <InkLabel>{block.title}</InkLabel>}
+          <SpecSheet label={block.title} style={styles.table}>
+            {block.specs.map((spec) => (
+              <Spec
+                key={spec.label}
+                term={
+                  spec.labelLink === undefined ? (
+                    spec.label
+                  ) : (
+                    <TextLink href={spec.labelLink.href} rel={spec.labelLink.rel}>
+                      {spec.label}
+                    </TextLink>
+                  )
+                }
+              >
+                <SpecValue spec={spec} />
+              </Spec>
+            ))}
+          </SpecSheet>
+        </div>
       );
     case "entries":
       return (

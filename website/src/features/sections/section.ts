@@ -13,6 +13,8 @@ export interface Spec {
   readonly value: string;
   /** Where the value links: a page of the site, or a URL off it. */
   readonly link?: SiteLink | { readonly href: string; readonly rel?: string };
+  /** A URL off the site the label links to, where the row names a thing that lives there. */
+  readonly labelLink?: { readonly href: string; readonly rel?: string };
 }
 
 /** What a section shows on the LCD: reader pages of short text, or a list of items. */
@@ -53,7 +55,7 @@ export type PageBlock =
   | { readonly kind: "text"; readonly text: string }
   | { readonly kind: "entries"; readonly entries: readonly PageEntry[] }
   | { readonly kind: "list"; readonly items: readonly string[] }
-  | { readonly kind: "specs"; readonly specs: readonly Spec[] };
+  | { readonly kind: "specs"; readonly title?: string; readonly specs: readonly Spec[] };
 
 interface SectionBase {
   readonly id: SectionId;

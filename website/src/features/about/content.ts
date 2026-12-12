@@ -1,41 +1,46 @@
 import { REPOSITORIES } from "../shell/links";
-import type { PageEntry, PageSection } from "../sections/section";
+import type { PageSection } from "../sections/section";
 
-/** A job or project: its page entry, and its row and reader text on the LCD. */
-interface AboutEntry extends PageEntry {
+/** A job or project: its row on the page, and its row and reader text on the LCD. */
+interface AboutEntry {
   readonly slug: string;
+  readonly title: string;
   /** The LCD row, where the title doesn't fit one. */
   readonly row?: string;
+  readonly when: string;
+  /** Where the title links on the page. */
+  readonly href?: string;
   readonly lcd: string;
 }
 
-const ENTRIES: readonly AboutEntry[] = [
+const WORK: readonly AboutEntry[] = [
   {
     slug: "tambo",
     title: "tambo",
     when: "2025–now",
-    body: "A generative UI SDK for React. 100+ merged PRs across the SDK, the web app, monorepo builds and security upkeep.",
-    link: { href: REPOSITORIES.tambo.href },
+    href: REPOSITORIES.tambo.href,
     lcd: "tambo, 2025-now. Generative UI SDK for React. 100+ merged PRs.",
   },
   {
     slug: "cosmonic",
     title: "Cosmonic",
     when: "2024",
-    body: "wasmCloud (CNCF): TypeScript libraries and tooling, the washboard UI, CI and the wasmcloud.com docs site.",
-    link: { href: REPOSITORIES.wasmcloudTs.href },
+    href: REPOSITORIES.wasmcloudTs.href,
     lcd: "Cosmonic, 2024. wasmCloud: TS libraries, tooling, the washboard UI, CI and docs.",
   },
   {
     slug: "real-theory",
     title: "RealTheory",
-    body: "Before Cosmonic.",
+    when: "From 2019",
     lcd: "RealTheory. Before Cosmonic.",
   },
+];
+
+const PROJECTS: readonly AboutEntry[] = [
   {
     slug: "open-source",
     title: "Open source",
-    body: "Fixes in Perses (CNCF), Turborepo, Nitro and Raycast extensions, and a mise plugin for Raycast.",
+    when: "Ongoing",
     lcd: "Fixes in Perses, Turborepo, Nitro and Raycast extensions.",
   },
   {
@@ -43,19 +48,24 @@ const ENTRIES: readonly AboutEntry[] = [
     title: "herdr-plugin-cmux",
     row: "herdr cmux",
     when: "2026",
-    body: "A cmux plugin for herdr.",
-    link: { href: REPOSITORIES.herdrCmux.href },
+    href: REPOSITORIES.herdrCmux.href,
     lcd: "herdr-plugin-cmux, 2026. A cmux plugin for herdr.",
   },
   {
     slug: "hellotimber",
     title: "hellotimber",
     when: "2026",
-    body: "This site: a Nokia 3310 that is also a website.",
-    link: { href: REPOSITORIES.source.href },
+    href: REPOSITORIES.source.href,
     lcd: "hellotimber, 2026. This site: a Nokia 3310 that is also a website.",
   },
 ];
+
+/** An entry as a stat row: its name, linked where it lives, and when. */
+const row = ({ title, when, href }: AboutEntry) => ({
+  label: title,
+  value: when,
+  ...(href === undefined ? {} : { labelLink: { href } }),
+});
 
 export const ABOUT = {
   kind: "page",
@@ -82,7 +92,7 @@ export const ABOUT = {
           text: "Lachlan Heywood. Aussie software engineer in Atlanta, GA. Builds web tooling, SDKs and developer experience.",
         },
       },
-      ...ENTRIES.map(({ slug, title, row, lcd }) => ({
+      ...[...WORK, ...PROJECTS].map(({ slug, title, row, lcd }) => ({
         slug,
         label: row ?? title,
         opens: { kind: "reader" as const, text: lcd },
@@ -106,6 +116,7 @@ export const ABOUT = {
       kind: "text",
       text: "My design background gave me a good eye for detail. I care heaps about quality design, and I'm always keen to suss out the right experience for whatever I'm working on.",
     },
-    { kind: "entries", entries: ENTRIES },
+    { kind: "specs", title: "Work", specs: WORK.map(row) },
+    { kind: "specs", title: "Projects", specs: PROJECTS.map(row) },
   ],
 } as const satisfies PageSection;

@@ -44,7 +44,20 @@ it("renders the bio, career and projects together on About", async () => {
   ]) {
     expect(page.getByText(title, { exact: true })).toBeDefined();
   }
-  expect(within(page.getByRole("heading", { name: "RealTheory" })).queryByRole("link")).toBeNull();
+  expect(page.queryByRole("link", { name: "RealTheory" })).toBeNull();
+  const work = within(page.getByLabelText("Work"));
+  expect(work.getAllByRole("term").map((term) => term.textContent)).toEqual([
+    "tambo",
+    "Cosmonic",
+    "RealTheory",
+  ]);
+  expect(work.getByText("2025–now")).toBeDefined();
+  const projects = within(page.getByLabelText("Projects"));
+  expect(projects.getAllByRole("term").map((term) => term.textContent)).toEqual([
+    "Open source",
+    "herdr-plugin-cmux",
+    "hellotimber",
+  ]);
   expect(page.getByRole("link", { name: "tambo" }).getAttribute("href")).toBe(
     "https://github.com/tambo-ai/tambo",
   );
