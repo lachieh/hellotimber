@@ -54,7 +54,7 @@ against emulator captures of the real firmware.
   works without JavaScript.
 - Contact's LCD list opens GitHub, LinkedIn, Bluesky, X, Threads and Instagram in a new tab; its
   page lists the same profiles, then Txt, which opens Chat. Messages to Lachlan go to
-  `inbox.heywood.dev`. Recruiter Rachel and Y2K Support reply through `/api/sms`.
+  `inbox.heywood.dev`. Recruiter Rachel and Y2K Support reply through `api.heywood.dev/api/sms`.
   Writing's list opens the post's page. Games has Snake II and 2048.
 - Writing: each post is a folder with its MDX, figures and images (`website/src/posts/<slug>/`). `/writing` lists them beside the
   docked phone; `/writing/<slug>` is a full reading layout without the phone, with a link back to
@@ -87,7 +87,7 @@ against emulator captures of the real firmware.
 - About's work history comes from Lachlan's unpublished résumé. The site keeps his email
   address and personal phone number private. Contact links lead to GitHub, LinkedIn,
   Bluesky, X, Threads and Instagram.
-- Standby's spread shows live stats Lachlan's Home Assistant pushes to `/api/status` (location and
+- Standby's spread shows live stats Lachlan's Home Assistant pushes to `api.heywood.dev/api/status` (location and
   weather, local time, battery), plus his last song and GitHub contributions.
 - Recruiter Rachel and Y2K Support remain fictional personas.
 

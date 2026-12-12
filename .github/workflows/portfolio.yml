@@ -1,0 +1,90 @@
+name: Portfolio
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: jdx/mise-action@v3
+      - run: mise exec -- vp install --frozen-lockfile
+      - run: mise exec -- vp run website#build:pages
+        env:
+          PROFILE_GITHUB_TOKEN: ${{ github.token }}
+          BUILD_HASH: ${{ github.sha }}
+      - name: Check the static upload
+        run: |
+          cd website/.output/public
+          test -f 404.html
+          test -f experiments/hellotimber-website-2017/canvas.html
+          grep -q 'come back later in the same browser' contact/chat.html
+          grep -q 'https://heywood.dev/contact/chat' sitemap.xml
+          grep -q 'https://heywood.dev/writing/' rss.xml
+          test ! -f _worker.js
+          test -z "$(find . -type f -size +25M -print -quit)"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: heywood-pages
+          path: website/.output/public
+          if-no-files-found: error
+
+  api:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    env:
+      IMAGE: ghcr.io/${{ github.repository }}-api:${{ github.event.pull_request.head.sha || github.sha }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - uses: jdx/mise-action@v3
+      - run: mise exec -- vp install --frozen-lockfile
+      - name: Build and test the API
+        working-directory: website
+        run: |
+          mise exec -- vp test run api/worker.test.ts
+          mise exec -- node api/build.mjs
+          docker build --platform linux/amd64 -t "$IMAGE" \
+            --label "org.opencontainers.image.source=$GITHUB_SERVER_URL/$GITHUB_REPOSITORY" \
+            --label "org.opencontainers.image.revision=${IMAGE##*:}" api
+          docker run -d --name api --read-only --tmpfs /tmp --tmpfs /data:uid=1000,gid=1000 \
+            -p 127.0.0.1:8787:8787 -e STATUS_INGEST_KEY=smoke-test "$IMAGE"
+          trap 'docker logs api; docker stop api' EXIT
+          curl -fsS --retry 8 --retry-all-errors --retry-delay 1 http://127.0.0.1:8787/healthz | grep -qx ok
+          curl -fsS -H 'Authorization: Bearer smoke-test' -H 'Content-Type: application/json' \
+            -d '{"battery":{"level":70,"charging":false}}' http://127.0.0.1:8787/api/status
+      - name: Publish tested image
+        if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          printf '%s' "$GH_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+          docker push --platform linux/amd64 "$IMAGE"
+
+  deploy:
+    needs: build
+    if: github.ref == 'refs/heads/main' && vars.CLOUDFLARE_ACCOUNT_ID != ''
+    runs-on: ubuntu-latest
+    concurrency: heywood-pages
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: heywood-pages
+          path: public
+      - uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_PAGES_TOKEN }}
+          accountId: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy public --project-name=heywood-dev --branch=main --commit-hash=${{ github.sha }}

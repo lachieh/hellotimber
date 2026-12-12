@@ -45,7 +45,7 @@ const INTRO = {
   ],
 };
 
-export function Spread({ initialStats }: { initialStats: LiveStats }) {
+export function Spread({ initialStats }: { initialStats: LiveStats | null }) {
   const stats = useLiveStats(initialStats);
   const view = useContext(HomeViewContext);
   const section = view?.kind === "spread" ? view.section : undefined;
@@ -60,7 +60,7 @@ export function Spread({ initialStats }: { initialStats: LiveStats }) {
               {spec.value}
             </Spec>
           ))}
-          <LiveStatsRows stats={stats} />
+          {stats && <LiveStatsRows stats={stats} />}
         </SpecSheet>
       </article>
     );

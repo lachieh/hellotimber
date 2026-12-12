@@ -4,12 +4,17 @@ import { tanstackStart } from "@tanstack/react-start/plugin/vite";
 import viteReact from "@vitejs/plugin-react";
 import { nitro } from "nitro/vite";
 import { defineConfig, type Plugin } from "vite-plus";
-import { discoverExperiments } from "./src/features/experiments/build/discovery.ts";
+import {
+  discoverExperiments,
+  experimentPages,
+} from "./src/features/experiments/build/discovery.ts";
+import { staticPages } from "./src/features/seo/build/pages.ts";
 import { localGamePackages } from "./src/features/phone/build/local-games.ts";
 import { contributionHistory } from "./src/posts/how-i-built-a-nokia-3310/contributions/build.ts";
 import { writingFrontmatter, writingMdx } from "./src/features/writing/build/mdx-plugins.ts";
 
 const config = defineConfig(async ({ command, isPreview }) => {
+  const manifest = fileURLToPath(new URL("package.json", import.meta.url));
   const development = command === "serve" && !isPreview && !process.env.VITEST;
   const developmentPlugins: Plugin[] = [];
   if (development) {
@@ -85,7 +90,7 @@ const config = defineConfig(async ({ command, isPreview }) => {
         cssInjectionTarget: (file) => /(^|\/)global-[\w-]+\.css$/.test(file),
       }),
       contributionHistory(),
-      discoverExperiments(fileURLToPath(new URL("package.json", import.meta.url))),
+      discoverExperiments(manifest),
       // Doom (plan 34, GPL) reaches the site only as its built package file, fetched at run time.
       localGamePackages([
         {
@@ -102,14 +107,18 @@ const config = defineConfig(async ({ command, isPreview }) => {
         ),
         cacheOnly: command === "serve" || Boolean(process.env.VITEST),
       }),
-      tanstackStart(),
+      tanstackStart(
+        command === "build" && process.env.VITE_API_ORIGIN
+          ? staticPages(experimentPages(manifest))
+          : {},
+      ),
       // Nitro expects a build or dev server; Vitest supplies neither.
       ...(process.env.VITEST ? [] : [nitro()]),
       viteReact(),
     ],
     test: {
       environment: "node",
-      include: ["src/**/*.test.ts", "src/**/*.test.tsx"],
+      include: ["src/**/*.test.ts", "src/**/*.test.tsx", "api/**/*.test.ts"],
     },
   };
 });

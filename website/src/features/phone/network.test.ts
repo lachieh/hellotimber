@@ -27,13 +27,23 @@ function setup(fetcher = vi.fn<typeof fetch>(async () => Response.json({ reply: 
   });
   return { network, fetcher, storage };
 }
-afterEach(() => vi.useRealTimers());
+afterEach(() => {
+  vi.useRealTimers();
+  vi.unstubAllEnvs();
+});
+it("uses the portfolio API for fictional contacts on Pages", async () => {
+  vi.stubEnv("VITE_API_ORIGIN", "https://api.heywood.dev");
+  const { network, fetcher } = setup();
+  expect(await network.send({ number, text: "Hi" })).toBe("sent");
+  expect(fetcher.mock.calls[0]?.[0]).toBe("https://api.heywood.dev/api/sms");
+});
 it("posts a persona's history and delivers its reply with New York time", async () => {
   const { network, fetcher, storage } = setup();
   const deliver = vi.fn();
   network.subscribe(deliver);
   expect(await network.send({ number, text: "Hi" })).toBe("sent");
   await vi.waitFor(() => expect(deliver).toHaveBeenCalledOnce());
+  expect(fetcher.mock.calls[0]?.[0]).toBe("/api/sms");
   expect(requestBody(fetcher, 0)).toEqual({
     contactId: "recruiter-rachel",
     text: "Hi",

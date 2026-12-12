@@ -1,4 +1,3 @@
-import { useServerFn } from "@tanstack/react-start";
 import { useEffect, useState } from "react";
 import { setHomeBattery } from "../../phone/home-runtime";
 import { batteryBars } from "./battery";
@@ -20,8 +19,7 @@ function retainReadings(previous: LiveStats, next: LiveStats): LiveStats {
   };
 }
 
-export function useLiveStats(initial: LiveStats) {
-  const refresh = useServerFn(getLiveStats);
+export function useLiveStats(initial: LiveStats | null) {
   const [stats, setStats] = useState(initial);
 
   useEffect(() => {
@@ -32,8 +30,8 @@ export function useLiveStats(initial: LiveStats) {
       if (document.hidden || pending) return;
       pending = true;
       try {
-        const next = await refresh();
-        if (active) setStats((previous) => retainReadings(previous, next));
+        const next = await getLiveStats();
+        if (active) setStats((previous) => (previous ? retainReadings(previous, next) : next));
       } catch {
         // A failed refresh leaves the currently visible readings in place.
       } finally {
@@ -49,16 +47,17 @@ export function useLiveStats(initial: LiveStats) {
       void update();
     }
     schedule();
+    if (!initial) void update();
     document.addEventListener("visibilitychange", visibilityChanged);
     return () => {
       active = false;
       clearInterval(interval);
       document.removeEventListener("visibilitychange", visibilityChanged);
     };
-  }, [refresh]);
+  }, [initial]);
 
   // The homepage phone's battery ladder follows the same reading as the spread's Battery row.
-  const level = stats.battery?.value.level;
+  const level = stats?.battery?.value.level;
   useEffect(() => {
     if (level !== undefined) setHomeBattery(batteryBars(level));
   }, [level]);

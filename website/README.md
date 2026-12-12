@@ -164,28 +164,40 @@ export function Label({
   appends StyleX's CSS to it in layers above the reset.
 - **Tests find elements by role, label or text,** never by class.
 
-## Deployment readiness
+## Production
 
-No deployment is performed by the plans. After approval to merge and deploy:
+Run `mise exec -- vp run website#build:pages` from the workspace root. This fetches the
+Doom package, sets `VITE_API_ORIGIN=https://api.heywood.dev` and renders the public
+routes, RSS and sitemap. Upload only `website/.output/public` to Cloudflare Pages.
+The homepage loads current readings after hydration. The API and [inbox](../inbox/README.md)
+each allow browser requests from `https://heywood.dev`. Test those features there.
+A preview domain can verify static rendering but cannot access private conversations.
 
-1. Content and profile/project URLs are sourced from Lachlan's public GitHub profile and history or supplied directly by him. There is no public email or CV yet.
-2. Deploy the [private inbox](../inbox/README.md) for Lachlan's messages. Set
-   `ANTHROPIC_API_KEY` in Vercel for live replies from Recruiter Rachel and Y2K Support.
-   Without it those two contacts use recorded responses.
-3. Set `BUILD_HASH` to the deployed revision when building, for a stable per-build IMEI.
-   Doom needs no step: the `build` script first downloads its package from the GitHub release
-   CI published for the checkout's Doom inputs (`nokia-doom#fetch`), so Vercel's build needs no
-   zig. This assumes the project builds with the `build` script (`vp run website#build`, or the
-   package manager's `build`), not a bare `vp build`. Without the release the build warns and
-   the site lists Snake II and 2048 only (plan 34 Task 7).
-4. Build from `main` using the existing Nitro/Vercel integration (`website/vite.config.ts`);
-   do not add a `vercel.json`. Verify the project's environment settings before release.
-5. Smoke-test standby, each section route, a Contact link, Contact → Chat, both games in Games, a deep link
-   and mobile after deployment.
+The [Portfolio workflow](../.github/workflows/portfolio.yml) produces the
+`heywood-pages` artifact and publishes the tested API image by commit. A push to
+`main` deploys the artifact to the `heywood-dev` Pages project when the repository
+variable `CLOUDFLARE_ACCOUNT_ID` is set. Configure the Actions secret
+`CLOUDFLARE_PAGES_TOKEN` with Pages Edit permission before setting the variable.
+Keep the existing Vercel build available for rollback during the DNS migration.
+The standard `website#build` and local development server still serve their own APIs.
+
+### Homelab API
+
+Run one `ghcr.io/lachieh/hellotimber-api:<commit>` instance pinned to its tested
+digest. Stop the previous instance before attaching its volume. Mount a backed-up
+directory at `/data` writable by UID 1000, and a temporary filesystem at `/tmp`.
+Use Cloudflare Tunnel to route `api.heywood.dev` to port 8787. Check `/healthz`
+before promoting a release. Keep the Worker and object names stable across upgrades.
+
+The SQLite Durable Object holds the status, rate window and contribution cache.
+`GET /api/stats` returns public readings. `GET /api/contributions` supplies the
+writing figure. `POST /api/sms` handles only Recruiter Rachel and Y2K Support.
+These contacts use recorded responses unless the service has an `ANTHROPIC_API_KEY`.
+Messages for Lachlan go directly to `inbox.heywood.dev`.
 
 ### Homepage live stats
 
-Set these on the website server. Restart the dev server after changing an environment variable.
+The homelab API requires `STATUS_INGEST_KEY` at startup. The file and Blob options below apply only to the development and Nitro servers.
 
 | Variable                | Purpose                                                                                                                                                                                                              |
 | ----------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -193,7 +205,7 @@ Set these on the website server. Restart the dev server after changing an enviro
 | `STATUS_FILE`           | JSON path on a self-hosted server with a single website process. Defaults to `.data/status.json` relative to the server working directory. Mount that directory on persistent storage if the server can be replaced. |
 | `BLOB_READ_WRITE_TOKEN` | Read/write token for a **private** Vercel Blob store. When present, the website uses the Blob store instead of the local file.                                                                                       |
 
-Home Assistant sends `POST /api/status` with `Authorization: Bearer <STATUS_INGEST_KEY>` and
+Home Assistant sends `POST https://api.heywood.dev/api/status` with `Authorization: Bearer <STATUS_INGEST_KEY>` and
 a JSON body. A successful push returns 204. Invalid JSON or fields return 400, invalid auth
 returns 401, and the 61st authenticated request in a rolling hour returns 429 with
 `Retry-After` in seconds. A disabled or unavailable status store returns 503.

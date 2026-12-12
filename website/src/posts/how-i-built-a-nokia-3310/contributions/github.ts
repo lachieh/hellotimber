@@ -40,10 +40,13 @@ export function parseContributionCalendar(html: string): ContributionDay[] {
   return days.sort((a, b) => a.date.localeCompare(b.date));
 }
 
-export async function fetchContributionHistory() {
+export async function fetchContributionHistory(profileToken?: string) {
   const signal = AbortSignal.timeout(20_000);
   const headers = { "user-agent": "hellotimber-contribution-figure", accept: "application/json" };
-  const profile = await fetch("https://api.github.com/users/lachieh", { headers, signal });
+  const profile = await fetch("https://api.github.com/users/lachieh", {
+    headers: profileToken ? { ...headers, authorization: `Bearer ${profileToken}` } : headers,
+    signal,
+  });
   if (!profile.ok) throw new Error(`GitHub profile: ${profile.status}`);
   const user: unknown = await profile.json();
   if (

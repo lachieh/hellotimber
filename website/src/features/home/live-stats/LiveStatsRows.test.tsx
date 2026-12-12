@@ -13,9 +13,6 @@ const { refresh, setHomeBattery } = vi.hoisted(() => ({
 }));
 vi.mock("./functions", () => ({ getLiveStats: refresh }));
 vi.mock("../../phone/home-runtime", () => ({ setHomeBattery }));
-vi.mock("@tanstack/react-start", () => ({
-  useServerFn: (fn: unknown) => fn,
-}));
 
 const updatedAt = "2026-12-12T01:30:00.000Z";
 const publicRows: LiveStats = {
@@ -45,14 +42,24 @@ afterEach(() => {
   vi.useRealTimers();
 });
 
-function Rows() {
-  const stats = useLiveStats(publicRows);
-  return (
-    <SpecSheet label="Specifications">
-      <LiveStatsRows stats={stats} />
-    </SpecSheet>
-  );
+function Rows({ initial = publicRows }: { initial?: LiveStats | null }) {
+  const stats = useLiveStats(initial);
+  return <SpecSheet label="Specifications">{stats && <LiveStatsRows stats={stats} />}</SpecSheet>;
 }
+
+it("leaves live readings out of prerendered HTML and requests them on hydration", async () => {
+  vi.spyOn(document, "hidden", "get").mockReturnValue(false);
+  refresh.mockResolvedValue(fullRows);
+  const view = <Rows initial={null} />;
+  const container = document.createElement("div");
+  container.innerHTML = renderToString(view);
+  expect(container.textContent).not.toContain("Atlanta");
+  expect(refresh).not.toHaveBeenCalled();
+  document.body.append(container);
+  render(view, { container, hydrate: true });
+  expect(await screen.findByText("Atlanta, GA")).toBeDefined();
+  expect(refresh).toHaveBeenCalledOnce();
+});
 
 it("shows supplied public data and refreshes push rows without a reload only while visible", async () => {
   vi.useFakeTimers();
