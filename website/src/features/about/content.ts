@@ -123,7 +123,7 @@ export const ABOUT = {
   page: [
     {
       kind: "text",
-      text: "Hi, I'm Lachlan. I build software for the web and, apparently, phones. The phone on this page is a working Nokia 3310.",
+      text: "Hi, I'm Lachlan. I build software for the web and, apparently, phones.",
     },
     {
       kind: "text",
