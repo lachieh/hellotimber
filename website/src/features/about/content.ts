@@ -62,7 +62,7 @@ export const ABOUT = {
   id: "about",
   label: "About",
   route: "/about",
-  summary: "Aussie software engineer in Atlanta, GA.",
+  summary: "Engineering solutions to business problems with all the tools available.",
   description:
     "Lachlan Heywood is an Aussie software engineer in Atlanta, GA, building web tooling, SDKs and developer experience.",
   specs: [
@@ -96,11 +96,15 @@ export const ABOUT = {
     },
     {
       kind: "text",
-      text: "Daily drivers: TypeScript, React, three.js and an 84×48 pixel grid. I like hard boundaries and small packages.",
+      text: "I've spent my whole career on customer-facing products and websites: marketing sites, sales tools, consumer software and developer tooling. Along the way I've learned what it takes to build something that works for the people making the product and the people using it.",
     },
     {
       kind: "text",
-      text: "I'm an Aussie software engineer in Atlanta, GA, building web tooling, SDKs and developer experience. I'm at tambo now; before that, Cosmonic and Real Theory.",
+      text: "I've worked from go to whoa, from talking with customers and clients all the way back up the pipeline to developer tooling, and I've kept up with the tech the whole time. These days that means a lot of AI. My first crack at an AI company was Real Theory in 2019, back when AI mostly meant machine learning. Since then I've built open-source UI and CLI tooling, enterprise software and AI agent factories, and tidied up a fair few processes along the way.",
+    },
+    {
+      kind: "text",
+      text: "My design background gave me a good eye for detail. I care heaps about quality design, and I'm always keen to suss out the right experience for whatever I'm working on.",
     },
     { kind: "entries", entries: ENTRIES },
   ],
