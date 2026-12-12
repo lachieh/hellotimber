@@ -9,6 +9,15 @@ import { focus } from "../../../components/focus";
 import { PixelLcd } from "../../../components/phone/Lcd";
 import { rhythm, type } from "../../../tokens.stylex";
 
+const TRACK = "0.1875rem";
+const THUMB = "0.75rem";
+const TRACK_IMAGE = `linear-gradient(90deg, transparent var(--lit-from), ${color.signal} var(--lit-from) var(--lit-to), transparent var(--lit-to)), linear-gradient(${color.hairline}, ${color.hairline})`;
+
+/** Where the thumb's centre sits along the track at `percent`, which the thumb's width insets. */
+function thumbCentre(percent: number): string {
+  return `calc(${THUMB} / 2 + (100% - ${THUMB}) * ${percent / 100})`;
+}
+
 const styles = stylex.create({
   compare: { display: "grid", gap: rhythm.three },
   label: { color: color.ink2, fontSize: type.label, lineHeight: rhythm.three },
@@ -18,7 +27,52 @@ const styles = stylex.create({
     alignItems: "center",
     gap: rhythm.two,
   },
-  range: { width: "100%", margin: 0, minHeight: rhythm.four, accentColor: color.ink },
+  // The radio picker's square marker on a hairline, lit in the accent from the middle to the thumb.
+  range: {
+    width: "100%",
+    minHeight: rhythm.four,
+    margin: 0,
+    appearance: "none",
+    backgroundColor: "transparent",
+    cursor: "pointer",
+    "::-webkit-slider-runnable-track": {
+      height: TRACK,
+      backgroundImage: TRACK_IMAGE,
+      backgroundRepeat: "no-repeat",
+      backgroundPosition: "center",
+      backgroundSize: "100% 100%, 100% 1px",
+    },
+    "::-moz-range-track": {
+      height: TRACK,
+      backgroundImage: TRACK_IMAGE,
+      backgroundRepeat: "no-repeat",
+      backgroundPosition: "center",
+      backgroundSize: "100% 100%, 100% 1px",
+    },
+    "::-webkit-slider-thumb": {
+      appearance: "none",
+      width: THUMB,
+      height: THUMB,
+      marginTop: `calc((${TRACK} - ${THUMB}) / 2)`,
+      borderRadius: 0,
+      borderWidth: 0,
+      backgroundColor: color.paper,
+      boxShadow: `inset 0 0 0 1px ${color.ink2}`,
+    },
+    "::-moz-range-thumb": {
+      width: THUMB,
+      height: THUMB,
+      borderRadius: 0,
+      borderWidth: 0,
+      backgroundColor: color.paper,
+      boxShadow: `inset 0 0 0 1px ${color.ink2}`,
+    },
+  },
+  moved: {
+    "::-webkit-slider-thumb": { backgroundColor: color.signal, boxShadow: "none" },
+    "::-moz-range-thumb": { backgroundColor: color.signal, boxShadow: "none" },
+  },
+  lit: (from: string, to: string) => ({ "--lit-from": from, "--lit-to": to }),
 });
 
 function ComparisonScreen({
@@ -101,7 +155,15 @@ function ManualVsGoldenBody() {
           step={1}
           value={capturedPercent}
           onChange={(event) => setCapturedPercent(event.currentTarget.valueAsNumber)}
-          {...stylex.props(focus.ring, styles.range)}
+          {...stylex.props(
+            focus.ring,
+            styles.range,
+            capturedPercent !== 50 && styles.moved,
+            styles.lit(
+              thumbCentre(Math.min(capturedPercent, 50)),
+              thumbCentre(Math.max(capturedPercent, 50)),
+            ),
+          )}
         />
         <span>Captured</span>
       </div>
