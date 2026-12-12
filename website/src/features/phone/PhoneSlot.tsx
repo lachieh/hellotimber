@@ -108,7 +108,7 @@ export default function PhoneSlot() {
     return () => observer.disconnect();
   }, []);
   useLayoutEffect(() => {
-    const phone = fill.current?.closest<HTMLElement>('[aria-describedby="cat-phone-caption"]');
+    const phone = fill.current?.closest<HTMLElement>("[data-phone-exhibit]");
     if (!phone) return;
     phone.style.setProperty("--phone-rest", String(Math.min(1, Math.max(0, frame.pose.depth))));
     phone.style.setProperty(

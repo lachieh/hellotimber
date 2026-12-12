@@ -1,6 +1,5 @@
 import { rhythm, type as typography } from "../../tokens.stylex";
 import * as stylex from "@stylexjs/stylex";
-import { Kbd } from "../../components/Kbd";
 import { color, media, page } from "@hellotimber/instrument-ui/tokens.stylex";
 import { HANDSET } from "@hellotimber/phone-3d/sketch";
 import { ClientOnly } from "@tanstack/react-router";
@@ -8,7 +7,6 @@ import { Suspense, useEffect, useState } from "react";
 import { ScreenMirror } from "../../components/phone/ScreenMirror";
 import PhoneSlot from "../phone/PhoneSlot";
 import { getHomeRuntime } from "../phone/home-runtime";
-import { SECTIONS } from "../../content/sections";
 import type { HomeView } from "./view";
 
 const styles = stylex.create({
@@ -79,23 +77,12 @@ const styles = stylex.create({
     paddingTop: rhythm.step,
     boxShadow: `inset 0 1px ${color.hairline}`,
   },
-  dockedCaption: {
-    position: { default: null, [media.narrow]: "relative" },
-    zIndex: { default: null, [media.narrow]: 2 },
-    width: { default: "100%", [media.narrow]: "auto" },
-    margin: { default: null, [media.narrow]: 0 },
-    marginTop: { default: null, [media.narrow]: 0 },
-    paddingTop: { default: null, [media.narrow]: 0 },
-    boxShadow: { default: null, [media.narrow]: "none" },
-    contain: { default: "inline-size", [media.narrow]: "none" },
-  },
   captionText: {
     fontSize: typography.label,
     lineHeight: rhythm.three,
     color: color.ink2,
   },
   figure: { marginRight: "0.35em", color: color.ink, fontWeight: 600 },
-  key: { color: color.ink, fontKerning: "auto" },
 });
 
 const HANDSET_SIZE = `${HANDSET.heightMm} × ${HANDSET.widthMm} × ${HANDSET.depthMm} mm, ${HANDSET.weightG} g`;
@@ -111,36 +98,26 @@ function LiveScreen() {
 }
 
 export function PhoneExhibit({ view }: { view: HomeView | undefined }) {
-  const parent =
-    view?.kind === "docked"
-      ? SECTIONS.find(({ route }) => view.section.route.startsWith(`${route}/`))
-      : undefined;
+  const docked = view?.kind === "docked";
   return (
     <section
       aria-label="The phone"
-      aria-describedby="cat-phone-caption"
+      data-phone-exhibit=""
+      aria-describedby={docked ? undefined : "cat-phone-caption"}
       {...stylex.props(styles.exhibit, view?.kind === "docked" && styles.docked)}
     >
       <div {...stylex.props(styles.stage)}>
         <div aria-hidden="true" {...stylex.props(styles.shadow)} />
         <PhoneSlot />
       </div>
-      <div
-        id="cat-phone-caption"
-        {...stylex.props(styles.caption, view?.kind === "docked" && styles.dockedCaption)}
-      >
-        {view?.kind === "docked" ? (
-          <p {...stylex.props(styles.captionText)}>
-            The phone at {view.section.label}. <Kbd style={styles.key}>C</Kbd> goes back to{" "}
-            {parent?.label ?? "the menu"}.
-          </p>
-        ) : (
+      {!docked && (
+        <div id="cat-phone-caption" {...stylex.props(styles.caption)}>
           <p {...stylex.props(styles.captionText)}>
             <span {...stylex.props(styles.figure)}>Fig. 1</span> Nokia 3310, front. {HANDSET_SIZE}.
             Shown at about actual size.
           </p>
-        )}
-      </div>
+        </div>
+      )}
       <ClientOnly>
         <Suspense>
           <LiveScreen />
