@@ -90,7 +90,7 @@ export function Masthead({ children }: { children?: ReactNode }) {
       <RouteLink to="/" bare style={styles.name}>
         {site.name}
       </RouteLink>
-      <p {...stylex.props(styles.line)}>{site.jobTitle}, Atlanta</p>
+      <p {...stylex.props(styles.line)}>{site.tagline}</p>
       {children}
     </header>
   );
