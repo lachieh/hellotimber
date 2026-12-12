@@ -1,7 +1,10 @@
 import { mdxInspector } from "@hellotimber/dev-feedback/vite";
-import { remarkAlerts } from "../writing/build/remark-alerts.ts";
-import { remarkHeadingIds } from "../writing/build/remark-heading-ids.ts";
-import { parseFrontmatter, splitFrontmatter } from "../writing/frontmatter.ts";
+import {
+  parseFrontmatter,
+  remarkAlerts,
+  remarkHeadingIds,
+  splitFrontmatter,
+} from "../writing/editorial.ts";
 
 /** Checks an edit from the editorial review the way the site's build reads a post. */
 export const inspectEditorialMdx = mdxInspector({

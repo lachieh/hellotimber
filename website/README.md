@@ -1,7 +1,7 @@
 # hellotimber website
 
 The TanStack Start app composes the homepage firmware (`src/features/phone/firmware.ts`), the section
-content records (`src/content/`), the canvas renderer and the 3D handset. The phone stage lives
+content records (`src/features/*/content.ts`), the canvas renderer and the 3D handset. The phone stage lives
 once in `src/routes/_home/route.tsx`; each section's page is server-rendered, crawlable and
 screen-reader reachable. The stock firmware runs in the emulator at `/experiments/nokia-emulator`.
 
@@ -32,28 +32,21 @@ FEEDBACK_THREAD=<thread id> mise exec -- vp run website#dev
 
 ```
 src/
-├── routes/              one file per URL: its loader, head() and the page, composed from the folders below
-│   ├── __root.tsx       the document: <html>, global.css, the not-found page
-│   ├── _home/           route.tsx is the layout that keeps the handset mounted while its <Outlet />
-│   │                    changes: /, /about, /writing, /experiments, /contact, /contact/chat,
-│   │                    /games, /games/snake, /games/2048
-│   ├── experiments.$experimentSlug.$.tsx   shared experiment detail route
-│   ├── exp.$.tsx        redirects legacy experiment URLs
-│   ├── writing/$slug.tsx
-│   └── now.tsx, work.tsx, snake.tsx, api/sms.ts, rss[.]xml.ts, sitemap[.]xml.ts
+├── app/                 site identity, font declarations and global reset
+├── routes/              file routes that compose features
 ├── features/
-│   ├── home/            the portfolio page around the phone: layout, contents, exhibit, section pages
-│   ├── experiments/     dependency discovery, registry and mount host
-│   ├── phone/           homepage firmware, 3D slot, URL sync and SMS replies
-│   └── writing/         the post pipeline: index, frontmatter, feed, reading layout
-│       └── build/       the MDX compiler's plugins, run by Vite
-├── posts/<slug>/        post.mdx and everything only that post uses: figures, data, images, models
-├── dev/                 the dev server's tools: TanStack devtools and @hellotimber/dev-feedback, wired to the site
-├── components/          every reusable UI element, styled with StyleX
-│   ├── phone/           the LCD and keypad outside the 3D handset
-│   └── controls/        controls specific to the website
-├── content/             the section records, read by both the LCD and the HTML page
-└── global.css           font files and the element reset: the only stylesheet
+│   ├── shell/           catalogue chrome, contents, error pages and router links
+│   ├── sections/        section shapes, menu order and date formatting
+│   ├── home/            the shared phone layout, spreads and section pages
+│   ├── about/           biography, projects and people
+│   ├── contact/         contact and chat content
+│   ├── games/           game records and keyboard guides
+│   ├── experiments/     content, discovery, registry and mount host
+│   ├── phone/           firmware, handset, keypad, LCD, URL sync and SMS replies
+│   ├── seo/             site metadata, structured data and sitemap paths
+│   ├── writing/         content, posts, feed, reading layout and MDX build
+│   └── dev/             development-only tools and editorial MDX inspection
+└── posts/<slug>/        post.mdx, figures, data, images and models
 ```
 
 A test sits beside the file it tests (`view.ts`, `view.test.ts`).
@@ -64,11 +57,10 @@ A test sits beside the file it tests (`view.ts`, `view.test.ts`).
   ([Start routing](https://tanstack.com/start/latest/docs/framework/react/guide/routing),
   [file naming](https://tanstack.com/router/latest/docs/framework/react/routing/file-naming-conventions)).
   A route file holds no styles and no logic beyond its loader: it composes.
-- **Portfolio copy:** the section's record in `src/content/`.
-- **What a route that fails shows:** `src/components/RouteError.tsx`, the router's default error
+- **Portfolio copy:** the owning feature's `content.ts`.
+- **What a route that fails shows:** `src/features/shell/RouteError.tsx`, the router's default error
   component (`src/router.tsx`). A route that needs its own sets `errorComponent`.
-- **How a piece of UI looks:** its component. Shared ones are in `src/components/`; one a single
-  feature uses is in that feature's folder.
+- **How a piece of UI looks:** its component. Shared, site-agnostic components live in `@hellotimber/ui`. Site chrome lives in the shell. Other components live with the feature that uses them.
 - **The homepage phone's menu or behaviour:** `src/features/phone/firmware.ts`. In that folder,
   `home-runtime.ts` starts the homepage phone with `@hellotimber/browser-phone/runtime`.
 - **A post:** `src/posts/<slug>/post.mdx`. A figure only that post uses sits beside it and
@@ -81,14 +73,12 @@ A test sits beside the file it tests (`view.ts`, `view.test.ts`).
 
 ### Rules
 
-1. **Imports point one way:** `routes, dev → features, posts → components → content, tokens`.
-   Nothing imports from `routes/`. Among the features, `home/`, the experiment host and a post may
-   import `phone/`; nothing else crosses from one feature to another. Three imports
-   go the other way, all to reach the posts: `features/writing/posts.ts` and `bodies.ts` find
-   every `posts/*/post.mdx` by glob, `content/writing.ts` builds the Writing section's record
-   from that index, and `seo.ts` reads it for post metadata and the sitemap.
-2. **UI that two features use lives in `components/`.** One component family per file, named
-   exports, no index files. Import from the file.
+1. **Routes import local modules from features.** A feature may use `app`,
+   `features/sections` and `features/shell`. Use the supplying feature’s public modules for other cross-feature imports. The import-boundary test checks both rules.
+2. **Reusable UI lives in `@hellotimber/ui`.** It has no internal dependencies or router.
+   React and StyleX are peers. The website and experiments share these controls and tokens.
+   `@hellotimber/seo` also has no internal dependencies. It uses `schema-dts` and TanStack
+   head types through a type-only peer. Site policy lives in `features/seo`.
 3. **Compose, don't configure.** A component takes children rather than a list of options. Parts
    that share state get it from a provider their root renders (`<CatalogueMain>` tells a
    `<Display>` inside it to align with the row; `<Figure>` catches its body's errors), so callers
@@ -97,7 +87,7 @@ A test sits beside the file it tests (`view.ts`, `view.test.ts`).
    files that each compose `<SectionPage>`.
 5. **A link to a page of the site goes through the router.** `RouteLink` for a route written in
    the code; `PageLink` for a post or experiment a content record names (a `SiteLink` in
-   `content/links.ts`, which the phone's menu follows too). `TextLink` is for links off the site
+   `features/shell/links.ts`, which the phone's menu follows too). `TextLink` is for links off the site
    and to files. A route that is renamed then fails the typecheck wherever it is linked.
 6. **What pages under one path share is a layout route:** a `route.tsx` in their folder that
    renders the shared frame around `<Outlet />` and declares the shared `head()`. A page tells its
@@ -112,14 +102,15 @@ Every element is styled by its own StyleX classes, written beside its markup
 ```tsx
 import * as stylex from "@stylexjs/stylex";
 import type { StyleXStyles } from "@stylexjs/stylex";
-import { color, media, page } from "../tokens.stylex";
+import { color } from "@hellotimber/ui/tokens/color.stylex";
+import { media, page } from "@hellotimber/ui/tokens/rhythm.stylex";
 
 const styles = stylex.create({
   label: {
     color: { default: color.ink2, ":hover": color.ink },
     fontSize: { default: page.label, [media.narrow]: "1rem" },
   },
-  chosen: { fontWeight: 650 },
+  chosen: { color: color.ink },
 });
 
 export function Label({
@@ -149,7 +140,7 @@ export function Label({
   marker instead. `src/styles.test.ts` fails on a weight under a pseudo-class or in a namespace
   applied by a condition; a weight that marks what an element is, never its state, goes in its
   `WEIGHT_VARIANTS`.
-- **Use the [catalogue grid](DESIGN.md#layout).** The website tokens define the type scale, field widths and baseline steps. Shared palette, margins and gutters come from Instrument UI. Variables a single feature needs go in a `*.stylex.ts`
+- **Use the [catalogue grid](DESIGN.md#layout).** The shared UI tokens define the type scale, field widths, baseline steps, palette, margins and gutters. Variables a single feature needs go in a `*.stylex.ts`
   beside it (`defineVars` and `defineConsts` must be named exports of such a file). No
   `var(--name)` strings for tokens.
 - **A component that callers place takes `style?: StyleXStyles`,** applied last. Never `className`.
@@ -164,7 +155,7 @@ export function Label({
 - **Markup this code doesn't write** (a canvas a renderer creates, a package's component that takes
   `className`) gets `stylex.props(styles.x).className`.
 - **Animations** are `stylex.keyframes`, with a `media.reducedMotion` condition where they move.
-- **`global.css` stays the only stylesheet:** font files, the reset, `::selection`. The build
+- **`app/global.css` stays the only stylesheet:** font files, the reset, `::selection`. The build
   appends StyleX's CSS to it in layers above the reset.
 - **Tests find elements by role, label or text,** never by class.
 

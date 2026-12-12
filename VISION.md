@@ -65,15 +65,13 @@ Standby and the carousel are at `/`. Old `/menu/...` URLs return 404 (D15).
 
 Each listed experiment opens at `/experiments/<slug>`.
 
-`/now`, `/work`, and `/snake` redirect to `/experiments`, `/about`, and `/games/snake`,
-respectively. The sitemap lists the routes above, then each published post.
+The sitemap lists the indexable section routes, then each published post.
 
-**Content (D14).** Each section is one typed record in `website/src/content/` (`about.ts`,
-`writing.ts`, `experiments.ts`, `contact.ts`, `chat.ts`, `games.ts`, `snake.ts`, `2048.ts`; types in
-`section.ts`): a name, a one-line summary, two to four spec rows for the spread, an `lcd`
+**Content (D14).** Each section owns a typed record under `website/src/features/`.
+The schema is in `features/sections/section.ts`. Each record contains a name, a one-line summary, two to four spec rows for the spread, an `lcd`
 short form (reader text or a list of readers and links, checked against the stock fonts) and a
 `page` long form (paragraphs, entries, lists, links). The phone and the page read the same
-record, so they can't drift apart. Writing's record (`content/writing.ts`) is built from the
+record, so they can't drift apart. Writing's record (`features/writing/content.ts`) is built from the
 posts. Games uses its entries for the page's links and the LCD list. Packaged entries carry
 their download URLs. The phone lists a packaged game once it loads in the sandbox, and the HTML
 page lists every entry. The homepage SIM carries only the three personas in its phone book, so
@@ -97,7 +95,7 @@ Writing rows, `/rss.xml` and the sitemap read; drafts are left out of production
 by `@mdx-js/rollup` with Shiki highlighting at build time. A post imports its own figures from
 its folder, beside its images and data (`LiveLcd`, `KeyReplay`, `RevealScrubber` in the Nokia
 post: the real firmware, painter and reveal, loaded lazily as each figure nears the screen);
-the figure frame, gallery and LCD they compose are in `website/src/components/`. The emulator's
+the figure frame and gallery are in `packages/ui` and the LCD is in `website/src/features/phone/components/`. The emulator's
 frame links to its write-up.
 
 Portfolio copy is sourced from Lachlan's public GitHub profile and history or supplied
@@ -1369,7 +1367,7 @@ Decisions made without blocking on input — flag if any is wrong:
 - **Package scope** `@hellotimber/*` (repo name); packages `private` for now,
   publishable later.
 - **Portfolio copy** (bio, roles, project list) isn't known yet; plans build the
-  content _structure_ in `website/src/content/` with clearly-marked sample data for
+  content _structure_ in `website/src/features/` with clearly-marked sample data for
   Lachlan to replace. Structure is real; words are placeholders.
 - **Stock features** keep their firmware behaviour. Testimonials move to Inbox SMS; Chat
   uses the network port. Missed-call jokes and visitor profile modes are dropped (plan 31 D2).

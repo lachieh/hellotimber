@@ -47,7 +47,7 @@ against emulator captures of the real firmware.
   Back from Chat returns to Contact. Back from a game returns to Games. Back from a top-level section returns to `/` with the carousel
   on that item. Old `/menu/...` URLs return 404. `/work` redirects to `/about` and `/snake`
   redirects to `/games/snake`.
-- Each section is one content record (`website/src/content/`): the LCD's short form and the
+- Each section owns one content record under `website/src/features/`: the LCD's short form and the
   page's long form, so they can't drift apart.
 - A contents column of plain links to each top-level section is always present, keyboard-first and
   works without JavaScript.

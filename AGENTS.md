@@ -80,7 +80,8 @@ packages/
   dev-feedback/     @hellotimber/dev-feedback — dev-server feedback picker and editorial review (React, StyleX, a Vite plugin)
   experiments/      @hellotimber/experiments — experiment metadata, mount contract and typed routes
   browser-phone/    @hellotimber/browser-phone — browser runtime, settings and phone input shared with the emulator
-  ui/    @hellotimber/ui — shared controls, StyleX tokens and React mounting
+  ui/                 @hellotimber/ui — shared React and StyleX components, tokens and mounting
+  seo/                @hellotimber/seo — route head tags, JSON-LD, RSS and sitemap XML
 experiments/
   <slug>/           @hellotimber/experiment-<slug> — four workspace experiments, discovered from website dependencies
   font-secret-mask/ standalone prototype, excluded from the workspace
@@ -89,10 +90,11 @@ tools/
 docs/plans/         numbered implementation plans (the source of truth for tasks)
 ```
 
-Inside `website/`, routes compose, shared UI lives in `src/components/`, the homepage, the phone, the post
-pipeline and the experiment host are `src/features/`, a post is a folder in `src/posts/` holding its MDX and figures, and every element is styled with StyleX
-beside its markup. The layout, the import rules and the styling conventions are in
-`website/README.md` ("How the code is organized"): read it before changing the website.
+Inside `website/`, file routes compose features. Each section feature owns the content record read
+by the HTML page and the handset. `src/app/` holds site identity and the global stylesheet.
+`src/features/shell/` holds catalogue chrome and router-aware links. Reusable StyleX components
+live in `packages/ui/`. Posts keep their figures and data with their MDX in `src/posts/`.
+Read [website/README.md](website/README.md#how-the-code-is-organized) before changing the website.
 
 Workspace members are declared in `pnpm-workspace.yaml` (`website`, `packages/*`, and `experiments/*` except `font-secret-mask`).
 Shared dependency versions live in the `catalog:` section of `pnpm-workspace.yaml` —
@@ -111,7 +113,7 @@ use `"catalog:"` specifiers where a catalog entry exists.
    ```
    website ──▶ nokia-os, nokia-kit, phone-services, phone-core (types/router bridge), phone-screen (renderer), phone-3d,
                nokia-games-sandbox, nokia-games (its built package files only, as URLs), dev-feedback (dev server only),
-               experiments, browser-phone, ui, experiment packages (through the registry),
+               experiments, browser-phone, ui, seo, experiment packages (through the registry),
                nokia-doom (its built package file only, by path when built or fetched by its `fetch` task
                from the build script; no import, no dependency)
    nokia-os ──▶ nokia-kit, phone-services, phone-core, phone-screen, nokia-games-sdk
@@ -123,7 +125,7 @@ use `"catalog:"` specifiers where a catalog entry exists.
    nokia-doom ──▶ nokia-games-sdk (devDependency: build script and tests)
    nokia-games-sdk ──▶ (no runtime deps)
    browser-phone ──▶ nokia-kit, nokia-os, phone-core, phone-screen, phone-3d
-   experiments, ui, phone-3d, dev-feedback ──▶ (no internal deps)
+   experiments, ui, seo, phone-3d, dev-feedback ──▶ (no internal deps)
    experiment packages ──▶ experiments and any package the website may use
    ```
 
@@ -134,6 +136,16 @@ use `"catalog:"` specifiers where a catalog entry exists.
    and phone-screen (`packages/nokia-kit/tests/layers.test.ts`). `phone-3d` receives a ready-made
    `HTMLCanvasElement` for the screen texture and reports key presses via callback —
    it never imports phone-core.
+
+   `ui` has no internal dependencies or router. React and StyleX are peers.
+   `seo` has no internal dependencies. It uses `schema-dts` and a type-only TanStack Router peer
+   for the framework's route head types. The website may use both packages. Experiment packages
+   use `ui` for controls and tokens.
+
+   Within the website, features may import `app`, `features/sections` and `features/shell`.
+   Other cross-feature imports use the public modules listed in the boundary test.
+   The website's import-boundary test enforces these rules and requires local route imports
+   to come from features.
 
 3. **Every package must work standalone**: its tests pass with only the package's
    _declared_ dependencies present (no undeclared siblings), and its README shows usage

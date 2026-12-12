@@ -80,7 +80,7 @@ The catalogue is refined, not skeuomorphic: no paper texture, no props, no imita
 
 ## Colors
 
-Paper and ink, a grey for secondary text, a grey for hairlines, and one signal. Defined in OKLCH in `src/tokens.stylex.ts`; hex here is the sRGB equivalent.
+Paper and ink, a grey for secondary text, a grey for hairlines, and one signal. Defined in OKLCH in `packages/ui/src/tokens/color.stylex.ts`; hex here is the sRGB equivalent.
 
 ### Primary
 
@@ -129,9 +129,9 @@ Weights step 400 → 500 (index links) → 600 (headings, labels) → 650 (the c
 
 ## Layout
 
-The Müller-Brockmann grid uses a **0.375rem step**, one quarter of the 1.5rem body line. At a 16px root, the step is 6px. Set line heights, vertical gaps, and block padding in whole steps using `src/tokens.stylex.ts`. Paint horizontal hairlines inside the box to keep their thickness from adding to row heights. Inline code inherits the surrounding line height.
+The Müller-Brockmann grid uses a **0.375rem step**, one quarter of the 1.5rem body line. At a 16px root, the step is 6px. Set line heights, vertical gaps, and block padding in whole steps using `packages/ui/src/tokens/rhythm.stylex.ts`. Paint horizontal hairlines inside the box to keep their thickness from adding to row heights. Inline code inherits the surrounding line height.
 
-**Fields.** At 900px and above, phone pages use three columns: the 11rem index, the handset stage, and the remaining space for the main field. The running head spans all columns and uses their edges. Posts, catalogue experiments and error pages use the same index field and start the main field at the second column. The colophon uses the index field. Margins and gutters come from the shared instrument UI page tokens. At 899px and below, the catalogue uses one column with 1.25rem margins. The index folds into the running head. A post's details precede its title. The spread reads up to 32rem, section pages up to 42rem, and prose and its figures up to 68ch.
+**Fields.** At 900px and above, phone pages use three columns: the 11rem index, the handset stage, and the remaining space for the main field. The running head spans all columns and uses their edges. Posts, catalogue experiments and error pages use the same index field and start the main field at the second column. The colophon uses the index field. Margins and gutters come from the shared UI page tokens. At 899px and below, the catalogue uses one column with 1.25rem margins. The index folds into the running head. A post's details precede its title. The spread reads up to 32rem, section pages up to 42rem, and prose and its figures up to 68ch.
 
 **Field tops.** Align the first line's capital edge across neighbouring columns. The headline, first sidebar label and post's back link use `text-box-trim` at the start of the line. The heading restores Archivo's trimmed space below its last line so the next block keeps the rhythm. The exhibit is positioned so the handset starts on the same field line. Ordinary rows use the selected line heights and align adjacent values on their text baseline.
 

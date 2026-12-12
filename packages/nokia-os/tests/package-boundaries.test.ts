@@ -54,12 +54,14 @@ const PACKAGE_SPEC =
   /(?:\bfrom\s*|\bimport\s*\(\s*|\bimport\s+|vi\.mock\(\s*)["'](@hellotimber\/[^"'/]+)(?:\/[^"']*)?["']/g;
 
 /** Every `<file> -> <package>` under `dirs` that imports one of `packages`. */
-function importsOf(dirs: readonly string[], packages: readonly string[]): string[] {
+function importsOf(dirs: readonly string[], packages?: readonly string[]): string[] {
   const out: string[] = [];
   for (const dir of dirs.filter((each) => fs.existsSync(each))) {
     for (const file of walk(dir)) {
       for (const match of fs.readFileSync(file, "utf8").matchAll(PACKAGE_SPEC)) {
-        if (packages.includes(match[1]!)) out.push(`${path.relative(REPO, file)} -> ${match[1]}`);
+        if (packages === undefined || packages.includes(match[1]!)) {
+          out.push(`${path.relative(REPO, file)} -> ${match[1]}`);
+        }
       }
     }
   }
@@ -77,6 +79,28 @@ const NOKIA_DOOM = path.join(REPO, "packages/nokia-doom");
 const DEMO_ONLY = ["@hellotimber/nokia-games", "@hellotimber/nokia-games-sandbox"];
 
 describe("package boundaries", () => {
+  it("keeps shared UI and SEO independent of workspace packages", () => {
+    for (const name of ["ui", "seo"]) {
+      const directory = path.join(REPO, "packages", name);
+      const dependencies = manifest(directory);
+      expect(importsOf([path.join(directory, "src")])).toEqual([]);
+      expect(
+        DEPENDENCY_FIELDS.flatMap((field) => Object.keys(dependencies[field] ?? {})).filter(
+          (dependency) => dependency.startsWith("@hellotimber/"),
+        ),
+      ).toEqual([]);
+    }
+    const ui = manifest(path.join(REPO, "packages/ui"));
+    expect(Object.keys(ui.peerDependencies ?? {})).toEqual(
+      expect.arrayContaining(["react", "@stylexjs/stylex"]),
+    );
+    expect(
+      DEPENDENCY_FIELDS.flatMap((field) => Object.keys(ui[field] ?? {})).filter((dependency) =>
+        dependency.startsWith("@tanstack/"),
+      ),
+    ).toEqual([]);
+  });
+
   it("keeps the games and the sandbox out of nokia-os's src and tests", () => {
     const dirs = [path.join(NOKIA_OS, "src"), path.join(NOKIA_OS, "tests")];
     expect(importsOf(dirs, [...DEMO_ONLY, "@hellotimber/nokia-doom"])).toEqual([]);
