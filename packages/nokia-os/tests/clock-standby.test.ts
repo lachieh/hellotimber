@@ -54,9 +54,11 @@ it("publishes a fresh standby frame when the host changes the operator name", ()
   rig.phone.subscribe(({ screen }) => {
     if (screen.kind === "standby") names.push(screen.carrier);
   });
-  names.length = 0;
+  rig.advance(10);
+  expect(names).toEqual([]);
   carrier = "Orange";
   rig.advance(1);
   expect(rig.phone.screen).toMatchObject({ kind: "standby", carrier: "Orange" });
-  expect(names).toContain("Orange");
+  rig.advance(10);
+  expect(names).toEqual(["Orange"]);
 });

@@ -593,9 +593,10 @@ export function createStockPhoneWith(
     handset = { under: screen, screen: painted };
     return painted;
   };
-  const shownScreen = (): PhoneSnapshot["screen"] => keyguard.screen ?? withHandset(phone.screen);
+  const shownScreen = (screen: ScreenModel): ScreenModel =>
+    keyguard.screenFor(screen) ?? withHandset(screen);
   phone.subscribe((snapshot) => {
-    overlay = keyguard.screen ?? withHandset(snapshot.screen);
+    overlay = shownScreen(snapshot.screen);
     deliver(overlay === snapshot.screen ? snapshot : { ...snapshot, screen: overlay });
   });
   let callLights = false;
@@ -607,7 +608,9 @@ export function createStockPhoneWith(
     callLights = holdsLights;
     if (!holdsLights) lightRules.update(phone.path);
     if (!telephone.active) keyguard.engine.resume();
-    const screen = shownScreen();
+    // Only the overlays advance independently. Reading phone.screen here would render a
+    // fresh object and notify subscribers even on every idle tick.
+    const screen = shownScreen(kernelScreen ?? phone.screen);
     if (screen === overlay) return;
     overlay = screen;
     deliver({ path: phone.path, screen, poweredOn });
@@ -673,8 +676,7 @@ export function createStockPhoneWith(
       // The kernel time the games stamp their cues and the sounder its sounds with.
       now = Math.max(now, nowMs);
       phoneTime.tick();
-      const screen = phone.screen;
-      if (screen.kind !== "standby" || screen.leaving) standbySince = undefined;
+      if (kernelScreen?.kind !== "standby" || kernelScreen.leaving) standbySince = undefined;
       else standbySince ??= now;
       messaging.tick(now);
       callClock.tick();
@@ -712,7 +714,7 @@ export function createStockPhoneWith(
       return phone.path;
     },
     get screen() {
-      return shownScreen();
+      return shownScreen(phone.screen);
     },
     subscribe(callback) {
       subscribers.add(callback);

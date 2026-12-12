@@ -12,7 +12,19 @@ jobs:
         with:
           install: true # installs tools from .config/mise.toml (node + vite-plus)
       - run: mise exec -- vp install
-      - run: mise exec -- vp run ready
+      # Keep the same three checks as `vp run ready`. Only tests populate the shared
+      # task cache. Builds must write their outputs on every fresh runner.
+      - run: mise exec -- vp check
+      - id: runtime
+        run: echo "node=$(mise exec -- node --version)" >> "$GITHUB_OUTPUT"
+      - uses: actions/cache@v4
+        with:
+          path: node_modules/.vite/task-cache
+          key: tests-${{ runner.os }}-${{ runner.arch }}-${{ steps.runtime.outputs.node }}-${{ hashFiles('pnpm-lock.yaml') }}-${{ github.sha }}
+          restore-keys: |
+            tests-${{ runner.os }}-${{ runner.arch }}-${{ steps.runtime.outputs.node }}-${{ hashFiles('pnpm-lock.yaml') }}-
+      - run: mise exec -- vp run -r test
+      - run: mise exec -- vp run -r --no-cache build
 
   # Doom's package is one wasm32 module whose bytes follow from its inputs alone, so it is built
   # once per change to them and published as a release named by their hash. The website's build

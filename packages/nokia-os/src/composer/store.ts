@@ -85,6 +85,11 @@ export class StockComposer {
     return this.#eeprom.read(COMPOSER_RECORD).slots[this.#index(k)] ?? null;
   }
 
+  /** Menu labels are polled every tick and need only the name, never the saved tokens. */
+  slotName(k: number): string | undefined {
+    return this.#eeprom.peek(COMPOSER_RECORD).slots[this.#index(k)]?.name;
+  }
+
   /** Save: writes the tone to slot `k` at once (and it becomes the new tone's tempo, K13). */
   save(k: number, tone: ComposerTone): void {
     const index = this.#index(k);
@@ -126,7 +131,7 @@ export class StockComposer {
   #ringing(index: number): ComposerTone | undefined {
     const k = index - COMPOSER_RINGING_INDEX + 1;
     if (!Number.isInteger(k) || k < 1 || k > COMPOSER_SLOTS) return undefined;
-    return this.slot(k) ?? undefined;
+    return this.#eeprom.peek(COMPOSER_RECORD).slots[k - 1] ?? undefined;
   }
 
   #index(k: number): number {
