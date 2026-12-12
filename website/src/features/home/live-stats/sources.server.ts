@@ -46,7 +46,14 @@ async function listen(
 }
 
 export async function fetchSong(request: typeof fetch = fetch) {
-  return (await listen("playing-now", true, request)) ?? listen("listens?count=1", false, request);
+  const [playing, history] = await Promise.allSettled([
+    listen("playing-now", true, request),
+    listen("listens?count=1", false, request),
+  ]);
+  if (playing.status === "fulfilled" && playing.value) return playing.value;
+  if (history.status === "fulfilled" && history.value) return history.value;
+  if (playing.status === "rejected") throw playing.reason;
+  if (history.status === "rejected") throw history.reason;
 }
 
 const US_REGIONS: Readonly<Record<string, string>> = {
@@ -181,7 +188,11 @@ export async function fetchWeather(
   return { code, temperature, high, low };
 }
 
-export function cachedReading<T>(ttl: number, load: () => Promise<T | undefined>) {
+export function cachedReading<T>(
+  ttl: number,
+  load: () => Promise<T | undefined>,
+  failureTtl = ttl,
+) {
   let reading: Reading<T> | undefined;
   let retryAt = 0;
   let pending: Promise<Reading<T> | undefined> | undefined;
@@ -191,11 +202,14 @@ export function cachedReading<T>(ttl: number, load: () => Promise<T | undefined>
     pending = load()
       .then((value) => {
         if (value !== undefined) reading = { value, updatedAt: new Date().toISOString() };
+        retryAt = Date.now() + ttl;
         return reading;
       })
-      .catch(() => reading)
+      .catch(() => {
+        retryAt = Date.now() + failureTtl;
+        return reading;
+      })
       .finally(() => {
-        retryAt = Date.now() + ttl;
         pending = undefined;
       });
     return pending;

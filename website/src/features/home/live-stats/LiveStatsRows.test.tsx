@@ -1,6 +1,7 @@
 // @vitest-environment jsdom
 import { SpecSheet } from "@hellotimber/ui/layout/SpecSheet";
 import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { renderToString } from "react-dom/server";
 import { afterEach, expect, it, vi } from "vite-plus/test";
 import type { LiveStats } from "./functions";
 import { LiveStatsRows } from "./LiveStatsRows";
@@ -14,6 +15,7 @@ vi.mock("@tanstack/react-start", () => ({
 
 const updatedAt = "2026-12-12T01:30:00.000Z";
 const publicRows: LiveStats = {
+  readAt: updatedAt,
   song: {
     value: { track: "Go", artist: "The Chemical Brothers, Q-Tip", playing: false },
     updatedAt,
@@ -94,4 +96,32 @@ it("describes the weather icon and opens its tooltip on focus", () => {
   expect(tooltip.textContent).toBe("Clear, 43°F. High 54°, low 39°.");
   fireEvent.keyDown(trigger, { key: "Escape" });
   expect(screen.queryByRole("tooltip")).toBeNull();
+});
+
+it("server-renders the read time with a cached time zone and hydrates before ticking", async () => {
+  vi.useFakeTimers();
+  const readAt = "2026-12-12T01:39:10.000Z";
+  const stats = { ...fullRows, readAt };
+  const view = (
+    <SpecSheet>
+      <LiveStatsRows stats={stats} />
+    </SpecSheet>
+  );
+  const container = document.createElement("div");
+  container.innerHTML = renderToString(view);
+  document.body.append(container);
+  try {
+    expect(container.querySelector("time")?.textContent).toBe("8:39:10 PM EST");
+    expect(container.querySelector("time")?.dateTime).toBe(readAt);
+
+    vi.setSystemTime(new Date("2026-12-12T01:39:13.000Z"));
+    const onRecoverableError = vi.fn();
+    render(view, { container, hydrate: true, onRecoverableError });
+    expect(onRecoverableError).not.toHaveBeenCalled();
+    const clock = screen.getByText("8:39:13 PM EST");
+    await act(() => vi.advanceTimersByTimeAsync(1000));
+    expect(clock.textContent).toBe("8:39:14 PM EST");
+  } finally {
+    container.remove();
+  }
 });

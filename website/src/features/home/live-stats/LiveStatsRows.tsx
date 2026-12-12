@@ -24,7 +24,7 @@ function LocalTime({ timeZone, initialTime }: { timeZone: string; initialTime: s
 }
 
 export function LiveStatsRows({ stats }: { stats: LiveStats }) {
-  const { place, timeZone, weather, battery, song, contributions } = stats;
+  const { readAt, place, timeZone, weather, battery, song, contributions } = stats;
   return (
     <>
       {place && (
@@ -35,7 +35,7 @@ export function LiveStatsRows({ stats }: { stats: LiveStats }) {
       )}
       {timeZone && (
         <Spec term="Local time">
-          <LocalTime timeZone={timeZone.value} initialTime={timeZone.updatedAt} />
+          <LocalTime timeZone={timeZone.value} initialTime={readAt} />
         </Spec>
       )}
       {battery && (

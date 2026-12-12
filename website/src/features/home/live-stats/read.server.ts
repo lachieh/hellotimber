@@ -4,7 +4,7 @@ import { cachedReading, fetchSong, fetchWeather, geocodePlace } from "./sources.
 import type { Place, Reading, Status } from "./status";
 import { statusStore } from "./store.server";
 
-const getSong = cachedReading(60_000, fetchSong);
+const getSong = cachedReading(60_000, fetchSong, 10_000);
 let lastStatus: Status | null = null;
 let location: { key: string; read: ReturnType<typeof locationReader> } | undefined;
 
@@ -57,6 +57,7 @@ export async function readLiveStats() {
   ]);
   const location = await getLocation(status?.place?.value);
   return {
+    readAt: new Date().toISOString(),
     place: status?.place,
     battery: status?.battery,
     timeZone: location?.value.timeZone,

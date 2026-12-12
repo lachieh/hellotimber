@@ -23,14 +23,16 @@ it("falls back to the latest recorded listen and uses the public account", async
   ]);
 });
 
-it("uses a current track without fetching listen history", async () => {
-  const request = vi.fn<typeof fetch>().mockResolvedValue(
-    Response.json({
-      payload: { ...playing.payload, listens: listens.payload.listens },
-    }),
-  );
+it("prefers the current track when listen history fails", async () => {
+  const request = vi
+    .fn<typeof fetch>()
+    .mockResolvedValueOnce(
+      Response.json({
+        payload: { ...playing.payload, listens: listens.payload.listens },
+      }),
+    )
+    .mockRejectedValueOnce(new Error("history unavailable"));
   expect(await fetchSong(request)).toMatchObject({ track: "Go", playing: true });
-  expect(request).toHaveBeenCalledTimes(1);
 });
 
 it("resolves Atlanta in the requested state and reads the forecast in local time", async () => {
@@ -61,5 +63,33 @@ it("coalesces requests, waits until expiry and retains the last reading through 
   expect(load).toHaveBeenCalledTimes(1);
   vi.setSystemTime(Date.now() + 1);
   expect(await read()).toEqual(first);
+  expect(load).toHaveBeenCalledTimes(2);
+});
+
+it("serves the last listen when playing-now times out", async () => {
+  const request = vi.fn<typeof fetch>(async (url) => {
+    if (url === "https://api.listenbrainz.org/1/user/lachie_h/playing-now") {
+      throw new DOMException("Request timed out", "TimeoutError");
+    }
+    return Response.json(listens);
+  });
+  expect(await fetchSong(request)).toMatchObject({ track: "Go", playing: false });
+});
+
+it("retries a failed first song read before the success cache would expire", async () => {
+  vi.setSystemTime(new Date("2026-12-12T01:30:00Z"));
+  const load = vi
+    .fn<() => Promise<string>>()
+    .mockRejectedValueOnce(new Error("ListenBrainz unavailable"))
+    .mockResolvedValueOnce("Go");
+  const read = cachedReading(60_000, load, 10_000);
+  expect(await read()).toBeUndefined();
+  vi.setSystemTime(Date.now() + 9_999);
+  expect(await read()).toBeUndefined();
+  expect(load).toHaveBeenCalledTimes(1);
+  vi.setSystemTime(Date.now() + 1);
+  expect(await read()).toEqual({ value: "Go", updatedAt: new Date().toISOString() });
+  vi.setSystemTime(Date.now() + 10_000);
+  expect((await read())?.value).toBe("Go");
   expect(load).toHaveBeenCalledTimes(2);
 });

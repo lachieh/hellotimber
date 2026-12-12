@@ -8,6 +8,7 @@ function retainReadings(previous: LiveStats, next: LiveStats): LiveStats {
   const place = next.place ?? previous.place;
   const sameCity = JSON.stringify(place?.value) === JSON.stringify(previous.place?.value);
   return {
+    readAt: next.readAt,
     place,
     weather: next.weather ?? (sameCity ? previous.weather : undefined),
     timeZone: next.timeZone ?? (sameCity ? previous.timeZone : undefined),
