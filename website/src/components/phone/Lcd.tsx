@@ -5,7 +5,7 @@ import { color, page } from "@hellotimber/instrument-ui/tokens.stylex";
 // The phone's LCD outside the 3D handset: a live phone's canvas, or raw 84×48 pixels. It keeps the
 // phone's own green-grey whatever page it sits on.
 import { createScreenRenderer, type ScreenRenderer } from "@hellotimber/phone-screen";
-import { useEffect, useMemo, useRef, type KeyboardEvent } from "react";
+import { useEffect, useRef, type KeyboardEvent } from "react";
 import { phoneKeyForKeyboardKey } from "@hellotimber/browser-phone/keyboard";
 import { focus } from "../focus";
 import { ScreenMirror } from "./ScreenMirror";
@@ -13,6 +13,7 @@ import { usePhone, type PhoneHandle } from "./phone-handle";
 
 const styles = stylex.create({
   lcd: { width: "100%" },
+  dividerContainer: { containerType: "inline-size" },
   pane: {
     position: "relative",
     width: "calc(100% - 1rem)",
@@ -29,15 +30,13 @@ const styles = stylex.create({
   pixels: { position: "relative" },
   divider: (left: string) => ({
     position: "absolute",
-    insetBlock: 0,
+    insetBlock: "-4cqi",
     left,
     width: "1px",
     backgroundColor: color.ink,
-    outline: `1px solid ${color.paper}`,
     pointerEvents: "none",
     zIndex: 1,
   }),
-  highlights: { position: "absolute", inset: 0, width: "100%", height: "100%", fill: "#c0293f" },
   status: {
     position: "absolute",
     inset: 0,
@@ -111,7 +110,6 @@ export function LcdScreen({
  */
 export function PixelLcd({
   pixels,
-  highlights,
   dividerPercent,
   label,
   status = null,
@@ -120,7 +118,6 @@ export function PixelLcd({
   style,
 }: {
   pixels: Uint8Array | null;
-  highlights?: Uint8Array;
   dividerPercent?: number;
   label: string;
   status?: string | null;
@@ -153,31 +150,14 @@ export function PixelLcd({
       frame: { width: 84, height: 48, pixels },
     });
   }, [pixels]);
-  const highlightPath = useMemo(() => {
-    if (highlights === undefined) return "";
-    let path = "";
-    for (const [index, pixel] of highlights.entries()) {
-      if (pixel === 1) path += `M${index % 84} ${Math.floor(index / 84)}h1v1h-1Z`;
-    }
-    return path;
-  }, [highlights]);
   return (
-    <div {...stylex.props(styles.lcd, style)}>
+    <div
+      {...stylex.props(styles.lcd, dividerPercent !== undefined && styles.dividerContainer, style)}
+    >
       <div {...stylex.props(styles.pane, paneStyle)} ref={paneRef} role="img" aria-label={label}>
         <div {...stylex.props(styles.screen, styles.pixels)} ref={screenRef}>
           {dividerPercent !== undefined && (
             <span aria-hidden="true" {...stylex.props(styles.divider(`${dividerPercent}%`))} />
-          )}
-          {highlightPath !== "" && (
-            <svg
-              {...stylex.props(styles.highlights)}
-              viewBox="0 0 84 48"
-              preserveAspectRatio="none"
-              shapeRendering="crispEdges"
-              aria-hidden="true"
-            >
-              <path d={highlightPath} />
-            </svg>
           )}
         </div>
         {status !== null && <p {...stylex.props(styles.status)}>{status}</p>}

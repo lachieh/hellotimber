@@ -2,32 +2,16 @@ import type { StyleXStyles } from "@stylexjs/stylex";
 import * as stylex from "@stylexjs/stylex";
 import { color } from "@hellotimber/instrument-ui/tokens.stylex";
 import { useEffect, useMemo, useState, type ReactNode } from "react";
-import {
-  COMPARISONS,
-  LCD_WIDTH,
-  difference,
-  goldenPixels,
-  type Comparison,
-} from "./manual-vs-golden";
+import { COMPARISONS, LCD_WIDTH, goldenPixels, type Comparison } from "./manual-vs-golden";
 import { Figure } from "../../../components/Figure";
+import { Gallery, GalleryItem } from "../../../components/Gallery";
 import { focus } from "../../../components/focus";
 import { PixelLcd } from "../../../components/phone/Lcd";
 import { rhythm, type } from "../../../tokens.stylex";
 
 const styles = stylex.create({
   compare: { display: "grid", gap: rhythm.three },
-  screens: {
-    display: "grid",
-    gridTemplateColumns: {
-      default: "repeat(2, minmax(0, 1fr))",
-      "@media (max-width: 540px)": "minmax(0, 1fr)",
-    },
-    gap: rhythm.four,
-    justifyItems: "center",
-  },
-  screen: { display: "grid", gap: rhythm.step, width: "100%", maxWidth: "17.25rem" },
   label: { color: color.ink2, fontSize: type.label, lineHeight: rhythm.three },
-  screenLabel: { fontWeight: 600 },
   slider: {
     display: "grid",
     gridTemplateColumns: "auto minmax(0, 1fr) auto",
@@ -35,18 +19,14 @@ const styles = stylex.create({
     gap: rhythm.two,
   },
   range: { width: "100%", margin: 0, minHeight: rhythm.four, accentColor: color.ink },
-  toggle: { display: "inline-flex", alignItems: "center", gap: rhythm.step, justifySelf: "start" },
-  checkbox: { margin: 0, accentColor: color.ink },
 });
 
 function ComparisonScreen({
   screen,
   capturedPercent,
-  highlight,
 }: {
   screen: Comparison;
   capturedPercent: number;
-  highlight: boolean;
 }) {
   const [captured, setCaptured] = useState<Uint8Array | null>(null);
   const [failed, setFailed] = useState(false);
@@ -76,11 +56,6 @@ function ComparisonScreen({
           ),
     [captured, divider, screen],
   );
-  const diff = useMemo(
-    () => (captured === null ? undefined : difference(screen.manual, captured).pixels),
-    [captured, screen],
-  );
-
   const position = (divider / LCD_WIDTH) * 100;
   const mixed = captured !== null && divider > 0 && divider < LCD_WIDTH;
   let version = "recreated";
@@ -88,11 +63,9 @@ function ComparisonScreen({
   else if (captured !== null && divider === 0) version = "captured";
 
   return (
-    <div {...stylex.props(styles.screen)}>
-      <div {...stylex.props(styles.label, styles.screenLabel)}>{screen.label}</div>
+    <>
       <PixelLcd
         pixels={pixels}
-        highlights={highlight ? diff : undefined}
         dividerPercent={mixed ? position : undefined}
         label={`${screen.label}: ${version}`}
       />
@@ -101,26 +74,22 @@ function ComparisonScreen({
           {failed ? "Couldn't load the capture." : "Loading capture…"}
         </span>
       )}
-    </div>
+    </>
   );
 }
 
 function ManualVsGoldenBody() {
   const [capturedPercent, setCapturedPercent] = useState(50);
-  const [highlight, setHighlight] = useState(false);
 
   return (
     <div {...stylex.props(styles.compare)}>
-      <div {...stylex.props(styles.screens)}>
+      <Gallery label="Screen comparisons" slideWidth="24rem">
         {COMPARISONS.map((screen) => (
-          <ComparisonScreen
-            key={screen.id}
-            screen={screen}
-            capturedPercent={capturedPercent}
-            highlight={highlight}
-          />
+          <GalleryItem key={screen.id} description={screen.label}>
+            <ComparisonScreen screen={screen} capturedPercent={capturedPercent} />
+          </GalleryItem>
         ))}
-      </div>
+      </Gallery>
       <div {...stylex.props(styles.label, styles.slider)}>
         <span>Recreated</span>
         <input
@@ -136,16 +105,6 @@ function ManualVsGoldenBody() {
         />
         <span>Captured</span>
       </div>
-      <label {...stylex.props(styles.label, styles.toggle)}>
-        <input
-          type="checkbox"
-          role="switch"
-          checked={highlight}
-          onChange={(event) => setHighlight(event.currentTarget.checked)}
-          {...stylex.props(focus.ring, styles.checkbox)}
-        />
-        Highlight diff
-      </label>
     </div>
   );
 }

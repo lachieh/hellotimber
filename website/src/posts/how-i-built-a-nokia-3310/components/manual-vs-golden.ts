@@ -1,10 +1,9 @@
 // The screens ManualVsGolden compares: each as recreated from screenshots in August and as the real firmware
-// drew it (its golden), with the pixels where they differ.
+// drew it (its golden).
 import { parseGolden } from "@hellotimber/nokia-os/golden-format";
 import { MANUAL_SCREENS } from "./manual-screens";
 
 export const LCD_WIDTH = 84;
-export const LCD_HEIGHT = 48;
 
 export interface Comparison {
   readonly id: string;
@@ -41,10 +40,4 @@ export const COMPARISONS: readonly Comparison[] = [
 /** The golden's (first) frame. */
 export function goldenPixels(source: string, file: string): Uint8Array {
   return parseGolden(source, file).images[0]!.pixels;
-}
-
-/** Lit where the two frames differ, and how many pixels that is. */
-export function difference(a: Uint8Array, b: Uint8Array): { pixels: Uint8Array; count: number } {
-  const pixels = a.map((pixel, index) => (pixel === b[index] ? 0 : 1));
-  return { pixels, count: pixels.reduce((sum, pixel) => sum + pixel, 0) };
 }
