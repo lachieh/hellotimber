@@ -100,7 +100,7 @@ export const ABOUT = {
     },
     {
       kind: "text",
-      text: "I've worked from go to whoa, from talking with customers and clients all the way back up the pipeline to developer tooling, and I've kept up with the tech the whole time. These days that means a lot of AI. My first crack at an AI company was Real Theory in 2019, back when AI mostly meant machine learning. Since then I've built open-source UI and CLI tooling, enterprise software and AI agent factories, and tidied up a fair few processes along the way.",
+      text: "I've worked from go to whoa, from talking with customers and clients all the way back up the pipeline to developer tooling, and I've kept up with the tech the whole time. These days that means a lot of AI. My first run in with AI was in 2019, back when AI mostly meant machine learning instead of LLMs, decision models and image gen models. Since then I've built open-source UI and CLI tooling, enterprise software and AI agent factories, and tidied up a fair few processes along the way.",
     },
     {
       kind: "text",
