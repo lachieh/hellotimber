@@ -317,7 +317,7 @@ function SourcePane({
  */
 function GoldenViewerBody() {
   // `attempt` reloads the same choice (after a failure); a choice the reader made plays once it's
-  // loaded, the first one shown on arrival doesn't (the reveal is the page's one moving thing).
+  // loaded. The initial choice waits for the LCD to reach the viewport midpoint.
   const [{ choice, attempt, play }, setPick] = useState({
     choice: GOLDEN_CHOICES[0]!.id,
     attempt: 0,
@@ -327,13 +327,17 @@ function GoldenViewerBody() {
   const [failed, setFailed] = useState(false);
   const [ms, setMs] = useState(0);
   const [playing, setPlaying] = useState(false);
+  const lcdRef = useRef<HTMLDivElement>(null);
+  const autoplayConsumed = useRef(false);
   const msRef = useRef(0);
   msRef.current = ms;
 
-  const choose = (id: string) =>
+  const choose = (id: string) => {
+    autoplayConsumed.current = true;
     setPick((now) =>
       id === now.choice && !failed ? now : { choice: id, attempt: now.attempt + 1, play: true },
     );
+  };
 
   useEffect(() => {
     let current = true;
@@ -350,7 +354,7 @@ function GoldenViewerBody() {
           source: sourceMapOf(text),
           playback: playbackOf(text, picked.id),
         });
-        setPlaying(play);
+        if (play) setPlaying(true);
       })
       .catch(() => {
         if (current) setFailed(true);
@@ -359,6 +363,39 @@ function GoldenViewerBody() {
       current = false;
     };
   }, [choice, attempt, play]);
+
+  useEffect(() => {
+    const lcd = lcdRef.current;
+    if (lcd === null || typeof IntersectionObserver === "undefined") return;
+    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    if (motion.matches) return;
+
+    let observer: IntersectionObserver | undefined;
+    const observeMidpoint = () => {
+      observer?.disconnect();
+      if (autoplayConsumed.current) return;
+      // IntersectionObserver resolves percentage margins against the root's width.
+      const inset = -document.documentElement.clientHeight / 2;
+      const midpoint = new IntersectionObserver(
+        (entries) => {
+          if (autoplayConsumed.current || motion.matches) return;
+          if (!entries.some((entry) => entry.isIntersecting)) return;
+          autoplayConsumed.current = true;
+          midpoint.disconnect();
+          setPlaying(true);
+        },
+        { rootMargin: `${inset}px 0px`, threshold: 0 },
+      );
+      observer = midpoint;
+      midpoint.observe(lcd);
+    };
+    observeMidpoint();
+    window.addEventListener("resize", observeMidpoint);
+    return () => {
+      observer?.disconnect();
+      window.removeEventListener("resize", observeMidpoint);
+    };
+  }, []);
 
   const showing = loaded?.id === choice ? loaded : null;
   const playback = showing?.playback ?? null;
@@ -406,6 +443,7 @@ function GoldenViewerBody() {
       <div {...stylex.props(styles.stage)}>
         <div {...stylex.props(styles.screen)}>
           <PixelLcd
+            paneRef={lcdRef}
             paneStyle={styles.pane}
             pixels={frame?.pixels ?? null}
             label={
@@ -418,7 +456,10 @@ function GoldenViewerBody() {
               <FigureButton
                 style={styles.play}
                 disabled={playback === null}
-                onClick={() => setPlaying((now) => !now)}
+                onClick={() => {
+                  autoplayConsumed.current = true;
+                  setPlaying((now) => !now);
+                }}
               >
                 {playing ? "Pause" : ms >= durationMs && durationMs > 0 ? "Play again" : "Play"}
               </FigureButton>
@@ -432,6 +473,7 @@ function GoldenViewerBody() {
               playback={playback}
               ms={ms}
               onSeek={(next) => {
+                autoplayConsumed.current = true;
                 setPlaying(false);
                 setMs(next);
               }}

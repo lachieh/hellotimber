@@ -1,3 +1,4 @@
+import type { Ref } from "react";
 import * as stylex from "@stylexjs/stylex";
 import type { StyleXStyles } from "@stylexjs/stylex";
 import { color, page } from "@hellotimber/instrument-ui/tokens.stylex";
@@ -101,6 +102,7 @@ export function PixelLcd({
   label,
   status = null,
   paneStyle,
+  paneRef,
   style,
 }: {
   pixels: Uint8Array | null;
@@ -108,6 +110,7 @@ export function PixelLcd({
   label: string;
   status?: string | null;
   paneStyle?: StyleXStyles;
+  paneRef?: Ref<HTMLDivElement>;
   style?: StyleXStyles;
 }) {
   const screenRef = useRef<HTMLDivElement>(null);
@@ -145,7 +148,7 @@ export function PixelLcd({
   }, [highlights]);
   return (
     <div {...stylex.props(styles.lcd, style)}>
-      <div {...stylex.props(styles.pane, paneStyle)} role="img" aria-label={label}>
+      <div {...stylex.props(styles.pane, paneStyle)} ref={paneRef} role="img" aria-label={label}>
         <div {...stylex.props(styles.screen, styles.pixels)} ref={screenRef}>
           {highlightPath !== "" && (
             <svg
