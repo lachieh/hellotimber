@@ -7,6 +7,7 @@ interface AboutEntry {
   readonly title: string;
   /** The LCD row, where the title doesn't fit one. */
   readonly row?: string;
+  /** The row's value: when, or for Open Source, where. */
   readonly when: string;
   /** Where the title links on the page. */
   readonly href?: string;
@@ -57,13 +58,23 @@ const WORK: readonly AboutEntry[] = [
   },
 ];
 
+/** Projects outside work with Lachlan's merged pull requests, in alphabetical order so none leads. */
+const UPSTREAM = [
+  "Algolia",
+  "Meta",
+  "Microsoft",
+  "Nitro",
+  "Perses",
+  "Raycast",
+  "shadcn/ui",
+  "Storybook",
+  "TanStack",
+  "Vercel",
+  "Vimeo",
+  "wasmCloud",
+] as const;
+
 const PROJECTS: readonly AboutEntry[] = [
-  {
-    slug: "open-source",
-    title: "Open source",
-    when: "Ongoing",
-    lcd: "Fixes in Perses, Turborepo, Nitro and Raycast extensions.",
-  },
   {
     slug: "herdr-cmux",
     title: "herdr-plugin-cmux",
@@ -78,6 +89,12 @@ const PROJECTS: readonly AboutEntry[] = [
     when: "2026",
     href: REPOSITORIES.source.href,
     lcd: "hellotimber, 2026. This site: a Nokia 3310 that is also a website.",
+  },
+  {
+    slug: "open-source",
+    title: "Open Source",
+    when: UPSTREAM.join(", "),
+    lcd: `Merged PRs at ${UPSTREAM.join(", ")}.`,
   },
 ];
 

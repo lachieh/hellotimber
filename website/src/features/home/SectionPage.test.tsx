@@ -38,7 +38,7 @@ it("renders the bio, career and projects together on About", async () => {
     "Tambo",
     "Cosmonic",
     "RealTheory",
-    "Open source",
+    "Open Source",
     "herdr-plugin-cmux",
     "hellotimber",
   ]) {
@@ -57,10 +57,11 @@ it("renders the bio, career and projects together on About", async () => {
   expect(work.getByText("2025–now")).toBeDefined();
   const projects = within(page.getByLabelText("Projects"));
   expect(projects.getAllByRole("term").map((term) => term.textContent)).toEqual([
-    "Open source",
     "herdr-plugin-cmux",
     "hellotimber",
+    "Open Source",
   ]);
+  expect(projects.getByText(/^Algolia, Meta, .*wasmCloud$/)).toBeDefined();
   expect(page.getByRole("link", { name: "Tambo" }).getAttribute("href")).toBe("https://tambo.co");
   expect(page.getByRole("link", { name: "hellotimber" }).getAttribute("href")).toBe(
     "https://github.com/lachieh/hellotimber",
