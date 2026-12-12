@@ -13,8 +13,8 @@ import {
 } from "react";
 import type { FigureFirmware, FigurePhone } from "./figure-phone";
 
-import { PhoneContext, type PhoneHandle } from "../../../features/phone/components/phone-handle";
-import { lcdCanvasClassName } from "../../../features/phone/components/Lcd";
+import { PhoneContext, type PhoneHandle } from "../../../../features/phone/components/phone-handle";
+import { lcdCanvasClassName } from "../../../../features/phone/components/Lcd";
 
 export interface FigurePhoneHandle extends PhoneHandle {
   /** Where the figure's frame is: the hook watches it to load and to pause off screen. */

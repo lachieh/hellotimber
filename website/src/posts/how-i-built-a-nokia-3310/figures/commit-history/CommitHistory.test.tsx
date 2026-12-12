@@ -3,14 +3,14 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { act, cleanup, fireEvent, render, waitFor } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vite-plus/test";
 import { CommitHistory } from "./CommitHistory";
-import { summarizeContributions } from "../contributions/history";
-import { getContributions } from "../contributions/functions";
-import { history as fixture } from "../contributions/fixtures/contribution-history";
-import type { ContributionHistory } from "../contributions/data";
+import { summarizeContributions } from "../../contributions/history";
+import { getContributions } from "../../contributions/functions";
+import { history as fixture } from "../../contributions/fixtures/contribution-history";
+import type { ContributionHistory } from "../../contributions/data";
 
-vi.mock("../contributions/functions", () => ({ getContributions: vi.fn() }));
+vi.mock("../../contributions/functions", () => ({ getContributions: vi.fn() }));
 vi.mock("virtual:contribution-history", async () => {
-  const { history } = await import("../contributions/fixtures/contribution-history");
+  const { history } = await import("../../contributions/fixtures/contribution-history");
   return {
     default: {
       ...history,

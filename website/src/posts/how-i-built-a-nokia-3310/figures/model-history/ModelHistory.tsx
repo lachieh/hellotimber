@@ -15,7 +15,7 @@ import {
   type ReactNode,
 } from "react";
 import { StageBoundary } from "@hellotimber/browser-phone/StageBoundary";
-import { hasWebGL } from "../../../features/phone/webgl";
+import { hasWebGL } from "../../../../features/phone/webgl";
 import { FullWidthViewport } from "@hellotimber/ui/layout/FullWidthViewport";
 import { MODEL_VERSIONS } from "./model-history";
 import { Figure } from "@hellotimber/ui/figures/Figure";

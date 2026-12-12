@@ -6,12 +6,12 @@ import { page } from "@hellotimber/ui/tokens/rhythm.stylex";
 import { Kbd } from "@hellotimber/ui/controls/Kbd";
 import { useEffect, useMemo, useReducer, useState, type ReactNode } from "react";
 import type { FigureFirmware } from "./figure-phone";
-import { parseKeys, replay, REPLAY_START, type ReplayAction } from "./machine";
+import { parseKeys, replay, REPLAY_START, type ReplayAction } from "../state-machine/machine";
 import { Figure, FigureButton } from "@hellotimber/ui/figures/Figure";
-import { LcdScreen } from "../../../features/phone/components/Lcd";
+import { LcdScreen } from "../../../../features/phone/components/Lcd";
 import { keyName } from "@hellotimber/browser-phone/keyboard";
 import { FigurePhoneProvider, useFigurePhoneContext } from "./use-figure-phone";
-import { PhoneFrame, PhoneExplanation } from "../../../features/phone/components/PhoneFrame";
+import { PhoneFrame, PhoneExplanation } from "../../../../features/phone/components/PhoneFrame";
 
 import { useMidpointAutoplay } from "./use-midpoint-autoplay";
 

@@ -30,9 +30,9 @@ import { color } from "@hellotimber/ui/tokens/color.stylex";
 import { media, page } from "@hellotimber/ui/tokens/rhythm.stylex";
 import { focus } from "@hellotimber/ui/tokens/focus";
 import { VisuallyHidden } from "@hellotimber/ui/layout/VisuallyHidden";
-import { PixelLcd } from "../../../features/phone/components/Lcd";
+import { PixelLcd } from "../../../../features/phone/components/Lcd";
 
-import { useMidpointAutoplay } from "./use-midpoint-autoplay";
+import { useMidpointAutoplay } from "../live-phone/use-midpoint-autoplay";
 
 const styles = stylex.create({
   // Wide enough that "Play", "Pause" and "Play again" don't move what's beside it.

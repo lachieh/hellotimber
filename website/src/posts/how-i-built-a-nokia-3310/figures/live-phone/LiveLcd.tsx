@@ -2,10 +2,10 @@ import type { StyleXStyles } from "@stylexjs/stylex";
 import type { ReactNode } from "react";
 import type { FigureFirmware } from "./figure-phone";
 import { Figure } from "@hellotimber/ui/figures/Figure";
-import { Keypad } from "../../../features/phone/components/Keypad";
-import { LcdScreen } from "../../../features/phone/components/Lcd";
+import { Keypad } from "../../../../features/phone/components/Keypad";
+import { LcdScreen } from "../../../../features/phone/components/Lcd";
 import { FigurePhoneProvider, useFigurePhoneContext } from "./use-figure-phone";
-import { PhoneFrame } from "../../../features/phone/components/PhoneFrame";
+import { PhoneFrame } from "../../../../features/phone/components/PhoneFrame";
 
 function LiveLcdBody({
   firmware = "home",

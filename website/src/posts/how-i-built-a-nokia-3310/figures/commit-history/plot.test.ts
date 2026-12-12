@@ -1,5 +1,5 @@
 import { expect, it } from "vite-plus/test";
-import { contributionPlot } from "./commit-history-plot";
+import { contributionPlot } from "./plot";
 
 it.each([240, 342, 440, 662])("keeps date labels apart in a %ipx chart", (width) => {
   const months = Array.from({ length: 175 }, (_, index) => {

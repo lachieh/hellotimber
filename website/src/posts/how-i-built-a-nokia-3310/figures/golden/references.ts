@@ -1,13 +1,13 @@
 // Each reference's two files, beside this module: `ref-NN.webp` and its `-thumb.webp`. Never
 // inlined: 60 small images as data URLs would triple the post's script.
-const FILES = import.meta.glob<string>("../references/*.webp", {
+const FILES = import.meta.glob<string>("./references/*.webp", {
   eager: true,
   query: "?url&no-inline",
   import: "default",
 });
 
 function file(name: string): string {
-  const url = FILES[`../references/${name}.webp`];
+  const url = FILES[`./references/${name}.webp`];
   if (url === undefined) throw new Error(`references/${name}.webp is missing.`);
   return url;
 }

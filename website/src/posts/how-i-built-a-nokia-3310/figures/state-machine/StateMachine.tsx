@@ -3,13 +3,13 @@ import * as stylex from "@stylexjs/stylex";
 import { color } from "@hellotimber/ui/tokens/color.stylex";
 import { page } from "@hellotimber/ui/tokens/rhythm.stylex";
 import type { ReactNode } from "react";
-import type { FigureFirmware } from "./figure-phone";
+import type { FigureFirmware } from "../live-phone/figure-phone";
 import { focusPath, pathAndAncestors, type MachineNode } from "./machine";
 import { Figure } from "@hellotimber/ui/figures/Figure";
-import { Keypad } from "../../../features/phone/components/Keypad";
-import { LcdScreen } from "../../../features/phone/components/Lcd";
-import { FigurePhoneProvider, useFigurePhoneContext } from "./use-figure-phone";
-import { PhoneFrame, PhoneExplanation } from "../../../features/phone/components/PhoneFrame";
+import { Keypad } from "../../../../features/phone/components/Keypad";
+import { LcdScreen } from "../../../../features/phone/components/Lcd";
+import { FigurePhoneProvider, useFigurePhoneContext } from "../live-phone/use-figure-phone";
+import { PhoneFrame, PhoneExplanation } from "../../../../features/phone/components/PhoneFrame";
 
 const styles = stylex.create({
   tree: { fontSize: page.label, lineHeight: 1.35 },
