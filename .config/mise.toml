@@ -5,7 +5,19 @@ pnpm = "11"
 "npm:agent-browser" = "0.34.0"
 # The C compiler of packages/nokia-doom (plan 34 D4): `zig cc -target wasm32-freestanding`.
 zig = "0.15.2"
+# Operator secrets: fnox.toml, scripts/bootstrap-fnox.sh.
+fnox = "latest"
+age = "latest"
+
+[vars]
+# The main checkout, also from inside a git worktree. The gitignored
+# fnox.local.toml that holds this machine's service account token exists only there.
+# exec() runs in this file's directory. Outside git (a source tarball) it is empty.
+main_checkout = "{{ exec(command='git rev-parse --path-format=absolute --git-common-dir 2>/dev/null || true') | trim_end(pat='/.git') }}"
 
 [env]
+# fnox's 1Password providers read the token from here in every checkout. Without
+# a bootstrapped machine (CI, a cloud runner) any token already set is kept.
+OP_SERVICE_ACCOUNT_TOKEN = { value = "{{ exec(command=\"fnox -c '\" ~ vars.main_checkout ~ \"/fnox.local.toml' get OP_SERVICE_ACCOUNT_TOKEN 2>/dev/null || printenv OP_SERVICE_ACCOUNT_TOKEN || true\") }}", tools = true, redact = true }
 _.path = ["node_modules/.bin"]
 _.file = '.env'

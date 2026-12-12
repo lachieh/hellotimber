@@ -1,0 +1,31 @@
+# Operator secrets for agents and humans working on heywood.dev infrastructure.
+# Nothing here is needed to build, test or run the site locally.
+#
+# Both providers authenticate as the `agent-heywood.dev` 1Password service
+# account: read-only on the shared "Agent Automation" vault, read/write on
+# "project-heywood.dev". Its token comes from OP_SERVICE_ACCOUNT_TOKEN, which
+# each machine keeps age-encrypted in the main checkout's gitignored
+# fnox.local.toml; .config/mise.toml exports it from there in every worktree.
+# Set that up once per machine with `scripts/bootstrap-fnox.sh`; cloud runners
+# set OP_SERVICE_ACCOUNT_TOKEN directly instead.
+#
+#   fnox exec -- <command>     run with these secrets in the environment
+#
+# Every item is `<service>-<purpose>[-<environment>]` with its secret in the
+# `credential` field, so a reference is always `<item>/credential`.
+
+# Master tokens shared by every project (read-only for this account).
+[providers.shared]
+type = "1password"
+vault = "Agent Automation"
+token = { secret = "OP_SERVICE_ACCOUNT_TOKEN" }
+
+# This project's own secrets.
+[providers.project]
+type = "1password"
+vault = "project-heywood.dev"
+token = { secret = "OP_SERVICE_ACCOUNT_TOKEN" }
+
+[secrets]
+CLOUDFLARE_DNS_TOKEN = { provider = "shared", value = "cloudflare-dns-edit/credential", description = "Cloudflare DNS Write + Zone Read, every zone" }
+CLOUDFLARE_TOKEN_MINTER = { provider = "shared", value = "cloudflare-token-minter/credential", description = "Cloudflare Account API Tokens Write: mints scoped account tokens" }
