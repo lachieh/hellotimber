@@ -35,7 +35,7 @@ it("renders the bio, career and projects together on About", async () => {
   expect(page.getByRole("heading", { level: 1 }).textContent).toBe("1 About");
   expect(page.getByText(/Hi, I'm Lachlan/)).toBeDefined();
   for (const title of [
-    "tambo",
+    "Tambo",
     "Cosmonic",
     "RealTheory",
     "Open source",
@@ -44,12 +44,15 @@ it("renders the bio, career and projects together on About", async () => {
   ]) {
     expect(page.getByText(title, { exact: true })).toBeDefined();
   }
-  expect(page.queryByRole("link", { name: "RealTheory" })).toBeNull();
+  expect(page.queryByRole("link", { name: "Freelance" })).toBeNull();
   const work = within(page.getByLabelText("Work"));
   expect(work.getAllByRole("term").map((term) => term.textContent)).toEqual([
-    "tambo",
+    "Tambo",
     "Cosmonic",
     "RealTheory",
+    "DigitalCrafts",
+    "Morrison",
+    "Freelance",
   ]);
   expect(work.getByText("2025–now")).toBeDefined();
   const projects = within(page.getByLabelText("Projects"));
@@ -58,9 +61,7 @@ it("renders the bio, career and projects together on About", async () => {
     "herdr-plugin-cmux",
     "hellotimber",
   ]);
-  expect(page.getByRole("link", { name: "tambo" }).getAttribute("href")).toBe(
-    "https://github.com/tambo-ai/tambo",
-  );
+  expect(page.getByRole("link", { name: "Tambo" }).getAttribute("href")).toBe("https://tambo.co");
   expect(page.getByRole("link", { name: "hellotimber" }).getAttribute("href")).toBe(
     "https://github.com/lachieh/hellotimber",
   );

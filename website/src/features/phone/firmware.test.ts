@@ -101,10 +101,10 @@ describe("the homepage firmware", () => {
     press("navi");
     expect(phone.path).toBe("menu/about");
     press("down");
-    expect(text()).toContain("tambo");
+    expect(text()).toContain("Tambo");
     press("navi");
     expect(phone.path).toBe("menu/about/tambo");
-    expect(text()).toContain("tambo, 2025-now.");
+    expect(text()).toContain("Tambo, 2025-now.");
     press("c");
     expect(phone.path).toBe("menu/about");
   });

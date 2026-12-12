@@ -66,12 +66,6 @@ export const PROFILES = {
 } as const satisfies Record<string, ExternalLink>;
 
 export const REPOSITORIES = {
-  tambo: { name: "tambo", label: "tambo-ai/tambo", href: "https://github.com/tambo-ai/tambo" },
-  wasmcloudTs: {
-    name: "wasmCloud TS",
-    label: "wasmCloud/typescript",
-    href: "https://github.com/wasmCloud/typescript",
-  },
   herdrCmux: {
     name: "herdr-plugin-cmux",
     label: "lachieh/herdr-plugin-cmux",

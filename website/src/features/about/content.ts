@@ -16,23 +16,44 @@ interface AboutEntry {
 const WORK: readonly AboutEntry[] = [
   {
     slug: "tambo",
-    title: "tambo",
+    title: "Tambo",
     when: "2025–now",
-    href: REPOSITORIES.tambo.href,
-    lcd: "tambo, 2025-now. Generative UI SDK for React. 100+ merged PRs.",
+    href: "https://tambo.co",
+    lcd: "Tambo, 2025-now. Staff founding engineer on Charming and the Tambo generative UI toolkit.",
   },
   {
     slug: "cosmonic",
     title: "Cosmonic",
-    when: "2024",
-    href: REPOSITORIES.wasmcloudTs.href,
-    lcd: "Cosmonic, 2024. wasmCloud: TS libraries, tooling, the washboard UI, CI and docs.",
+    when: "2022–2025",
+    href: "https://cosmonic.com",
+    lcd: "Cosmonic, 2022-2025. Lead UI engineer for wasmCloud and Cosmonic's platform.",
   },
   {
     slug: "real-theory",
     title: "RealTheory",
-    when: "From 2019",
-    lcd: "RealTheory. Before Cosmonic.",
+    when: "2019–2025",
+    href: "https://realtheory.io",
+    lcd: "RealTheory, 2019-2025. Part-time frontend lead on a Kubernetes intelligence platform.",
+  },
+  {
+    slug: "digitalcrafts",
+    title: "DigitalCrafts",
+    when: "2018–2022",
+    href: "https://digitalcrafts.com",
+    lcd: "DigitalCrafts, 2018-2022. Lead instructor at a coding bootcamp in Atlanta.",
+  },
+  {
+    slug: "morrison",
+    title: "Morrison",
+    when: "2016–2020",
+    href: "https://morrison.agency",
+    lcd: "Morrison, 2016-2020. Web developer to director of development at an Atlanta agency.",
+  },
+  {
+    slug: "freelance",
+    title: "Freelance",
+    when: "2011–2016",
+    lcd: "Freelance, 2011-2016. Agencies in Australia, the UK and the US.",
   },
 ];
 
@@ -79,7 +100,7 @@ export const ABOUT = {
     { label: "Based", value: "Atlanta, GA" },
     { label: "From", value: "Australia" },
     { label: "Builds", value: "Web tooling, SDKs, DX" },
-    { label: "Now", value: "tambo" },
+    { label: "Now", value: "Tambo" },
   ],
   lcd: {
     kind: "list",
