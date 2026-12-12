@@ -14,5 +14,6 @@ export const site: SiteMeta = {
     "https://github.com/lachieh",
     "https://www.linkedin.com/in/lachlanh/",
     "https://bsky.app/profile/heywood.dev",
+    "https://www.threads.com/@lachie_h",
   ],
 };

@@ -1,6 +1,6 @@
 // A section of the homepage (plan 32 D14): one typed record that both the phone's LCD and the
 // section's HTML page read, so the two can't drift apart.
-import type { ExternalLink, SiteLink } from "../shell/links";
+import type { SiteLink } from "../shell/links";
 
 export type TopLevelSectionId = "about" | "writing" | "experiments" | "contact" | "games";
 export type GameId = "snake" | "2048" | "doom";
@@ -11,6 +11,8 @@ export type SectionRoute = `/${TopLevelSectionId}` | "/contact/chat" | `/games/$
 export interface Spec {
   readonly label: string;
   readonly value: string;
+  /** Where the value links: a page of the site, or a URL off it. */
+  readonly link?: SiteLink | { readonly href: string; readonly rel?: string };
 }
 
 /** What a section shows on the LCD: reader pages of short text, or a list of items. */
@@ -51,7 +53,7 @@ export type PageBlock =
   | { readonly kind: "text"; readonly text: string }
   | { readonly kind: "entries"; readonly entries: readonly PageEntry[] }
   | { readonly kind: "list"; readonly items: readonly string[] }
-  | { readonly kind: "links"; readonly links: readonly ExternalLink[] };
+  | { readonly kind: "specs"; readonly specs: readonly Spec[] };
 
 interface SectionBase {
   readonly id: SectionId;

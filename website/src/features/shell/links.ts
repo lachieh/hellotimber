@@ -34,23 +34,35 @@ export function sitePath(page: SiteLink): string {
 export const PROFILES = {
   github: {
     name: "GitHub",
-    label: "github.com/lachieh",
+    label: "lachieh",
     href: "https://github.com/lachieh",
     rel: "me",
   },
   linkedin: {
     name: "LinkedIn",
-    label: "linkedin.com/in/lachlanh",
+    label: "/in/lachlanh",
     href: "https://www.linkedin.com/in/lachlanh/",
     rel: "me",
   },
   bluesky: {
     name: "Bluesky",
-    label: "heywood.dev",
+    label: "@heywood.dev",
     href: "https://bsky.app/profile/heywood.dev",
     rel: "me",
   },
-  x: { name: "X", label: "x.com/lachie_h", href: "https://x.com/lachie_h", rel: "me" },
+  x: { name: "X", label: "@lachie_h", href: "https://x.com/lachie_h", rel: "me" },
+  threads: {
+    name: "Threads",
+    label: "@lachie_h",
+    href: "https://www.threads.com/@lachie_h",
+    rel: "me",
+  },
+  instagram: {
+    name: "Instagram",
+    label: "@heywood.dev",
+    href: "https://instagram.com/heywood.dev",
+    rel: "me",
+  },
 } as const satisfies Record<string, ExternalLink>;
 
 export const REPOSITORIES = {

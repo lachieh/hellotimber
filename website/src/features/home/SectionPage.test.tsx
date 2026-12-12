@@ -92,12 +92,12 @@ it("links each Writing title and shows its publication date", async () => {
   }
 });
 
-it("offers Chat as an entry on the Contact page before hydration", async () => {
+it("links the Contact page's Txt row to Chat before hydration", async () => {
   const html = document.createElement("div");
   html.innerHTML = await serverHtml(<SectionPage section={CONTACT} />);
   const page = within(html);
   expect(page.getByRole("heading", { level: 1 }).textContent).toBe("4 Contact");
-  expect(page.getByRole("link", { name: "Chat" }).getAttribute("href")).toBe("/contact/chat");
+  expect(page.getByRole("link", { name: "Nokia 3310" }).getAttribute("href")).toBe("/contact/chat");
 });
 
 afterEach(() => vi.doUnmock("virtual:local-game-packages"));

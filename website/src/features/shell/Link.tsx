@@ -1,6 +1,7 @@
 import { TextLink as StyledTextLink, type TextLinkProps } from "@hellotimber/ui/text-link";
 import { createLink } from "@tanstack/react-router";
 import type { SiteLink } from "./links";
+import type { Spec } from "../sections/section";
 import { site } from "../../app/site";
 
 /** Whether `href` leaves the site: an absolute web URL anywhere but the site itself. */
@@ -31,4 +32,17 @@ export function PageLink({ page, ...props }: Omit<TextLinkProps, "href"> & { pag
   ) : (
     <RouteLink to={page.to} {...props} />
   );
+}
+
+/** A spec sheet row's value: a link to the page it names, or its text. */
+export function SpecValue({ spec }: { spec: Spec }) {
+  const { link } = spec;
+  if (link === undefined) return spec.value;
+  if ("href" in link)
+    return (
+      <TextLink href={link.href} rel={link.rel}>
+        {spec.value}
+      </TextLink>
+    );
+  return <PageLink page={link}>{spec.value}</PageLink>;
 }

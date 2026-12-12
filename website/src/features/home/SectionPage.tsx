@@ -13,7 +13,7 @@ import {
   EntryBody,
 } from "@hellotimber/ui/layout/DatedEntries";
 import { Kbd } from "@hellotimber/ui/controls/Kbd";
-import { PageLink, RouteLink, TextLink } from "../shell/Link";
+import { PageLink, RouteLink, SpecValue, TextLink } from "../shell/Link";
 import { RuledList, RuledItem } from "@hellotimber/ui/layout/RuledList";
 import { SpecSheet, Spec } from "@hellotimber/ui/layout/SpecSheet";
 import { color } from "@hellotimber/ui/tokens/color.stylex";
@@ -53,14 +53,12 @@ function Block({ block }: { block: PageBlock }) {
           ))}
         </RuledList>
       );
-    case "links":
+    case "specs":
       return (
         <SpecSheet style={styles.table}>
-          {block.links.map((link) => (
-            <Spec key={link.href} term={link.name}>
-              <TextLink href={link.href} rel={link.rel}>
-                {link.label}
-              </TextLink>
+          {block.specs.map((spec) => (
+            <Spec key={spec.label} term={spec.label}>
+              <SpecValue spec={spec} />
             </Spec>
           ))}
         </SpecSheet>
@@ -128,7 +126,7 @@ export function SectionPage({ section }: { section: Section }) {
             <SpecSheet label={`${section.label} details`} style={styles.table}>
               {section.specs.map((spec) => (
                 <Spec key={spec.label} term={spec.label}>
-                  {spec.value}
+                  <SpecValue spec={spec} />
                 </Spec>
               ))}
             </SpecSheet>

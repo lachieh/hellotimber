@@ -1,8 +1,22 @@
-import { PROFILES } from "../shell/links";
-import { CHAT, LACHLAN_NUMBER } from "./chat/content";
+import { PROFILES, type ExternalLink } from "../shell/links";
+import { CHAT } from "./chat/content";
 import type { PageSection } from "../sections/section";
 
-const LINKS = [PROFILES.github, PROFILES.linkedin, PROFILES.bluesky, PROFILES.x];
+const LINKS = [
+  PROFILES.github,
+  PROFILES.linkedin,
+  PROFILES.bluesky,
+  PROFILES.x,
+  PROFILES.threads,
+  PROFILES.instagram,
+];
+/** A profile as a spec row: its short name, linking to the profile. */
+const profile = (link: ExternalLink) => ({
+  label: link.name,
+  value: link.label,
+  link: { href: link.href, rel: link.rel },
+});
+const TXT = { label: "Txt", value: "Nokia 3310", link: { to: CHAT.route } } as const;
 const HOURS = "Generally reachable 9-5 ET; LinkedIn lands anytime.";
 
 export const CONTACT = {
@@ -10,14 +24,9 @@ export const CONTACT = {
   id: "contact",
   label: "Contact",
   route: "/contact",
-  summary: "GitHub, LinkedIn, Bluesky and X, or a text from the phone.",
-  description: "Reach Lachlan Heywood on GitHub, LinkedIn, Bluesky or X.",
-  specs: [
-    { label: "GitHub", value: "lachieh" },
-    { label: "LinkedIn", value: "lachlanh" },
-    { label: "Bluesky", value: "heywood.dev" },
-    { label: "Hours", value: "9-5 ET" },
-  ],
+  summary: "GitHub, LinkedIn, Bluesky, X, Threads and Instagram, or a text from the phone.",
+  description: "Reach Lachlan Heywood on GitHub, LinkedIn, Bluesky, X, Threads or Instagram.",
+  specs: [...[PROFILES.github, PROFILES.linkedin, PROFILES.bluesky].map(profile), TXT],
   lcd: {
     kind: "list",
     items: [
@@ -29,18 +38,5 @@ export const CONTACT = {
       { slug: "hours", label: "Hours", opens: { kind: "reader", text: HOURS } },
     ],
   },
-  page: [
-    { kind: "links", links: LINKS },
-    {
-      kind: "entries",
-      entries: [
-        {
-          title: CHAT.label,
-          body: `Text Lachlan from the phone at ${LACHLAN_NUMBER}.`,
-          link: { page: { to: CHAT.route } },
-        },
-      ],
-    },
-    { kind: "text", text: `${HOURS} He's in Atlanta, on US Eastern time.` },
-  ],
+  page: [{ kind: "specs", specs: [...LINKS.map(profile), TXT] }],
 } as const satisfies PageSection;
