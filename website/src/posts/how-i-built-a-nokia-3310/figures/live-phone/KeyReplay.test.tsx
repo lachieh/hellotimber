@@ -1,9 +1,11 @@
 // @vitest-environment jsdom
-import { fireEvent, waitFor, within } from "@testing-library/dom";
+import { fireEvent, within } from "@testing-library/dom";
 import { act } from "react";
 import { createRoot } from "react-dom/client";
 import { expect, it, vi } from "vite-plus/test";
 import { KeyReplay } from "./KeyReplay";
+// Collect the firmware module before starting the interaction tests.
+import "./figure-phone";
 
 (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
 
@@ -42,6 +44,12 @@ it.each(["autoplay", "reduced motion", "Step", "Reset", "Play"] as const)(
   async (mode) => {
     const midpoint = vi.fn();
     let cross = (_isIntersecting: boolean) => {};
+    vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout"] });
+    vi.stubGlobal(
+      "requestAnimationFrame",
+      vi.fn(() => 1),
+    );
+    vi.stubGlobal("cancelAnimationFrame", vi.fn());
     vi.stubGlobal(
       "matchMedia",
       vi.fn(() => ({ matches: mode === "reduced motion" })),
@@ -71,12 +79,14 @@ it.each(["autoplay", "reduced motion", "Step", "Reset", "Play"] as const)(
     const figure = within(rootHost);
     const button = (name: string) => figure.getByRole<HTMLButtonElement>("button", { name });
     const click = (name: string) => act(() => void fireEvent.click(button(name)));
+    const finishLoading = async () => {
+      await act(() => vi.dynamicImportSettled());
+      expect(button("Play").disabled).toBe(false);
+    };
 
     try {
-      await import("./figure-phone");
-      await act(async () => root.render(<KeyReplay keys="4 3 5" caption="Recorded presses" />));
-      await act(async () => vi.dynamicImportSettled());
-      await waitFor(() => expect(button("Play").disabled).toBe(false));
+      act(() => root.render(<KeyReplay keys="4 3 5" caption="Recorded presses" />));
+      await finishLoading();
       if (mode === "autoplay") {
         expect(midpoint).toHaveBeenCalledWith(
           figure.getByRole("group", { name: /screen replaying key presses/ }),
@@ -86,14 +96,15 @@ it.each(["autoplay", "reduced motion", "Step", "Reset", "Play"] as const)(
         expect(button("Play")).toBeTruthy();
         cross(true);
         expect(button("Pause")).toBeTruthy();
-        await waitFor(() => expect(figure.getByText("1 of 3 steps")).toBeTruthy());
+        act(() => void vi.advanceTimersByTime(0));
+        expect(figure.getByText("1 of 3 steps")).toBeTruthy();
         click("Pause");
       } else if (mode === "Step" || mode === "Reset") {
         click("Step");
         expect(figure.getByText("1 of 3 steps")).toBeTruthy();
         if (mode === "Reset") {
           click("Reset");
-          await waitFor(() => expect(button("Play").disabled).toBe(false));
+          await finishLoading();
           expect(figure.getByText("0 of 3 steps")).toBeTruthy();
         }
       } else if (mode === "Play") {
@@ -111,6 +122,7 @@ it.each(["autoplay", "reduced motion", "Step", "Reset", "Play"] as const)(
       }
     } finally {
       act(() => root.unmount());
+      vi.useRealTimers();
       vi.unstubAllGlobals();
     }
   },

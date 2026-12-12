@@ -10,11 +10,12 @@ vi.mock("@hellotimber/phone-screen", () => ({
   createScreenRenderer: () => ({ canvas: document.createElement("canvas"), render: vi.fn() }),
 }));
 
+const choice = GOLDEN_CHOICES[0]!;
+const recording = await choice.load();
+
 it.each(["autoplay", "reduced motion", "manual playback"] as const)(
   "handles the LCD crossing the viewport midpoint with %s",
   async (mode) => {
-    const choice = GOLDEN_CHOICES[0]!;
-    const recording = await choice.load();
     const load = vi.spyOn(choice, "load").mockResolvedValue(recording);
     const observe = vi.fn();
     const disconnect = vi.fn();
