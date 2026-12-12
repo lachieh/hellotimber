@@ -3,6 +3,7 @@ import type { StyleXStyles } from "@stylexjs/stylex";
 import { createLink } from "@tanstack/react-router";
 import type { ComponentProps } from "react";
 import type { SiteLink } from "../content/links";
+import { site } from "../content/site";
 import { color, ease } from "@hellotimber/instrument-ui/tokens.stylex";
 import { focus } from "./focus";
 
@@ -31,9 +32,23 @@ interface TextLinkProps extends Omit<ComponentProps<"a">, "className" | "style">
   style?: StyleXStyles;
 }
 
-/** A link off the site, or to a file: the catalogue's hairline underline, inked on hover. */
+/** Whether `href` leaves the site: an absolute web URL anywhere but the site itself. */
+export function isExternal(href: string | undefined): boolean {
+  return href !== undefined && /^https?:\/\//i.test(href) && !href.startsWith(site.url);
+}
+
+/** A link off the site, or to a file: the catalogue's hairline underline, inked on hover.
+ * A link off the site opens in a new tab. */
 export function TextLink({ bare = false, style, ...props }: TextLinkProps) {
-  return <a {...props} {...stylex.props(focus.ring, styles.link, bare && styles.bare, style)} />;
+  const external = isExternal(props.href);
+  return (
+    <a
+      {...(external && { target: "_blank" })}
+      {...props}
+      rel={external ? [props.rel, "noopener"].filter(Boolean).join(" ") : props.rel}
+      {...stylex.props(focus.ring, styles.link, bare && styles.bare, style)}
+    />
+  );
 }
 
 /** The same link to a route of the site, typed by the router. */
