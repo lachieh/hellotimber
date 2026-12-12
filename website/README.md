@@ -28,6 +28,10 @@ thread with `t3 thread send`, which queues it as the thread's next turn. The thr
 FEEDBACK_THREAD=<thread id> mise exec -- vp run website#dev
 ```
 
+Add `--host` to reach the dev server from a phone on the same network. Without
+`STATUS_INGEST_KEY`, the dev server makes a key on first start and keeps it in
+`website/.data/dev-ingest-key` (gitignored), so local status pushes keep working across restarts.
+
 ## How the code is organized
 
 ```

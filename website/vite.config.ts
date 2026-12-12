@@ -18,12 +18,20 @@ const config = defineConfig(async ({ command, isPreview }) => {
       { feedbackInbox },
       { inspectEditorialMdx },
       { feedbackThreadFrom, sendFeedback },
+      { devIngestKey },
     ] = await Promise.all([
       import("@tanstack/devtools-vite"),
       import("@hellotimber/dev-feedback/vite"),
       import("./src/features/dev/editorial-mdx.ts"),
       import("@hellotimber/dev-feedback/thread"),
+      import("./src/features/dev/ingest-key.ts"),
     ]);
+    if (!process.env.STATUS_INGEST_KEY) {
+      process.env.STATUS_INGEST_KEY = devIngestKey(
+        fileURLToPath(new URL(".data/dev-ingest-key", import.meta.url)),
+      );
+      console.info("status pushes take the bearer key in website/.data/dev-ingest-key");
+    }
     const thread = feedbackThreadFrom(process.env);
     console.info(
       thread
