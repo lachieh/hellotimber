@@ -3,7 +3,7 @@ import { readFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { createStockPhone } from "@hellotimber/nokia-os";
 import { afterEach, expect, it, vi } from "vite-plus/test";
-import { GAME_2048 } from "../../content/2048";
+import { GAME_2048 } from "../games/2048";
 import { loadSiteGames, SITE_PACKAGES, type GameSource } from "./games";
 
 type GameModule = Awaited<ReturnType<GameSource["install"]>>;

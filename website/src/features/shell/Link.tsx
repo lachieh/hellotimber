@@ -1,7 +1,7 @@
 import { TextLink as StyledTextLink, type TextLinkProps } from "@hellotimber/ui/text-link";
 import { createLink } from "@tanstack/react-router";
-import type { SiteLink } from "../content/links";
-import { site } from "../content/site";
+import type { SiteLink } from "./links";
+import { site } from "../../app/site";
 
 /** Whether `href` leaves the site: an absolute web URL anywhere but the site itself. */
 export function isExternal(href: string | undefined): boolean {

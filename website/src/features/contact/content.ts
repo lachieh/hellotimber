@@ -1,6 +1,6 @@
-import { PROFILES } from "./links";
-import { CHAT, LACHLAN_NUMBER } from "./chat";
-import type { PageSection } from "./section";
+import { PROFILES } from "../shell/links";
+import { CHAT, LACHLAN_NUMBER } from "./chat/content";
+import type { PageSection } from "../sections/section";
 
 const LINKS = [PROFILES.github, PROFILES.linkedin, PROFILES.bluesky, PROFILES.x];
 const HOURS = "Generally reachable 9-5 ET; LinkedIn lands anytime.";

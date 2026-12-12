@@ -5,7 +5,7 @@ import { Figure } from "@hellotimber/ui/figures/Figure";
 import { REFERENCES } from "./references";
 import * as stylex from "@stylexjs/stylex";
 import { color } from "@hellotimber/ui/tokens/color.stylex";
-import { TextLink } from "../../../components/Link";
+import { TextLink } from "../../../features/shell/Link";
 import { focus } from "@hellotimber/ui/tokens/focus";
 
 const styles = stylex.create({

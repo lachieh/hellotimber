@@ -1,5 +1,5 @@
-import { REPOSITORIES } from "./links";
-import type { PageEntry, PageSection } from "./section";
+import { REPOSITORIES } from "../shell/links";
+import type { PageEntry, PageSection } from "../sections/section";
 
 /** A job or project: its page entry, and its row and reader text on the LCD. */
 interface AboutEntry extends PageEntry {

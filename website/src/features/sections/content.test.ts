@@ -4,10 +4,10 @@ import { ROW_TEXT_WIDTH } from "@hellotimber/nokia-kit/ui/display/list-rows";
 import { STOCK_FONTS } from "@hellotimber/nokia-kit/ui/resources";
 import { textWidth } from "@hellotimber/phone-screen";
 import { describe, expect, it } from "vite-plus/test";
-import { CHAT } from "./chat";
+import { CHAT } from "../contact/chat/content";
 import type { Section } from "./section";
 import { ROUTED_SECTIONS, SECTIONS } from "./sections";
-import { readerPages } from "../features/phone/lcd";
+import { readerPages } from "../phone/lcd";
 
 describe("section records", () => {
   it("cover each section once, routed by id", () => {

@@ -6,7 +6,7 @@ import * as stylex from "@stylexjs/stylex";
 import { use } from "react";
 import { color } from "@hellotimber/ui/tokens/color.stylex";
 import { ease } from "@hellotimber/ui/tokens/rhythm.stylex";
-import { TextLink } from "../../components/Link";
+import { TextLink } from "../shell/Link";
 import { ProseContext } from "@hellotimber/ui/layout/Prose";
 import { headingMarker, footnotesMarker } from "@hellotimber/ui/layout/Reading.stylex";
 

@@ -1,8 +1,8 @@
 import { fields } from "@hellotimber/ui/tokens/rhythm.stylex";
 import * as stylex from "@stylexjs/stylex";
 import type { ReactNode } from "react";
-import { CatalogueMain } from "../../components/Catalogue";
-import { SiteCatalogue } from "../../components/SiteCatalogue";
+import { CatalogueMain } from "../shell/Catalogue";
+import { SiteCatalogue } from "../shell/SiteCatalogue";
 import { media, page } from "@hellotimber/ui/tokens/rhythm.stylex";
 import { PhoneExhibit } from "./PhoneExhibit";
 import type { HomeView } from "./view";

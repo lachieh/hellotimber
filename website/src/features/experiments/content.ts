@@ -1,5 +1,5 @@
 import experiments from "virtual:experiments";
-import type { PageSection } from "./section";
+import type { PageSection } from "../sections/section";
 
 const entries = Array.from(experiments, ([slug, definition]) => ({
   slug,

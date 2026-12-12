@@ -1,5 +1,5 @@
 import type { StockPhone } from "@hellotimber/nokia-os";
-import type { SectionId, SectionRoute } from "../../content/section";
+import type { SectionId, SectionRoute } from "../sections/section";
 import { onRoute, phonePathOfSection, routeOfPhonePath, sectionOfRoute } from "./routes";
 
 /**

@@ -8,10 +8,10 @@ import {
   type ExperimentMatch,
   type ExperimentRouter,
 } from "@hellotimber/experiments";
-import { ExpFrame, ExperimentLoading } from "../../components/ExperimentFrame";
-import { CatalogueMain } from "../../components/Catalogue";
+import { ExpFrame, ExperimentLoading } from "./ExperimentFrame";
+import { CatalogueMain } from "../shell/Catalogue";
 import { Display } from "@hellotimber/ui/layout/Display";
-import { SiteCatalogue } from "../../components/SiteCatalogue";
+import { SiteCatalogue } from "../shell/SiteCatalogue";
 
 const styles = stylex.create({
   mount: { position: "relative", width: "100%", height: "100%" },

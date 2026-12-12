@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vite-plus/test";
-import { site } from "../content/site";
+import { site } from "../../app/site";
 import { TextLink } from "./Link";
 
 function anchor(props: { href: string; rel?: string }) {

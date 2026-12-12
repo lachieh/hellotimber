@@ -1,5 +1,5 @@
 import { expect, it } from "vite-plus/test";
-import { feedbackMessage, feedbackThreadFrom } from "./feedback-thread";
+import { feedbackMessage, feedbackThreadFrom } from "../src/thread";
 
 it("reports to FEEDBACK_THREAD, else to the thread of the agent that started the server", () => {
   expect(feedbackThreadFrom({ FEEDBACK_THREAD: "a", T3CODE_THREAD_ID: "b" })).toEqual({

@@ -1,8 +1,8 @@
 import * as stylex from "@stylexjs/stylex";
 import type { StyleXStyles } from "@stylexjs/stylex";
 import { Display, Standfirst } from "@hellotimber/ui/layout/Display";
-import type { Section } from "../../content/section";
-import { SECTIONS } from "../../content/sections";
+import type { Section } from "../sections/section";
+import { SECTIONS } from "../sections/sections";
 import { color } from "@hellotimber/ui/tokens/color.stylex";
 
 const styles = stylex.create({

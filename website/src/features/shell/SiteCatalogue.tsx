@@ -3,7 +3,7 @@ import { type as typography } from "@hellotimber/ui/tokens/font.stylex";
 import * as stylex from "@stylexjs/stylex";
 import type { StyleXStyles } from "@stylexjs/stylex";
 import type { ReactNode } from "react";
-import { REPOSITORIES } from "../content/links";
+import { REPOSITORIES } from "./links";
 import { updateSettings, useSettings } from "@hellotimber/browser-phone/settings";
 import { color } from "@hellotimber/ui/tokens/color.stylex";
 import { media } from "@hellotimber/ui/tokens/rhythm.stylex";

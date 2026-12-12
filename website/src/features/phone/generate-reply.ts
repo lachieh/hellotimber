@@ -1,6 +1,6 @@
-import { personById as contactById } from "../../content/people";
+import { personById as contactById } from "../about/people";
 import { missingStockGlyphs } from "@hellotimber/nokia-os";
-import type { Person as Contact } from "../../content/people";
+import type { Person as Contact } from "../about/people";
 
 /**
  * Pure logic behind POST /api/sms (plan 08). Kept out of the route file so

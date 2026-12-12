@@ -1,6 +1,6 @@
 import { renderSitemap } from "@hellotimber/seo";
-import { ROUTED_SECTIONS } from "../../content/sections";
-import { site } from "../../content/site";
+import { ROUTED_SECTIONS } from "../sections/sections";
+import { site } from "../../app/site";
 import { POSTS, postPath } from "../writing/posts";
 
 export const SITEMAP_PATHS: readonly string[] = [

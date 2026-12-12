@@ -3,7 +3,7 @@ import type { LinkPreview } from "./build/link-previews";
 import * as stylex from "@stylexjs/stylex";
 import { color } from "@hellotimber/ui/tokens/color.stylex";
 import { page } from "@hellotimber/ui/tokens/rhythm.stylex";
-import { TextLink } from "../../components/Link";
+import { TextLink } from "../shell/Link";
 
 const styles = stylex.create({
   footnote: {

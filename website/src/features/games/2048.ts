@@ -1,7 +1,7 @@
 import packageUrl from "@hellotimber/nokia-games/examples/2048.nokia-game.json?url";
 import { manifest } from "@hellotimber/nokia-games/examples/2048.nokia-game.json";
-import { directions, keyboardGuide } from "./game-keyboard-guide";
-import type { PackagedGameSection } from "./section";
+import { directions, keyboardGuide } from "./keyboard-guide";
+import type { PackagedGameSection } from "../sections/section";
 
 export const GAME_2048 = {
   kind: "phone",

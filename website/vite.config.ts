@@ -21,8 +21,8 @@ const config = defineConfig(async ({ command, isPreview }) => {
     ] = await Promise.all([
       import("@tanstack/devtools-vite"),
       import("@hellotimber/dev-feedback/vite"),
-      import("./src/dev/editorial-mdx.ts"),
-      import("./src/dev/feedback-thread.ts"),
+      import("./src/features/dev/editorial-mdx.ts"),
+      import("@hellotimber/dev-feedback/thread"),
     ]);
     const thread = feedbackThreadFrom(process.env);
     console.info(

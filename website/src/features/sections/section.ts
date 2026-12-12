@@ -1,6 +1,6 @@
 // A section of the homepage (plan 32 D14): one typed record that both the phone's LCD and the
 // section's HTML page read, so the two can't drift apart.
-import type { ExternalLink, SiteLink } from "./links";
+import type { ExternalLink, SiteLink } from "../shell/links";
 
 export type TopLevelSectionId = "about" | "writing" | "experiments" | "contact" | "games";
 export type GameId = "snake" | "2048" | "doom";

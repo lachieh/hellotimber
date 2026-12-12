@@ -30,7 +30,7 @@ import { color } from "@hellotimber/ui/tokens/color.stylex";
 import { media, page } from "@hellotimber/ui/tokens/rhythm.stylex";
 import { focus } from "@hellotimber/ui/tokens/focus";
 import { VisuallyHidden } from "@hellotimber/ui/layout/VisuallyHidden";
-import { PixelLcd } from "../../../components/phone/Lcd";
+import { PixelLcd } from "../../../features/phone/components/Lcd";
 
 import { useMidpointAutoplay } from "./use-midpoint-autoplay";
 

@@ -1,6 +1,6 @@
 import { useRouter } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
-import type { SectionId } from "../../content/section";
+import type { SectionId } from "../sections/section";
 import { connectPhoneToRouter } from "./router-sync";
 import { loadHomeRuntime, onSiteLink, waitForHomeGame } from "./home-runtime";
 import { highlightedSection } from "./routes";

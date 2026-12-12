@@ -1,8 +1,8 @@
 // The homepage's phone: one runtime per document running the homepage firmware, on its own
 // EEPROM (so stock-firmware state an older visit left in localStorage can't reach it).
-import { sitePath, type SiteLink } from "../../content/links";
-import { PEOPLE } from "../../content/people";
-import type { LinkTarget, SectionId } from "../../content/section";
+import { sitePath, type SiteLink } from "../shell/links";
+import { PEOPLE } from "../about/people";
+import type { LinkTarget, SectionId } from "../sections/section";
 import { hostClock, hostDate } from "@hellotimber/browser-phone/host-clock";
 import { imeiForHash } from "@hellotimber/browser-phone/imei";
 import { createPortfolioNetwork } from "./network";

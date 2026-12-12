@@ -11,7 +11,7 @@ import { color } from "@hellotimber/ui/tokens/color.stylex";
 import { media } from "@hellotimber/ui/tokens/rhythm.stylex";
 import { contentsDisclosure } from "./contents.stylex";
 import { useRef, type KeyboardEvent, type MouseEvent } from "react";
-import { SECTIONS } from "../content/sections";
+import { SECTIONS } from "../sections/sections";
 
 const styles = stylex.create({
   index: {

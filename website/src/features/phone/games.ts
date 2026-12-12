@@ -1,7 +1,7 @@
 import type { GameSandbox } from "@hellotimber/nokia-games-sandbox";
 import type { StockPhone } from "@hellotimber/nokia-os";
-import { GAMES } from "../../content/games";
-import type { PackagedGameSection } from "../../content/section";
+import { GAMES } from "../games/content";
+import type { PackagedGameSection } from "../sections/section";
 
 type GameModule = Parameters<StockPhone["addGames"]>[0][number];
 

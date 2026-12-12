@@ -1,6 +1,6 @@
-import { POSTS, type Post } from "../features/writing/posts";
-import type { SiteLink } from "./links";
-import type { PageSection } from "./section";
+import { POSTS, type Post } from "./posts";
+import type { SiteLink } from "../shell/links";
+import type { PageSection } from "../sections/section";
 
 const pageOf = (post: Post) =>
   ({ to: "/writing/$slug", params: { slug: post.slug } }) satisfies SiteLink;

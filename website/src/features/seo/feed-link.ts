@@ -1,5 +1,5 @@
 import type { HeadLink } from "@hellotimber/seo";
-import { site } from "../../content/site";
+import { site } from "../../app/site";
 
 export const FEED_LINK = {
   rel: "alternate",

@@ -1,7 +1,7 @@
-import { formatDate } from "../../content/date";
+import { formatDate } from "../sections/date";
 import { fields, rhythm } from "@hellotimber/ui/tokens/rhythm.stylex";
 import { type as typography } from "@hellotimber/ui/tokens/font.stylex";
-import type { PageBlock, Section } from "../../content/section";
+import type { PageBlock, Section } from "../sections/section";
 import * as stylex from "@stylexjs/stylex";
 import {
   DatedEntries,
@@ -13,7 +13,7 @@ import {
   EntryBody,
 } from "@hellotimber/ui/layout/DatedEntries";
 import { Kbd } from "@hellotimber/ui/controls/Kbd";
-import { PageLink, RouteLink, TextLink } from "../../components/Link";
+import { PageLink, RouteLink, TextLink } from "../shell/Link";
 import { RuledList, RuledItem } from "@hellotimber/ui/layout/RuledList";
 import { SpecSheet, Spec } from "@hellotimber/ui/layout/SpecSheet";
 import { color } from "@hellotimber/ui/tokens/color.stylex";

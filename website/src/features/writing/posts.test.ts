@@ -1,12 +1,12 @@
 import { describe, expect, it } from "vite-plus/test";
-import { sitePath } from "../../content/links";
-import { ROUTED_SECTIONS } from "../../content/sections";
-import { WRITING } from "../../content/writing";
+import { sitePath } from "../shell/links";
+import { ROUTED_SECTIONS } from "../sections/sections";
+import { WRITING } from "./content";
 import { postHead } from "../seo/site";
 import { SITEMAP_PATHS } from "../seo/sitemap-paths";
 import { renderFeed } from "./feed";
 import { parseFrontmatter, proseWords, readingMinutes, splitFrontmatter } from "./frontmatter";
-import { formatDate } from "../../content/date";
+import { formatDate } from "../sections/date";
 import { POSTS, postsFrom, slugOfFile } from "./posts";
 
 const block = (lines: string[]) => lines.join("\n");

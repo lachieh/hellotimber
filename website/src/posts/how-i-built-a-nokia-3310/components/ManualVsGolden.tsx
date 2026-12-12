@@ -6,7 +6,7 @@ import { COMPARISONS, LCD_WIDTH, goldenPixels, type Comparison } from "./manual-
 import { Figure } from "@hellotimber/ui/figures/Figure";
 import { Gallery, GalleryItem } from "@hellotimber/ui/figures/Gallery";
 import { focus } from "@hellotimber/ui/tokens/focus";
-import { PixelLcd } from "../../../components/phone/Lcd";
+import { PixelLcd } from "../../../features/phone/components/Lcd";
 import { rhythm } from "@hellotimber/ui/tokens/rhythm.stylex";
 import { type } from "@hellotimber/ui/tokens/font.stylex";
 

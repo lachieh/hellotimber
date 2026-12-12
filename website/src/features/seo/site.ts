@@ -1,6 +1,8 @@
+import type { RootRouteOptions } from "@tanstack/react-router";
+import globalCss from "../../app/global.css?url";
 import { jsonLd, openGraphArticle, openGraphWebsite, titleAndDescription } from "@hellotimber/seo";
-import { site } from "../../content/site";
-import type { Section } from "../../content/section";
+import { site } from "../../app/site";
+import type { Section } from "../sections/section";
 import { postPath, type Post } from "../writing/posts";
 import { FEED_LINK } from "./feed-link";
 
@@ -65,4 +67,49 @@ export function personJsonLd() {
     description: site.tagline,
     sameAs: [...site.sameAs],
   });
+}
+
+export const rootHead: NonNullable<RootRouteOptions["head"]> = () => {
+  return {
+    meta: [
+      {
+        charSet: "utf-8",
+      },
+      {
+        name: "viewport",
+        content: "width=device-width, initial-scale=1",
+      },
+      {
+        title: site.name,
+      },
+      {
+        name: "description",
+        content: site.tagline,
+      },
+    ],
+    links: [
+      {
+        rel: "stylesheet",
+        href: globalCss,
+      },
+      // A build appends the components' StyleX CSS to global.css; the dev server serves it here.
+      ...(import.meta.env.DEV ? [{ rel: "stylesheet", href: "/virtual:stylex.css" }] : []),
+      {
+        rel: "preload",
+        href: "/fonts/archivo-latin.woff2",
+        as: "font",
+        type: "font/woff2",
+        crossOrigin: "anonymous",
+      },
+      {
+        rel: "icon",
+        href: "/favicon.svg",
+        type: "image/svg+xml",
+      },
+    ],
+  };
+};
+
+export function homeHead() {
+  return pageHead({ description: site.tagline });
 }

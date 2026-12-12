@@ -1,4 +1,4 @@
-import type { SiteMeta } from "./types";
+import type { SiteMeta } from "../features/sections/types";
 
 export const site: SiteMeta = {
   url: "https://hellotimber.com",

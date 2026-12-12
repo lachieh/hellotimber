@@ -11,7 +11,7 @@ import * as stylex from "@stylexjs/stylex";
 import { color } from "@hellotimber/ui/tokens/color.stylex";
 import { font } from "@hellotimber/ui/tokens/font.stylex";
 import { focus } from "@hellotimber/ui/tokens/focus";
-import { TextLink } from "../../../components/Link";
+import { TextLink } from "../../../features/shell/Link";
 import { VisuallyHidden } from "@hellotimber/ui/layout/VisuallyHidden";
 
 const styles = stylex.create({

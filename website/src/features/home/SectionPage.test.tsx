@@ -9,12 +9,12 @@ import {
 import type { ReactNode } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { afterEach, expect, it, vi } from "vite-plus/test";
-import { GAME_2048 } from "../../content/2048";
-import { ABOUT } from "../../content/about";
-import { CONTACT } from "../../content/contact";
-import { EXPERIMENTS } from "../../content/experiments";
-import { WRITING } from "../../content/writing";
-import { SNAKE } from "../../content/snake";
+import { GAME_2048 } from "../games/2048";
+import { ABOUT } from "../about/content";
+import { CONTACT } from "../contact/content";
+import { EXPERIMENTS } from "../experiments/content";
+import { WRITING } from "../writing/content";
+import { SNAKE } from "../games/snake";
 import { SectionPage } from "./SectionPage";
 
 /** The server's HTML for `node`: its links to the site's pages need a router to resolve. */
@@ -112,14 +112,14 @@ it.each([true, false])(
     }));
     const [{ GAMES }, { routeTree }, { SITEMAP_PATHS }, { sectionOfRoute, routeOfPhonePath }] =
       await Promise.all([
-        import("../../content/games"),
+        import("../games/content"),
         import("../../routeTree.gen"),
         import("../seo/sitemap-paths"),
         import("../phone/routes"),
       ]);
 
     if (present) {
-      const { DOOM } = await import("../../content/doom");
+      const { DOOM } = await import("../games/doom");
       expect(DOOM).toBeDefined();
       if (DOOM === undefined) throw new Error("Missing Doom section");
       const game = document.createElement("div");

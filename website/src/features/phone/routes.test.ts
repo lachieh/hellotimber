@@ -1,6 +1,6 @@
 import type { ScreenModel } from "@hellotimber/phone-core";
 import { describe, expect, it } from "vite-plus/test";
-import { ROUTED_SECTIONS, SECTIONS } from "../../content/sections";
+import { ROUTED_SECTIONS, SECTIONS } from "../sections/sections";
 import { homeFirmware } from "./firmware";
 import {
   highlightedSection,

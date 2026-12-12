@@ -4,7 +4,7 @@ import { CatalogueMainContext } from "@hellotimber/ui/layout/Display";
 import * as stylex from "@stylexjs/stylex";
 import type { StyleXStyles, CompiledStyles } from "@stylexjs/stylex";
 import { lazy, Suspense, type ComponentProps, type ReactNode } from "react";
-import { site } from "../content/site";
+import { site } from "../../app/site";
 import { color } from "@hellotimber/ui/tokens/color.stylex";
 import { media, page } from "@hellotimber/ui/tokens/rhythm.stylex";
 import { ClientOnly } from "@tanstack/react-router";

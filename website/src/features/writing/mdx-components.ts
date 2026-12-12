@@ -1,5 +1,5 @@
 import { createElement, type ComponentProps } from "react";
-import { TextLink } from "../../components/Link";
+import { TextLink } from "../shell/Link";
 // What every post's MDX can use without importing it: the prose elements and the figures any post
 // might want. A figure only one post uses is imported by that post, from its own folder.
 import type { MDXComponents } from "mdx/types";

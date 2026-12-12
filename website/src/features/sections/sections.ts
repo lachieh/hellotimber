@@ -1,10 +1,10 @@
-import { ABOUT } from "./about";
-import { CHAT } from "./chat";
-import { CONTACT } from "./contact";
-import { EXPERIMENTS } from "./experiments";
-import { GAMES } from "./games";
+import { ABOUT } from "../about/content";
+import { CHAT } from "../contact/chat/content";
+import { CONTACT } from "../contact/content";
+import { EXPERIMENTS } from "../experiments/content";
+import { GAMES } from "../games/content";
 import type { Section, SectionId } from "./section";
-import { WRITING } from "./writing";
+import { WRITING } from "../writing/content";
 
 /** The top-level sections, in the phone's carousel order. */
 export const SECTIONS = [ABOUT, WRITING, EXPERIMENTS, CONTACT, GAMES] as const;

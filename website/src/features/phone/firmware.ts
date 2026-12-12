@@ -12,11 +12,11 @@ import {
   type StockFeature,
   type StockTreeNode,
 } from "@hellotimber/nokia-os";
-import { CHAT } from "../../content/chat";
-import { CONTACT } from "../../content/contact";
-import { GAMES } from "../../content/games";
-import type { Lcd, LinkTarget, PageSection, TopLevelSectionId } from "../../content/section";
-import { SECTIONS } from "../../content/sections";
+import { CHAT } from "../contact/chat/content";
+import { CONTACT } from "../contact/content";
+import { GAMES } from "../games/content";
+import type { Lcd, LinkTarget, PageSection, TopLevelSectionId } from "../sections/section";
+import { SECTIONS } from "../sections/sections";
 import { HOME_ICONS } from "./icons";
 import { readerPages } from "./lcd";
 

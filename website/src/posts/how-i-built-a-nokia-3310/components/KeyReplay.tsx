@@ -8,10 +8,10 @@ import { useEffect, useMemo, useReducer, useState, type ReactNode } from "react"
 import type { FigureFirmware } from "./figure-phone";
 import { parseKeys, replay, REPLAY_START, type ReplayAction } from "./machine";
 import { Figure, FigureButton } from "@hellotimber/ui/figures/Figure";
-import { LcdScreen } from "../../../components/phone/Lcd";
+import { LcdScreen } from "../../../features/phone/components/Lcd";
 import { keyName } from "@hellotimber/browser-phone/keyboard";
 import { FigurePhoneProvider, useFigurePhoneContext } from "./use-figure-phone";
-import { PhoneFrame, PhoneExplanation } from "../../../components/phone/PhoneFrame";
+import { PhoneFrame, PhoneExplanation } from "../../../features/phone/components/PhoneFrame";
 
 import { useMidpointAutoplay } from "./use-midpoint-autoplay";
 

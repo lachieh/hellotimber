@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vite-plus/test";
-import { personById as contactById, PEOPLE as contacts } from "../../content/people";
+import { personById as contactById, PEOPLE as contacts } from "../about/people";
 import {
   cannedReply,
   generateReply,

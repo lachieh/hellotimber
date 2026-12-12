@@ -1,6 +1,6 @@
 import localGameUrls, { keyboards } from "virtual:local-game-packages";
-import { keyboardGuide } from "./game-keyboard-guide";
-import type { PackagedGameSection } from "./section";
+import { keyboardGuide } from "./keyboard-guide";
+import type { PackagedGameSection } from "../sections/section";
 
 // Vite serves the source filename in dev and adds a hash in the production build.
 const packageUrl = localGameUrls.find((url) => /\/doom\.nokia-game(?:-[\w-]+)?\.json$/.test(url));

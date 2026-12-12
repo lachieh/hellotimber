@@ -1,5 +1,5 @@
 import { createFileRoute, notFound } from "@tanstack/react-router";
-import { DOOM } from "../../content/doom";
+import { DOOM } from "../../features/games/doom";
 import { SectionPage } from "../../features/home/SectionPage";
 import { sectionHead } from "../../features/seo/site";
 

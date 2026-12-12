@@ -1,5 +1,5 @@
-import { PEOPLE } from "./people";
-import type { PhoneSection } from "./section";
+import { PEOPLE } from "../../about/people";
+import type { PhoneSection } from "../../sections/section";
 
 /** Lachlan's persona number on the phone, spaced as it's read. */
 export const LACHLAN_NUMBER = PEOPLE[0].number.replace(/^(\d{4})(\d{3})(\d{3})$/, "$1 $2 $3");

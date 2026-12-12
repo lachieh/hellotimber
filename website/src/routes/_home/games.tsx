@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { GAMES } from "../../content/games";
+import { GAMES } from "../../features/games/content";
 import { SectionPage } from "../../features/home/SectionPage";
 import { sectionHead } from "../../features/seo/site";
 

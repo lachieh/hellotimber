@@ -11,7 +11,7 @@ import { createPortfolioNetwork, NO_ANSWER_MS } from "./network";
 import { createThreads } from "./threads";
 import type { PhoneKey } from "@hellotimber/phone-core";
 import { generateReply, validateSmsRequest } from "./generate-reply";
-import { PEOPLE } from "../../content/people";
+import { PEOPLE } from "../about/people";
 
 const number = PEOPLE[0]!.number;
 const firmware = homeFirmware(() => {});

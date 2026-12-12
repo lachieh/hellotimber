@@ -6,7 +6,7 @@ import { media, page } from "@hellotimber/ui/tokens/rhythm.stylex";
 import { HANDSET } from "@hellotimber/phone-3d/sketch";
 import { ClientOnly } from "@tanstack/react-router";
 import { Suspense, useEffect, useState } from "react";
-import { ScreenMirror } from "../../components/phone/ScreenMirror";
+import { ScreenMirror } from "../phone/components/ScreenMirror";
 import PhoneSlot from "../phone/PhoneSlot";
 import { getHomeRuntime } from "../phone/home-runtime";
 import type { HomeView } from "./view";

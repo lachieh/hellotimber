@@ -8,7 +8,7 @@ import { Link, useRouter } from "@tanstack/react-router";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import { useEffect, useState, type MouseEvent, type ReactNode } from "react";
 
-import { Catalogue } from "./Catalogue";
+import { Catalogue } from "../shell/Catalogue";
 
 const styles = stylex.create({
   frame: {

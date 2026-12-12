@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { CHAT } from "../../content/chat";
+import { CHAT } from "../../features/contact/chat/content";
 import { SectionPage } from "../../features/home/SectionPage";
 import { sectionHead } from "../../features/seo/site";
 
