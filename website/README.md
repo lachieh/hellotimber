@@ -20,7 +20,8 @@ If a host shell hook overrides Node, use the absolute `mise which node` executab
 On a busy shared machine, `VITEST_MAX_WORKERS=2` limits test contention without changing tests.
 
 In dev, the feedback dock appends each note to `.feedback/inbox.jsonl` and sends it to a T3 Code
-thread with `t3 thread send`, which queues it as the thread's next turn. The thread is
+thread with T3 Code's own `t3` (`~/.t3/bin/t3`, or `T3CODE_CLI_PATH`), which matches the running
+app, and `t3 thread send` queues it as the thread's next turn. The thread is
 `FEEDBACK_THREAD`, or `T3CODE_THREAD_ID` when an agent in T3 Code starts the server; set
 `FEEDBACK_THREAD=off` to only write the file:
 
