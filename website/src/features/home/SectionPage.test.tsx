@@ -71,6 +71,9 @@ it("renders the bio, career and projects together on About", async () => {
   expect(projects.queryByText("2026")).toBeNull();
   expect(projects.getByText(/^Algolia, Meta, .*wasmCloud$/)).toBeDefined();
   expect(page.getByRole("link", { name: "Tambo" }).getAttribute("href")).toBe("https://tambo.co");
+  expect(page.getByRole("link", { name: "Webhook Delivery Builder" }).getAttribute("href")).toBe(
+    "https://github.com/lachieh/ha-webhook-delivery-builder",
+  );
   expect(page.getByRole("link", { name: "hellotimber" }).getAttribute("href")).toBe(
     "https://github.com/lachieh/hellotimber",
   );

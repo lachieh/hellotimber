@@ -124,6 +124,7 @@ const PROJECTS: readonly AboutEntry[] = [
     title: "Webhook Delivery Builder",
     row: "HA webhooks",
     value: "Scheduled webhooks from Home Assistant",
+    href: "https://github.com/lachieh/ha-webhook-delivery-builder",
     lcd: "Webhook Delivery Builder. Scheduled webhooks from Home Assistant.",
   },
   {
