@@ -417,8 +417,7 @@ captures pixel for pixel and tick by tick.
 - **Engine.** `nokia-kit/src/apps/games/snake/` is a pure engine (`newSnakeGame`, `snakeKey`, `stepSnake`,
   `blinkSnake`, `snakeRender`) with the firmware's rules: the 20x9 board and its wrap, the five
   mazes, every game key, food and growth, the bonus creatures and their countdown, the grace
-  tick before a crash, the death blink and the ring quirk. It is separate from
-  `@hellotimber/snake`, the website's game, whose rules all differ. `src/widgets/snake.ts` runs it
+  tick before a crash, the death blink and the ring quirk. The website uses this widget. `src/widgets/snake.ts` runs it
   at the captured timings and ends in the shared game-over screens (`src/widgets/game-over.ts`).
 - **Speed.** Snake II starts at level 1, with about 635 ms between steps. The Level page
   offers levels 1–9 and each uses its captured period. The original EEPROM's level 175

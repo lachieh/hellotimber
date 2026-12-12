@@ -70,7 +70,6 @@ packages/
   phone-core/       @hellotimber/phone-core   — pure-TS phone kernel, menu model and Timeline
   phone-screen/     @hellotimber/phone-screen — LCD framebuffer, bitmap/font toolkit and canvas renderer
   phone-3d/         @hellotimber/phone-3d     — R3F <Nokia3310/> 3D model (body, keys, screen mesh)
-  snake/            @hellotimber/snake        — standalone legacy Snake logic (not used by the website)
   phone-services/   @hellotimber/phone-services — shared phone state: SMS, chat, phone book, SIM, telephone, call log, network port
   nokia-kit/        @hellotimber/nokia-kit    — the modular Nokia OS: ui (widgets, painter, resources, text, sound), system, apps
   nokia-games-sdk/  @hellotimber/nokia-games-sdk — what games and hosts share: contract, screen, sessions, replays (plan 28)
@@ -124,7 +123,7 @@ use `"catalog:"` specifiers where a catalog entry exists.
    nokia-doom ──▶ nokia-games-sdk (devDependency: build script and tests)
    nokia-games-sdk ──▶ (no runtime deps)
    browser-phone ──▶ nokia-kit, nokia-os, phone-core, phone-screen, phone-3d
-   experiments, instrument-ui, snake, phone-3d, dev-feedback ──▶ (no internal deps)
+   experiments, instrument-ui, phone-3d, dev-feedback ──▶ (no internal deps)
    experiment packages ──▶ experiments and any package the website may use
    ```
 
@@ -307,7 +306,7 @@ knownGaps, timeoutsMs })` once and registers no other tests; it runs the goldens
 - `vp test` is a single run; `vp test watch` to watch. Test config (environment,
   include globs) goes in the package's `vite.config.ts` `test` block — never a
   `vitest.config.ts`.
-- Default env is `node` — correct for phone-core/snake/phone-screen logic. jsdom is for
+- Default env is `node` — correct for phone-core/phone-screen logic. jsdom is for
   website component tests. Never mount an R3F `<Canvas>` in jsdom (no WebGL there).
 - Package tests live in the package's `tests/`. Website tests sit beside the file they test
   (`src/features/home/view.ts`, `src/features/home/view.test.ts`) and find elements by role, label or text, never
@@ -319,7 +318,7 @@ knownGaps, timeoutsMs })` once and registers no other tests; it runs the goldens
   verification commands. If the plan conflicts with reality (API drift, missing file),
   stop and report the discrepancy instead of improvising a workaround.
 - **TDD.** Write the failing test first when the plan provides one. Pure-logic packages
-  (phone-core, snake, phone-screen) must keep high coverage — they are the cheapest
+  (phone-core, phone-screen) must keep high coverage — they are the cheapest
   things in this repo to test and the most expensive to debug visually.
 - **Verify before claiming done**: `mise exec -- vp check --fix` and the plan's test
   command must pass. For website tasks, `mise exec -- vp run website#build` must pass.

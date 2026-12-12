@@ -140,7 +140,6 @@ snake (standalone package; unused by the website after cutover)
 | `@hellotimber/phone-core`   | The "firmware": menu tree model, navigation state machine, key handling (press/long-press), app hosting, path serialization, sound _events_                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              | none                                                                           |
 | `@hellotimber/phone-screen` | LCD framebuffer, bitmap/font primitives and canvas renderer; the host supplies the painter                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               | `phone-core` (type-only)                                                       |
 | `@hellotimber/phone-3d`     | The physical phone in three.js: body, keypad with pressable meshes, screen mesh textured from a provided canvas, backlight                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               | peers: `react`, `three`, `@react-three/fiber`, `@react-three/drei`             |
-| `@hellotimber/snake`        | Snake II rules engine + pure bitmap rasterizer (`Uint8Array`), zero deps                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 | none                                                                           |
 | `@hellotimber/nokia-os`     | Strict reproduction of the stock 3310 v6.39 firmware on the phone-core kernel: stock menu, SMS through a host network port (plan 18), T9 English (open dictionary, plan 18b), number entry, calls and the call register over the same port (plan 22), the SIM card port with its phone book (plan 19), clock and alerts (plan 21), SIM content and SIM services (SIM-stored SMS, sender names, the SIM Toolkit's Menu 14, IMEI, preload, screen text; plan 30), placeholder applications, stock painter, fonts/icons/boot frames derived from committed LCD goldens, buzzer/tone/vibrator events from sound goldens, keyguard and display/keypad LED events on the light tick (plan 25), standalone demo | `nokia-kit`, `phone-services`, `phone-core`, `phone-screen`, `nokia-games-sdk` |
 
 | `@hellotimber/phone-services` | Shared SMS, chat, phone book, SIM, telephone, call log and network state | none |
@@ -1325,39 +1324,6 @@ export function PhoneStage(props: Nokia3310Props & { className?: string }): Reac
 
 phone-3d does not know nokia-os: the website maps nokia-os's `StockLightEvent`s to `backlightOn`
 (display) and `keypadLightOn` (keypad). The website passes both LED states through the Walkman's session-only output gate.
-
-### `@hellotimber/snake`
-
-```ts
-// Same shape/encoding as phone-core's Bitmap: one byte per pixel, row-major, 0/1.
-export interface Bitmap {
-  width: number;
-  height: number;
-  pixels: Uint8Array;
-}
-export type SnakeInput = "up" | "down" | "left" | "right";
-export interface SnakeState {
-  /* grid, snake, food, bonus, score, status — single life, per the 3310 (see plan 04 for full fields) */
-}
-export interface SnakeGame {
-  readonly state: Readonly<SnakeState>;
-  dispatch(input: SnakeInput): void; // also starts an idle game / resumes a paused one
-  tick(): boolean; // advance one step; false when game over
-  pause(): void;
-  resume(): void;
-  reset(): void;
-}
-export function createSnake(opts?: { speed?: number; maze?: number; seed?: number }): SnakeGame;
-export function renderSnakeFrame(state: SnakeState): Bitmap; // 84×48
-/** Host tick cadence per level 1–9 (600 − level·55 ms). */
-export function tickIntervalMs(speed: number): number;
-export const MAZE_NAMES: readonly string[]; // ['No maze','Box','Tunnel','Mill','Rails','Apartment']
-```
-
-`website/src/features/phone/` hosts the runtime adapters and the homepage's handset, with its
-router bridge. The stock OS has its own
-Snake II engine reproduced from v6.39 captures (plan 23 D1). The website has no
-dependency on `@hellotimber/snake`; the standalone package remains available.
 
 ## Router integration design (website)
 

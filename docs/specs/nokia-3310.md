@@ -36,7 +36,7 @@ Sources: [Wikipedia](https://en.wikipedia.org/wiki/Nokia_3310) (84×48), manual 
   > firmware's measured geometry is in §10, which takes precedence for `@hellotimber/nokia-os`.
 
 - **Zones:**
-  - **Left edge:** signal-strength indicator — antenna glyph below four tapered horizontal bars; "the higher the bar, the stronger the signal" (manual, verified; geometry reconstructed from `docs/todos-assets/home-screen-reference.png`). Bars are six pixels high with two-pixel gaps, left-aligned, and widths `2, 2, 3, 4` from bottom to top.
+  - **Left edge:** signal-strength indicator — antenna glyph below four tapered horizontal bars; "the higher the bar, the stronger the signal" (manual, verified; geometry reconstructed from `docs/reference/todos/home-screen-reference.png`). Bars are six pixels high with two-pixel gaps, left-aligned, and widths `2, 2, 3, 4` from bottom to top.
   - **Right edge:** battery indicator — battery glyph below a mirrored four-bar stack; "the higher the bar, the more power left" (manual, verified; geometry reconstructed from the same photograph). Bars are six pixels high with two-pixel gaps, right-aligned, and widths `2, 2, 3, 4` from bottom to top.
   - **Top row / status area:** the normal-weight 5×6 clock is right-aligned near the top; voicemail and message icons occupy the top-left notification area. The operator name is centered below them, starting near y=8. Other documented status icons include keyguard, alarm, and a "2" in the top-left corner when phone line 2 is selected (manual p.71, verified). The **menu shortcut number appears top-right** when inside menus (manual p.40, verified).
   - **Content area:** middle of screen.

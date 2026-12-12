@@ -78,7 +78,7 @@ resolve: {
 ssr: {
   // raw .ts exports can't be require()'d by Node at SSR runtime;
   // force-bundle workspace source into the server build
-  noExternal: ["@hellotimber/phone-core", "@hellotimber/phone-screen", "@hellotimber/phone-3d", "@hellotimber/snake"],
+  noExternal: ["@hellotimber/phone-core", "@hellotimber/phone-screen", "@hellotimber/phone-3d"],
 },
 ```
 

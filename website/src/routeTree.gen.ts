@@ -10,11 +10,8 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as HomeRouteRouteImport } from './routes/_home/route'
-import { Route as NowRouteImport } from './routes/now'
 import { Route as RssDotxmlRouteImport } from './routes/rss[.]xml'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
-import { Route as SnakeRouteImport } from './routes/snake'
-import { Route as WorkRouteImport } from './routes/work'
 import { Route as HomeIndexRouteImport } from './routes/_home/index'
 import { Route as HomeAboutRouteImport } from './routes/_home/about'
 import { Route as HomeContactRouteImport } from './routes/_home/contact'
@@ -33,11 +30,6 @@ const HomeRouteRoute = HomeRouteRouteImport.update({
   id: '/_home',
   getParentRoute: () => rootRouteImport,
 } as any)
-const NowRoute = NowRouteImport.update({
-  id: '/now',
-  path: '/now',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const RssDotxmlRoute = RssDotxmlRouteImport.update({
   id: '/rss.xml',
   path: '/rss.xml',
@@ -46,16 +38,6 @@ const RssDotxmlRoute = RssDotxmlRouteImport.update({
 const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
   id: '/sitemap.xml',
   path: '/sitemap.xml',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const SnakeRoute = SnakeRouteImport.update({
-  id: '/snake',
-  path: '/snake',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const WorkRoute = WorkRouteImport.update({
-  id: '/work',
-  path: '/work',
   getParentRoute: () => rootRouteImport,
 } as any)
 const HomeIndexRoute = HomeIndexRouteImport.update({
@@ -127,11 +109,8 @@ const ExperimentsExperimentSlugSplatRoute =
 
 export interface FileRoutesByFullPath {
   '/': typeof HomeIndexRoute
-  '/now': typeof NowRoute
   '/rss.xml': typeof RssDotxmlRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
-  '/snake': typeof SnakeRoute
-  '/work': typeof WorkRoute
   '/about': typeof HomeAboutRoute
   '/contact': typeof HomeContactRoute
   '/experiments': typeof HomeExperimentsRoute
@@ -146,11 +125,8 @@ export interface FileRoutesByFullPath {
   '/experiments/$experimentSlug/$': typeof ExperimentsExperimentSlugSplatRoute
 }
 export interface FileRoutesByTo {
-  '/now': typeof NowRoute
   '/rss.xml': typeof RssDotxmlRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
-  '/snake': typeof SnakeRoute
-  '/work': typeof WorkRoute
   '/about': typeof HomeAboutRoute
   '/contact': typeof HomeContactRoute
   '/experiments': typeof HomeExperimentsRoute
@@ -168,11 +144,8 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/_home': typeof HomeRouteRouteWithChildren
-  '/now': typeof NowRoute
   '/rss.xml': typeof RssDotxmlRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
-  '/snake': typeof SnakeRoute
-  '/work': typeof WorkRoute
   '/_home/about': typeof HomeAboutRoute
   '/_home/contact': typeof HomeContactRoute
   '/_home/experiments': typeof HomeExperimentsRoute
@@ -191,11 +164,8 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
-    | '/now'
     | '/rss.xml'
     | '/sitemap.xml'
-    | '/snake'
-    | '/work'
     | '/about'
     | '/contact'
     | '/experiments'
@@ -210,11 +180,8 @@ export interface FileRouteTypes {
     | '/experiments/$experimentSlug/$'
   fileRoutesByTo: FileRoutesByTo
   to:
-    | '/now'
     | '/rss.xml'
     | '/sitemap.xml'
-    | '/snake'
-    | '/work'
     | '/about'
     | '/contact'
     | '/experiments'
@@ -231,11 +198,8 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/_home'
-    | '/now'
     | '/rss.xml'
     | '/sitemap.xml'
-    | '/snake'
-    | '/work'
     | '/_home/about'
     | '/_home/contact'
     | '/_home/experiments'
@@ -253,11 +217,8 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   HomeRouteRoute: typeof HomeRouteRouteWithChildren
-  NowRoute: typeof NowRoute
   RssDotxmlRoute: typeof RssDotxmlRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
-  SnakeRoute: typeof SnakeRoute
-  WorkRoute: typeof WorkRoute
   ApiSmsRoute: typeof ApiSmsRoute
   WritingSlugRoute: typeof WritingSlugRoute
   ExperimentsExperimentSlugSplatRoute: typeof ExperimentsExperimentSlugSplatRoute
@@ -272,13 +233,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof HomeRouteRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/now': {
-      id: '/now'
-      path: '/now'
-      fullPath: '/now'
-      preLoaderRoute: typeof NowRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/rss.xml': {
       id: '/rss.xml'
       path: '/rss.xml'
@@ -291,20 +245,6 @@ declare module '@tanstack/react-router' {
       path: '/sitemap.xml'
       fullPath: '/sitemap.xml'
       preLoaderRoute: typeof SitemapDotxmlRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/snake': {
-      id: '/snake'
-      path: '/snake'
-      fullPath: '/snake'
-      preLoaderRoute: typeof SnakeRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/work': {
-      id: '/work'
-      path: '/work'
-      fullPath: '/work'
-      preLoaderRoute: typeof WorkRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/_home/': {
@@ -433,11 +373,8 @@ const HomeRouteRouteWithChildren = HomeRouteRoute._addFileChildren(
 
 const rootRouteChildren: RootRouteChildren = {
   HomeRouteRoute: HomeRouteRouteWithChildren,
-  NowRoute: NowRoute,
   RssDotxmlRoute: RssDotxmlRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
-  SnakeRoute: SnakeRoute,
-  WorkRoute: WorkRoute,
   ApiSmsRoute: ApiSmsRoute,
   WritingSlugRoute: WritingSlugRoute,
   ExperimentsExperimentSlugSplatRoute: ExperimentsExperimentSlugSplatRoute,

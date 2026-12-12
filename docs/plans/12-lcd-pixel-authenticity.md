@@ -4,7 +4,7 @@
 > If this plan contradicts VISION.md, AGENTS.md, or the code, STOP and report.
 
 **Prerequisites:** plans 01-11 complete.
-**Ground truth:** `docs/todos-assets/home-screen-reference.png`, the Nokia menu-list
+**Ground truth:** `docs/reference/todos/home-screen-reference.png`, the Nokia menu-list
 reference supplied with this plan, and `docs/specs/nokia-3310.md` sections 2, 4, and 5.
 **Status:** done.
 
@@ -319,7 +319,7 @@ screen remains unchanged.
 - [x] Update `docs/specs/nokia-3310.md`: replace the old clock/font guesses with the
       reference-derived standby geometry; document the menu rail, inversion, numeric path,
       and which details are photographic evidence versus project interpretation.
-- [x] Add the supplied menu photograph to `docs/todos-assets/menu-list-reference.png` if
+- [x] Add the supplied menu photograph to `docs/reference/todos/menu-list-reference.png` if
       it is not already available as a repository asset. Do not substitute the existing
       rendered screenshots in `docs/plans/assets/`.
 - [x] Change this plan's status to `in progress` and update `docs/plans/README.md`.
