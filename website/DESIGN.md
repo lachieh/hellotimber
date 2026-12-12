@@ -163,19 +163,19 @@ The phone's stage, then a caption under a hairline, as wide as the stage: on `/`
 
 ### Spread
 
-The highlighted section's menu number and name (Display), its summary (Standfirst), its spec sheet, and "**Open Work**, or Select (Enter) on the phone." At standby it is the introduction: the name, the tagline and the phone's spec sheet. It changes as the carousel moves.
+The highlighted section's menu number and name (Display), its summary (Standfirst), its spec sheet, and a link to the section ("About →"). At standby it is the introduction: the name, the tagline and the phone's spec sheet, with the live stats as its last rows. It changes as the carousel moves.
 
 ### Spec sheet
 
-`dl`: an ink rule, then rows of label (Caption, Ink 2, 6–10rem column) and value (Body, tabular), each closed by a hairline. Used for specs, Contact's links and the key guide.
+`dl`: an ink rule, then rows of label (Caption, Ink 2, 6–10rem column) and value (Body, tabular), each closed by a hairline. Used for specs, About's Work and Projects (each sheet titled by a Label above its rule, the entry's name linking to where it lives), Contact's links, Chat's contacts and the key guide.
 
 ### Section page
 
-Heading and standfirst, then the reading column: paragraphs; lists as hairline-ruled rows; entries (Work, Writing) as rows with the title and its date (tabular, Ink 2, right-aligned) above the body, with the link inline at its end.
+Heading and standfirst, then the reading column: paragraphs; lists as hairline-ruled rows; entries (Writing, Experiments) as rows with the title and its date (tabular, Ink 2, right-aligned) above the body, with the link inline at its end.
 
 ### Key guide
 
-Chat and Snake: heading, standfirst, a spec sheet whose labels are keycaps (`kbd`: 1px ink border, 3px corners, Label), then the section's specs.
+The game pages: heading, standfirst, a spec sheet whose labels are keycaps (`kbd`: 1px ink border, 3px corners, Label), then the section's specs.
 
 ### Colophon
 
