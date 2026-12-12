@@ -2,3 +2,6 @@
 /snake /games/snake 301
 /experiments/hellotimber-website-2017 /experiments/website-2017 301
 /experiments/hellotimber-website-2017/* /experiments/website-2017/:splat 301
+/writing/scatman-for-twelve-nokia-3310s /writing 302
+/experiments/scatman /experiments 302
+/experiments/scatman-chimera /experiments 302
