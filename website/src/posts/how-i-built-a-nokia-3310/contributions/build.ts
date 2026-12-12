@@ -12,7 +12,7 @@ const RESOLVED_ID = `\0${CONTRIBUTION_HISTORY_ID}`;
 export function contributionHistory(): Plugin {
   let history: Promise<ContributionHistory> | undefined;
   return {
-    name: "hellotimber:contribution-history",
+    name: "heywood.dev:contribution-history",
     resolveId(id) {
       return id === CONTRIBUTION_HISTORY_ID ? RESOLVED_ID : null;
     },

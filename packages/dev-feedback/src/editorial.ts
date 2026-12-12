@@ -1,5 +1,5 @@
 export const EDITORIAL_ENDPOINT = "/__editorial-review";
-export const EDITORIAL_HEADER = "x-hellotimber-editorial-review";
+export const EDITORIAL_HEADER = "x-heywood-editorial-review";
 
 export interface EditorialProposal {
   readonly id: string;

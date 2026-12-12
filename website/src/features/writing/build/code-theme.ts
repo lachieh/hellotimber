@@ -7,7 +7,7 @@ const INK_2 = "#565552";
 const PAPER = "#f4f3f0";
 
 export const CATALOGUE_CODE_THEME: ThemeRegistration = {
-  name: "hellotimber-catalogue",
+  name: "heywood.dev-catalogue",
   type: "light",
   colors: { "editor.background": PAPER, "editor.foreground": INK },
   fg: INK,

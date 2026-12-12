@@ -76,11 +76,11 @@ const UPSTREAM = [
 
 const PROJECTS: readonly AboutEntry[] = [
   {
-    slug: "hellotimber",
-    title: "hellotimber",
+    slug: "heywood-dev",
+    title: "heywood.dev",
     value: "This site: a Nokia 3310 that's also a website",
     href: REPOSITORIES.source.href,
-    lcd: "hellotimber. This site: a Nokia 3310 that's also a website.",
+    lcd: "heywood.dev. This site: a Nokia 3310 that's also a website.",
   },
   {
     slug: "bubsie",

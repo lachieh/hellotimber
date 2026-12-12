@@ -1,5 +1,5 @@
 ---
-name: hellotimber
+name: heywood.dev
 description: A working Nokia 3310 shown as the exhibit in a 1960s Braun product catalogue; every page around it is set like the catalogue's spec sheets.
 colors:
   paper: "#f4f3f0"
@@ -58,7 +58,7 @@ components:
     padding: "8px 14px"
 ---
 
-# Design System: hellotimber
+# Design System: heywood.dev
 
 ## Overview
 

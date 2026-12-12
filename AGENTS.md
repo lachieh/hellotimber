@@ -14,7 +14,7 @@ Before editing files for a substantial task:
 
 # AGENTS.md — Operating Manual for Implementation Agents
 
-This repo is **hellotimber**: Lachlan Heywood's portfolio website, built around a faithful,
+This repo is **heywood.dev**: Lachlan Heywood's portfolio website, built around a faithful,
 working Nokia 3310 rendered in three.js. The homepage phone runs Lachlan's own firmware (the
 stock look and behaviour with his sections as the menu); each top-level item is one route
 (`/about`, `/writing`, `/experiments`, `/contact`, `/games`) whose page and LCD read

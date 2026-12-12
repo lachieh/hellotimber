@@ -5,7 +5,7 @@ export interface SiteSettings {
 }
 export const DEFAULT_SETTINGS: SiteSettings = { muted: false };
 
-const STORAGE_KEY = "hellotimber.settings";
+const STORAGE_KEY = "heywood.dev.settings";
 const listeners = new Set<() => void>();
 let cached: SiteSettings | null = null;
 

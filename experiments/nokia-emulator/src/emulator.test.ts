@@ -84,7 +84,7 @@ describe("world", () => {
 
   it("scopes storage under a prefix and clears only its own keys", () => {
     const base = memoryStorage();
-    base.setItem("hellotimber.settings", "{}");
+    base.setItem("heywood.dev.settings", "{}");
     const scoped = scopedStorage(base, "exp/");
     scoped.setItem("nokia-os/settings", "a");
     scoped.setItem("nokia-os/sms", "b");
@@ -92,7 +92,7 @@ describe("world", () => {
     expect(scoped.getItem("nokia-os/sms")).toBe("b");
     expect(scoped.clear()).toBe(2);
     expect(scoped.getItem("nokia-os/settings")).toBeNull();
-    expect(base.getItem("hellotimber.settings")).toBe("{}");
+    expect(base.getItem("heywood.dev.settings")).toBe("{}");
   });
 });
 

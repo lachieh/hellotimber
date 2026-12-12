@@ -54,7 +54,7 @@ export function feedbackInbox({
   onFeedback?: (line: string) => void;
 }): Plugin {
   return {
-    name: "hellotimber:feedback-inbox",
+    name: "heywood.dev:feedback-inbox",
     apply: "serve",
     configureServer(server) {
       const review = createEditorialReview(

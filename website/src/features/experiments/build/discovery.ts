@@ -48,7 +48,7 @@ export function experimentPages(manifest: string) {
 
 export function discoverExperiments(manifest: string): Plugin {
   return {
-    name: "hellotimber:experiments",
+    name: "heywood.dev:experiments",
     resolveId: (id) => (id === ID ? `\0${ID}` : null),
     load(id) {
       if (id !== `\0${ID}`) return null;

@@ -1,7 +1,7 @@
 import type { StockStorage } from "@hellotimber/nokia-os";
 import { MAX_HISTORY, type SmsTurn } from "./generate-reply";
 
-const KEY = "hellotimber.threads";
+const KEY = "heywood.dev.threads";
 function readTurns(value: unknown): SmsTurn[] {
   if (!Array.isArray(value)) return [];
   return value

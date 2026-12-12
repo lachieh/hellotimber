@@ -1,6 +1,6 @@
 {
   "name": "Lachlan Heywood",
-  "short_name": "hellotimber",
+  "short_name": "heywood.dev",
   "icons": [{ "src": "/favicon.svg", "type": "image/svg+xml", "sizes": "any" }],
   "theme_color": "#43523d",
   "background_color": "#c7f0d8",

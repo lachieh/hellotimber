@@ -64,7 +64,7 @@ async function wikipediaDescription(url: string): Promise<string | undefined> {
     const title = page.pathname.slice("/wiki/".length);
     const response = await fetch(new URL(`/api/rest_v1/page/summary/${title}`, page), {
       signal: AbortSignal.timeout(3000),
-      headers: { "user-agent": "hellotimber-link-preview/1 (+https://heywood.dev)" },
+      headers: { "user-agent": "heywood.dev-link-preview/1 (+https://heywood.dev)" },
     });
     if (!response.ok) return;
     const summary: unknown = await response.json();
@@ -87,7 +87,7 @@ export async function fetchPreview(url: string): Promise<LinkPreview | null | un
     const response = await fetch(url, {
       redirect: "follow",
       signal: AbortSignal.timeout(8000),
-      headers: { "user-agent": "hellotimber-link-preview/1 (+https://heywood.dev)" },
+      headers: { "user-agent": "heywood.dev-link-preview/1 (+https://heywood.dev)" },
     });
     if (!response.ok) return undefined;
     if (!(response.headers.get("content-type") ?? "").includes("html")) return null;

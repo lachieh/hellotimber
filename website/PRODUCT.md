@@ -15,7 +15,7 @@ it is and how to reach them.
 
 ## Product Purpose
 
-hellotimber is Lachlan Heywood's portfolio, built around a faithful, working Nokia 3310
+heywood.dev is Lachlan Heywood's portfolio, built around a faithful, working Nokia 3310
 rendered in three.js. The homepage phone runs Lachlan's own firmware: the stock look, keys,
 sounds and navigation with his sections as the menu. Each section is also a plain HTML page.
 Success: a visitor plays with the phone, understands how to drive it, and can find out who
@@ -78,7 +78,7 @@ against emulator captures of the real firmware.
 
 - The Nokia 3310 itself (its shape, keypad, LCD and stock firmware behaviour) is the identity.
   Authenticity is a requirement, not a vibe.
-- Name: Lachlan Heywood. Site name: hellotimber.
+- Name: Lachlan Heywood. Site name: heywood.dev.
 
 ## Evidence on Hand
 
