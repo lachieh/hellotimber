@@ -4,7 +4,6 @@ import { useContext } from "react";
 import { Display, Standfirst } from "../../components/Display";
 import { RouteLink } from "../../components/Link";
 import { SpecSheet, Spec } from "../../components/SpecSheet";
-import { site } from "../../content/site";
 import { color, ease, media } from "@hellotimber/instrument-ui/tokens.stylex";
 import { SectionHeading } from "./SectionDetails";
 import { HomeViewContext } from "./view-context";
@@ -31,10 +30,15 @@ const styles = stylex.create({
   link: { color: color.ink, fontSize: typography.body, fontWeight: 600 },
 });
 
-const INTRO_SPECS = [
-  { label: "Model", value: "Nokia 3310" },
-  { label: "Display", value: "84 × 48 pixels" },
-];
+/** The homepage's own opening spread. Its words are this page's alone, not the site's metadata. */
+const INTRO = {
+  title: "Hellotimber",
+  standfirst: "The website of Lachlan Heywood",
+  specs: [
+    { label: "Model", value: "Nokia 3310" },
+    { label: "Display", value: "84 × 48 pixels" },
+  ],
+};
 
 export function Spread() {
   const view = useContext(HomeViewContext);
@@ -42,10 +46,10 @@ export function Spread() {
   if (section === undefined) {
     return (
       <article {...stylex.props(styles.spread)} key="intro">
-        <Display>{site.name}</Display>
-        <Standfirst style={styles.standfirst}>{site.tagline}</Standfirst>
+        <Display>{INTRO.title}</Display>
+        <Standfirst style={styles.standfirst}>{INTRO.standfirst}</Standfirst>
         <SpecSheet label="The phone">
-          {INTRO_SPECS.map((spec) => (
+          {INTRO.specs.map((spec) => (
             <Spec key={spec.label} term={spec.label}>
               {spec.value}
             </Spec>
