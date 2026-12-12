@@ -2,7 +2,7 @@
 // replay their Task 0 case (`COMPOSER_CASES`), timelines their recording's keys
 // (`COMPOSER_RECORDING_KEYS`), sound goldens their recording (`composerSound`); the saved-tone
 // states (`ringing-*`, `persist`, `restore`) are the captures' (`gen_v639_plan27.py`).
-import type { PhoneKey } from "@hellotimber/phone-core";
+import type { PhoneKey } from "@heywood.dev/phone-core";
 import {
   COMPOSER_CASES,
   COMPOSER_RECORDING_KEYS,
@@ -15,7 +15,7 @@ import {
 import { findGoldenImage, LCD_WIDTH, type Golden } from "../../scripts/golden-format.ts";
 import { EMPTY_COMPOSER } from "../../src/composer/editor";
 import { COMPOSER_RINGING_INDEX, StockComposer } from "../../src/composer/store";
-import { COMPOSER_TIMINGS } from "@hellotimber/nokia-kit/ui/resources";
+import { COMPOSER_TIMINGS } from "@heywood.dev/nokia-kit/ui/resources";
 import { StockEeprom } from "../../src/firmware/eeprom";
 import { createStockSettings } from "../../src/firmware/settings";
 import { createMemoryStorage, type StockStorage } from "../../src/index";

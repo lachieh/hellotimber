@@ -1,8 +1,8 @@
-import type { ScreenModel } from "@hellotimber/phone-core";
-import { bitmapFromArt, Framebuffer, textWidth } from "@hellotimber/phone-screen";
+import type { ScreenModel } from "@heywood.dev/phone-core";
+import { bitmapFromArt, Framebuffer, textWidth } from "@heywood.dev/phone-screen";
 import { describe, expect, it } from "vite-plus/test";
 import { paintStockScreen } from "../src/index";
-import { STOCK_FONTS } from "@hellotimber/nokia-kit/ui/resources";
+import { STOCK_FONTS } from "@heywood.dev/nokia-kit/ui/resources";
 import { expectLcd } from "./support/golden.ts";
 import { goldenImage } from "./support/goldens.ts";
 

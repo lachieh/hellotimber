@@ -9,7 +9,7 @@ import {
   MAX_SESSION_MS,
   MAX_STORAGE_BYTES,
   type GameManifest,
-} from "@hellotimber/nokia-games-sdk";
+} from "@heywood.dev/nokia-games-sdk";
 import type { EepromRecord, StockEeprom } from "../../firmware/eeprom";
 
 /** One game's stored values; every field is optional (absent: the manifest's default). */

@@ -1,11 +1,11 @@
 // Plan 30 Task 9: screen text for hosts (D11): every screen a stock phone emits reads as plain
 // text, kernel screens from their models and stock widgets from the text their flow attached.
 import { afterAll, describe, expect, it } from "vite-plus/test";
-import type { ScreenModel } from "@hellotimber/phone-core";
+import type { ScreenModel } from "@heywood.dev/phone-core";
 import { readPlanIndex } from "../scripts/golden-index.ts";
 import { SIM_CONTENT_TOOLKITS } from "../scripts/capture-sets/30-sim-content.ts";
-import { describeWidget } from "@hellotimber/nokia-kit/ui/display/describe";
-import type { WidgetModel } from "@hellotimber/nokia-kit/ui/display/widgets";
+import { describeWidget } from "@heywood.dev/nokia-kit/ui/display/describe";
+import type { WidgetModel } from "@heywood.dev/nokia-kit/ui/display/widgets";
 import { describeStockScreen, type StockSimToolkit } from "../src/index";
 import { GOLDENS, scenarioOf } from "./support/acceptance.ts";
 import { MESSAGES_KNOWN_GAPS, MESSAGES_SCENARIOS } from "./support/messages.ts";

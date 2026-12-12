@@ -3,7 +3,7 @@
 // text page; `Places`, a list of two items, one a call step), a preloaded Welcome note and IMEI.
 // The status line reads the screen as plain text (`describeStockScreen`, D11), as a host's
 // accessibility mirror would. A toolkit call opens plan 22's placeholder until plan 22 lands.
-import type { ScreenModel } from "@hellotimber/phone-core";
+import type { ScreenModel } from "@heywood.dev/phone-core";
 import { describeStockScreen, type StockPhoneConfig, type StockSimCard } from "../../src/index";
 import { byId, html, type DemoPanel } from "../panel";
 

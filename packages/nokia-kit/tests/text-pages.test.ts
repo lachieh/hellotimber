@@ -1,5 +1,5 @@
-import type { PhoneKey } from "@hellotimber/phone-core";
-import { Framebuffer } from "@hellotimber/phone-screen";
+import type { PhoneKey } from "@heywood.dev/phone-core";
+import { Framebuffer } from "@heywood.dev/phone-screen";
 import { describe, expect, it } from "vite-plus/test";
 import { paintWidget } from "../src/ui/display/widgets";
 import { textWidth } from "../src/ui/text/layout";

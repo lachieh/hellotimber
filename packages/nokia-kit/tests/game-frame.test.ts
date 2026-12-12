@@ -1,4 +1,4 @@
-import { Framebuffer } from "@hellotimber/phone-screen";
+import { Framebuffer } from "@heywood.dev/phone-screen";
 import { describe, expect, it } from "vite-plus/test";
 import { describeScreen, describeWidget } from "../src/ui/display/describe";
 import {

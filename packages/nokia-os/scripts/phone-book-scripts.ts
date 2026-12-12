@@ -1,6 +1,6 @@
 // Transcribe plan 19 Task 0's capture command logs for the acceptance scenarios (plan 19 Task 11).
 //
-//   mise exec -- vp run @hellotimber/nokia-os#phone-book-scripts /path/to/nokia-3310
+//   mise exec -- vp run @heywood.dev/nokia-os#phone-book-scripts /path/to/nokia-3310
 //
 // Reads `captures/scripts/v639-plan19-<section>.cap` (the exact command stream each capture
 // section sent; `gen_v639_plan19.py`) and writes `scripts/generated/phone-book-scripts.ts`: each

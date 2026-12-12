@@ -1,4 +1,4 @@
-import type { MenuIndicator, PhoneKey } from "@hellotimber/phone-core";
+import type { MenuIndicator, PhoneKey } from "@heywood.dev/phone-core";
 import type { InfoPageModel } from "../display/widgets";
 import type { Flow, Widget } from "./flow";
 

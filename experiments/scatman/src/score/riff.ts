@@ -3,7 +3,7 @@
 //
 // Runs under Node's type stripping too (the stem renderer reads the score): imports only
 // import-free generated data and siblings, with `.ts` extensions.
-import { COMPOSER_DATA } from "@hellotimber/nokia-kit/ui/resources/generated/composer";
+import { COMPOSER_DATA } from "@heywood.dev/nokia-kit/ui/resources/generated/composer";
 
 /**
  * The Composer's Tempo setting. The song is 136 BPM and the Tempo list has no 136; at 125 the

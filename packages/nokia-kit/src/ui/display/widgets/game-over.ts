@@ -1,4 +1,4 @@
-import type { Framebuffer } from "@hellotimber/phone-screen";
+import type { Framebuffer } from "@heywood.dev/phone-screen";
 import { STOCK_FONTS, WIDGET_SPRITES, type WidgetFrame } from "../../resources";
 
 /** The note's lines: the large face from x 0 at tops 3, 18 and 33, like every note. */

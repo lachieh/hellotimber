@@ -16,7 +16,7 @@ plan's captures to `$REF/captures/6.39/plan16/`. The planning probes in
 
 ## Goal
 
-Give `@hellotimber/nokia-os` the stock v6.39 sound and vibration, as strictly as the captures
+Give `@heywood.dev/nokia-os` the stock v6.39 sound and vibration, as strictly as the captures
 allow:
 
 - a sound and vibration sequencer driven by the kernel clock, and a public host port that
@@ -339,7 +339,7 @@ keep plan 13's conventions (Node type stripping, `node:*` and sibling imports on
 Task 1 writes these into `VISION.md`. Field names are provisional until Task 0 identifies the
 DSP level register; Task 1 fixes them and a change is a Deviation here.
 
-### `@hellotimber/nokia-os` (additive)
+### `@heywood.dev/nokia-os` (additive)
 
 ```ts
 /**
@@ -785,7 +785,7 @@ error` (menus and the boot gate), `Not allowed`, `Set PIN code request on`. Ever
       (`awaitsPlan16Scenario`; Task 9 deletes it).
 - [x] Run `import-captures` twice; the second run changes nothing. Record counts and bytes in a
       completion note.
-- [x] `mise exec -- vp run @hellotimber/nokia-os#test`, `mise exec -- vp check --fix`.
+- [x] `mise exec -- vp run @heywood.dev/nokia-os#test`, `mise exec -- vp check --fix`.
 - [x] Commit: `feat(nokia-os): import sound captures as event-timeline goldens (plan 16)`.
 
 **Completion note (Task 2).** `import-captures` writes 331 sound goldens (1.4 MB, 18 249 event
@@ -832,7 +832,7 @@ scenario (`awaitsPlan16Scenario`) until Task 9.
       order against `$REF/extracted/6.39/tones/index.json`, and note frequencies against its
       `notes`.
 - [x] Run `extract-resources` twice; no diff.
-- [x] `mise exec -- vp run @hellotimber/nokia-os#test`, `mise exec -- vp check --fix`.
+- [x] `mise exec -- vp run @heywood.dev/nokia-os#test`, `mise exec -- vp check --fix`.
 - [x] Commit: `feat(nokia-os): derive tone programs and volume rules from sound goldens`.
 
 **Completion note (Task 3).** `extract-resources` writes `src/resources/generated/sounds.ts`
@@ -869,7 +869,7 @@ frequencies lie within 0.07 % of the extraction's notes; Mosquito, Bee and Rocke
       across outputs (ties: buzzer, tone, vibrator).
 - [x] TDD the `volume` option: a function of step, pass and stored register (D10's rule plugs in
       here) changes only `volume` fields.
-- [x] `mise exec -- vp run @hellotimber/nokia-os#test`, `mise exec -- vp check --fix`.
+- [x] `mise exec -- vp run @heywood.dev/nokia-os#test`, `mise exec -- vp check --fix`.
 - [x] Commit: `feat(nokia-os): tick-driven sound sequencer`.
 
 Deviation (Task 4): the `volume` option is a `SoundVolume` (`changesAtMs` plus `of(output, hz,
@@ -904,7 +904,7 @@ types (exported from the package in Task 5).
 - [x] `sound/boot/*`: the boot beep as Task 0 found it (a key-down of the power key, or a boot
       program at its offset); power-off silence.
 - [x] Export `StockSoundEvent` and `StockSoundPort` from `src/index.ts`.
-- [x] `mise exec -- vp run @hellotimber/nokia-os#test`, `mise exec -- vp check --fix`.
+- [x] `mise exec -- vp run @heywood.dev/nokia-os#test`, `mise exec -- vp check --fix`.
 - [x] Commit: `feat(nokia-os): sound port, keypad tones and the vibrator`.
 
 Deviation (Task 5): `StockSounder` also has `keyUp(key)`, `tick()` (held-key beeps due by now:
@@ -950,7 +950,7 @@ slug), `src/firmware/leaves.ts`, `tests/flow.test.ts`, `tests/widgets-lists.test
       profile's settings, what stops a preview, the `(empty)` slots and the virgin silence.
 - [x] `ring(profile)` and `messageAlert(profile)` (D11): programs and gating only, one test each.
 - [x] Plan 14's option-list goldens still pass (previews change no pixel).
-- [x] `mise exec -- vp run @hellotimber/nokia-os#test`, `mise exec -- vp check --fix`.
+- [x] `mise exec -- vp run @heywood.dev/nokia-os#test`, `mise exec -- vp check --fix`.
 - [x] Commit: `feat(nokia-os): ringing and message tone previews`.
 
 Deviation (Task 6): `highlight(index, previous)` gets the previous selection, and the S9 quirk
@@ -996,7 +996,7 @@ makes the second key run the first beep on).
       the text wherever the note opens.
 - [x] Drive every `sound/note/*` golden's path (plan 14's `goto`/`open` keys) and compare
       (`SOUND_ONSET_TOLERANCE_MS` for the onset, D12).
-- [x] `mise exec -- vp run @hellotimber/nokia-os#test`, `mise exec -- vp check --fix`.
+- [x] `mise exec -- vp run @heywood.dev/nokia-os#test`, `mise exec -- vp check --fix`.
 - [x] Commit: `feat(nokia-os): warning tones on notes`.
 
 Deviation (Task 7): `NoteOptions.sound` is a callback by the note's lines (`NoteSound`), called
@@ -1029,7 +1029,7 @@ tones list OK also beeps at the highlighted option (`sound/note/5-6-*`: OK on Of
       (plan 23 Task 10).
 - [x] `top-score` is emitted at the time Task 0 shows (it was UNVERIFIED); update the cue comment
       and the spec's UNVERIFIED list.
-- [x] `mise exec -- vp run @hellotimber/nokia-os#test`, `mise exec -- vp check --fix`.
+- [x] `mise exec -- vp run @heywood.dev/nokia-os#test`, `mise exec -- vp check --fix`.
 - [x] Commit: `feat(nokia-os): play Snake II's sound and vibration cues`.
 
 Deviation (Task 8): the fireworks tune starts 2045 ms after the crash in `sound/game/snake-top-score`,
@@ -1055,7 +1055,7 @@ replay at level 1 with the captures' seed (44530, `game/meal`'s first food at (1
 - [x] `SOUND_SCENARIOS`: one per asserted sound golden (most reuse Tasks 5-8's drivers); delete
       `awaitsPlan16Scenario`; the guard fails for an asserted sound golden without a scenario.
 - [x] Every asserted LCD golden still passes (sound changes no pixel); known gaps unchanged.
-- [x] `mise exec -- vp run @hellotimber/nokia-os#test`, `mise exec -- vp run -r test`,
+- [x] `mise exec -- vp run @heywood.dev/nokia-os#test`, `mise exec -- vp run -r test`,
       `mise exec -- vp check --fix`. Report the suite's run time (keep it under ≈25 s; previews
       compare two passes, not more).
 - [x] Commit: `test(nokia-os): drive every sound golden`.
@@ -1093,7 +1093,7 @@ parallel with the main file, which keeps the rest and the coverage guard. Only `
       silent; Open question 3).
 - [x] An event log under the status line (the last 8 events, `atMs output state`) so headless runs
       can check sound without hearing it.
-- [x] Verify with `mise exec -- vp run @hellotimber/nokia-os#demo` and `agent-browser`: Factory
+- [x] Verify with `mise exec -- vp run @heywood.dev/nokia-os#demo` and `agent-browser`: Factory
       settings; a keypad beep in the log; Tones › Ringing tone ▼ (Nokia tune's first notes ≈950
       ms later, the lamp on); C stops it; Menu 1 9 logs `Invalid shortcut`'s tone. Screenshots
       in the completion note.

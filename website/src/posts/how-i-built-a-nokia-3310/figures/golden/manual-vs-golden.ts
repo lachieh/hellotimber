@@ -1,6 +1,6 @@
 // The screens ManualVsGolden compares: each as recreated from screenshots in August and as the real firmware
 // drew it (its golden).
-import { parseGolden } from "@hellotimber/nokia-os/golden-format";
+import { parseGolden } from "@heywood.dev/nokia-os/golden-format";
 import { MANUAL_SCREENS } from "./manual-screens";
 
 export const LCD_WIDTH = 84;
@@ -26,14 +26,14 @@ export const COMPARISONS: readonly Comparison[] = [
     label: "Messages menu",
     golden: "menu/02-messages",
     manual: pixelsOf(MANUAL_SCREENS["menu-messages"]),
-    load: () => text(import("@hellotimber/nokia-os/goldens/menu/02-messages.lcd.txt?raw")),
+    load: () => text(import("@heywood.dev/nokia-os/goldens/menu/02-messages.lcd.txt?raw")),
   },
   {
     id: "standby",
     label: "Standby",
     golden: "standby/standby",
     manual: pixelsOf(MANUAL_SCREENS.standby),
-    load: () => text(import("@hellotimber/nokia-os/goldens/standby/standby.lcd.txt?raw")),
+    load: () => text(import("@heywood.dev/nokia-os/goldens/standby/standby.lcd.txt?raw")),
   },
 ];
 

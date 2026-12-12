@@ -3,7 +3,7 @@
 > **For agentic workers:** execute task-by-task; tick checkboxes; commit per task.
 > If this plan contradicts VISION.md, AGENTS.md, or the code, STOP and report.
 
-**Prerequisites:** plans 13 and 14 complete (`@hellotimber/nokia-os` with the whole v6.39 tree, the
+**Prerequisites:** plans 13 and 14 complete (`@heywood.dev/nokia-os` with the whole v6.39 tree, the
 Snake II splash, menu and widgets, the in-memory settings store). Plan 15 (storage port) is **not**
 required: this plan writes scores to the in-memory store, and plan 15 makes the store persistent
 (see D9).
@@ -17,7 +17,7 @@ canonical recaptures that Task 0 writes to `$REF/captures/6.39/plan23/`. Read
 
 ## Goal
 
-Make Snake II (`Games › Snake II › New game`, node 8-1-1) playable in `@hellotimber/nokia-os`,
+Make Snake II (`Games › Snake II › New game`, node 8-1-1) playable in `@heywood.dev/nokia-os`,
 pixel- and timing-faithful to the v6.39 captures:
 
 - gameplay: the 20x9 board, the stock sprites, wrap-around, the seven mazes' walls (No maze, Maze
@@ -368,7 +368,7 @@ generic: no Snake, Nokia or stock vocabulary. `packages/snake` and the website a
 
 Task 1 writes these into `VISION.md`.
 
-### `@hellotimber/phone-core` (additive, opt-in)
+### `@heywood.dev/phone-core` (additive, opt-in)
 
 ```ts
 export interface SubmenuOptions<Metadata = unknown> {
@@ -388,7 +388,7 @@ child that becomes hidden moves the selection to the first shown child; `itemOrd
 a `shown` level (positions are 1..n). Exiting into a level with `exit({ select })` may select a
 child that was hidden when the application started and is shown now (Continue after Navi).
 
-### `@hellotimber/nokia-os`
+### `@heywood.dev/nokia-os`
 
 Public API unchanged (D12). Internal additions (not exported): `src/games/snake/**` (engine, rng,
 model), `src/widgets/{snake.ts,game-over.ts}`, `src/display/widgets/{snake.ts,game-over.ts}`,
@@ -697,7 +697,7 @@ and Top score 175 (`virgin/after/`).
 - [x] Apply Task 0's outcome to D2, D6 (`GAME_TICK_TOLERANCE_MS`), D8 (cue union), D10, D11 and
       H1-H16 (Deviation lines where it changes them).
 - [x] VISION: the `SubmenuOptions.shown` seam exactly as in "Contract changes" and a kernel-policy
-      sentence (plan 23: shown children, positional numbers). The `@hellotimber/snake` section
+      sentence (plan 23: shown children, positional numbers). The `@heywood.dev/snake` section
       gains one sentence: website-only; the stock OS has its own engine (D1).
 - [x] Spec §10: add "Snake II (plan 23)": board, speed and the virgin level 175 (the D2 evidence),
       keys, rules as verified, pause/Continue, game over; correct plan 14's "Level: ▲/▼ inert";
@@ -729,7 +729,7 @@ and Top score 175 (`virgin/after/`).
       ascending `t<tick>`; every `input` tick exists in its golden; the tick fixture covers 10..175.
 - [x] Run the importer twice; the second run leaves `goldens/` unchanged. Record fixture counts and
       bytes in the completion notes (budget guide: ≤ 2 MB of new text grids).
-- [x] `mise exec -- vp run @hellotimber/nokia-os#test`, `vp check --fix`.
+- [x] `mise exec -- vp run @heywood.dev/nokia-os#test`, `vp check --fix`.
 - [x] Commit: `feat(nokia-os): import Snake II gameplay captures as goldens`.
 
 Deviation: tick numbering also infers a **blocked tick** with no frame from a gap of a period
@@ -776,7 +776,7 @@ unchanged, and `import-tree` and `extract-resources` produce no diff.
       appears after Navi) selects it, with `row` as plan 14.
 - [x] Shortcut entry (`shortcutEntry`) on a `shown` level matches positions.
 - [x] Existing tests pass unchanged; levels without `shown` produce identical models.
-- [x] `mise exec -- vp run @hellotimber/phone-core#test`, `vp run -r test`, `vp run website#build`,
+- [x] `mise exec -- vp run @heywood.dev/phone-core#test`, `vp run -r test`, `vp run website#build`,
       `vp check --fix`.
 - [x] Commit: `feat(phone-core): submenu children shown on demand, numbered by position`.
 
@@ -1054,7 +1054,7 @@ across the nine captured deaths the blink steps run 222-251 ms and the note 2925
 - [x] `tree/08-games/8-1-1.leaf`: the generic `leaf` scenario with the game tolerance.
 - [x] Coverage guard: Continue (bindings-added, not in `STOCK_TREE`) must be covered by an asserted
       `pause-*` golden; `8-1-1` is covered by asserted goldens; no new `KNOWN_GAPS` without a reason.
-- [x] `mise exec -- vp run @hellotimber/nokia-os#test`, `vp run -r test`, `vp check --fix`. Report the
+- [x] `mise exec -- vp run @heywood.dev/nokia-os#test`, `vp run -r test`, `vp check --fix`. Report the
       suite's run time (bot replays must keep it under ≈20 s; otherwise mark the long replays
       `it.concurrent` or reduce tick stills, Deviation).
 - [x] Commit: `test(nokia-os): drive Snake II against its goldens`.
@@ -1096,7 +1096,7 @@ standby (phone-core). `tests/support/rig.ts` gained the internal options (not in
 `docs/plans/README.md`, this plan.
 
 - [x] Demo: arrow keys keep steering ▲/▼, digits steer the game; the golden overlay lists
-      `game/*`. Verify with `mise exec -- vp run @hellotimber/nokia-os#demo` and `agent-browser`
+      `game/*`. Verify with `mise exec -- vp run @heywood.dev/nokia-os#demo` and `agent-browser`
       (headless: drive via the `[role=status]` line, Skip boot): set Level 1, New game, steer to a
       meal, die, see `Game over!` and the menu; Navi during play and Continue.
 - [x] README: the engine (D1), the speed finding (D2), seeds (D4), cues (D8), scores (D9).

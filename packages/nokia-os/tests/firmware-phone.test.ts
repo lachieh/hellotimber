@@ -1,6 +1,6 @@
-import type { KeyEvent, Phone, PhoneKey } from "@hellotimber/phone-core";
+import type { KeyEvent, Phone, PhoneKey } from "@heywood.dev/phone-core";
 import { describe, expect, it } from "vite-plus/test";
-import type { StockCue } from "@hellotimber/nokia-kit/system/cues";
+import type { StockCue } from "@heywood.dev/nokia-kit/system/cues";
 import { StockEeprom } from "../src/firmware/eeprom";
 import { createStockPhoneWith } from "../src/firmware/phone";
 import { createStockSettings } from "../src/firmware/settings";
@@ -11,8 +11,8 @@ import {
   type StockPhoneConfig,
   type StockSoundEvent,
 } from "../src/index";
-import { BOOT_TIMELINE, BOOT_TONE, KEYPAD_BEEP } from "@hellotimber/nokia-kit/ui/resources";
-import { LEVEL_REPEAT } from "@hellotimber/nokia-kit/ui/widgets/key-repeat";
+import { BOOT_TIMELINE, BOOT_TONE, KEYPAD_BEEP } from "@heywood.dev/nokia-kit/ui/resources";
+import { LEVEL_REPEAT } from "@heywood.dev/nokia-kit/ui/widgets/key-repeat";
 import { soundStorage } from "./support/sound-scenarios.ts";
 
 function poweredOn(config: Partial<StockPhoneConfig> = {}): Phone {

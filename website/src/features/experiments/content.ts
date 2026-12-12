@@ -10,7 +10,7 @@ const entries = Array.from(experiments, ([slug, definition]) => ({
   link: {
     page: { to: "/experiments/$experimentSlug/$", params: { experimentSlug: slug } } as const,
   },
-}));
+})).sort((a, b) => a.datetime.localeCompare(b.datetime));
 
 export const EXPERIMENTS = {
   kind: "page",

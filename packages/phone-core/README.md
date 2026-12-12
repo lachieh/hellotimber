@@ -1,4 +1,4 @@
-# @hellotimber/phone-core
+# @heywood.dev/phone-core
 
 The Nokia 3310 "firmware" as a pure TypeScript state machine. **Zero runtime
 dependencies, no DOM, no timers** — time is injected through `tick(nowMs)`, which
@@ -12,7 +12,7 @@ pixels), key sounds as events, and external `navigate(path)` control for URL syn
 ## Usage
 
 ```ts
-import { createPhone, PhoneMenu } from "@hellotimber/phone-core";
+import { createPhone, PhoneMenu } from "@heywood.dev/phone-core";
 
 // Hosts compose their own PhoneMenu; phone-core contains no Nokia portfolio content.
 const menu = new PhoneMenu([]);

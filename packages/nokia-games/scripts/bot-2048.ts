@@ -2,7 +2,7 @@
 // turn it presses the first of down, left, right, up that changes the board, until no move is
 // left. It follows the game on its own copy of the engine, fed by the same seeded generator, so
 // its keys are a pure function of the options.
-import { createRandom, type GameKey } from "@hellotimber/nokia-games-sdk";
+import { createRandom, type GameKey } from "@heywood.dev/nokia-games-sdk";
 import { move, spawn, start, type BoardSize, type Direction } from "../src/2048/engine";
 import { LOSS_HOLD_MS, SPAWN_MS } from "../src/2048/game";
 

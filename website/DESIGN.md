@@ -191,7 +191,7 @@ A figure takes the measure: the exhibit, then the caption under a hairline, "**F
 
 ### Technical drawing (the reveal's first frame)
 
-`@hellotimber/phone-3d/sketch`: the 3310's front elevation traced from the model. A 1.5px contour, 0.8px detail lines, 0.6px shading lines down the right side (away from the light) and dimension lines, all fixed in screen pixels at any scale (`vector-effect: non-scaling-stroke`); filled arrowheads; the height (113) and width (48) set in the page's font on paper knock-outs; key legends in Archivo. Its LCD shows "Loading…" over a ten-segment bar as the page, three.js, the firmware and the model arrive, or "Can't switch on. Reload to try again" when WebGL or the model fails, and the page works around it. The emulator draws it light on its dark stage (`ink`/`paper` props).
+`@heywood.dev/phone-3d/sketch`: the 3310's front elevation traced from the model. A 1.5px contour, 0.8px detail lines, 0.6px shading lines down the right side (away from the light) and dimension lines, all fixed in screen pixels at any scale (`vector-effect: non-scaling-stroke`); filled arrowheads; the height (113) and width (48) set in the page's font on paper knock-outs; key legends in Archivo. Its LCD shows "Loading…" over a ten-segment bar as the page, three.js, the firmware and the model arrive, or "Can't switch on. Reload to try again" when WebGL or the model fails, and the page works around it. The emulator draws it light on its dark stage (`ink`/`paper` props).
 
 ### Spec callouts (off)
 

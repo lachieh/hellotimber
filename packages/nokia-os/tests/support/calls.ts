@@ -1,7 +1,7 @@
 // Drive plan 22's goldens as `gen_v639_plan22.py` captured them: a phone over a test network
 // (the synthetic cell, an outgoing call held alerting under CAP_MO_HOLD), the setup played as
 // harness tokens from a settled standby, then the recording's keys and network events.
-import type { PhoneKey } from "@hellotimber/phone-core";
+import type { PhoneKey } from "@heywood.dev/phone-core";
 import { expect } from "vite-plus/test";
 import {
   ALL_CALL_CASES,
@@ -13,11 +13,11 @@ import type {
   StockCallControl,
   StockOutgoingCall,
   SyntheticRing,
-} from "@hellotimber/phone-services/calls/network";
-import type { StockNetworkPort } from "@hellotimber/phone-services/messaging/network";
-import { createSyntheticNetwork } from "@hellotimber/phone-services/messaging/network";
-import { CALL_TIMINGS } from "@hellotimber/phone-services/calls/telephone";
-import { englishT9 } from "@hellotimber/nokia-kit/ui/text/t9/english";
+} from "@heywood.dev/phone-services/calls/network";
+import type { StockNetworkPort } from "@heywood.dev/phone-services/messaging/network";
+import { createSyntheticNetwork } from "@heywood.dev/phone-services/messaging/network";
+import { CALL_TIMINGS } from "@heywood.dev/phone-services/calls/telephone";
+import { englishT9 } from "@heywood.dev/nokia-kit/ui/text/t9/english";
 import { expectLcd, expectTimeline, type RecordedTimeline } from "./golden.ts";
 import { goldenImage, loadGolden } from "./goldens.ts";
 import { standbyRig, type Rig } from "./rig.ts";

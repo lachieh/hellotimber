@@ -3,7 +3,7 @@
 // Every widget here acts as a key goes down (D8: a held digit, `*` or `#` draws before release)
 // and ignores the release of a key it did not see go down, so a key that changes the screen
 // never acts again on the screen it opened.
-import type { MenuIndicator, PhoneKey } from "@hellotimber/phone-core";
+import type { MenuIndicator, PhoneKey } from "@heywood.dev/phone-core";
 import type { OptionsModel } from "../../ui/display/widgets";
 import type { CalculatorModel } from "../../ui/display/widgets/calculator";
 import {

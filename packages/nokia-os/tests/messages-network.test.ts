@@ -3,9 +3,9 @@
 import { describe, expect, it } from "vite-plus/test";
 import { StockEeprom } from "../src/firmware/eeprom";
 import { STOCK_MESSAGE_LINKS } from "../src/firmware/menu";
-import { StockMessaging } from "@hellotimber/phone-services/messaging/service";
-import { StockMessages } from "@hellotimber/phone-services/messaging/store";
-import { RECEIVE_LINK_MS, SEND_LINK_MS } from "@hellotimber/nokia-kit/ui/resources";
+import { StockMessaging } from "@heywood.dev/phone-services/messaging/service";
+import { StockMessages } from "@heywood.dev/phone-services/messaging/store";
+import { RECEIVE_LINK_MS, SEND_LINK_MS } from "@heywood.dev/nokia-kit/ui/resources";
 import {
   createMemoryStorage,
   createStockPhone,

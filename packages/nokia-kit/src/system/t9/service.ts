@@ -1,6 +1,6 @@
 // A phone's T9 (plan 18b D5, D7): the host's dictionaries and the user words in their EEPROM
 // record, as feature bindings see them (`StockServices.t9`).
-import type { RecordStore } from "@hellotimber/phone-services/storage";
+import type { RecordStore } from "@heywood.dev/phone-services/storage";
 import type { T9Dictionary } from "../../ui/text/t9/dictionary";
 import { addUserWord, T9_USER_RECORD } from "./user";
 

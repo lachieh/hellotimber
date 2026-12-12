@@ -167,7 +167,7 @@ Paths in the phases above are the ones in use at the time; these moves came afte
       `routes/now.tsx`, outside the layout it never rendered.
 
 - [x] `home/` and `experiments/` are in `src/features/` too.
-- [x] The feedback picker and editorial review are the package `@hellotimber/dev-feedback`
+- [x] The feedback picker and editorial review are the package `@heywood.dev/dev-feedback`
       (`packages/dev-feedback/`), with no router and nothing of the site in it. `website/src/dev/`
       keeps the wiring: which page is under review, and the site's frontmatter and remark plugins
       for the check an edit has to pass.

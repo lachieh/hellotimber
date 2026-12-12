@@ -3,17 +3,17 @@
 import { sitePath, type SiteLink } from "../shell/links";
 import { PEOPLE } from "../about/people";
 import type { LinkTarget, SectionId } from "../sections/section";
-import { hostClock, hostDate } from "@hellotimber/browser-phone/host-clock";
-import type { StatusLevel } from "@hellotimber/phone-core";
-import { imeiForHash } from "@hellotimber/browser-phone/imei";
+import { hostClock, hostDate } from "@heywood.dev/browser-phone/host-clock";
+import type { StatusLevel } from "@heywood.dev/phone-core";
+import { imeiForHash } from "@heywood.dev/browser-phone/imei";
 import { createPortfolioNetwork } from "./network";
 import {
   loadEnglishT9,
   startPhoneRuntime,
   type PhoneRuntime,
-} from "@hellotimber/browser-phone/runtime";
+} from "@heywood.dev/browser-phone/runtime";
 import { hasStartedThisSession, markStarted } from "./return-visit";
-import { hostStorage, scopedStorage } from "@hellotimber/browser-phone/storage";
+import { hostStorage, scopedStorage } from "@heywood.dev/browser-phone/storage";
 import { homeFirmware } from "./firmware";
 import { loadSiteGames, SITE_PACKAGES } from "./games";
 

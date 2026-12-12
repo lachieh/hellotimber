@@ -145,7 +145,7 @@ body (`history: {who:"me"|"them"; text:string}[]`, client-supplied, capped serve
       and input beyond the limit is ignored. Without `menu`, legacy `onAccept` behavior
       is unchanged (regression guard for the welcome-note editor).
 - [x] Implement in `packages/phone-core/src/editor.ts`.
-- [x] `mise exec -- vp run @hellotimber/phone-core#test` green.
+- [x] `mise exec -- vp run @heywood.dev/phone-core#test` green.
 - [x] Commit: `feat(phone-core): editor options menu + character limit`
 
 ### Task 3 — phone-core: lazy list items, setNotice, ctx.open (TDD)
@@ -160,7 +160,7 @@ path:"menu/messages/inbox"})` → standby screen carries `notice`; navi while
       live next tick, on the same nav stack (C from it pops to where the first app was
       launched).
 - [x] Implement in `packages/phone-core/src/machine.ts` (+ `types.ts`).
-- [x] `mise exec -- vp run @hellotimber/phone-core#test` green.
+- [x] `mise exec -- vp run @heywood.dev/phone-core#test` green.
 - [x] Commit: `feat(phone-core): lazy list items, standby notice, app chaining`
 
 > **Deviation:** widening the `AppFactory` ctx made two ctx object literals in
@@ -178,7 +178,7 @@ path:"menu/messages/inbox"})` → standby screen carries `notice`; navi while
       (already in `src/icons`) + the notice text in the content area and the notice
       `softkey` as the softkey label (replacing `Menu`).
 - [x] Implement in `packages/phone-screen/src/render/editor.ts` + `render/standby.ts`.
-- [x] `mise exec -- vp run @hellotimber/phone-screen#test` green.
+- [x] `mise exec -- vp run @heywood.dev/phone-screen#test` green.
 - [x] Commit: `feat(phone-screen): SMS countdown + message-received standby notice`
 
 > **Deviation:** while noticed, the standby render suppresses the carrier line and the

@@ -1,5 +1,5 @@
-import { mountReact } from "@hellotimber/ui/mount";
-import type { ExperimentRouter } from "@hellotimber/experiments";
+import { mountReact } from "@heywood.dev/ui/mount";
+import type { ExperimentRouter } from "@heywood.dev/experiments";
 import { Website2017 } from "./Website2017";
 
 export function mount(element: HTMLElement, router: ExperimentRouter<"/" | "/canvas">) {

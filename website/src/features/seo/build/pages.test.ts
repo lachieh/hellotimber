@@ -28,7 +28,7 @@ it("seeds both feeds and every declared experiment page, including unlinked subp
   expect(paths).toContain("/");
   expect(paths).toContain("/rss.xml");
   expect(paths).toContain("/sitemap.xml");
-  expect(paths).toContain("/experiments/hellotimber-website-2017/canvas");
+  expect(paths).toContain("/experiments/website-2017/canvas");
   for (const [slug, experiment] of experiments) {
     for (const route of experiment.routes ?? ["/"]) {
       expect(paths).toContain(`/experiments/${slug}${route === "/" ? "" : route}`);

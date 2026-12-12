@@ -1,5 +1,5 @@
 // Drive the stock Composer as plan 27's captures did (`gen_v639_plan27.py`).
-import type { PhoneKey } from "@hellotimber/phone-core";
+import type { PhoneKey } from "@heywood.dev/phone-core";
 import {
   COMPOSER_CASES,
   COMPOSER_RECORDING_KEYS,
@@ -12,7 +12,7 @@ import {
   type ComposerRecordingKeys,
 } from "../../scripts/capture-sets/27-composer.ts";
 import { createMemoryStorage, type StockStorage } from "../../src/index";
-import type { ComposerModel } from "@hellotimber/nokia-kit/ui/display/widgets";
+import type { ComposerModel } from "@heywood.dev/nokia-kit/ui/display/widgets";
 import { expectLcd } from "./golden.ts";
 import { goldenImage } from "./goldens.ts";
 import { seededStorage, standbyRig, type Rig } from "./rig.ts";

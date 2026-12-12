@@ -1,7 +1,7 @@
 // Short text set for the LCD's reader pages: the stock thin font, three lines a page, as the
 // stock firmware's game instructions show it (`text-pages`).
-import { missingStockGlyphs, STOCK_FONTS } from "@hellotimber/nokia-kit/ui/resources";
-import { textWidth } from "@hellotimber/phone-screen";
+import { missingStockGlyphs, STOCK_FONTS } from "@heywood.dev/nokia-kit/ui/resources";
+import { textWidth } from "@heywood.dev/phone-screen";
 
 /** Columns a reader line may take (the LCD is 84 wide; lines start at x 0). */
 export const READER_WIDTH = 84;

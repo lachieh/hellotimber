@@ -1,4 +1,4 @@
-# @hellotimber/phone-3d
+# @heywood.dev/phone-3d
 
 A Nokia 3310 as react-three-fiber components — **fully procedural, no model
 assets**. The body is a beveled extrusion of the 3310 silhouette; all 17 keys are
@@ -21,7 +21,7 @@ npm install react react-dom three @react-three/fiber @react-three/drei
 ## Usage
 
 ```tsx
-import { PhoneStage, type Nokia3310Key } from "@hellotimber/phone-3d";
+import { PhoneStage, type Nokia3310Key } from "@heywood.dev/phone-3d";
 import { useEffect, useMemo, useState } from "react";
 
 function MyPhone() {
@@ -58,7 +58,7 @@ inside your own `<Canvas>` instead.
 
 ## Server-rendered sketch and the form entrance
 
-`@hellotimber/phone-3d/sketch` exports `<Nokia3310Sketch fit? ink? paper?
+`@heywood.dev/phone-3d/sketch` exports `<Nokia3310Sketch fit? ink? paper?
 dimensions?/>`: the phone as a technical drawing (an even contour, finer detail lines and dimension lines giving its 113 mm height and 48 mm width; line
 weights stay in screen pixels at any scale), as pure SVG with no three.js import, so it renders
 on the server. `ink` and `paper` set its line and ground colours (the paper hides the 3D phone
@@ -129,7 +129,7 @@ keyboard to see `pressedKeys` depress the 3D keys.
 ## Tests
 
 ```sh
-vp run @hellotimber/phone-3d#test
+vp run @heywood.dev/phone-3d#test
 ```
 
 Pure logic only (layout geometry invariants, legend atlas, key union, materials,

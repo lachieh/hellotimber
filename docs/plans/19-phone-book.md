@@ -20,7 +20,7 @@ and plans 13, 14, 15, 16 and 18 in full before starting.
 
 ## Goal
 
-Give `@hellotimber/nokia-os` the stock v6.39 Phone book, pixel- and timing-faithful to the
+Give `@heywood.dev/nokia-os` the stock v6.39 Phone book, pixel- and timing-faithful to the
 captures:
 
 - the **SIM card** as host config: its phone book (locations, name length, entries) and service
@@ -228,7 +228,7 @@ still touches no network or audio API.
 
 Task 1 writes these into `VISION.md`.
 
-### `@hellotimber/phone-core` (additive, opt-in)
+### `@heywood.dev/phone-core` (additive, opt-in)
 
 ```ts
 export interface PhoneConfig<Metadata = unknown> {
@@ -249,7 +249,7 @@ export interface PhoneConfig<Metadata = unknown> {
 }
 ```
 
-### `@hellotimber/nokia-os` (additive)
+### `@heywood.dev/nokia-os` (additive)
 
 ```ts
 /** Plan 19: one SIM phone book entry or service number. */
@@ -637,7 +637,7 @@ registration), `tests/capture-sets/19-phone-book.test.ts` (new), `tests/acceptan
       scenario as todos (`awaitsPlan19Scenario`; Task 11 deletes it).
 - [x] Run `import-captures` twice; the second run changes nothing. Record fixture counts, images and
       bytes in a completion note (budget guide: ≤ 2 MB of new text grids).
-- [x] `mise exec -- vp run @hellotimber/nokia-os#test`, `mise exec -- vp check --fix`.
+- [x] `mise exec -- vp run @heywood.dev/nokia-os#test`, `mise exec -- vp check --fix`.
 - [x] Commit: `feat(nokia-os): import phone book goldens (plan 19)`.
 
 Deviation: **Task 2 (status, plan 29 pending workflow):** as plan 18's Task 2, every new golden is
@@ -687,7 +687,7 @@ Deviation: **Task 3 (paths, plan 29):** the evidence is `PlanCaptureSet.resource
 `scripts/resource-inputs/19-phone-book.ts` (`scripts/widget-sprites.ts` and
 `scripts/glyph-overrides.ts` no longer exist). The text runs of every plan 19 golden image but
 plan 22's call screens are generated from `plan19/text.json` by `scripts/phone-book-text-runs.ts`
-(`vp run @hellotimber/nokia-os#phone-book-text-runs <REF>`, a package script) into
+(`vp run @heywood.dev/nokia-os#phone-book-text-runs <REF>`, a package script) into
 `scripts/generated/phone-book-text-runs.ts`, as plan 18's. The glyph harvest adds `Å` (small and
 large) and needs one override (large `Ki` touch, as `Ke`).
 
@@ -720,7 +720,7 @@ reused, not duplicated.
       during the delay per Task 0 S (kernel default: C returns to standby, other keys are ignored);
       invalid values throw.
 - [x] Existing tests pass unchanged; configs without the seams produce identical models.
-- [x] `mise exec -- vp run @hellotimber/phone-core#test`, `vp run -r test`, `vp run website#build`,
+- [x] `mise exec -- vp run @heywood.dev/phone-core#test`, `vp run -r test`, `vp run website#build`,
       `vp check --fix`.
 - [x] Commit: `feat(phone-core): standby keys that open applications`.
 
@@ -748,7 +748,7 @@ speedDials: { [key]: location }, tones: { [id]: { [location]: tone } } }` with s
       `free`/`used`; `speedDial` with the location fallback (S13) and Task 0 K's rule for empty or
       erased locations; tones following Replace and dropped by Erase (Task 0 D, T); `byNumber`; two
       phones over one storage see the same SIM; another SIM id sees its own.
-- [x] `mise exec -- vp run @hellotimber/nokia-os#test`, `vp check --fix`.
+- [x] `mise exec -- vp run @heywood.dev/nokia-os#test`, `vp check --fix`.
 - [x] Commit: `feat(nokia-os): SIM card port and phone book record`.
 
 Deviation: **Task 5 (paths and wiring):** as plan 18's messages record, `PHONE_BOOK_RECORD` is the
@@ -823,7 +823,7 @@ line: the `StockSimCard` and `StockContact` types). Shared, beyond one line:
 - [x] TDD through keys against `phone-book/standby-*`, `search-*`, `service-*`, `add-*`, `memory-*`,
       `view-choose-*` (pixels exact; timelines ±2 ms; recording spreads per plan 14 closeout
       decision 2).
-- [x] `mise exec -- vp run @hellotimber/nokia-os#test`, `vp run -r test`, `vp check --fix`.
+- [x] `mise exec -- vp run @heywood.dev/nokia-os#test`, `vp run -r test`, `vp check --fix`.
 - [x] Commit: `feat(nokia-os): standby name list, Search, Add name and Memory status`.
 
 Deviation: **Task 7 (paths and wiring):** the flows are `src/phone-book/flows.ts` (the feature binds
@@ -833,7 +833,7 @@ on `standbyKeys.down`; `STOCK_STANDBY_KEYS` keeps only ▲. `StockServices` gain
 were the phone book feature's `settings.virginTexts` (plan 29), now deleted; 1-8-2 is bound.
 
 Deviation: **Task 7 (acceptance lever, built here):** as plan 18's Task 8, the scenarios replay Task
-0's own command logs: `scripts/phone-book-scripts.ts` (`vp run @hellotimber/nokia-os#phone-book-scripts
+0's own command logs: `scripts/phone-book-scripts.ts` (`vp run @heywood.dev/nokia-os#phone-book-scripts
 <REF>`) transcribes them with each log's SIM and setup into `scripts/generated/phone-book-scripts.ts`;
 `tests/support/phone-book.ts` replays them (factory logs seed the factory state) and drives the
 sound goldens from each recording's start. A task's goldens are asserted by adding it to the
@@ -984,7 +984,7 @@ pass-through only if the rig does not already forward the whole `StockPhoneConfi
       by a `pending:22` golden for a call; no golden or placeholder names plan 19.
 - [x] Every asserted golden passes (pixels exact; timelines ±2 ms, or the stated tolerance where a
       scenario replays another recording's timing). New `KNOWN_GAPS` need a reason.
-- [x] `mise exec -- vp run @hellotimber/nokia-os#test`, `vp run -r test`, `vp check --fix`. Report
+- [x] `mise exec -- vp run @heywood.dev/nokia-os#test`, `vp run -r test`, `vp check --fix`. Report
       the suite's run time.
 - [x] Commit: `test(nokia-os): drive the phone book against its goldens`.
 
@@ -998,7 +998,7 @@ names) plus `tests/phone-book-coverage.test.ts` (both states of every menu 1 nod
 
 **Task 11 completion note:** all 224 plan 19 goldens are asserted (206 LCD, 18 sound; 6 call
 goldens stay `pending:22`), three known gaps (`standby-list-hold-c`, `search-prompt-hold-c`,
-`speed-restore`). Run time: plan 19's acceptance file 97 s alone; `vp run @hellotimber/nokia-os#test`
+`speed-restore`). Run time: plan 19's acceptance file 97 s alone; `vp run @heywood.dev/nokia-os#test`
 2 min 13 s wall. Under a heavily loaded machine plan 18's
 longest replays can pass vitest's 5 s default (`sms/full-arrival`: 5.5 s once at load 21); they
 pass at normal load.
@@ -1010,7 +1010,7 @@ pass at normal load.
 
 - [x] Demo: a SIM select (`Empty SIM`, `Sample SIM` with a handful of invented names and two service
       numbers, `Full SIM`) restarting the phone with that `StockSimCard`; the status line shows the
-      SIM id and its used/free count. Verify with `mise exec -- vp run @hellotimber/nokia-os#demo` and
+      SIM id and its used/free count. Verify with `mise exec -- vp run @heywood.dev/nokia-os#demo` and
       `agent-browser` (headless, Skip boot, the `[role=status]` line): ▼ at standby (the list),
       Search `C`, Add name `Zoe` and `Saved`, Type of view › Name list, Erase one by one, Speed dials
       Assign.

@@ -1,4 +1,4 @@
-import type { PhoneKey } from "@hellotimber/phone-core";
+import type { PhoneKey } from "@heywood.dev/phone-core";
 
 const names: Readonly<Record<string, string>> = {
   ArrowUp: "↑",

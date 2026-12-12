@@ -8,7 +8,7 @@ import {
   GAME_DIGITS,
   checkRemoteReplay,
   parseReplay,
-} from "@hellotimber/nokia-games-sdk";
+} from "@heywood.dev/nokia-games-sdk";
 import { createGameSandbox, type GameSandboxOptions } from "../src/host";
 import { SANDBOX_HTML } from "../src/sandbox-html";
 import { SELF_TEST_WORKER_SOURCE } from "../src/self-test";

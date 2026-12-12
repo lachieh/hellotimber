@@ -1,4 +1,4 @@
-import type { ScreenModel } from "@hellotimber/phone-core";
+import type { ScreenModel } from "@heywood.dev/phone-core";
 import { Framebuffer } from "./framebuffer";
 
 export interface ScreenRenderer {

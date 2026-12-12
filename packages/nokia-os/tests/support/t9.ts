@@ -9,10 +9,10 @@
 // A tap is down, TAP_DOWN_MS, up, then TAP_GAP_MS: the captures' own key timing is not in the
 // goldens, and no T9 screen depends on it (no commit timeout, spec 4.1) except the cursor's blink
 // phase, so stills compare against either blink phase.
-import type { PhoneKey } from "@hellotimber/phone-core";
+import type { PhoneKey } from "@heywood.dev/phone-core";
 import type { StockPhoneConfig, StockStorage } from "../../src/index";
-import { TEXT_TIMINGS } from "@hellotimber/nokia-kit/ui/resources";
-import { englishT9 } from "@hellotimber/nokia-kit/ui/text/t9/english";
+import { TEXT_TIMINGS } from "@heywood.dev/nokia-kit/ui/resources";
+import { englishT9 } from "@heywood.dev/nokia-kit/ui/text/t9/english";
 import { readPlanIndex } from "../../scripts/golden-index.ts";
 import { GOLDENS } from "./acceptance.ts";
 import { goto } from "./drive.ts";

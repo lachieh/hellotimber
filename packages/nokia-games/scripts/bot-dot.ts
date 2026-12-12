@@ -1,7 +1,7 @@
 // A deterministic Dot player for its replay golden (plan 28, Task 9). It follows the game on its
 // own model of `examples/dot/dot.wat`, fed by the same seeded generator, and steps the dot to the
 // target by the shorter way round each axis, so its path wraps at the edges.
-import { createRandom } from "@hellotimber/nokia-games-sdk";
+import { createRandom } from "@heywood.dev/nokia-games-sdk";
 
 export const DOT_WIDTH = 84;
 export const DOT_HEIGHT = 48;

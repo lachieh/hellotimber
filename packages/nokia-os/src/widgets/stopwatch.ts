@@ -2,18 +2,18 @@
 // time opens Options (Start, Reset, Exit); C goes back to the Stopwatch page (it keeps running);
 // while running the time is redrawn every STOPWATCH_REDRAW_MS of kernel time (D5's deviation:
 // v6.39 adds 0.1 s every ≈93 ms and resynchronises), the stopped time exactly.
-import type { PhoneKey } from "@hellotimber/phone-core";
-import type { StopwatchModel } from "@hellotimber/nokia-kit/ui/display/widgets/stopwatch";
+import type { PhoneKey } from "@heywood.dev/phone-core";
+import type { StopwatchModel } from "@heywood.dev/nokia-kit/ui/display/widgets/stopwatch";
 import { formatStopwatch, type StockStopwatch } from "../firmware/features/clock/stopwatch";
 import {
   ALERT_EXIT_MS,
   StandbyFrame,
   type AlertStandby,
-} from "@hellotimber/nokia-kit/system/clock/alerts";
-import type { Flow, Widget } from "@hellotimber/nokia-kit/ui/widgets/flow";
-import { freshKeys } from "@hellotimber/nokia-kit/ui/widgets/fresh-keys";
+} from "@heywood.dev/nokia-kit/system/clock/alerts";
+import type { Flow, Widget } from "@heywood.dev/nokia-kit/ui/widgets/flow";
+import { freshKeys } from "@heywood.dev/nokia-kit/ui/widgets/fresh-keys";
 import { OptionListWidget } from "./option-list";
-import type { ListNumbering } from "@hellotimber/nokia-kit/ui/widgets/rows";
+import type { ListNumbering } from "@heywood.dev/nokia-kit/ui/widgets/rows";
 
 /** The running stopwatch's redraw step, kernel time. */
 export const STOPWATCH_REDRAW_MS = 100;

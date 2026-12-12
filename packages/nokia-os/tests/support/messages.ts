@@ -10,14 +10,14 @@
 import { MESSAGES_CAPTURE_SCRIPTS } from "../../scripts/generated/messages-scripts.ts";
 import { parseManifestNote } from "../../scripts/messages-capture-set.ts";
 import { readPlanIndex } from "../../scripts/golden-index.ts";
-import { Framebuffer } from "@hellotimber/phone-screen";
-import { paintWidget, type WidgetModel } from "@hellotimber/nokia-kit/ui/display/widgets";
-import { editorModel } from "@hellotimber/nokia-kit/ui/widgets/editor";
+import { Framebuffer } from "@heywood.dev/phone-screen";
+import { paintWidget, type WidgetModel } from "@heywood.dev/nokia-kit/ui/display/widgets";
+import { editorModel } from "@heywood.dev/nokia-kit/ui/widgets/editor";
 import { GOLDENS } from "./acceptance.ts";
 import { lcdMismatch } from "./golden.ts";
 import { loadGolden } from "./goldens.ts";
 import { cursorOnly } from "./replay.ts";
-import type { TextMode, TextState } from "@hellotimber/nokia-kit/ui/text/multitap";
+import type { TextMode, TextState } from "@heywood.dev/nokia-kit/ui/text/multitap";
 import { replayScenario, type ReplayContext, type TimelineOptions } from "./replay.ts";
 import { standbyRig, type Rig } from "./rig.ts";
 import {
@@ -32,7 +32,7 @@ import {
   textMove,
   textTick,
   type TextInputKey,
-} from "@hellotimber/nokia-kit/ui/text/multitap";
+} from "@heywood.dev/nokia-kit/ui/text/multitap";
 
 export const TAP_MS = 392;
 export const SMS_LIMIT = 459;

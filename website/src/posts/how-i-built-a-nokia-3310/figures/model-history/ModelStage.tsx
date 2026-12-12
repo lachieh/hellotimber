@@ -1,6 +1,6 @@
 import * as stylex from "@stylexjs/stylex";
 // The 3D half of ModelHistory, in its own chunk: three.js and the models load only for it.
-import { grained, settleRest, tiltBetween, tiltRotation, watchTilt } from "@hellotimber/phone-3d";
+import { grained, settleRest, tiltBetween, tiltRotation, watchTilt } from "@heywood.dev/phone-3d";
 import { useGLTF } from "@react-three/drei";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { Suspense, useEffect, useMemo, useRef, useState, type ReactNode } from "react";

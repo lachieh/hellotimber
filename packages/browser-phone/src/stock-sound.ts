@@ -1,4 +1,4 @@
-import type { StockSoundEvent, StockSoundPort } from "@hellotimber/nokia-os";
+import type { StockSoundEvent, StockSoundPort } from "@heywood.dev/nokia-os";
 const BUZZER_GAIN = [
   [0, 0],
   [4, 0.05],

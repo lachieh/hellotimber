@@ -1,5 +1,5 @@
 // The goldens GoldenViewer offers, and how a golden plays: its timeline as frames on one clock.
-import { findGoldenImage, parseGolden, type Golden } from "@hellotimber/nokia-os/golden-format";
+import { findGoldenImage, parseGolden, type Golden } from "@heywood.dev/nokia-os/golden-format";
 
 export interface GoldenChoice {
   readonly id: string;
@@ -19,28 +19,28 @@ export const GOLDEN_CHOICES: readonly GoldenChoice[] = [
     label: "Snake loading",
     frames: 8,
     durationMs: 4181,
-    load: () => text(import("@hellotimber/nokia-os/goldens/game/snake/pause-reenter.lcd.txt?raw")),
+    load: () => text(import("@heywood.dev/nokia-os/goldens/game/snake/pause-reenter.lcd.txt?raw")),
   },
   {
     id: "game/snake/maze-1",
     label: "Snake gameplay",
     frames: 20,
     durationMs: 11735,
-    load: () => text(import("@hellotimber/nokia-os/goldens/game/snake/maze-1.lcd.txt?raw")),
+    load: () => text(import("@heywood.dev/nokia-os/goldens/game/snake/maze-1.lcd.txt?raw")),
   },
   {
     id: "boot/power-on",
     label: "Boot animation",
     frames: 12,
     durationMs: 10105,
-    load: () => text(import("@hellotimber/nokia-os/goldens/boot/power-on.lcd.txt?raw")),
+    load: () => text(import("@heywood.dev/nokia-os/goldens/boot/power-on.lcd.txt?raw")),
   },
   {
     id: "calls/dial-call",
     label: "Making a call",
     frames: 11,
     durationMs: 4470,
-    load: () => text(import("@hellotimber/nokia-os/goldens/calls/dial-call.lcd.txt?raw")),
+    load: () => text(import("@heywood.dev/nokia-os/goldens/calls/dial-call.lcd.txt?raw")),
   },
 ];
 

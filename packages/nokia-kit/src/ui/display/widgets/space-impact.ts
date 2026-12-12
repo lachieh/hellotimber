@@ -1,4 +1,4 @@
-import type { Framebuffer } from "@hellotimber/phone-screen";
+import type { Framebuffer } from "@heywood.dev/phone-screen";
 import { SPACE_IMPACT_DATA } from "../../resources/generated/space-impact";
 
 export interface SpaceImpactPoint {

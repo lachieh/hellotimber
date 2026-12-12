@@ -21,7 +21,7 @@ are evidence for this plan only and are never imported.
 
 ## Goal
 
-Replace the Calculator placeholder (menu 9) of `@hellotimber/nokia-os` with the stock v6.39
+Replace the Calculator placeholder (menu 9) of `@heywood.dev/nokia-os` with the stock v6.39
 calculator, pixel- and timing-faithful to the captures:
 
 - number entry in the calculator's own layout (digits, `#` decimal point, the nine-character magnitude limit (minus excluded),
@@ -419,7 +419,7 @@ closeout. Documentation reconciliation alone does not clear the runtime pause.
 
 **Task 1 owned-unit verification (2026-10-14):** `vp check --fix` passes with no warnings,
 lint errors or type errors in 399 files. Explicit `vp fmt` followed by `vp fmt --check` is
-stable for both owned documents. `vp run @hellotimber/nokia-os#test` passes: 51 files,
+stable for both owned documents. `vp run @heywood.dev/nokia-os#test` passes: 51 files,
 2991 passed tests, 15 expected failures and 67 existing todos (19.50 s). No runtime or shared
 files changed. Task 0 evidence is preserved; R remains unticked.
 
@@ -452,7 +452,7 @@ registration), `tests/calculator-capture-set.test.ts` (new),
 - [x] Text, note sounds and timeline resources depend on plan 29's delivered registration API.
       Inspect and record that API after integration; do not edit the shared pipeline or assume
       registration filenames. Verify repeated regeneration is stable before closing Task 2.
-- [x] `mise exec -- vp run @hellotimber/nokia-os#test`, `mise exec -- vp check --fix`.
+- [x] `mise exec -- vp run @heywood.dev/nokia-os#test`, `mise exec -- vp check --fix`.
 - [x] Commit: `feat(nokia-os): import calculator captures (plan 20)`.
 
 **Task 2 completion (2026-10-14).** Plan 29's delivered API was used as documented:
@@ -514,7 +514,7 @@ recordings (`calculator/keys-rate-*`, `calculator/keys-options-*`).
       proof using the impossible operands. Assert `-123456789`, `-999999999`, `-0.3333333`,
       the captured `results/-99999999.5` result `-100000000` from `0 - 99999999`, then
       subtracting `0.5` (the filename is not a literal operand), and ten-integer-digit overflow.
-- [x] `mise exec -- vp run @hellotimber/nokia-os#test`, `mise exec -- vp check --fix`.
+- [x] `mise exec -- vp run @heywood.dev/nokia-os#test`, `mise exec -- vp check --fix`.
 - [x] Commit: `feat(nokia-os): the calculator's decimal arithmetic`.
 
 **Task 3 completion.** `src/calculator/decimal.ts` parses display strings to sign, BigInt
@@ -540,7 +540,7 @@ transcribed result/convert rows, float traps, formatting, and a 400-value proper
       per direction, virgin Foreign `0` / Domestic empty, saved empty/`.` as zero, exact Domestic
       `3` conversions `10 → 3.3333333` / `30`, rate 0) against the `calculator/convert` and `persist` cases.
 - [x] `tests/eeprom.test.ts`'s pinned record list (if any) gains the record; nothing else changes.
-- [x] `mise exec -- vp run @hellotimber/nokia-os#test`, `mise exec -- vp check --fix`.
+- [x] `mise exec -- vp run @heywood.dev/nokia-os#test`, `mise exec -- vp check --fix`.
 - [x] Commit: `feat(nokia-os): calculator engine and exchange-rate record`.
 
 **Task 4 completion.** `src/calculator/engine.ts` (`pressKey`, `clearHeld`, `displayLines`,
@@ -568,7 +568,7 @@ and paint switch: two lines), `tests/calculator-paint.test.ts` (new).
 - [x] Rate lists and notes reuse plan 14's painters. Compare rate prompts at both blink phases
       and cursor positions; if the existing prompt model cannot express D7, report the required
       parent-owned model change before proceeding.
-- [x] `mise exec -- vp run @hellotimber/nokia-os#test`, `mise exec -- vp check --fix`.
+- [x] `mise exec -- vp run @heywood.dev/nokia-os#test`, `mise exec -- vp check --fix`.
 - [x] Commit: `feat(nokia-os): paint the stock calculator`.
 
 **Task 5 completion.** `src/display/widgets/calculator.ts` paints a `calculator` model: the
@@ -609,7 +609,7 @@ their named timelines), the feature list (one-line registration), `tests/calcula
       `stockMenu` no longer has a placeholder for it
       (`tests/firmware-menu.test.ts`'s owner expectation for `menu/calculator` is removed with the
       owner, as plan 16 Task 2 did for the Composer).
-- [x] `mise exec -- vp run @hellotimber/nokia-os#test`, `mise exec -- vp check --fix`.
+- [x] `mise exec -- vp run @heywood.dev/nokia-os#test`, `mise exec -- vp check --fix`.
 - [x] Commit: `feat(nokia-os): the stock calculator and currency conversion`.
 
 **Task 6 completion.** `src/widgets/calculator.ts` holds the calculator screen, Options, the
@@ -659,7 +659,7 @@ plan 22's standby number entry binds there. Their fixtures stay `pending:22`.
       Options escape paths remain pending until the shared D9 gate passes.
 - [x] Do not change the shared sounder. D9's dual-frequency contract is parent/shared-owner work;
       inspect its delivered API and verify host output before promoting DTMF fixtures.
-- [x] `mise exec -- vp run @hellotimber/nokia-os#test`, `mise exec -- vp check --fix`.
+- [x] `mise exec -- vp run @heywood.dev/nokia-os#test`, `mise exec -- vp check --fix`.
 - [x] Commit: `feat(nokia-os): calculator beeps and warning tones`.
 
 **Task 7 completion.** `tests/calculator-sound.test.ts` drives all 27 factory/virgin
@@ -688,7 +688,7 @@ driver.
 - [x] Known gaps, if any, require real scenarios and measured comparison failures with causes,
       as plan 14's do.
 - [x] Every other plan's goldens still pass.
-- [x] `mise exec -- vp run @hellotimber/nokia-os#test`, `mise exec -- vp run -r test`,
+- [x] `mise exec -- vp run @heywood.dev/nokia-os#test`, `mise exec -- vp run -r test`,
       `mise exec -- vp check --fix`. Report the calculator file's run time.
 - [x] Commit: `test(nokia-os): drive every calculator golden`.
 
@@ -723,7 +723,7 @@ Domestic 2 the prompt opens with the cursor hidden; UNVERIFIED cause).
 - [x] `mise exec -- vp check --fix`, `mise exec -- vp run -r test`,
       `mise exec -- vp run website#build`; `git diff --stat <commit before Task 1> -- website/` is
       empty.
-- [x] Demo check (no demo edit): `mise exec -- vp run @hellotimber/nokia-os#demo` with
+- [x] Demo check (no demo edit): `mise exec -- vp run @heywood.dev/nokia-os#demo` with
       `agent-browser`: Menu 9, `1 2 * 3`, Options › Equals shows `15`; Exchange rate › Foreign
       `1.5`, `Rate saved`; `10` In domestic shows `15`. Screenshots in the completion note.
 - [x] Spec: replace "(plan 20, in progress)" with verified facts; list what stays UNVERIFIED.

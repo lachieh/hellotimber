@@ -1,4 +1,4 @@
-import { createExperimentPaths, rootRoutes } from "@hellotimber/experiments";
+import { createExperimentPaths, rootRoutes } from "@heywood.dev/experiments";
 import experiments from "virtual:experiments";
 
 export function experimentPathMatches(slug: string, basePath: string, pathname: string) {

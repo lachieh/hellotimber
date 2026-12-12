@@ -1,7 +1,7 @@
 // Writes the frames of one Doom session as PNGs, as a host would see them (through `wasmGame` and
 // `localGame`). For looking at the LCD conversion and at what keys do.
 //
-//   mise exec -- vp run @hellotimber/nokia-doom#frames -- [options]
+//   mise exec -- vp run @heywood.dev/nokia-doom#frames -- [options]
 //
 //   --until <ms>     how long to play (default 3000)
 //   --keys <keys>    keys in the replay syntax: "400:6 2600:8+ 2750:8-" (default none)
@@ -65,7 +65,7 @@ async function main(): Promise<void> {
   try {
     wasm = new Uint8Array(readFileSync(DOOM_WASM_URL));
   } catch {
-    throw new Error("dist/doom.wasm is absent: run `vp run @hellotimber/nokia-doom#build` first");
+    throw new Error("dist/doom.wasm is absent: run `vp run @heywood.dev/nokia-doom#build` first");
   }
   const sdk = await loadSdk();
   const module = sdk.localGame(sdk.wasmGame(DOOM_MANIFEST, wasm));

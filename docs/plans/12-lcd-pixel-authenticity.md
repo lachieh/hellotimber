@@ -27,7 +27,7 @@ then use that capability to match the reference standby and menu screens exactly
 - hierarchical numeric shortcut feedback such as `5 • 3 • _`;
 - immediate screen and URL navigation after every valid shortcut digit.
 
-This is not a new package. `@hellotimber/phone-screen` already is the graphics library:
+This is not a new package. `@heywood.dev/phone-screen` already is the graphics library:
 its `Framebuffer` is exactly 84x48, one byte per logical pixel, and its canvas and
 three.js consumers preserve that mapping with nearest-neighbor sampling. Extend that
 library rather than introducing a second rasterizer or changing package boundaries.
@@ -448,6 +448,6 @@ screen remains unchanged.
 - Every valid shortcut digit immediately updates the displayed screen, phone path, URL,
   accessible description, and structured numeric hierarchy.
 - `_` appears only during active numeric entry and disappears on timeout or non-number input.
-- `@hellotimber/phone-screen` remains the sole 84x48 raster library; no new runtime package
+- `@heywood.dev/phone-screen` remains the sole 84x48 raster library; no new runtime package
   or forbidden dependency direction is introduced.
 - Full checks, all workspace tests, the website build, and the manual visual gate pass.

@@ -13,7 +13,7 @@ reproduced in-repo as committed golden fixtures (`packages/nokia-os/goldens/`). 
 
 ## Goal
 
-Create `@hellotimber/nokia-os`, a strict reproduction of the stock Nokia 3310 firmware (v6.39,
+Create `@heywood.dev/nokia-os`, a strict reproduction of the stock Nokia 3310 firmware (v6.39,
 PPM E, English) built on the generic `phone-core` kernel. Every pixel and every timing step
 must match the captured firmware. This plan covers:
 
@@ -61,13 +61,13 @@ In scope: the items in Goal; additive kernel and renderer seams; documentation.
 
 Out of scope (later plans, see "Follow-up plans"): level 2+ menus, every leaf behaviour,
 text entry with stock fonts, sound, backlight/LED timing, keyguard, storage, games, and any
-website integration. The website does not import `@hellotimber/nokia-os` in this plan.
+website integration. The website does not import `@heywood.dev/nokia-os` in this plan.
 
 ## Decisions
 
 Each decision states what changes relative to the brief this plan was written from.
 
-**D1 - `@hellotimber/nokia-os` owns the stock firmware _and its pixels_. It has runtime
+**D1 - `@heywood.dev/nokia-os` owns the stock firmware _and its pixels_. It has runtime
 dependencies on `phone-core` and on `phone-screen`'s LCD toolkit (brief #1 changed).** The brief
 proposed type-level phone-screen use only, with `phone-screen` rendering stock screens from
 content references. The captures show that the stock look has its own fonts (four faces),
@@ -233,7 +233,7 @@ rule 3 ("works standalone") as: tests pass with only the package's _declared_ de
 
 Task 1 writes these into `VISION.md` before any code changes.
 
-### `@hellotimber/phone-core` (additive)
+### `@heywood.dev/phone-core` (additive)
 
 ```ts
 export interface TimelineStep {
@@ -319,7 +319,7 @@ the slot, when C returns to the carousel, and when `navigate("menu")` lands on i
 `90-revisit` and `91-return` probes confirm or correct this before Task 4 is written. If the probes
 are not captured, keep this rule and mark it UNVERIFIED in the spec.
 
-### `@hellotimber/phone-screen` (additive)
+### `@heywood.dev/phone-screen` (additive)
 
 ```ts
 export type ScreenPainter = (fb: Framebuffer, screen: ScreenModel) => void;
@@ -334,11 +334,11 @@ export type ScreenRendererOptions = {
 );
 ```
 
-### `@hellotimber/nokia-os` (new)
+### `@heywood.dev/nokia-os` (new)
 
 ```ts
-import type { Phone, PhoneMenu } from "@hellotimber/phone-core";
-import type { ScreenPainter } from "@hellotimber/phone-screen";
+import type { Phone, PhoneMenu } from "@heywood.dev/phone-core";
+import type { ScreenPainter } from "@heywood.dev/phone-screen";
 
 export interface StockPhoneConfig {
   /** Operator line. Every glyph must exist in the stock small font (validated; throws). */
@@ -431,7 +431,7 @@ Slugs: `01-phone-book 02-messages 03-chat 04-call-register 05-tones 06-settings
 ### Importer CLI
 
 ```sh
-mise exec -- vp run @hellotimber/nokia-os#import-captures /Volumes/SSD/Projects/lachieh/hellotimber/nokia-3310
+mise exec -- vp run @heywood.dev/nokia-os#import-captures /Volumes/SSD/Projects/lachieh/hellotimber/nokia-3310
 ```
 
 - Runs with Node's built-in type stripping (Node 22.22 via mise). Scripts import only
@@ -631,7 +631,7 @@ the real name and redial lists.
 
 **Files:** `VISION.md`, `AGENTS.md`, `docs/plans/README.md`, `docs/specs/nokia-3310.md`, this plan.
 
-- [x] VISION: add the `@hellotimber/nokia-os` row to the package table and architecture diagram,
+- [x] VISION: add the `@heywood.dev/nokia-os` row to the package table and architecture diagram,
       the phone-core additions, the `ScreenPainter` option, and the nokia-os contract,
       all exactly as in "Contract changes". State that the website does not consume nokia-os yet.
 - [x] AGENTS.md: add `nokia-os/` to the workspace layout. Add `nokia-os ──▶ phone-core,
@@ -648,7 +648,7 @@ phone-screen` to the allowed directions. Clarify rule 3 (declared dependencies).
 - [x] `mise exec -- vp check --fix`.
 - [x] Commit: `docs: define nokia-os package and stock firmware contracts (plan 13)`.
 
-### Task 2 - Scaffold `@hellotimber/nokia-os`, golden format and diff helpers (TDD)
+### Task 2 - Scaffold `@heywood.dev/nokia-os`, golden format and diff helpers (TDD)
 
 **Files:** `packages/nokia-os/{package.json,tsconfig.json,vite.config.ts,README.md,src/index.ts}`,
 `scripts/golden-format.ts`, `tests/support/golden.ts`, `tests/golden-format.test.ts`,
@@ -658,8 +658,8 @@ phone-screen` to the allowed directions. Clarify rule 3 (declared dependencies).
       Delete the cruft listed in AGENTS.md.
 - [x] `package.json`: source exports; scripts `test` (`vp test run`), `demo` (`vp dev demo`),
       `import-captures` (`node scripts/import-captures.ts`) and `extract-resources`
-      (`node scripts/extract-resources.ts`); dependencies `@hellotimber/phone-core` and
-      `@hellotimber/phone-screen` (`workspace:*`); devDependencies `@types/node`, `typescript`,
+      (`node scripts/extract-resources.ts`); dependencies `@heywood.dev/phone-core` and
+      `@heywood.dev/phone-screen` (`workspace:*`); devDependencies `@types/node`, `typescript`,
       `vite-plus` (`catalog:`).
 - [x] `tsconfig.json`: the AGENTS template, with include `src`, `tests`, `scripts`, `demo`, plus
       `"allowImportingTsExtensions": true` and `types: ["vite-plus/client", "node"]`.
@@ -670,7 +670,7 @@ phone-screen` to the allowed directions. Clarify rule 3 (declared dependencies).
       difference (window, ruler, legend, counts, first coordinate). Cover `LCD_DIFF=full`.
       Cover timing failures (early, late, missing image, last-frame lower bound) and alignment
       by `trigger-frame` and by `before-recording`.
-- [x] `mise exec -- vp install`, `mise exec -- vp run @hellotimber/nokia-os#test`, `vp check --fix`.
+- [x] `mise exec -- vp install`, `mise exec -- vp run @heywood.dev/nokia-os#test`, `vp check --fix`.
 - [x] Commit: `feat(nokia-os): scaffold package with LCD golden format and diff helpers`.
 
 Deviation: adding the `packages/nokia-os` importer made pnpm re-resolve the catalog's `latest`
@@ -700,7 +700,7 @@ tens digit at the window's first column and at every multiple of 10, and `LCD_DI
       every `pending` status names a plan.
 - [x] Run the importer against REF twice; the second run must produce no diff.
 - [x] Note in this plan's completion notes which rows used fallbacks.
-- [x] `mise exec -- vp run @hellotimber/nokia-os#test`, `vp check --fix`.
+- [x] `mise exec -- vp run @heywood.dev/nokia-os#test`, `vp check --fix`.
 - [x] Commit: `feat(nokia-os): import v6.39 LCD captures as committed goldens`.
 
 Deviation: single `shot` stills name their image after the file stem (`01-standby`,
@@ -724,7 +724,7 @@ Deviation: single `shot` stills name their image after the file stem (`01-standb
       duration; `bootMs: 0` still skips; conflicting `bootMs` throws; deep-link navigation during
       boot is still honoured.
 - [x] Existing tests pass unchanged. Graphics without a timeline produce identical models.
-- [x] `mise exec -- vp run @hellotimber/phone-core#test`, `vp run -r test`, `vp run website#build`, `vp check --fix`.
+- [x] `mise exec -- vp run @heywood.dev/phone-core#test`, `vp run -r test`, `vp run website#build`, `vp check --fix`.
 - [x] Commit: `feat(phone-core): tick-driven timelines for menu graphics and boot`.
 
 Deviation: `MenuGraphic` takes an optional `{ reveals }` map of per-reveal timelines
@@ -793,7 +793,7 @@ timeout produces one snapshot on the website (no pixel change).
 - [x] Export `type ScreenPainter`.
 - [x] `git diff --stat main -- packages/phone-screen/src/render packages/phone-screen/src/font packages/phone-screen/src/icons packages/phone-screen/tests/fixtures`
       must be empty, and all existing phone-screen tests pass unmodified.
-- [x] `mise exec -- vp run @hellotimber/phone-screen#test`, `vp run -r test`, `vp run website#build`, `vp check --fix`.
+- [x] `mise exec -- vp run @heywood.dev/phone-screen#test`, `vp run -r test`, `vp run website#build`, `vp check --fix`.
 - [x] Commit: `feat(phone-screen): injectable screen painter`.
 
 Deviation: none to the contract. The renderer hands the painter the framebuffer as-is (it still
@@ -830,7 +830,7 @@ does; the README says so.
       renderable (`missingStockGlyphs` returns `[]`).
 - [x] Cross-check only: icon frame counts per menu against `$REF/extracted/6.39/menu/main_menu.json`.
       Report differences; do not import.
-- [x] Run `vp run @hellotimber/nokia-os#extract-resources` twice; the second run produces no diff.
+- [x] Run `vp run @heywood.dev/nokia-os#extract-resources` twice; the second run produces no diff.
 - [x] Commit: `feat(nokia-os): derive stock fonts, icons and boot frames from goldens`.
 
 Deviation: a text run also takes optional `left`/`right` column bounds (default 0..83). Text bands
@@ -966,7 +966,7 @@ in Task 9.
     boundary when the icon is animating;
   - `menu/NN-<slug>.sub`: Menu, ▼×(NN-1), Select, then ▼ per image.
 - [x] Coverage guard: any asserted id without a scenario fails; pending ids are `it.todo`.
-- [x] `mise exec -- vp run @hellotimber/nokia-os#test`, `vp run -r test`, `vp check --fix`.
+- [x] `mise exec -- vp run @heywood.dev/nokia-os#test`, `vp run -r test`, `vp check --fix`.
 - [x] Commit: `test(nokia-os): pixel and timing acceptance against v6.39 goldens`.
 
 Deviation: the thin font had only the digits of `10:10` and `13.10.2026`, so Clock settings
@@ -1009,7 +1009,7 @@ kernel's `navigate("menu")` skips the 39 ms delay, so no scenario uses it).
 - [x] Golden overlay: a select over `goldens/**` loaded with `import.meta.glob(..., { query: "?raw" })`
       and parsed with `scripts/golden-format.ts`. Overlay and difference views, as in
       phone-screen's harness. Dev-only.
-- [x] Verify with `mise exec -- vp run @hellotimber/nokia-os#demo` and the project's
+- [x] Verify with `mise exec -- vp run @heywood.dev/nokia-os#demo` and the project's
       `agent-browser` tool. Capture screenshots after boot, at standby, after Menu (dots) and in a
       pages submenu, and check the status line.
 - [x] README: what the package is, the asset policy, the golden workflow (import → extract →
@@ -1100,7 +1100,7 @@ each is cheap to reverse. Lachlan may override any of them.
 
 ## Done means
 
-- `@hellotimber/nokia-os` exists, with declared dependencies on phone-core and phone-screen only.
+- `@heywood.dev/nokia-os` exists, with declared dependencies on phone-core and phone-screen only.
 - Every `asserted` golden (boot, standby, idle, 12 carousel stills, 12 icon timelines, 10 level-1
   sequences, and the probes when captured) passes pixel-for-pixel, and every timeline passes
   within ±2 ms after alignment.
@@ -1130,7 +1130,7 @@ each is cheap to reverse. Lachlan may override any of them.
   the Clock pages at 19:48 and 07:59, which complete the digits and thin fonts) and
   `menu-scroll-up/` (`menu/01-phone-book.sub-up`, `pending:14`). Pending: `menu/03-chat.sub`
   (plan 18), `menu/09-calculator.sub` (plan 20), `menu/01-phone-book.sub-up` (plan 14).
-- Task 12 (demo): `vp run @hellotimber/nokia-os#demo` boots the stock OS from power-on with the
+- Task 12 (demo): `vp run @heywood.dev/nokia-os#demo` boots the stock OS from power-on with the
   keyboard; verified headless with `agent-browser`.
 - Task 13 (gate): `vp check`, `vp run -r test` and `vp run website#build` pass. `git diff --stat
 b5baa66 -- website/src/routes website/src/panels website/public` is empty; the only website

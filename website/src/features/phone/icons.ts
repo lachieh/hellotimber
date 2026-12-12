@@ -1,8 +1,8 @@
 // About is drawn in the stock icons' style: a 1-bit object 14 rows tall beside the hand and pen every
 // carousel icon carries, ending at x 63. Writing, Experiments and Contact reuse stock icons.
-import type { CarouselGraphic } from "@hellotimber/nokia-os";
-import { STOCK_MENU_ICONS, stockMenuGraphic } from "@hellotimber/nokia-kit/ui/resources";
-import { bitmapFromArt, type Bitmap } from "@hellotimber/phone-screen";
+import type { CarouselGraphic } from "@heywood.dev/nokia-os";
+import { STOCK_MENU_ICONS, stockMenuGraphic } from "@heywood.dev/nokia-kit/ui/resources";
+import { bitmapFromArt, type Bitmap } from "@heywood.dev/phone-screen";
 
 /** Columns of the stock hand at the right of every carousel icon (Chat's has nothing else there). */
 const HAND_WIDTH = 19;

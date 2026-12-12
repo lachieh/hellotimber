@@ -10,7 +10,7 @@ import {
   type GameDefinition,
   type GamePackage,
   type GameSdk,
-} from "@hellotimber/nokia-games-sdk";
+} from "@heywood.dev/nokia-games-sdk";
 
 function invalid(problem: string): never {
   throw new Error(`Invalid game package: ${problem}`);

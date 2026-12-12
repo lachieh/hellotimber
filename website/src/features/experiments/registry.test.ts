@@ -12,8 +12,8 @@ const experiment = {
 
 it("uses the package suffix unless the definition supplies a slug", () => {
   const registry = registerExperiments([
-    ["@hellotimber/experiment-first", experiment],
-    ["@hellotimber/experiment-second", { ...experiment, slug: "custom" }],
+    ["@heywood.dev/experiment-first", experiment],
+    ["@heywood.dev/experiment-second", { ...experiment, slug: "custom" }],
   ]);
 
   expect([...registry.keys()]).toEqual(["first", "custom"]);
@@ -22,10 +22,10 @@ it("uses the package suffix unless the definition supplies a slug", () => {
 it("names both packages in a slug collision", () => {
   expect(() =>
     registerExperiments([
-      ["@hellotimber/experiment-first", experiment],
-      ["@hellotimber/experiment-second", { ...experiment, slug: "first" }],
+      ["@heywood.dev/experiment-first", experiment],
+      ["@heywood.dev/experiment-second", { ...experiment, slug: "first" }],
     ]),
   ).toThrow(
-    'Duplicate experiment slug "first" in @hellotimber/experiment-first and @hellotimber/experiment-second',
+    'Duplicate experiment slug "first" in @heywood.dev/experiment-first and @heywood.dev/experiment-second',
   );
 });

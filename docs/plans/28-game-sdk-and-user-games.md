@@ -24,7 +24,7 @@ parallelism rule.
 
 ## Execution (2026-11-10)
 
-This plan was written before plan 32 Phase 0 moved the kit out of `@hellotimber/nokia-os`. The
+This plan was written before plan 32 Phase 0 moved the kit out of `@heywood.dev/nokia-os`. The
 decisions (D1-D19) and the contracts stand. Where a task names an old path, use this map. The
 fidelity wording of AGENTS.md ("Fidelity standard") supersedes the 17 ms / 50 ms wording here.
 
@@ -73,19 +73,19 @@ A lane edits only the files listed for it.
 
 ## Goal
 
-Make new games addable to `@hellotimber/nokia-os` without editing firmware code. Each game
+Make new games addable to `@heywood.dev/nokia-os` without editing firmware code. Each game
 supplies its own menu name, menu animation and menu entries:
 
-- a game SDK (`@hellotimber/nokia-games-sdk`): the manifest, the runtime contract (no fixed tick:
+- a game SDK (`@heywood.dev/nokia-games-sdk`): the manifest, the runtime contract (no fixed tick:
   the game is called with the phone's session time and says when it next needs waking; key down
   and up arrive stamped with the same clock; it draws into an 84×48 1-bit frame), a context with
   a seeded RNG, sound, vibration, quota'd storage and stock fonts, plus deterministic replays;
 - a shell in nokia-os that turns a game into a Games submenu with its splash intro, New game and
   Continue (with suspend), and the stock Level, option, Top score, Instructions, game-over and
   fireworks screens as optional services;
-- 2048 as the first game: first-party, in `@hellotimber/nokia-games`, designed for the 84×48
+- 2048 as the first game: first-party, in `@heywood.dev/nokia-games`, designed for the 84×48
   LCD;
-- user-supplied games, JS or Wasm, run in a sandbox (`@hellotimber/nokia-games-sandbox`). The
+- user-supplied games, JS or Wasm, run in a sandbox (`@heywood.dev/nokia-games-sandbox`). The
   sandbox runs only the game's functions: no network, no host DOM or storage, no wall clock, and a
   watchdog can terminate it. The same 2048 runs there as user JS, and a minimal Wasm game proves
   the ABI;
@@ -161,10 +161,10 @@ Each decision states what it adds or changes relative to plans 13-16 and 23.
 
 | Package                            | Owns                                                                                                                                                                                                                                                                 | Depends on                            |
 | ---------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------- |
-| `@hellotimber/nokia-games-sdk`     | what game code and hosts share: contract types, `GameScreen`, drawing helpers, `GAME_DIGITS`, the seeded generator, the host limits (D19), manifest and package validation, local sessions, replays, the worker protocol, the Wasm ABI adapter, conformance fixtures | nothing at runtime; dev: `watr` (D17) |
-| `@hellotimber/nokia-games`         | first-party games (2048), their replay goldens, the example user packages (2048 as user JS, the Wasm game Dot)                                                                                                                                                       | `nokia-games-sdk`; dev: `watr`        |
-| `@hellotimber/nokia-games-sandbox` | the browser sandbox: the sandboxed iframe, CSP, worker runtime (SES), watchdog and self-test                                                                                                                                                                         | `nokia-games-sdk`, `ses`              |
-| `@hellotimber/nokia-os` (changed)  | the shell: extra games in the Games menu, stock service screens, the session widget, the `sdk-games` EEPROM record                                                                                                                                                   | + `nokia-games-sdk` (runtime)         |
+| `@heywood.dev/nokia-games-sdk`     | what game code and hosts share: contract types, `GameScreen`, drawing helpers, `GAME_DIGITS`, the seeded generator, the host limits (D19), manifest and package validation, local sessions, replays, the worker protocol, the Wasm ABI adapter, conformance fixtures | nothing at runtime; dev: `watr` (D17) |
+| `@heywood.dev/nokia-games`         | first-party games (2048), their replay goldens, the example user packages (2048 as user JS, the Wasm game Dot)                                                                                                                                                       | `nokia-games-sdk`; dev: `watr`        |
+| `@heywood.dev/nokia-games-sandbox` | the browser sandbox: the sandboxed iframe, CSP, worker runtime (SES), watchdog and self-test                                                                                                                                                                         | `nokia-games-sdk`, `ses`              |
+| `@heywood.dev/nokia-os` (changed)  | the shell: extra games in the Games menu, stock service screens, the session widget, the `sdk-games` EEPROM record                                                                                                                                                   | + `nokia-games-sdk` (runtime)         |
 
 Alternatives rejected: _everything inside nokia-os_ would make user games depend on the firmware
 package and tie first-party games to the stock OS's internals. _SDK and games only, with the
@@ -498,7 +498,7 @@ snake, phone-3d ─────▶ (none)
 Task 1 writes these into `VISION.md` (architecture diagram, package table and three new
 contract sections) and `AGENTS.md` (workspace layout, dependency directions, the demo rule).
 
-### `@hellotimber/nokia-games-sdk` (new)
+### `@heywood.dev/nokia-games-sdk` (new)
 
 ```ts
 export const SCREEN_WIDTH = 84;
@@ -726,7 +726,7 @@ export function recording(module: GameModule): GameModule & { lastReplay(): stri
 // conformance: CONFORMANCE_JS, CONFORMANCE_WASM, CONFORMANCE_MANIFEST, CONFORMANCE_REPLAY
 ```
 
-### `@hellotimber/nokia-games` (new)
+### `@heywood.dev/nokia-games` (new)
 
 ```ts
 export const factory2048: GameFactory;
@@ -735,7 +735,7 @@ export const dotWasm: Uint8Array; // the Wasm example's bytes (generated)
 export const EXAMPLE_PACKAGES: { readonly "2048": unknown; readonly dot: unknown }; // `nokia-game 1` JSON
 ```
 
-### `@hellotimber/nokia-games-sandbox` (new)
+### `@heywood.dev/nokia-games-sandbox` (new)
 
 ```ts
 export interface GameSandboxOptions {
@@ -757,7 +757,7 @@ export const SANDBOX_HTML: string;
 export const SANDBOX_CSP: string;
 ```
 
-### `@hellotimber/nokia-os` (additive)
+### `@heywood.dev/nokia-os` (additive)
 
 ```ts
 export interface StockPhoneConfig {
@@ -982,7 +982,7 @@ of plan 13's `Golden mismatch`. `recordReplay(module, start, input, until)` writ
   pin sub-frame partial redraws. SDK replays and session calls are exact (D11): tests assert the
   ms a game was called at, and the screen at the kernel tick that follows.
 - After each task: `mise exec -- vp check --fix` and the named test commands. A task that touches
-  nokia-os also runs `mise exec -- vp run @hellotimber/nokia-os#test` (every golden must still
+  nokia-os also runs `mise exec -- vp run @heywood.dev/nokia-os#test` (every golden must still
   pass) and `mise exec -- vp run website#build`.
 - Commit rule: run `mise exec -- vp check --fix` yourself, stage files by explicit path, then
   `git commit --no-verify -m "<message>"`. Never `git add -A`/`git add .`. Never stage `TODOS.md`
@@ -1045,7 +1045,7 @@ of plan 13's `Golden mismatch`. `recordReplay(module, start, input, until)` writ
       the removed caps stay removed: `level.max` 1000, a 20-option choice, a 40-frame 20 s splash,
       a ten-line instructions page all pass.
 - [x] `src/index.ts` exports the contract, `sdk` (a frozen object of the helpers) and the rest.
-- [x] `mise exec -- vp run @hellotimber/nokia-games-sdk#test`, `vp check --fix`.
+- [x] `mise exec -- vp run @heywood.dev/nokia-games-sdk#test`, `vp check --fix`.
 - [x] Commit: `feat(nokia-games-sdk): screen, drawing, digits, random, limits and manifests`.
 
 Deviation: the scaffold, `contract.ts` and `limits.ts` came from the foundation commit, and
@@ -1222,7 +1222,7 @@ under plain Node with a resolve hook for the SDK's extensionless imports.
 **Files:** `packages/nokia-games/{package.json,tsconfig.json,vite.config.ts,README.md}`,
 `src/2048/engine.ts`, `tests/2048-engine.test.ts`.
 
-- [x] Scaffold per AGENTS; dependency `@hellotimber/nokia-games-sdk` (`workspace:*`).
+- [x] Scaffold per AGENTS; dependency `@heywood.dev/nokia-games-sdk` (`workspace:*`).
 - [x] TDD the engine as pure functions over an immutable state (size 4 or 3, cells as
       exponents, score, pending spawn, won, over), with synthetic boards for each case:
   - slides in four directions;
@@ -1278,7 +1278,7 @@ game's `move(spawn(state, ctx.random), direction)` covers a key that arrives bef
 - [x] `tests/2048-replays.test.ts`: every golden passes `checkReplay(localGame(game2048))`, also
       with `advanceMs: 17`. Review the recorded frames (`t0`, a merge, the end) by eye and say so
       in the completion note.
-- [x] Run the recorder twice; no diff. `mise exec -- vp run @hellotimber/nokia-games#test`.
+- [x] Run the recorder twice; no diff. `mise exec -- vp run @heywood.dev/nokia-games#test`.
 - [x] Commit: `feat(nokia-games): 2048 on the 84x48 LCD with replay goldens`.
 
 Completion note (2026-11-10): the recorder ran twice with no diff. Frames reviewed by eye as a
@@ -1319,7 +1319,7 @@ at x 20..64, y 16..30, and the last frame adds a 2-px box with open corners at x
 
 ### Task 7 - Shell I: extra games in the Games menu (TDD)
 
-**Files:** `packages/nokia-os/package.json` (dependency `@hellotimber/nokia-games-sdk`),
+**Files:** `packages/nokia-os/package.json` (dependency `@heywood.dev/nokia-games-sdk`),
 `src/games/sdk/{record,validate,fonts,menu}.ts` (new), `src/firmware/{menu,records,leaves}.ts`,
 `src/widgets/{level-bar,text-pages}.ts` (`levelPage`; wrapped pages),
 `src/display/widgets/{index,game-frame}.ts`, `src/index.ts` (`validateStockGame`),
@@ -1352,7 +1352,7 @@ the SDK, one with every menu item, a level `max` of 20 and a long instructions p
 - [x] Shell screens asserted per the fidelity standard: settled frames pixel-exact against the
       stock widgets' goldens, timings within one display frame.
 - [x] Every nokia-os test and golden passes unchanged.
-- [x] `mise exec -- vp run @hellotimber/nokia-os#test`, `vp run -r test`, `vp run website#build`,
+- [x] `mise exec -- vp run @heywood.dev/nokia-os#test`, `vp run -r test`, `vp run website#build`,
       `vp check --fix`.
 - [x] Commit: `feat(nokia-os): extra games in the Games menu`.
 
@@ -1433,7 +1433,7 @@ other than Snake II's), `src/index.ts`, `tests/sdk-session.test.ts` (new), `test
       `Game\nerror`.
 - [x] `StockPhoneConfig.games` wired through `createStockPhone`; a failing validation throws;
       the seed is `mixSeed` over the clock and kernel time; `createStockPhoneWith({ seed })`.
-- [x] `mise exec -- vp run @hellotimber/nokia-os#test`, `vp run -r test`, `vp run website#build`.
+- [x] `mise exec -- vp run @heywood.dev/nokia-os#test`, `vp run -r test`, `vp run website#build`.
 - [x] Commit: `feat(nokia-os): host SDK games with the stock game screens`.
 
 Deviation (lane H, 2026-11-10): the files are `src/games/sdk/session.ts` (the session widget and
@@ -1529,7 +1529,7 @@ target and asks for the first wake; the wake at 30 000 ms calls `over` and does 
 `scripts/bundle-worker.ts` (new), `pnpm-workspace.yaml` (catalog `ses`),
 `tests/{worker,escape,watchdog}.test.ts`, `tests/support/node-worker.ts` (new).
 
-- [x] Scaffold per AGENTS; dependencies `@hellotimber/nokia-games-sdk`, `ses` (D17).
+- [x] Scaffold per AGENTS; dependencies `@heywood.dev/nokia-games-sdk`, `ses` (D17).
 - [x] `src/worker/main.ts`:
   - `startGameWorker(port)` calls `lockdown()` and then `serveGame(port, load)`;
   - `load` evaluates a JS package in `new Compartment({ globals: {}, __options__: true })`,
@@ -1554,7 +1554,7 @@ target and asks for the first wake; the wake at 30 000 ms calls `over` and does 
     time, and the worker stays responsive;
   - the watchdog: a game looping forever in `update` (and one in `keyDown`) is terminated within
     `watchdogMs` + 100 ms, and the phone-side session reports `failure: "watchdog"`.
-- [x] Generator twice, no diff. `mise exec -- vp run @hellotimber/nokia-games-sandbox#test`.
+- [x] Generator twice, no diff. `mise exec -- vp run @heywood.dev/nokia-games-sandbox#test`.
 - [x] Commit: `feat(nokia-games-sandbox): SES worker runtime for user games`.
 
 Note (lane D, 2026-11-10), how `ses`'s UMD text is read: `ses` 2.3.0's `exports` map does not
@@ -1565,7 +1565,7 @@ relative path into `node_modules`, which a package read from source cannot rely 
 `ses/package.json` is exported, so `scripts/ses-source.ts` finds the package with `createRequire`,
 reads the file and writes `src/generated/ses-source.ts` (`SES_SOURCE`, one string of 235,851
 characters, 237,664 B as UTF-8, with the version and licence in its header). Run it with
-`mise exec -- vp run @hellotimber/nokia-games-sandbox#generate`; `tests/ses-source.test.ts` is
+`mise exec -- vp run @heywood.dev/nokia-games-sandbox#generate`; `tests/ses-source.test.ts` is
 the freshness test, and also runs `SES_SOURCE` as a classic script in a `node:worker_threads`
 worker, where `lockdown()` and `new Compartment({ globals: {}, __options__: true })` work (F6's
 open point, for Node). The module bundles in a Vite browser build. `scripts/bundle-worker.ts`
@@ -1754,9 +1754,9 @@ of its own.
   - Sandbox self-test, with its report in the status area.
     Persistence in `nokia-os-demo/games`; any change recreates the phone. The status line names
     the open application, as today.
-- [x] `boundaries.test.ts`: nokia-os `src/` and `tests/` import neither `@hellotimber/nokia-games`
-      nor `@hellotimber/nokia-games-sandbox` (D1).
-- [x] Verify with `mise exec -- vp run @hellotimber/nokia-os#demo` and `agent-browser` (headless:
+- [x] `boundaries.test.ts`: nokia-os `src/` and `tests/` import neither `@heywood.dev/nokia-games`
+      nor `@heywood.dev/nokia-games-sandbox` (D1).
+- [x] Verify with `mise exec -- vp run @heywood.dev/nokia-os#demo` and `agent-browser` (headless:
       drive by the `[role=status]` line, Skip boot):
   1. Extra games on; Menu › Games shows `2048` at `8-5` and Settings at `8-6`;
   2. Select plays the splash, then the menu;
@@ -1770,7 +1770,7 @@ of its own.
   7. install a hostile package that loops forever: `Game\nerror` within about 1 s while the
      phone stays responsive;
   8. Copy replay, saved as `packages/nokia-games/goldens/2048/demo.input.txt`, then
-     `vp run @hellotimber/nokia-games#replays` adds its golden.
+     `vp run @heywood.dev/nokia-games#replays` adds its golden.
      Screenshots in the completion note. Repeat steps 6-7 in Firefox and Safari if
      `agent-browser` offers them; otherwise list them as UNVERIFIED.
 - [x] READMEs:
@@ -1793,10 +1793,10 @@ Done:
   the self-test only redraws the status line (`DemoHost.refreshStatus`, new).
 - Persistence, in IndexedDB and not localStorage (D15, changed): `demo/games-store.ts`.
 - The boundaries check, in `tests/package-boundaries.test.ts`: nokia-os's `src/` and `tests/`
-  import none of `@hellotimber/nokia-games`, `@hellotimber/nokia-games-sandbox` and
-  `@hellotimber/nokia-doom`, nokia-os lists the first two in `devDependencies` at most, and no
+  import none of `@heywood.dev/nokia-games`, `@heywood.dev/nokia-games-sandbox` and
+  `@heywood.dev/nokia-doom`, nokia-os lists the first two in `devDependencies` at most, and no
   package but nokia-doom imports or depends on nokia-doom.
-- `@hellotimber/nokia-games-sandbox` is a devDependency of nokia-os, for the demo.
+- `@heywood.dev/nokia-games-sandbox` is a devDependency of nokia-os, for the demo.
 - Verified in headless Chromium 152 with Doom as the user game (plan 34 Task 6 has the run, the
   screenshots and the measurements): steps 2 to 4 and 6 of the list above with `DOOM` in place of
   2048 (`DOOM` at 8-5 and Settings at 8-6, the splash, New game, Navi and C with `Continue`
@@ -1808,7 +1808,7 @@ Left for the Task 12 lane:
 
 - **The Extra games seam.** `EXTRA_GAMES` in `demo/panels/games.ts` is an empty list of
   `GameModule`s that run in the page; the box is disabled while it is empty. 2048 (Task 6) goes
-  there as `localGame(…)` from `@hellotimber/nokia-games`, which then becomes a devDependency of
+  there as `localGame(…)` from `@heywood.dev/nokia-games`, which then becomes a devDependency of
   nokia-os. An installed package whose id an extra game has is refused.
 - Copy replay. The panel already wraps every module it gives the phone (`tracked`, which keeps
   the sessions to dispose them when the phone restarts and times a sandboxed one); `recording`
@@ -1819,7 +1819,7 @@ Left for the Task 12 lane:
 
 Deviations:
 
-- **`vp run @hellotimber/nokia-os#demo-game <file>…`** (`scripts/demo-game.ts`, new) copies built
+- **`vp run @heywood.dev/nokia-os#demo-game <file>…`** (`scripts/demo-game.ts`, new) copies built
   packages into the gitignored `demo/public/games/`, which the demo's server serves as
   `/games/<file>`: how a package built elsewhere in the workspace reaches the URL field without
   nokia-os depending on its package.
@@ -1840,7 +1840,7 @@ Deviations:
 Completion note (Task 12 lane, 2026-11-10): what the note above left is done.
 
 - **2048 behind Extra games.** `EXTRA_GAMES` is `recording(localGame(game2048))`;
-  `@hellotimber/nokia-games` is a devDependency of nokia-os (a workspace link, no new npm package).
+  `@heywood.dev/nokia-games` is a devDependency of nokia-os (a workspace link, no new npm package).
   The box is ticked at first (Open question 2); unticked, the phone gets no first-party game.
 - **Copy replay** gives the last session of an extra game as `game-replay 1` text, on the
   clipboard and in a read-only box under the buttons (headless Chromium refuses the clipboard
@@ -1866,7 +1866,7 @@ three games; with the two examples installed there are two (Settings at `8-7`), 
 seen with the hostile package as the third.
 
 Deviation (the win golden): Task 6 had none. `packages/nokia-games/scripts/win-2048.ts`
-(`vp run @hellotimber/nokia-games#win-input`) is a bot that follows the seeded generator, so it
+(`vp run @heywood.dev/nokia-games#win-input`) is a bot that follows the seeded generator, so it
 knows every spawn, and searches five moves ahead on a snake-weighted board. Seed 1 loses; seed 2
 makes the 2048 tile at 143 100 ms (954 keys, one every 150 ms, score 20 208). The replay runs the
 whole blink (`until` 145 600) and stops there, without `over`. `goldens/2048/win.input.txt` and
@@ -1888,7 +1888,7 @@ canvas's pixels; Skip boot ticked). Screenshots are in `docs/plans/assets/28/`.
 | 5    | pass, with the id rule above: both examples installed from `/games/…` (54 ms and 31 ms); `2048 (5 of 7)`, `Dot (6 of 7)`, `Settings (7 of 7)`; the sandboxed 2048 started in 80 ms with 1404 as its top score and played to game over; Dot started in 43 ms, its dot moved with 6, 6 and 8, and its 30 s ended in the menu. Idle: 9 messages after three keys (down, up and the spawn's wake for each), and still 9 after 6 s. Key to frame 6-16 ms | `13`-`16`, `18` |
 | 6    | pass: `sandbox self-test: ok (fetch blocked, WebSocket blocked, importScripts blocked, Worker blocked, XMLHttpRequest blocked)`                                                                                                                                                                                                                                                                                                                     | `20`            |
 | 7    | pass: a package whose `update` loops forever (`Loop`, built in a scratch directory, not committed) installs, since install only evaluates the factory. New game showed `Game error` 1061 ms after the key and the menu 2.9 s later; a 4 ms interval on the page never waited more than 11.5 ms; Dot then started and played as before. Settings was `8 of 8` with it installed                                                                      | `21`, `22`      |
-| 8    | pass: Copy replay after step 3's game gave 29 561 characters; its header is `goldens/2048/demo.input.txt` (with a `note:` added), and `vp run @hellotimber/nokia-games#replays` wrote `demo.replay.txt`, which equals the copied text apart from the note: the seed, 163 keys, `crash` at 36 983 ms and `over 1404` at 38 983 ms, the score the phone showed                                                                                        | `12`            |
+| 8    | pass: Copy replay after step 3's game gave 29 561 characters; its header is `goldens/2048/demo.input.txt` (with a `note:` added), and `vp run @heywood.dev/nokia-games#replays` wrote `demo.replay.txt`, which equals the copied text apart from the note: the seed, 163 keys, `crash` at 36 983 ms and `over 1404` at 38 983 ms, the score the phone showed                                                                                        | `12`            |
 
 Also seen: a reload restored the three packages from IndexedDB; Remove on the packaged 2048 put
 the built-in one back (`games: 2048, dot (sandbox)`); unticking Extra games left `games: dot
@@ -2024,7 +2024,7 @@ from wherever their authors host them, so the site treats 2048 as a third-party 
   loads the games beside the T9 dictionary and passes them as `games`; the firmware's Games level
   lists them after Snake II, so 2048 is `menu/games/2048`, on the `/games/2048` route.
   The server-rendered Games page lists every entry from the content record.
-- 2048 reaches the site only as a package: `@hellotimber/nokia-games` exports
+- 2048 reaches the site only as a package: `@heywood.dev/nokia-games` exports
   `./examples/*.nokia-game.json`, and the website imports `2048.nokia-game.json?url`, a hashed
   static asset. The website imports no 2048 code and runs none in the page. New edge:
   `website ──▶ nokia-games-sandbox, nokia-games (package files only)` (AGENTS.md).

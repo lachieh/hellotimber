@@ -1,8 +1,8 @@
 // What each performer's 84×48 LCD shows: a face whose mouth is the voice's own lips, a creature
 // that opens with its level, or the Composer's notes. Pure: painters only write a Framebuffer.
-import { STOCK_FONTS } from "@hellotimber/nokia-kit/ui/resources";
-import { textWidth } from "@hellotimber/phone-screen";
-import type { Framebuffer } from "@hellotimber/phone-screen";
+import { STOCK_FONTS } from "@heywood.dev/nokia-kit/ui/resources";
+import { textWidth } from "@heywood.dev/phone-screen";
+import type { Framebuffer } from "@heywood.dev/phone-screen";
 import { RIFF_NOTES } from "./score/riff";
 
 const WIDTH = 84;

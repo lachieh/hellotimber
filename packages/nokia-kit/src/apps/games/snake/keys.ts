@@ -1,7 +1,7 @@
 // Snake II's keys (plan 23 H4, H5; Task 0 C7): a key sets the pending heading, judged against
 // the current heading, so no key sequence between two steps reverses the snake and the last
 // key wins. 0, 5 and every other key do nothing.
-import type { PhoneKey } from "@hellotimber/phone-core";
+import type { PhoneKey } from "@heywood.dev/phone-core";
 import type { Heading } from "./model";
 
 const OPPOSITE: Readonly<Record<Heading, Heading>> = {

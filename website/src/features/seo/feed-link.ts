@@ -1,4 +1,4 @@
-import type { HeadLink } from "@hellotimber/seo";
+import type { HeadLink } from "@heywood.dev/seo";
 import { site } from "../../app/site";
 
 export const FEED_LINK = {

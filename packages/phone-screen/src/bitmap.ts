@@ -1,5 +1,5 @@
 /**
- * Same shape and encoding as @hellotimber/phone-core's Bitmap: monochrome,
+ * Same shape and encoding as @heywood.dev/phone-core's Bitmap: monochrome,
  * row-major, ONE BYTE per pixel (pixels.length === width * height);
  * 0 = clear, 1 = set. Declared locally so drawing code never needs a
  * phone-core import; phone-core's Bitmap is structurally assignable.

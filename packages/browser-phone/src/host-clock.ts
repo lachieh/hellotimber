@@ -1,4 +1,4 @@
-import type { StockTimestamp } from "@hellotimber/nokia-os";
+import type { StockTimestamp } from "@heywood.dev/nokia-os";
 /** The phone keeps Lachlan's time: Atlanta, US Eastern. */
 const TIME_ZONE = "America/New_York";
 const formatter = new Intl.DateTimeFormat("en-AU", {

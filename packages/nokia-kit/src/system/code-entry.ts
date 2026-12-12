@@ -1,7 +1,7 @@
 // The stock security-code entry (plan 15 D7, Task 0 A2/A5): the code prompt's first screen with
 // a masked entry. Digits append (10 at most), C deletes the last and C held 1 s clears all; C on
 // the empty entry goes back in a menu and does nothing at the boot gate. OK submits.
-import type { PhoneKey } from "@hellotimber/phone-core";
+import type { PhoneKey } from "@heywood.dev/phone-core";
 import type { PromptModel } from "../ui/display/widgets";
 import { CODE_ENTRY_MAX_DIGITS, type StockSecurity } from "./security";
 import type { StockWidgetTimeline } from "../ui/resources";

@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
-import { COMPOSER_LIMIT, parseTokens, toneMs, toneProgram } from "@hellotimber/nokia-os";
-import { missingStockGlyphs } from "@hellotimber/nokia-kit/ui/resources";
-import { Framebuffer } from "@hellotimber/phone-screen";
+import { COMPOSER_LIMIT, parseTokens, toneMs, toneProgram } from "@heywood.dev/nokia-os";
+import { missingStockGlyphs } from "@heywood.dev/nokia-kit/ui/resources";
+import { Framebuffer } from "@heywood.dev/phone-screen";
 import { describe, expect, it } from "vite-plus/test";
 import { CAST, cueAt, CUES, framing, SHOTS } from "./cast";
 import { lcdArt, paintComposer, paintCreature, paintFace } from "./lcd";
@@ -134,7 +134,7 @@ describe("the rendered audio", () => {
     }[];
   };
 
-  it("was rendered from this score (rerun `vp run @hellotimber/experiment-scatman#render` if not)", () => {
+  it("was rendered from this score (rerun `vp run @heywood.dev/experiment-scatman#render` if not)", () => {
     expect(render.plan).toBe(planHash(JSON.stringify(PLAN)));
   });
 

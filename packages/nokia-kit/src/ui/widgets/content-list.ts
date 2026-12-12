@@ -1,7 +1,7 @@
 // Plan 18c: the list of Templates or Smileys (`content/templates-list`): rows read afresh on every
 // render (an Erase or a Save shows at once), the circular rows window, the soft key's choice on
 // OK, C back (held: standby).
-import type { PhoneKey } from "@hellotimber/phone-core";
+import type { PhoneKey } from "@heywood.dev/phone-core";
 import type { ContentListModel } from "../display/widgets";
 import type { Flow, Widget } from "./flow";
 import { HeldC } from "./held-c";

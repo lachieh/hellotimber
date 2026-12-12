@@ -9,12 +9,12 @@ import {
   MenuSlug,
   SubmenuEntry,
   type MenuEntry,
-} from "@hellotimber/phone-core";
-import type { GameManifest, GameMenuItem, GameModule } from "@hellotimber/nokia-games-sdk";
-import { timelineById } from "@hellotimber/nokia-kit/ui/timelines";
-import { StockFlowApplication, type Widget } from "@hellotimber/nokia-kit/ui/widgets/flow";
-import { note, type NoteSound } from "@hellotimber/nokia-kit/ui/widgets/note";
-import { textPages, wrapTextPages } from "@hellotimber/nokia-kit/ui/widgets/text-pages";
+} from "@heywood.dev/phone-core";
+import type { GameManifest, GameMenuItem, GameModule } from "@heywood.dev/nokia-games-sdk";
+import { timelineById } from "@heywood.dev/nokia-kit/ui/timelines";
+import { StockFlowApplication, type Widget } from "@heywood.dev/nokia-kit/ui/widgets/flow";
+import { note, type NoteSound } from "@heywood.dev/nokia-kit/ui/widgets/note";
+import { textPages, wrapTextPages } from "@heywood.dev/nokia-kit/ui/widgets/text-pages";
 import { levelPage } from "../../widgets/level-bar";
 import { OptionListWidget } from "../../widgets/option-list";
 import type { SdkGameStore } from "./record";

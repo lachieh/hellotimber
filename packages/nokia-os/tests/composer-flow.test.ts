@@ -1,15 +1,15 @@
 // Plan 27 Task 8: the Composer on the stock phone: the editor's keys on key-down, holds, the
 // blink, Options, Tempo, Clear screen, Exit, Play, the silenced keys and the slots' labels. The
 // stills replay Task 0's cases (COMPOSER_CASES) from a settled standby.
-import { Framebuffer } from "@hellotimber/phone-screen";
+import { Framebuffer } from "@heywood.dev/phone-screen";
 import { describe, expect, it } from "vite-plus/test";
 import { COMPOSER_CASES } from "../scripts/capture-sets/27-composer.ts";
 import { EMPTY_COMPOSER } from "../src/composer/editor";
 import { parseTokens } from "../src/composer/notation";
 import { StockComposer } from "../src/composer/store";
-import { paintWidget } from "@hellotimber/nokia-kit/ui/display/widgets";
+import { paintWidget } from "@heywood.dev/nokia-kit/ui/display/widgets";
 import { StockEeprom } from "../src/firmware/eeprom";
-import { COMPOSER_TIMINGS } from "@hellotimber/nokia-kit/ui/resources";
+import { COMPOSER_TIMINGS } from "@heywood.dev/nokia-kit/ui/resources";
 import {
   composerModel,
   composerRig,

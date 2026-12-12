@@ -1,6 +1,6 @@
 // Plan 21: the stopwatch's screen (plan21 stopwatch/*): `h:mm:ss.cc` in the large face, centred
 // with its top at 15, and the soft key (`Start`, `Stop`, `Options`).
-import type { Framebuffer } from "@hellotimber/phone-screen";
+import type { Framebuffer } from "@heywood.dev/phone-screen";
 import { STOCK_FONTS } from "../../resources";
 import { SOFTKEY_TOP } from "../standby";
 

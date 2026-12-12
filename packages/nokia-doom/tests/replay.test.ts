@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { MessageChannel, type MessagePort } from "node:worker_threads";
-import * as sdk from "@hellotimber/nokia-games-sdk";
+import * as sdk from "@heywood.dev/nokia-games-sdk";
 import {
   checkRemoteReplay,
   checkReplay,
@@ -13,7 +13,7 @@ import {
   wasmGame,
   type GamePort,
   type ReplayMismatch,
-} from "@hellotimber/nokia-games-sdk";
+} from "@heywood.dev/nokia-games-sdk";
 import { describe, expect, it } from "vite-plus/test";
 import { E1M1_REPLAY, REPLAY_COMMAND, recordSource } from "../scripts/replay.ts";
 import { parseKeys } from "../scripts/session.ts";
@@ -29,7 +29,7 @@ const STALE = [
   `${FILE} is not what the built module does.`,
   "If the module was meant to change (the LCD's constants, the HUD, the keys, the sound),",
   `record the golden again, read its diff and commit it:  ${REPLAY_COMMAND}`,
-  "If dist/ is older than platform/, build first:  mise exec -- vp run @hellotimber/nokia-doom#build",
+  "If dist/ is older than platform/, build first:  mise exec -- vp run @heywood.dev/nokia-doom#build",
 ].join("\n");
 
 function expectReplayed(mismatch: ReplayMismatch | undefined): void {

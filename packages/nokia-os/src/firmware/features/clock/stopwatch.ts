@@ -1,8 +1,8 @@
 // The stopwatch (plan 21 Task 10, D5): RAM state on kernel time (it keeps running while the phone
 // shows anything else; lost at power-off), and its standby indicator, blinking while it runs.
 import type { StockServices } from "../feature";
-import { phoneClock } from "@hellotimber/nokia-kit/system/clock/registry";
-import type { StockClock } from "@hellotimber/nokia-kit/system/clock/service";
+import { phoneClock } from "@heywood.dev/nokia-kit/system/clock/registry";
+import type { StockClock } from "@heywood.dev/nokia-kit/system/clock/service";
 
 /**
  * The standby indicator blinks while the stopwatch runs: shown, then hidden, this long each

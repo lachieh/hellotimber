@@ -8,9 +8,9 @@ import {
   type Firmware,
   type StockPhoneConfig,
   type T9Dictionary,
-} from "@hellotimber/nokia-os";
-import type { PhoneKey, ScreenModel } from "@hellotimber/phone-core";
-import { createScreenRenderer } from "@hellotimber/phone-screen";
+} from "@heywood.dev/nokia-os";
+import type { PhoneKey, ScreenModel } from "@heywood.dev/phone-core";
+import { createScreenRenderer } from "@heywood.dev/phone-screen";
 import { getSettings, subscribeSettings } from "./settings";
 import { WebAudioSound } from "./stock-sound";
 
@@ -106,7 +106,7 @@ export type PhoneRuntime = Awaited<ReturnType<typeof startPhoneRuntime>>;
 
 /** The English T9 dictionary, or none where its chunk fails to load. */
 export function loadEnglishT9(): Promise<T9Dictionary | undefined> {
-  return import("@hellotimber/nokia-kit/t9-english").then(
+  return import("@heywood.dev/nokia-kit/t9-english").then(
     ({ englishT9 }) => englishT9,
     () => undefined,
   );

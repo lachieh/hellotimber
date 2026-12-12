@@ -73,7 +73,7 @@ export const REPOSITORIES = {
   },
   source: {
     name: "Source code",
-    label: "lachieh/hellotimber",
-    href: "https://github.com/lachieh/hellotimber",
+    label: "lachieh/heywood.dev",
+    href: "https://github.com/lachieh/heywood.dev",
   },
 } as const satisfies Record<string, ExternalLink>;

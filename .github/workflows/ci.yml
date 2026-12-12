@@ -47,12 +47,12 @@ jobs:
             echo "published=true" >> "$GITHUB_OUTPUT"
           fi
       - if: steps.release.outputs.published != 'true'
-        run: mise exec -- vp run @hellotimber/nokia-doom#build
+        run: mise exec -- vp run @heywood.dev/nokia-doom#build
       - if: steps.release.outputs.published != 'true'
         name: The committed splash is the build's
         run: git diff --exit-code -- packages/nokia-doom/src/splash.generated.ts
       - if: steps.release.outputs.published != 'true'
-        run: mise exec -- vp run @hellotimber/nokia-doom#test
+        run: mise exec -- vp run @heywood.dev/nokia-doom#test
       - if: steps.release.outputs.published != 'true'
         name: Publish
         env:

@@ -19,7 +19,7 @@ captures to `$REF/captures/6.39/plan27/`. The planning probes in `$REF/captures/
 
 ## Goal
 
-Replace the Composer placeholders (Tones › Composer, 5-4-1…7) of `@hellotimber/nokia-os` with the
+Replace the Composer placeholders (Tones › Composer, 5-4-1…7) of `@heywood.dev/nokia-os` with the
 stock v6.39 Composer, pixel- and timing-faithful to the captures:
 
 - the seven slots, named by their saved tones, `(empty)` otherwise;
@@ -672,7 +672,7 @@ both `PLACEHOLDER_OWNERS` tables (one line each), `tests/composer-capture-set.te
       completion note.
 - [x] Until Task 12, the composer goldens without a scenario are todos through the split's
       pending-scenario mechanism (one entry in this plan's acceptance file, deleted in Task 12).
-- [x] `mise exec -- vp run @hellotimber/nokia-os#test`, `mise exec -- vp check --fix`.
+- [x] `mise exec -- vp run @heywood.dev/nokia-os#test`, `mise exec -- vp check --fix`.
 - [x] Commit: `feat(nokia-os): import Composer captures (plan 27)`.
 
 **Task 2 completion.** `scripts/capture-sets/27-composer.ts` (registered by one line) holds
@@ -714,7 +714,7 @@ Holds of keys other than 3 below 1500 ms are not imported (key 3's and every key
       (K8).
 - [x] TDD `layout.ts` against every still's notation lines and cursor (the OCR runs): character
       wrap at the small face's widths, three lines, the scroll rule Task 0 found, the cursor's x.
-- [x] `mise exec -- vp run @hellotimber/nokia-os#test`, `mise exec -- vp check --fix`.
+- [x] `mise exec -- vp run @heywood.dev/nokia-os#test`, `mise exec -- vp check --fix`.
 - [x] Commit: `feat(nokia-os): Composer notation and editor engine`.
 
 **Task 3 completion.** `src/composer/notation.ts` (`formatToken`, `formatTokens`, `parseTokens`,
@@ -747,7 +747,7 @@ D4), `src/resources/generated/composer.ts` and `sounds.ts` (generated), `src/res
       approximation, D9).
 - [x] Freshness test; run `extract-resources` twice (no diff); plan 16's resources tests unchanged
       except the frequency count.
-- [x] `mise exec -- vp run @hellotimber/nokia-os#test`, `mise exec -- vp check --fix`.
+- [x] `mise exec -- vp run @heywood.dev/nokia-os#test`, `mise exec -- vp check --fix`.
 - [x] Commit: `feat(nokia-os): Composer pitches, tempi and programs from sound goldens`.
 
 **Task 4 completion.** `scripts/composer-programs.ts` derives `COMPOSER_DATA`
@@ -790,7 +790,7 @@ in its 4.5 s while D9's nearest step does at 4146 ms: its last notes differ (a k
 - [x] TDD `StockComposer`: `save` writes at once; `slot` reads it back over a second store on the
       same storage; `newTempo` per K13; `ringingToneLabel`/`userRingingTone` map option indices
       35-41 to slots 1-7 and return undefined for empty slots and other indices.
-- [x] `mise exec -- vp run @hellotimber/nokia-os#test`, `mise exec -- vp check --fix`.
+- [x] `mise exec -- vp run @heywood.dev/nokia-os#test`, `mise exec -- vp check --fix`.
 - [x] Commit: `feat(nokia-os): Composer EEPROM record`.
 
 **Task 5 completion.** `src/composer/store.ts`: `COMPOSER_RECORD` (`nokia-os/composer`, version 1:
@@ -816,7 +816,7 @@ nothing.
       re-read per tick; one snapshot per change; an empty string throws; paths and slugs
       unchanged). Plan 17 Task 4 then finds it and reuses it.
 - [x] Existing tests pass unchanged; configs without the seam produce identical models.
-- [x] `mise exec -- vp run @hellotimber/phone-core#test`, `vp run -r test`, `vp run website#build`,
+- [x] `mise exec -- vp run @heywood.dev/phone-core#test`, `vp run -r test`, `vp run website#build`,
       `vp check --fix`.
 - [x] Commit: `feat(phone-core): submenu label reader`.
 
@@ -854,7 +854,7 @@ routes crops and timelines per plan, else one line each in `scripts/widget-sprit
 - [x] The cursor blink, `Tone saved`, the Tempo `Done` and the leave timelines are generated from
       their goldens; Options, Tempo, the prompts and the notes reuse plan 14 and 18 painters (one
       still each paints exactly from its model).
-- [x] `mise exec -- vp run @hellotimber/nokia-os#test`, `mise exec -- vp check --fix`.
+- [x] `mise exec -- vp run @heywood.dev/nokia-os#test`, `mise exec -- vp check --fix`.
 - [x] Commit: `feat(nokia-os): paint the stock Composer`.
 
 **Task 7 completion.** `src/display/widgets/composer.ts` paints a `composer` model (`lines` shown,
@@ -890,7 +890,7 @@ list (one line), `src/sound/sounder.ts` (D10's `cancel` and silenced-held-beeps 
 - [x] TDD through keys against the `composer/` goldens `open`, `keys`, `hold-*`, `cursor`,
       `layout`, `delete`, `clear-held`, `limit`, `leave-*`, `options`, `tempo*` and `play*`, and the
       four `tree/05-tones/5-4-*.leaf` goldens.
-- [x] `mise exec -- vp run @hellotimber/nokia-os#test`, `mise exec -- vp check --fix`.
+- [x] `mise exec -- vp run @heywood.dev/nokia-os#test`, `mise exec -- vp check --fix`.
 - [x] Commit: `feat(nokia-os): the stock Composer editor, Play and Tempo`.
 
 **Task 8 completion.** `src/widgets/composer.ts` (the editor over the engine: keys on key-down,
@@ -940,7 +940,7 @@ with those.
 - [x] TDD through keys against `composer/save-*`, `composer/send-{name,number,c}`,
       `composer/slots-named`, `composer/open-saved`, `composer/persist` (two phones over one
       storage) and `composer/restore` (`restoreFactory()`).
-- [x] `mise exec -- vp run @hellotimber/nokia-os#test`, `mise exec -- vp check --fix`.
+- [x] `mise exec -- vp run @heywood.dev/nokia-os#test`, `mise exec -- vp check --fix`.
 - [x] Commit: `feat(nokia-os): save Composer tones and the Send prompts`.
 
 **Task 9 completion.** `src/widgets/composer.ts`: `composerSave` and `composerSend` (wired as the
@@ -985,7 +985,7 @@ the page detail (1 line), `src/sound/sounder.ts` (D10 a), `tests/composer-ringin
       stay silent (`sound/ringing-tone/empty` still passes).
 - [x] TDD through keys against `composer/ringing-tone-*`, `sound/composer/preview-*` and
       `volume-list-*`; plan 16's preview goldens unchanged.
-- [x] `mise exec -- vp run @hellotimber/nokia-os#test`, `mise exec -- vp check --fix`.
+- [x] `mise exec -- vp run @heywood.dev/nokia-os#test`, `mise exec -- vp check --fix`.
 - [x] Commit: `feat(nokia-os): Composer tones in the Ringing tone lists`.
 
 **Task 10 completion.** `LeafBinder.optionLabel`/`pageValue` (leaves.ts) name options 35-41 of
@@ -1019,7 +1019,7 @@ Play holds 32 (`sound/composer/tempo-225`): slot 4's eight sounding previews are
       (`KEY_LATENCY_MAX_MS`), a program's edges ±2 ms, no keypad beep inside the editor, Play's
       gating and levels, keys during Play.
 - [x] If a golden needs sounder behaviour beyond D10, stop and report: the sounder is plan 16's.
-- [x] `mise exec -- vp run @hellotimber/nokia-os#test`, `mise exec -- vp check --fix`.
+- [x] `mise exec -- vp run @heywood.dev/nokia-os#test`, `mise exec -- vp check --fix`.
 - [x] Commit: `feat(nokia-os): Composer note sounds and Play`.
 
 **Task 11 completion.** `tests/support/composer.ts` `composerSound(id)` replays a sound golden's
@@ -1049,7 +1049,7 @@ edges use plan 16's drift tolerance (`drift: true`, D3's ±1 unit jitter and ≈
       asserted composer golden without a scenario and for nodes 5-4-1…7 if uncovered.
 - [x] Known gaps, if any, are listed with their cause in this file, as plan 16's are.
 - [x] Every other plan's goldens still pass.
-- [x] `mise exec -- vp run @hellotimber/nokia-os#test`, `mise exec -- vp run -r test`,
+- [x] `mise exec -- vp run @heywood.dev/nokia-os#test`, `mise exec -- vp run -r test`,
       `mise exec -- vp check --fix`. Report this file's run time.
 - [x] Commit: `test(nokia-os): drive every Composer golden`.
 
@@ -1083,7 +1083,7 @@ scenarios (`composer-save`, `composer-ringing` import them).
 - [x] `mise exec -- vp check --fix`, `mise exec -- vp run -r test`,
       `mise exec -- vp run website#build`; `git diff --stat <commit before Task 1> -- website/` is
       empty.
-- [x] Demo check (no demo edit): `mise exec -- vp run @hellotimber/nokia-os#demo` with
+- [x] Demo check (no demo edit): `mise exec -- vp run @heywood.dev/nokia-os#demo` with
       `agent-browser` (Factory settings, Skip boot): Menu 5 4, Select, `1 2 3`, Options › Play (the
       event log shows 523/587/659 Hz), Save as `A`; Tones › Ringing tone ▼ to entry 36 shows `A`
       and previews it. Screenshots in the completion note.

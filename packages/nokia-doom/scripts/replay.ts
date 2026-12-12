@@ -1,7 +1,7 @@
 // Records the replay golden (plan 34 Task 5): plays the session below on the built module through
 // the SDK's `recording()` and writes its `game-replay 1` text to `replays/`.
 //
-//   mise exec -- vp run @hellotimber/nokia-doom#replay
+//   mise exec -- vp run @heywood.dev/nokia-doom#replay
 //
 // The golden holds what the game did, exactly: every effect, the frame standing at each
 // checkpoint and a hash over every frame drawn. Any change to what the module draws or sounds (the
@@ -9,13 +9,13 @@
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import type { GameModule, GameStart } from "@hellotimber/nokia-games-sdk";
+import type { GameModule, GameStart } from "@heywood.dev/nokia-games-sdk";
 import { DOOM_MANIFEST, DOOM_WASM_URL } from "../src/index.ts";
 import { loadSdk, type Sdk } from "./sdk.ts";
 import { DEFAULT_START, parseKeys } from "./session.ts";
 
 /** The command that writes the golden again, for the messages that ask for it. */
-export const REPLAY_COMMAND = "mise exec -- vp run @hellotimber/nokia-doom#replay";
+export const REPLAY_COMMAND = "mise exec -- vp run @heywood.dev/nokia-doom#replay";
 
 export interface ReplaySource {
   readonly file: URL;
@@ -93,7 +93,7 @@ async function main(): Promise<void> {
   try {
     wasm = new Uint8Array(readFileSync(DOOM_WASM_URL));
   } catch {
-    throw new Error("dist/doom.wasm is absent: run `vp run @hellotimber/nokia-doom#build` first");
+    throw new Error("dist/doom.wasm is absent: run `vp run @heywood.dev/nokia-doom#build` first");
   }
   const sdk = await loadSdk();
   const source = E1M1_REPLAY;

@@ -13,7 +13,7 @@ import type {
   GameSdk,
   GameSplash,
   GameWake,
-} from "@hellotimber/nokia-games-sdk";
+} from "@heywood.dev/nokia-games-sdk";
 import { move, spawn, start, type BoardSize, type Direction, type State2048 } from "./engine";
 import { draw2048 } from "./view";
 

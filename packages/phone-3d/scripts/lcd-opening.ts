@@ -3,7 +3,7 @@
  * signed distance field over the display plane, negative where the plane shows from the front
  * (inside the opening) and positive where the bezel covers it. The LCD's bezel shadow
  * (Nokia3310.tsx) reads it to know where the lip is. Run after changing the model:
- * `vp run @hellotimber/phone-3d#lcd-opening`.
+ * `vp run @heywood.dev/phone-3d#lcd-opening`.
  */
 import { writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";

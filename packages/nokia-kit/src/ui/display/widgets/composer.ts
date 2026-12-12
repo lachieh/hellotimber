@@ -1,7 +1,7 @@
 // The Composer's editor (plan 27 Task 7): the three-note icon top left, the tokens left top right
 // in the digits face, three notation lines in the small face from x 1 at tops 8, 18 and 28, the
 // cursor bar and the soft key (Task 0: entry/*, cursor/*, layout/*).
-import { textWidth, type Framebuffer } from "@hellotimber/phone-screen";
+import { textWidth, type Framebuffer } from "@heywood.dev/phone-screen";
 import { STOCK_FONTS, WIDGET_SPRITES } from "../../resources";
 import { SOFTKEY_TOP } from "../standby";
 

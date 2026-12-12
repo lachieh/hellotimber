@@ -1,15 +1,15 @@
-import { Framebuffer } from "@hellotimber/phone-screen";
-import type { PhoneKey } from "@hellotimber/phone-core";
-import { LONG_PRESS_MS } from "@hellotimber/phone-core";
+import { Framebuffer } from "@heywood.dev/phone-screen";
+import type { PhoneKey } from "@heywood.dev/phone-core";
+import { LONG_PRESS_MS } from "@heywood.dev/phone-core";
 import { describe, expect, it } from "vite-plus/test";
-import { paintWidget } from "@hellotimber/nokia-kit/ui/display/widgets";
-import { TEXT_TIMINGS } from "@hellotimber/nokia-kit/ui/resources";
+import { paintWidget } from "@heywood.dev/nokia-kit/ui/display/widgets";
+import { TEXT_TIMINGS } from "@heywood.dev/nokia-kit/ui/resources";
 import {
   editor,
   editorModel,
   smsCounter,
   type EditorControl,
-} from "@hellotimber/nokia-kit/ui/widgets/editor";
+} from "@heywood.dev/nokia-kit/ui/widgets/editor";
 import { expectLcd } from "./support/golden";
 import { flowRig, recordFlow, expectFlowTimeline, type FlowRig } from "./support/flow-rig";
 import { loadGolden } from "./support/goldens";

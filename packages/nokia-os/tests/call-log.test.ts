@@ -6,13 +6,13 @@ import {
   callSeconds,
   durationText,
   StockCallLog,
-} from "@hellotimber/phone-services/calls/log";
+} from "@heywood.dev/phone-services/calls/log";
 import {
   CallClock,
   callDate,
   callTime,
   parseHostTime,
-} from "@hellotimber/phone-services/calls/timestamp";
+} from "@heywood.dev/phone-services/calls/timestamp";
 import { createMemoryStorage, StockEeprom } from "../src/firmware/eeprom";
 
 const log = () => new StockCallLog(new StockEeprom(createMemoryStorage()));

@@ -8,7 +8,7 @@ import { COMPARISONS, goldenPixels } from "./manual-vs-golden";
 // its capture's load races the other's.
 const { renderers } = vi.hoisted(() => ({ renderers: [] as { mock: { calls: unknown[][] } }[] }));
 
-vi.mock("@hellotimber/phone-screen", () => ({
+vi.mock("@heywood.dev/phone-screen", () => ({
   createScreenRenderer: () => {
     const render = vi.fn();
     renderers.push(render);

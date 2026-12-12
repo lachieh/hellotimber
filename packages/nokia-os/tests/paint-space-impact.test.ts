@@ -1,4 +1,4 @@
-import { Framebuffer } from "@hellotimber/phone-screen";
+import { Framebuffer } from "@heywood.dev/phone-screen";
 import { describe, expect, it } from "vite-plus/test";
 import {
   expireSpaceImpactShield,
@@ -6,9 +6,9 @@ import {
   spaceImpactKey,
   spaceImpactRender,
   stepSpaceImpact,
-} from "@hellotimber/nokia-kit/apps/games/space-impact/engine";
-import { paintSpaceImpact } from "@hellotimber/nokia-kit/ui/display/widgets/space-impact";
-import { SPACE_IMPACT_LEVEL_OBSERVATIONS } from "@hellotimber/nokia-kit/ui/resources/generated/space-impact-levels";
+} from "@heywood.dev/nokia-kit/apps/games/space-impact/engine";
+import { paintSpaceImpact } from "@heywood.dev/nokia-kit/ui/display/widgets/space-impact";
+import { SPACE_IMPACT_LEVEL_OBSERVATIONS } from "@heywood.dev/nokia-kit/ui/resources/generated/space-impact-levels";
 import { goldenImage, loadGolden } from "./support/goldens";
 
 describe("Space impact engine pixels before the first wave", () => {

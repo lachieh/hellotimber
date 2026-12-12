@@ -3,11 +3,11 @@
 // file pins what no capture shows: the composed call confirm and D6's rule that a confirmed call
 // is dialled inside the confirming key's `send()`, plus the session's bookkeeping.
 import { describe, expect, it } from "vite-plus/test";
-import type { ScreenModel } from "@hellotimber/phone-core";
+import type { ScreenModel } from "@heywood.dev/phone-core";
 import { SIM_CONTENT_TOOLKITS } from "../scripts/capture-sets/30-sim-content.ts";
 import { ALLOW_CALL, callConfirmLines, type StockSimToolkit } from "../src/sim/toolkit";
 import { fetchMs, toolkitSession, type ToolkitDial } from "../src/sim/session";
-import { StockFlowApplication } from "@hellotimber/nokia-kit/ui/widgets/flow";
+import { StockFlowApplication } from "@heywood.dev/nokia-kit/ui/widgets/flow";
 import { flowRig } from "./support/flow-rig.ts";
 import { standbyRig } from "./support/rig.ts";
 import { createSyntheticNetwork, describeStockScreen, type StockOutgoingCall } from "../src/index";

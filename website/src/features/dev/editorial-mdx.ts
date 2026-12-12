@@ -1,4 +1,4 @@
-import { mdxInspector } from "@hellotimber/dev-feedback/vite";
+import { mdxInspector } from "@heywood.dev/dev-feedback/vite";
 import {
   parseFrontmatter,
   remarkAlerts,

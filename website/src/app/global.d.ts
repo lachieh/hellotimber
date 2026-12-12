@@ -10,7 +10,7 @@ declare module "virtual:stylex:runtime";
 /** The game packages built in this checkout (`localGamePackages`), as URLs. */
 declare module "virtual:local-game-packages" {
   export const keyboards: Readonly<
-    Record<string, import("@hellotimber/phone-core").KeyboardMap | undefined>
+    Record<string, import("@heywood.dev/phone-core").KeyboardMap | undefined>
   >;
   const urls: readonly string[];
   export default urls;

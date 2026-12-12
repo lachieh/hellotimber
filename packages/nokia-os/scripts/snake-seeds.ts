@@ -2,13 +2,13 @@
 // game's first draw reproduce every food and creature placement decoded from its golden. The
 // placements come from tests/support/snake-decode.ts (`goldenPlacements`); the generator and
 // the placement rules are the engine's own (nokia-kit's src/apps/games/random.ts and src/apps/games/snake/rng.ts).
-import { createGameRandom, GAME_RANDOM_MODULUS } from "@hellotimber/nokia-kit/apps/games/random";
+import { createGameRandom, GAME_RANDOM_MODULUS } from "@heywood.dev/nokia-kit/apps/games/random";
 import {
   placeCreature,
   placeFood,
   type Cell,
   type CreatureKind,
-} from "@hellotimber/nokia-kit/apps/games/snake/rng";
+} from "@heywood.dev/nokia-kit/apps/games/snake/rng";
 
 /** One placement as the board showed it right after it, with the board it was made on. */
 export type SeedPlacement =

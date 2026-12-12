@@ -3,9 +3,9 @@ import {
   createMemoryStorage,
   describeFirmwareScreen,
   firmwarePainter,
-} from "@hellotimber/nokia-os";
-import type { PhoneKey, ScreenModel } from "@hellotimber/phone-core";
-import { Framebuffer } from "@hellotimber/phone-screen";
+} from "@heywood.dev/nokia-os";
+import type { PhoneKey, ScreenModel } from "@heywood.dev/phone-core";
+import { Framebuffer } from "@heywood.dev/phone-screen";
 import { describe, expect, it, vi } from "vite-plus/test";
 import { POSTS } from "../writing/posts";
 import { homeFirmware } from "./firmware";
@@ -130,7 +130,7 @@ describe("the homepage firmware", () => {
     press("navi");
     expect(phone.path).toBe("menu/experiments");
     for (const [label, slug] of [
-      ["Website 2017", "hellotimber-website-2017"],
+      ["Website 2017", "website-2017"],
       ["Nokia 3310", "nokia-emulator"],
       ["Scatman", "scatman"],
       ["Chimera", "scatman-chimera"],

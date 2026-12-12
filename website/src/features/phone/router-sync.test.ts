@@ -1,5 +1,5 @@
-import { createFirmwarePhone, createMemoryStorage } from "@hellotimber/nokia-os";
-import type { Phone, PhoneKey } from "@hellotimber/phone-core";
+import { createFirmwarePhone, createMemoryStorage } from "@heywood.dev/nokia-os";
+import type { Phone, PhoneKey } from "@heywood.dev/phone-core";
 import { homeFirmware } from "./firmware";
 import { describe, expect, it } from "vite-plus/test";
 import { connectPhoneToRouter, type RouterPort } from "./router-sync";

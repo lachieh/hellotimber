@@ -1,6 +1,6 @@
-# @hellotimber/phone-screen
+# @heywood.dev/phone-screen
 
-Rasterizes a Nokia 3310 `ScreenModel` (from `@hellotimber/phone-core`, **types
+Rasterizes a Nokia 3310 `ScreenModel` (from `@heywood.dev/phone-core`, **types
 only** — no runtime dependency) into an 84×48 monochrome framebuffer and
 presents it on a 2D canvas with the classic green LCD palette.
 
@@ -10,8 +10,8 @@ Supply a painter for your firmware. The toolkit owns the canvas, palette, scalin
 change detection; the painter owns every pixel and clears the previous frame.
 
 ```ts
-import { createScreenRenderer, Framebuffer } from "@hellotimber/phone-screen";
-import type { ScreenPainter } from "@hellotimber/phone-screen";
+import { createScreenRenderer, Framebuffer } from "@heywood.dev/phone-screen";
+import type { ScreenPainter } from "@heywood.dev/phone-screen";
 
 const paint: ScreenPainter = (fb, screen) => {
   fb.clear();
@@ -37,7 +37,7 @@ authoring seam. Every character in the art is one logical LCD pixel; `#` is
 set and `.` is clear.
 
 ```ts
-import { bitmapFromArt, createPixelFont, Framebuffer } from "@hellotimber/phone-screen";
+import { bitmapFromArt, createPixelFont, Framebuffer } from "@heywood.dev/phone-screen";
 
 const mail = bitmapFromArt(["######", "#....#", "##..##", "#.##.#", "######"]);
 

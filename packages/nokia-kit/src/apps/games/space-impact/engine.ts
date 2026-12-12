@@ -5,7 +5,7 @@ import { spaceImpactEnemyEntries, spaceImpactEnemyY } from "./objects";
 import { spaceImpactBonus } from "./random";
 import { SPACE_IMPACT_DATA } from "../../../ui/resources/generated/space-impact";
 import { SPACE_IMPACT_OPENING_WAVE } from "../../../ui/resources/generated/space-impact-opening-wave";
-import type { PhoneKey } from "@hellotimber/phone-core";
+import type { PhoneKey } from "@heywood.dev/phone-core";
 import { isSpaceImpactControl, spaceImpactMove } from "./keys";
 import type { SpaceImpactState, SpaceImpactResult, SpaceImpactRenderModel } from "./model";
 

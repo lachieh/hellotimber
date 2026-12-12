@@ -1,13 +1,13 @@
 import { SPACE_IMPACT_SOUNDS } from "./generated/space-impact-sounds";
 // Stock resources, built from the data that scripts/extract-resources.ts derives from the
 // committed goldens (D8). Nothing here is drawn by hand.
-import { MenuGraphic, Timeline, type CarouselReveal } from "@hellotimber/phone-core";
+import { MenuGraphic, Timeline, type CarouselReveal } from "@heywood.dev/phone-core";
 import {
   bitmapFromArt,
   createPixelFont,
   type Bitmap,
   type PixelFont,
-} from "@hellotimber/phone-screen";
+} from "@heywood.dev/phone-screen";
 import { BOOT_DATA } from "./generated/boot";
 import { CLOCK_DATA } from "./generated/clock";
 import { COMPOSER_DATA } from "./generated/composer";

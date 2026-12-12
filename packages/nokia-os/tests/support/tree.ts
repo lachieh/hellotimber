@@ -1,6 +1,6 @@
 // Lookups in the generated stock tree for widget tests.
 import { join } from "node:path";
-import type { MenuIndicator } from "@hellotimber/phone-core";
+import type { MenuIndicator } from "@heywood.dev/phone-core";
 import { readGoldenIndex, type GoldenIndexEntry } from "../../scripts/golden-index.ts";
 import { settingKey } from "../../src/firmware/tree";
 import { STOCK_TREE, type StockTreeNode } from "../../src/firmware/generated/stock-tree";

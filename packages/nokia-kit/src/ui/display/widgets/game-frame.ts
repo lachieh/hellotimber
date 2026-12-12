@@ -1,4 +1,4 @@
-import type { Framebuffer } from "@hellotimber/phone-screen";
+import type { Framebuffer } from "@heywood.dev/phone-screen";
 
 /** A packed 84×48 frame: one bit a pixel, no padding between rows. */
 export const GAME_FRAME_BYTES = 504;

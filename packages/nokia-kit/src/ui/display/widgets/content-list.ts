@@ -1,8 +1,8 @@
 // Plan 18c's lists of Templates and Smileys (2-5, 2-6, and the editors' Template and Insert
 // smiley): the rows layout of a rows list, a template's icon left of the band, a text too wide cut
 // before the `...` mark (`content/templates-list`, `content/smileys-list`).
-import type { MenuIndicator } from "@hellotimber/phone-core";
-import { textWidth, type Framebuffer } from "@hellotimber/phone-screen";
+import type { MenuIndicator } from "@heywood.dev/phone-core";
+import { textWidth, type Framebuffer } from "@heywood.dev/phone-screen";
 import { STOCK_FONTS, WIDGET_SPRITES } from "../../resources";
 import { paintIndicator } from "../indicator";
 import { VISIBLE_ROWS } from "../list-rows";

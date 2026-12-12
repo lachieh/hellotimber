@@ -27,7 +27,7 @@ SIM Toolkit; Task 0 adds one to the harness (D4). Read `$REF/captures/README.md`
 
 ## Goal
 
-Give `@hellotimber/nokia-os` the stock v6.39 features a host needs to supply its own content
+Give `@heywood.dev/nokia-os` the stock v6.39 features a host needs to supply its own content
 through the SIM card, the way an operator's SIM did in 2000, so a host (plan 31's portfolio)
 writes data and implements nothing else:
 
@@ -339,7 +339,7 @@ outside the snapshot). If Task 7 finds the kernel cannot present the toolkit lev
 
 Task 1 writes these into `VISION.md`.
 
-### `@hellotimber/nokia-os` (additive)
+### `@heywood.dev/nokia-os` (additive)
 
 Task 1 applies Task 0's outcome (Deviations under D2, D3, D5, D8, D9, D12).
 
@@ -517,7 +517,7 @@ from the applet script), checked against `plan30/sims/*.json` by Task 0's `check
   `git stash`. Never stage `TODOS.md`.
 - Never hand-edit `goldens/**`, `src/resources/generated/**`, `src/firmware/generated/**` or
   `scripts/generated/**`; change the generator or its tables and regenerate
-  (`mise exec -- vp run @hellotimber/nokia-os#regenerate`). Each generator runs twice with no diff.
+  (`mise exec -- vp run @heywood.dev/nokia-os#regenerate`). Each generator runs twice with no diff.
 - Tests never read `$REF`. Generators that read `$REF` fail clearly when it is missing. Nothing from
   `$REF/extracted` is copied; firmware strings are cross-checks only.
 - No new dependencies.
@@ -718,7 +718,7 @@ the todo shim only), `goldens/**`, `goldens/index/30.json` (generated).
       known gap (D4).
 - [x] Register the set (one line). Run `import-captures` twice; no diff the second time. Record
       fixture counts and bytes (budget guide: ≤ 1.5 MB of new text grids).
-- [x] `mise exec -- vp run @hellotimber/nokia-os#test`, `mise exec -- vp check --fix`.
+- [x] `mise exec -- vp run @heywood.dev/nokia-os#test`, `mise exec -- vp check --fix`.
 - [x] Commit: `feat(nokia-os): import SIM content and SIM services goldens (plan 30)`.
 
 Deviation (Task 2): Task 0 K succeeded, so there are `sim/stk-*` goldens and no `COMPOSED_FLOWS`
@@ -731,7 +731,7 @@ slot, `clear: "delay"`); `check` reports 0 problems. Not imported (reasons in
 firmware's ≈530 ms, plan 19's known gap), the power-on recordings (the virgin image's date prompt;
 their standby and Inbox stills are imported, replayed by hand). `*#06#` is plan 22's screen:
 `sim/imei-screen` is `pending:22`. Capture logs are transcribed for the replays by
-`scripts/sim-content-scripts.ts` (`vp run @hellotimber/nokia-os#sim-content-scripts <REF>`).
+`scripts/sim-content-scripts.ts` (`vp run @heywood.dev/nokia-os#sim-content-scripts <REF>`).
 Imported: 97 LCD goldens and 10 sound goldens, 1.53 MB of text grids (images past a list's wrap,
 the same icon animation again and the names' text and time pages trimmed to stay near the 1.5 MB
 guide); a second import changes nothing.
@@ -749,7 +749,7 @@ guide); a second import changes nothing.
 - [x] Timelines (`WIDGET_TIMELINE_BY_NAME`): the carousel slot's animation, the level's opening, the
       text page and list openings, the call confirm, each new note.
 - [x] TDD freshness; every sprite binary and inside its golden's ink; every timeline finite.
-- [x] `mise exec -- vp run @hellotimber/nokia-os#regenerate` twice; no diff.
+- [x] `mise exec -- vp run @heywood.dev/nokia-os#regenerate` twice; no diff.
 - [x] Commit: `feat(nokia-os): SIM services glyphs, icon and timelines`.
 
 Deviation (Task 3): nothing new to harvest but the icon. Every fixture string renders with the
@@ -778,7 +778,7 @@ reveal timeline of its own; every reveal plays the ▲ timeline.
       `receive` writes the whole inbox under the SIM id; another SIM id sees its own; capacity is
       `slots` (`receive` returns `"full"` past it); Restore keeps them (plan 18 D7).
 - [x] Power-on with unread SIM messages does what Task 0 M recorded (envelope, notice).
-- [x] `mise exec -- vp run @hellotimber/nokia-os#test`, `vp check --fix`.
+- [x] `mise exec -- vp run @heywood.dev/nokia-os#test`, `vp check --fix`.
 - [x] Commit: `feat(nokia-os): SMS stored on the SIM card`.
 
 Deviation (Task 4): the store is slot-based (Task 0 M: order and arrivals follow the SIM's
@@ -877,7 +877,7 @@ index (one line), plan 22's telephone only for D6's rule, `tests/sim-services.te
       list; without plan 22, call steps open the `22` placeholder (D15).
 - [x] TDD through keys against `sim/stk-*` and `sound/stk/*`; composed flows against their stock
       widgets' existing goldens.
-- [x] `mise exec -- vp run @hellotimber/nokia-os#test`, `vp check --fix`.
+- [x] `mise exec -- vp run @heywood.dev/nokia-os#test`, `vp check --fix`.
 - [x] Commit: `feat(nokia-os): SIM services through the SIM toolkit`.
 
 Deviation (Task 7): plan 22 has not landed, so D6's rule is pinned on the session's dial seam
@@ -950,7 +950,7 @@ power-on; all of them would double the suite) through a screen watcher in the te
       every golden in `goldens/index/30.json`; delete the todo shim. Known gaps only with a reason
       (D4's composed icon, if any).
 - [x] Coverage guard: no golden or placeholder names `30`; Menu 14 (when present) is covered.
-- [x] `mise exec -- vp run @hellotimber/nokia-os#test`, `vp run -r test`, `vp check --fix`.
+- [x] `mise exec -- vp run @heywood.dev/nokia-os#test`, `vp run -r test`, `vp check --fix`.
 - [x] Commit: `test(nokia-os): drive SIM content and SIM services against their goldens`.
 
 Deviation (Task 10): the acceptance file was written with Task 4 (plan 29's pending workflow
@@ -971,7 +971,7 @@ under Task 6.
 - [x] Demo: a "Sample SIM" with three SIM messages (one unread), a toolkit (`Info`: a text page;
       `Places`: a list of two items, one a call step) and the status line from
       `describeStockScreen`; the demo's dial log shows the numbers the toolkit dialled. Verify with
-      `mise exec -- vp run @hellotimber/nokia-os#demo` and `agent-browser` (headless, Skip boot,
+      `mise exec -- vp run @heywood.dev/nokia-os#demo` and `agent-browser` (headless, Skip boot,
       the `[role=status]` line): the Inbox, Menu 14, a text page, a list, a call step's confirm and
       dial.
 - [x] README: "SIM content" (messages, toolkit, the persistence rule, validation), "Host identity

@@ -1,9 +1,9 @@
 import * as stylex from "@stylexjs/stylex";
 import type { StyleXStyles } from "@stylexjs/stylex";
-import { Display, Standfirst } from "@hellotimber/ui/layout/Display";
+import { Display, Standfirst } from "@heywood.dev/ui/layout/Display";
 import type { Section } from "../sections/section";
 import { SECTIONS } from "../sections/sections";
-import { color } from "@hellotimber/ui/tokens/color.stylex";
+import { color } from "@heywood.dev/ui/tokens/color.stylex";
 
 const styles = stylex.create({
   number: { fontWeight: 400, color: color.ink2, fontVariantNumeric: "tabular-nums" },

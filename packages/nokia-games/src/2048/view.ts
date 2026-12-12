@@ -4,7 +4,7 @@
  * below 128, filled from 128.
  */
 
-import type { GameScreen, GameSdk } from "@hellotimber/nokia-games-sdk";
+import type { GameScreen, GameSdk } from "@heywood.dev/nokia-games-sdk";
 import { WIN_EXPONENT, tileValue, type BoardSize, type State2048 } from "./engine";
 
 export const TILE_WIDTH = 19;

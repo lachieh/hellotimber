@@ -1,13 +1,13 @@
-# @hellotimber/nokia-games
+# @heywood.dev/nokia-games
 
-First-party games on `@hellotimber/nokia-games-sdk`, with their replay goldens, and two example
+First-party games on `@heywood.dev/nokia-games-sdk`, with their replay goldens, and two example
 user packages. Plan 28 (`docs/plans/28-game-sdk-and-user-games.md`) is the design.
 
 ## 2048
 
 ```ts
-import { GAME_DIGITS, localGame } from "@hellotimber/nokia-games-sdk";
-import { game2048 } from "@hellotimber/nokia-games";
+import { GAME_DIGITS, localGame } from "@heywood.dev/nokia-games-sdk";
+import { game2048 } from "@heywood.dev/nokia-games";
 
 game2048.manifest; // plain data: the name, the splash frames and the game menu
 
@@ -72,9 +72,9 @@ To add one, save a replay or its header as `<name>.input.txt`: the demo's **Copy
 the last session of 2048 in that form.
 
 ```sh
-mise exec -- vp run @hellotimber/nokia-games#replays     # rewrites goldens/2048/, never by hand
-mise exec -- vp run @hellotimber/nokia-games#win-input   # searches again for win.input.txt (3 s)
-mise exec -- vp run @hellotimber/nokia-games#test
+mise exec -- vp run @heywood.dev/nokia-games#replays     # rewrites goldens/2048/, never by hand
+mise exec -- vp run @heywood.dev/nokia-games#win-input   # searches again for win.input.txt (3 s)
+mise exec -- vp run @heywood.dev/nokia-games#test
 ```
 
 The tests fail while a file in `goldens/2048/` differs from what the recorder writes.
@@ -91,8 +91,8 @@ The tests fail while a file in `goldens/2048/` differs from what the recorder wr
   lasts 30 seconds. Its menu animation is the art of `examples/dot/splash.txt`.
 
 ```ts
-import { localGame, parseGamePackage, wasmGame } from "@hellotimber/nokia-games-sdk";
-import { EXAMPLE_PACKAGES, dotWasm } from "@hellotimber/nokia-games";
+import { localGame, parseGamePackage, wasmGame } from "@heywood.dev/nokia-games-sdk";
+import { EXAMPLE_PACKAGES, dotWasm } from "@heywood.dev/nokia-games";
 
 EXAMPLE_PACKAGES["2048"]; // the data of examples/2048.nokia-game.json
 EXAMPLE_PACKAGES.dot; // the data of examples/dot.nokia-game.json
@@ -101,12 +101,12 @@ const dot = parseGamePackage(EXAMPLE_PACKAGES.dot); // { format, manifest, wasm:
 localGame(wasmGame(dot.manifest, dotWasm)); // Dot in process; dotWasm is the same bytes
 ```
 
-A host runs a user package in a sandbox (`@hellotimber/nokia-games-sandbox`). In a test, a script
+A host runs a user package in a sandbox (`@heywood.dev/nokia-games-sandbox`). In a test, a script
 package is evaluated directly: `(0, eval)(pkg.js)` is the factory, and `factory(sdk)` the
 definition.
 
 ```sh
-mise exec -- vp run @hellotimber/nokia-games#export-packages
+mise exec -- vp run @heywood.dev/nokia-games#export-packages
 ```
 
 That one command writes both packages, `src/generated/dot.ts` (`dotWasm`) and Dot's replay

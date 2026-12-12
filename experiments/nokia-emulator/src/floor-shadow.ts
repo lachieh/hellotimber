@@ -1,5 +1,5 @@
 import * as THREE from "three";
-import type { StageDrift } from "@hellotimber/phone-3d";
+import type { StageDrift } from "@heywood.dev/phone-3d";
 
 /** The phone's box in stage units: 10 tall (113 × 48 × 22 mm), centred. */
 const PHONE = { width: 4.25, height: 10, depth: 1.95 } as const;

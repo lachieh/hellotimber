@@ -7,10 +7,10 @@ import {
   type ExperimentDefinition,
   type ExperimentMatch,
   type ExperimentRouter,
-} from "@hellotimber/experiments";
+} from "@heywood.dev/experiments";
 import { ExpFrame, ExperimentLoading } from "./ExperimentFrame";
 import { CatalogueMain } from "../shell/Catalogue";
-import { Display } from "@hellotimber/ui/layout/Display";
+import { Display } from "@heywood.dev/ui/layout/Display";
 import { SiteCatalogue } from "../shell/SiteCatalogue";
 
 const styles = stylex.create({

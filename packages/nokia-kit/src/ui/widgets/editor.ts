@@ -1,7 +1,7 @@
 // The stock text editor (plan 18 D4, S6): Write messages, Welcome note, Reply/Edit/Forward and
 // later Chat. Its keys, holds and blink are a `TextEntry`'s (text-entry.ts); this module lays the
 // text out and paints the editor's screen.
-import type { PhoneKey } from "@hellotimber/phone-core";
+import type { PhoneKey } from "@heywood.dev/phone-core";
 import type { EditorModel } from "../display/widgets";
 import type { StockWidgetTimeline } from "../resources";
 import {

@@ -1,6 +1,6 @@
 // Plan 30 Task 6: the SIM toolkit as data (D3, D12) and `stockMenuFor` (D5, Task 0 K).
 import { describe, expect, it } from "vite-plus/test";
-import type { PhoneMenu } from "@hellotimber/phone-core";
+import type { PhoneMenu } from "@heywood.dev/phone-core";
 import { SIM_CONTENT_TOOLKITS } from "../scripts/capture-sets/30-sim-content.ts";
 import { normaliseSim } from "../src/phone-book/sim-card";
 import { carouselLabel, normaliseToolkit, rowLabel, toolkitPaths } from "../src/sim/toolkit";

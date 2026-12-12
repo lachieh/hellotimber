@@ -155,7 +155,7 @@ describe("the rendered audio", () => {
     }[];
   };
 
-  it("was rendered from this score (rerun `vp run @hellotimber/experiment-scatman-chimera#render` if not)", () => {
+  it("was rendered from this score (rerun `vp run @heywood.dev/experiment-scatman-chimera#render` if not)", () => {
     expect(render.plan).toBe(planHash(JSON.stringify(PLAN)));
   });
 

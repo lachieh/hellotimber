@@ -4,13 +4,13 @@
 // where the item's steps end (the level, or the list the item was chosen from). Captured: text
 // pages (DISPLAY TEXT), lists (SELECT ITEM); composed (UNVERIFIED, D4): the call confirm (SET UP
 // CALL never completes in the emulator), whose OK hands the number to `ToolkitDial`.
-import { LONG_PRESS_MS, type PhoneKey } from "@hellotimber/phone-core";
-import type { MessagePageModel, OptionsModel } from "@hellotimber/nokia-kit/ui/display/widgets";
+import { LONG_PRESS_MS, type PhoneKey } from "@heywood.dev/phone-core";
+import type { MessagePageModel, OptionsModel } from "@heywood.dev/nokia-kit/ui/display/widgets";
 import { messagePages } from "../messages/read";
-import { confirmQuery } from "@hellotimber/nokia-kit/ui/widgets/confirm";
-import type { Flow, Widget } from "@hellotimber/nokia-kit/ui/widgets/flow";
-import { interlude } from "@hellotimber/nokia-kit/ui/widgets/interlude";
-import { moveRows, openRows, type RowsCursor } from "@hellotimber/nokia-kit/ui/widgets/rows";
+import { confirmQuery } from "@heywood.dev/nokia-kit/ui/widgets/confirm";
+import type { Flow, Widget } from "@heywood.dev/nokia-kit/ui/widgets/flow";
+import { interlude } from "@heywood.dev/nokia-kit/ui/widgets/interlude";
+import { moveRows, openRows, type RowsCursor } from "@heywood.dev/nokia-kit/ui/widgets/rows";
 import {
   callConfirmLines,
   rowLabel,

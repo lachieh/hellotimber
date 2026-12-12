@@ -6,7 +6,7 @@ import {
   localGame,
   parseGamePackage,
   wasmGame,
-} from "@hellotimber/nokia-games-sdk";
+} from "@heywood.dev/nokia-games-sdk";
 import { describe, expect, it } from "vite-plus/test";
 import { splashFrames } from "../scripts/build.ts";
 import { DEFAULT_START, parseKeys, playSession, type SessionFrame } from "../scripts/session.ts";
@@ -17,7 +17,7 @@ import { SPLASH_FRAMES } from "../src/splash.generated.ts";
 const built = existsSync(DOOM_WASM_URL);
 const suite = built
   ? "the built module"
-  : "the built module (skipped: dist/doom.wasm is absent; run `vp run @hellotimber/nokia-doom#build`)";
+  : "the built module (skipped: dist/doom.wasm is absent; run `vp run @heywood.dev/nokia-doom#build`)";
 
 const FONTS = { game: GAME_DIGITS };
 /** Forward, a turn, two shots, forward again, a turn back, and use. */

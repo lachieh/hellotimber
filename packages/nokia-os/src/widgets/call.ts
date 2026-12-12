@@ -2,34 +2,34 @@
 // (`Call 1` or the name), the ringing screen, the blank redraws between them, the in-call keys
 // (Volume, DTMF digits, C's `End`/`Options`, Options), and how a call leaves the screen. One
 // widget follows one call of the phone's telephone; its frames come from the call's times.
-import type { PhoneKey } from "@hellotimber/phone-core";
+import type { PhoneKey } from "@heywood.dev/phone-core";
 import type {
   CallBody,
   CallModel,
   StandbyDrawModel,
   WidgetModel,
-} from "@hellotimber/nokia-kit/ui/display/widgets";
-import { Playback } from "@hellotimber/nokia-kit/ui/widgets/playback";
-import { timelineById, timelineByName } from "@hellotimber/nokia-kit/ui/timelines";
+} from "@heywood.dev/nokia-kit/ui/display/widgets";
+import { Playback } from "@heywood.dev/nokia-kit/ui/widgets/playback";
+import { timelineById, timelineByName } from "@heywood.dev/nokia-kit/ui/timelines";
 import {
   CALL_TIMINGS,
   type StockCall,
   type StockTelephone,
-} from "@hellotimber/phone-services/calls/telephone";
-import { appendDial, starCycle } from "@hellotimber/phone-services/calls/dial-string";
+} from "@heywood.dev/phone-services/calls/telephone";
+import { appendDial, starCycle } from "@heywood.dev/phone-services/calls/dial-string";
 import {
   earpieceWord,
   transmittedDtmfProgram,
   VOLUME_TONE_MS,
   volumeTopProgram,
-} from "@hellotimber/nokia-kit/system/call-sounds";
+} from "@heywood.dev/nokia-kit/system/call-sounds";
 import { DIAL_TIMINGS } from "./dial-entry";
-import type { StockSounder } from "@hellotimber/nokia-kit/system/sounder";
-import type { Flow, Widget } from "@hellotimber/nokia-kit/ui/widgets/flow";
-import { numberEntry } from "@hellotimber/nokia-kit/ui/widgets/number-entry";
-import { note } from "@hellotimber/nokia-kit/ui/widgets/note";
+import type { StockSounder } from "@heywood.dev/nokia-kit/system/sounder";
+import type { Flow, Widget } from "@heywood.dev/nokia-kit/ui/widgets/flow";
+import { numberEntry } from "@heywood.dev/nokia-kit/ui/widgets/number-entry";
+import { note } from "@heywood.dev/nokia-kit/ui/widgets/note";
 import { OptionListWidget } from "./option-list";
-import { placeholderWidget } from "@hellotimber/nokia-kit/ui/widgets/placeholder";
+import { placeholderWidget } from "@heywood.dev/nokia-kit/ui/widgets/placeholder";
 
 /**
  * Calling's dots: one, the number ≈100 ms later from the number entry (`dial/number-12` 81,

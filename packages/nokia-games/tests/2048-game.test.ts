@@ -11,7 +11,7 @@ import {
   type GameKey,
   type GameSession,
   type GameStart,
-} from "@hellotimber/nokia-games-sdk";
+} from "@heywood.dev/nokia-games-sdk";
 import { describe, expect, it } from "vite-plus/test";
 import { splashText } from "../scripts/record-replays";
 import { createState, start, type BoardSize, type State2048 } from "../src/2048/engine";

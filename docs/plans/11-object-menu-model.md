@@ -10,7 +10,7 @@
 ## Goal
 
 Replace the duplicated, stringly menu representation with one immutable object model
-owned by `@hellotimber/phone-core`. The same `PhoneMenu<WebMetadata>` object graph must
+owned by `@heywood.dev/phone-core`. The same `PhoneMenu<WebMetadata>` object graph must
 drive firmware navigation, URL resolution, sitemap generation, HTML panels, SEO metadata,
 and application launch.
 
@@ -617,7 +617,7 @@ values become unreadable.
       do not create one tiny file per class.
 - [x] Export the classes from the package barrel.
 - [x] Keep the old DTO machine compiling during this additive task; no adapter is public API.
-- [x] Run `mise exec -- vp run @hellotimber/phone-core#test`.
+- [x] Run `mise exec -- vp run @heywood.dev/phone-core#test`.
 - [x] Commit (landed by layer, see git log): `feat(phone-core): immutable object menu domain`.
 
 ### Task 4 - phone-core list sources and stable snapshots (TDD)
@@ -630,7 +630,7 @@ values become unreadable.
 - [x] Keep this task additive. Machine selection/snapshot behavior changes during the vertical
       cutover in Task 7, where old and new representations cannot drift.
 - [x] Do not add store subscriptions or browser concepts.
-- [x] Run `mise exec -- vp run @hellotimber/phone-core#test`.
+- [x] Run `mise exec -- vp run @heywood.dev/phone-core#test`.
 - [x] Commit (landed by layer, see git log): `feat(phone-core): stable object-backed list sources`.
 
 ### Task 5 - Application definitions, sessions, and lifecycle (TDD)
@@ -646,7 +646,7 @@ values become unreadable.
       Options behavior, character limits, and tests.
 - [x] Keep the existing machine/app registry operational in this additive task. Do not add a
       second public registry API; the vertical machine cutover is Task 7.
-- [x] Run `mise exec -- vp run @hellotimber/phone-core#test` and
+- [x] Run `mise exec -- vp run @heywood.dev/phone-core#test` and
       `mise exec -- vp run website#test`.
 - [x] Commit (landed by layer, see git log): `feat(phone-core): object application sessions and lifecycle`.
 

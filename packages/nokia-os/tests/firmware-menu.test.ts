@@ -5,19 +5,19 @@ import {
   SubmenuEntry,
   type MenuEntry,
   type Phone,
-} from "@hellotimber/phone-core";
-import { Framebuffer } from "@hellotimber/phone-screen";
+} from "@heywood.dev/phone-core";
+import { Framebuffer } from "@heywood.dev/phone-screen";
 import { describe, expect, it } from "vite-plus/test";
 import { LEVEL1 } from "../scripts/resource-inputs/13-foundation.ts";
-import { paintDottedBorder } from "@hellotimber/nokia-kit/ui/display/unsupported";
+import { paintDottedBorder } from "@heywood.dev/nokia-kit/ui/display/unsupported";
 import { placeholderOwner } from "../src/firmware/stock";
 import { STOCK_TREE, type StockTreeNode } from "../src/firmware/generated/stock-tree";
 import { createStockMenu } from "../src/firmware/menu";
 import { PlaceholderApplication } from "../src/firmware/placeholder";
 import { createMemorySettings, virginSettings } from "../src/firmware/settings";
 import { stockMenu } from "../src/index";
-import { STOCK_FONTS } from "@hellotimber/nokia-kit/ui/resources";
-import { StockFlowApplication } from "@hellotimber/nokia-kit/ui/widgets/flow";
+import { STOCK_FONTS } from "@heywood.dev/nokia-kit/ui/resources";
+import { StockFlowApplication } from "@heywood.dev/nokia-kit/ui/widgets/flow";
 import { expectFlowTimeline } from "./support/flow-rig.ts";
 import { loadGolden } from "./support/goldens.ts";
 

@@ -1,7 +1,7 @@
 // Paints the Snake II board from the engine's render model (plan 23 Task 8), with the pictures
 // cropped from the gameplay goldens (src/ui/resources). Geometry (H1): cell (x, y) has its top-left
 // pixel at (2 + 4x, 10 + 4y).
-import type { Framebuffer } from "@hellotimber/phone-screen";
+import type { Framebuffer } from "@heywood.dev/phone-screen";
 import { SNAKE_MAZES, SNAKE_SPRITES, type SnakeSpriteId } from "../../resources";
 
 /** A board cell: x 0..19, y 0..8. */

@@ -1,8 +1,8 @@
 // Plan 21: the clock's alerts, drawn in the standby layout (Task 0): the ladders, the clock and
 // its indicators kept, the operator line replaced by the alert's lines (and the reminder's
 // icon), the bell row below them, the soft key.
-import type { StandbyIndicators } from "@hellotimber/phone-core";
-import { textWidth, type Framebuffer } from "@hellotimber/phone-screen";
+import type { StandbyIndicators } from "@heywood.dev/phone-core";
+import { textWidth, type Framebuffer } from "@heywood.dev/phone-screen";
 import { STATUS_SPRITES, STOCK_FONTS, WIDGET_SPRITES, type StockSprite } from "../../resources";
 import { paintClock, paintClockIndicators } from "../clock-indicators";
 import { SOFTKEY_TOP } from "../standby";

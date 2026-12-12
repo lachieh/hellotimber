@@ -36,7 +36,7 @@ and proposed contracts remain as context; 18d owns their unfinished picture/card
 
 ## Original scope (picture work now in 18d)
 
-Give `@hellotimber/nokia-os` the remaining stock v6.39 Messages content and Chat, pixel- and
+Give `@heywood.dev/nokia-os` the remaining stock v6.39 Messages content and Chat, pixel- and
 timing-faithful to the captures:
 
 - **Templates** (2-5) and **Smileys** (2-6): the lists, reading, Edit and Erase, the `(empty)`
@@ -316,7 +316,7 @@ arrivals inside nokia-os). Nothing under `$REF` is read by tests.
 
 Task 1 writes these into `VISION.md`.
 
-### `@hellotimber/nokia-os` (additive)
+### `@heywood.dev/nokia-os` (additive)
 
 ```ts
 /** Plan 18c: a picture message's picture: 28 rows of 72 characters, `#` = ink, `.` = blank. */
@@ -475,7 +475,7 @@ owners; this plan documents the required changes without assigning 18c workers t
 | 17                                         | Profile-specific gallery captures need profile selection/alias behaviour. Test direct Personalise leaves independently while waiting; do not change Profiles.                                                                                                                                                                                                                       |
 
 `regenerate` is a Vite+ task defined in `packages/nokia-os/vite.config.ts`. Use
-`mise exec -- vp run @hellotimber/nokia-os#regenerate` for shared generated resources.
+`mise exec -- vp run @heywood.dev/nokia-os#regenerate` for shared generated resources.
 No package build script or new dependencies are required.
 
 ## Conventions for every task
@@ -483,7 +483,7 @@ No package build script or new dependencies are required.
 - Paths below are under `packages/nokia-os/` unless they begin `docs/` or `VISION.md`.
 - TDD: write and run the failing behaviour test before implementation; import APIs from
   `vite-plus/test`. Unit tests use invented inputs; acceptance uses independently captured pixels.
-- Every implementation task runs `mise exec -- vp run @hellotimber/nokia-os#test` and
+- Every implementation task runs `mise exec -- vp run @heywood.dev/nokia-os#test` and
   `mise exec -- vp check --fix` before its commit. Closeout also runs all workspace tests and
   the website build. Never claim a pending golden is verified.
 - Run `mise exec -- vp fmt <explicit files>` twice until stable. Stage explicit owned paths;
@@ -648,7 +648,7 @@ topics-factory, service) wrote 82 recordings and 919 images (333 distinct) under
       `acceptancePlan({ plan: "18c", scenarios, knownGaps, timeoutsMs })` once, no other tests.
       Assert groups as Tasks 5-9 add their independently driven scenarios. No todo/guard shim.
 - [x] Preserve older indexes/covers. A pending golden remains in its original owner index.
-- [x] Run twice: `mise exec -- vp run @hellotimber/nokia-os#import-captures /Volumes/SSD/Projects/lachieh/hellotimber/nokia-3310`. Compare byte manifests before/after the
+- [x] Run twice: `mise exec -- vp run @heywood.dev/nokia-os#import-captures /Volumes/SSD/Projects/lachieh/hellotimber/nokia-3310`. Compare byte manifests before/after the
       second run; scope output changes to this plan plus explicit owner status registrations.
 - [x] Verify: package test and manual `vp check --fix`. Report fixture/image/byte counts.
 - [x] Commit: `feat(nokia-os): import Chat and Messages content captures (plan 18c)`.
@@ -682,7 +682,7 @@ resource-provider and `src/resources/index.ts` registrations (one line each).
   receive real viewer scenarios before becoming asserted.
 - Transferred to plan 18d (blocked with Task 7): emit measured arrival/send timings with sample count and spread. Use plan 16's sound
   format/comparison rather than asserting WAV synthesis. Reuse existing sound programs.
-- [x] Run twice: `mise exec -- vp run @hellotimber/nokia-os#regenerate` (owner registers
+- [x] Run twice: `mise exec -- vp run @heywood.dev/nokia-os#regenerate` (owner registers
       the provider); prove idempotence and freshness. Verify package test and manual `vp check --fix`.
 - [x] Commit: `feat(nokia-os): derive Messages content resources from goldens`.
 
@@ -825,7 +825,7 @@ if not already present and owned topic/service-command placeholder removals.
       not missing implementation. Any required pending task prevents `done` status.
       Pending on 18c elsewhere: `tree/02-messages/2-4.leaf` (14), six `sound/note/*` (16),
       `composer/send-ok` (27); on 19: `menu/03-chat.sub` (13).
-- [x] Run `mise exec -- vp run @hellotimber/nokia-os#test`,
+- [x] Run `mise exec -- vp run @heywood.dev/nokia-os#test`,
       `mise exec -- vp run -r test`, `mise exec -- vp check --fix`; report totals and runtime.
 - [x] Commit: folded into the Task 9 and merge commits (no further test change).
 
@@ -841,7 +841,7 @@ if not already present and owned topic/service-command placeholder removals.
       `demo/panels/chat-and-content.ts`: the Chat partner on the messages panel's network
       (exported from `messages.ts`); Factory settings is the storage panel's. Picture/card
       controls wait for Tasks 6/7.
-- [x] Run `mise exec -- vp run @hellotimber/nokia-os#demo`; drive real keypad paths in the
+- [x] Run `mise exec -- vp run @heywood.dev/nokia-os#demo`; drive real keypad paths in the
       collaborative preview (status, open, navigate, snapshot). Existing repository
       `agent-browser` workflow is a fallback when selected by the coordinator. Capture proof of
       factory Templates Read/insertion, picture receipt/View/Save/Forward, T9 Chat reply and

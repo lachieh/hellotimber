@@ -2,7 +2,7 @@
 // Durations are the generated widget timelines' (plan 25's resource registration); windows and
 // leads are checked against the goldens they come from.
 import { describe, expect, it } from "vite-plus/test";
-import type { PhoneKey } from "@hellotimber/phone-core";
+import type { PhoneKey } from "@heywood.dev/phone-core";
 import {
   KEYGUARD_HINT_LEAD_MS,
   KEYGUARD_HINT_SCROLL_LEAD_MS,
@@ -13,8 +13,8 @@ import {
   KeyguardEngine,
   type KeyguardCalls,
   type KeyguardOutcome,
-} from "@hellotimber/nokia-kit/system/keyguard";
-import { timelineByName } from "@hellotimber/nokia-kit/ui/timelines";
+} from "@heywood.dev/nokia-kit/system/keyguard";
+import { timelineByName } from "@heywood.dev/nokia-kit/ui/timelines";
 import { findGoldenImage } from "../scripts/golden-format.ts";
 import { loadGolden } from "./support/goldens.ts";
 

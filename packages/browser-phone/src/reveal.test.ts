@@ -1,4 +1,4 @@
-import { wipeLine } from "@hellotimber/phone-3d/sketch";
+import { wipeLine } from "@heywood.dev/phone-3d/sketch";
 import { describe, expect, it } from "vite-plus/test";
 import { parseTimelineConfig } from "dialkit/timeline";
 import { DRAWN, REVEAL, REVEALED, revealAt, revealFrame, WIPE_MS } from "./reveal";

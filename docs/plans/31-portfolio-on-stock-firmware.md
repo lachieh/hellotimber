@@ -21,7 +21,7 @@ firmware's screens. The fix is to run the stock firmware itself.
 
 ## Goal
 
-The website runs `createStockPhone` from `@hellotimber/nokia-os`, and the portfolio lives inside
+The website runs `createStockPhone` from `@heywood.dev/nokia-os`, and the portfolio lives inside
 the stock v6.39 features, as Lachlan decided (2026-10-15):
 
 > "I want it as close to the original as possible. All of the portfolio content should go inside
@@ -198,7 +198,7 @@ question 7). Without plan 21 Task 11 the "now" items become one more SIM SMS (`N
 | Tick loop      | `requestAnimationFrame` → `phone.tick(Math.floor(performance.now()))`, the sound port's `phoneNow` set first; a hidden tab catches up on its next frame                                                                                                                                                                                                                                                                                               |
 | Power-on       | at first construction: power down, up 1000 ms later (the nokia-os README's sequence); deep links retarget the boot as today                                                                                                                                                                                                                                                                                                                           |
 | Reduced motion | `boot: "skip"` (no self-test, hands or welcome note; a security-code gate still runs)                                                                                                                                                                                                                                                                                                                                                                 |
-| T9             | `import("@hellotimber/nokia-os/t9-english")` starts with the stage; the phone is created when it resolves, or without T9 if it fails (Open question 12)                                                                                                                                                                                                                                                                                               |
+| T9             | `import("@heywood.dev/nokia-os/t9-english")` starts with the stage; the phone is created when it resolves, or without T9 if it fails (Open question 12)                                                                                                                                                                                                                                                                                               |
 | IMEI           | `imei.ts`: `__BUILD_HASH__` → 14 digits (`35` + 12 from the hash) + the Luhn digit                                                                                                                                                                                                                                                                                                                                                                    |
 | Screen mirror  | `ScreenMirror` renders `describeStockScreen(snapshot.screen)` (plan 30 D11); `screen-text.ts` is deleted                                                                                                                                                                                                                                                                                                                                              |
 | Screensaver    | the website's idle screensaver and `*#06#` funnel are deleted (the firmware has `*#06#`; its screen saver is plan 18c's gallery, out of scope)                                                                                                                                                                                                                                                                                                        |
@@ -272,9 +272,9 @@ says "No service" with links, and steers the handset to `menu/sim-services` as V
 | Chat                                                                            | plan 18c (Chat)   | `/menu/chat` shows the stock placeholder; its panel is `noindex` and points to Write messages    |
 | Sender names                                                                    | plan 30 Task 5    | the Inbox shows Lachlan's number; the content's first SMS signs off `- Lachlan`                  |
 
-**D18 - The website stops depending on `@hellotimber/snake` and phone-screen's layouts
-(dependency rule).** `website/package.json` gains `@hellotimber/nokia-os` and drops
-`@hellotimber/snake`; AGENTS.md's rule becomes `website ──▶ nokia-os, phone-core (types and
+**D18 - The website stops depending on `@heywood.dev/snake` and phone-screen's layouts
+(dependency rule).** `website/package.json` gains `@heywood.dev/nokia-os` and drops
+`@heywood.dev/snake`; AGENTS.md's rule becomes `website ──▶ nokia-os, phone-core (types and
 router bridge), phone-screen (renderer), phone-3d`; `vite.config.ts` adds nokia-os to
 `ssr.noExternal` and drops snake. phone-core's website-only text entry and phone-screen's
 website-only layouts are deleted where nothing else uses them (Task 8); the snake package stays
@@ -334,7 +334,7 @@ New: `network.test.ts`, `threads.test.ts`, `stock-sound.test.ts`, `host-clock.te
   `git commit --no-verify -m "<message>" -- <paths>`. Never `git add -A`/`git add .`, never
   `git stash`. Never stage `TODOS.md`. Never edit `website/src/routeTree.gen.ts` or
   `pnpm-lock.yaml` by hand (`mise exec -- vp install` updates the lock).
-- No dependency beyond `@hellotimber/nokia-os` (a workspace package).
+- No dependency beyond `@heywood.dev/nokia-os` (a workspace package).
 - Never deploy. Task 9 prepares a deploy for Lachlan's approval.
 - Parallelism (max 3 concurrent agents): Task 0, then 1. Then lanes A (2 → 5), B (3) and C (4).
   Task 6 needs 2-5; Tasks 7 and 8 need 6 and may run together; Task 9 needs 7 and 8.
@@ -364,7 +364,7 @@ New: `network.test.ts`, `threads.test.ts`, `stock-sound.test.ts`, `host-clock.te
 
 **Files:** `website/src/content/{people,links,sim-messages,toolkit,now,sim,routes}.ts` (new),
 `website/src/content/{site,clock}.ts` (kept), `website/src/content/index.ts` (new exports),
-`website/package.json` (`@hellotimber/nokia-os`), `pnpm-lock.yaml` (by `vp install`),
+`website/package.json` (`@heywood.dev/nokia-os`), `pnpm-lock.yaml` (by `vp install`),
 `website/tests/{sim-content,people}.test.ts` (new). The old modules and their tests stay until
 Task 6 (they still feed `siteMenu`).
 
@@ -431,7 +431,7 @@ filled here), `website/tests/stock-routes.test.ts` (new).
 `website/src/components/{ScreenMirror,SoundToggle}.tsx`, `website/src/settings.ts`, `website/src/seo.ts`,
 `website/src/routes/{_phone.tsx,_phone/$.tsx,_phone/index.tsx,sitemap[.]xml.ts}`,
 `website/src/panels/{registry,GenericPanel}.tsx`, `website/vite.config.ts`, `website/package.json`
-(drop `@hellotimber/snake`); deletions:
+(drop `@heywood.dev/snake`); deletions:
 `website/src/content/{menu,phonebook,contacts,chat,call-register,divert,profiles,reminders,messages}.ts`
 (what Task 2 superseded; `types.ts` keeps `SiteMeta` only), `website/src/phone/{phone.ts,applications/**,site-tree.ts,screen-text.ts,pixel-art.ts,tones.ts,composer.ts,audio.ts,notice-binding.ts}`,
 `website/src/messages/store.ts`, every bespoke panel (Task 7 writes the new ones); the test files

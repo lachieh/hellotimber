@@ -1,15 +1,15 @@
 // Plan 19 Task 6: the name list's painters against their goldens (literal models), and the
 // widget in a flow.
-import { rowsWindowTop, type PhoneKey } from "@hellotimber/phone-core";
-import { Framebuffer } from "@hellotimber/phone-screen";
+import { rowsWindowTop, type PhoneKey } from "@heywood.dev/phone-core";
+import { Framebuffer } from "@heywood.dev/phone-screen";
 import { describe, expect, it } from "vite-plus/test";
 import { PHONE_BOOK_SIMS } from "../scripts/capture-sets/19-phone-book.ts";
-import { paintWidget, type WidgetModel } from "@hellotimber/nokia-kit/ui/display/widgets";
+import { paintWidget, type WidgetModel } from "@heywood.dev/nokia-kit/ui/display/widgets";
 import {
   shownName,
   sortEntries,
   type PhoneBookEntry,
-} from "@hellotimber/phone-services/phone-book/entries";
+} from "@heywood.dev/phone-services/phone-book/entries";
 import { nameList, type NameListView } from "../src/widgets/name-list";
 import { flowRig } from "./support/flow-rig.ts";
 import { lcdMismatch } from "./support/golden.ts";

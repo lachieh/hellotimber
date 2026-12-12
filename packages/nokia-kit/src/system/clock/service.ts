@@ -1,8 +1,8 @@
 // The phone's clock (plan 21): phone time over the host clock plus a stored offset (D1), the
 // standby clock reader (D10), and minute edges (D2), observed on kernel ticks. Alerts, the
 // countdown and the stopwatch are added by their own modules over this service.
-import type { StandbyIndicators } from "@hellotimber/phone-core";
-import type { EepromRecord, RecordStore } from "@hellotimber/phone-services/storage";
+import type { StandbyIndicators } from "@heywood.dev/phone-core";
+import type { EepromRecord, RecordStore } from "@heywood.dev/phone-services/storage";
 import type { StockPorts } from "../ports";
 import type { StockSettings } from "../settings";
 import { StockAlerts } from "./alerts";

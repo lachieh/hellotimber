@@ -1,4 +1,4 @@
-import { sdk, type GameDefinition, type GameFactory } from "@hellotimber/nokia-games-sdk";
+import { sdk, type GameDefinition, type GameFactory } from "@heywood.dev/nokia-games-sdk";
 import package2048 from "../examples/2048.nokia-game.json" with { type: "json" };
 import packageDot from "../examples/dot.nokia-game.json" with { type: "json" };
 import { factory2048 as factory } from "./2048/user";

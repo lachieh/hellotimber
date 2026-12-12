@@ -1,5 +1,5 @@
 {
-  "name": "@hellotimber/experiment-scatman",
+  "name": "@heywood.dev/experiment-scatman",
   "version": "0.0.0",
   "private": true,
   "type": "module",
@@ -13,12 +13,12 @@
     "render": "node scripts/render.ts"
   },
   "dependencies": {
-    "@hellotimber/experiments": "workspace:*",
-    "@hellotimber/nokia-kit": "workspace:*",
-    "@hellotimber/nokia-os": "workspace:*",
-    "@hellotimber/phone-3d": "workspace:*",
-    "@hellotimber/phone-screen": "workspace:*",
-    "@hellotimber/ui": "workspace:*",
+    "@heywood.dev/experiments": "workspace:*",
+    "@heywood.dev/nokia-kit": "workspace:*",
+    "@heywood.dev/nokia-os": "workspace:*",
+    "@heywood.dev/phone-3d": "workspace:*",
+    "@heywood.dev/phone-screen": "workspace:*",
+    "@heywood.dev/ui": "workspace:*",
     "@react-three/fiber": "catalog:",
     "@stylexjs/stylex": "catalog:",
     "lucide-react": "^0.545.0"
@@ -36,7 +36,7 @@
     "react": "catalog:",
     "three": "catalog:"
   },
-  "hellotimber": {
+  "heywood.dev": {
     "experiment": true
   }
 }

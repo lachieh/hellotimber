@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import type { KeyEvent, PhoneKey, PhoneSnapshot, ScreenModel } from "@hellotimber/phone-core";
+import type { KeyEvent, PhoneKey, PhoneSnapshot, ScreenModel } from "@heywood.dev/phone-core";
 import { describe, expect, it } from "vite-plus/test";
 import { attachKeyboard, phoneKeyForKeyboardKey } from "./keyboard";
 

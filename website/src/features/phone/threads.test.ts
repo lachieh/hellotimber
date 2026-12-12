@@ -1,5 +1,5 @@
 import { expect, it } from "vite-plus/test";
-import { createMemoryStorage } from "@hellotimber/nokia-os";
+import { createMemoryStorage } from "@heywood.dev/nokia-os";
 import { createThreads } from "./threads";
 
 it("persists only the last twelve turns and isolates SIMs and numbers", () => {

@@ -2,8 +2,8 @@
 // engine at the level's captured period (D2, D6), runs the grace and the death blink, stamps the
 // engine's cues with the kernel time (D8), suspends to the game menu on Navi or C (H15, D10) and
 // ends in the game-over screen (D13), writing a new top score (D9).
-import type { PhoneKey } from "@hellotimber/phone-core";
-import type { SnakeModel } from "@hellotimber/nokia-kit/ui/display/widgets";
+import type { PhoneKey } from "@heywood.dev/phone-core";
+import type { SnakeModel } from "@heywood.dev/nokia-kit/ui/display/widgets";
 import type { StockGames } from "../firmware/features/games";
 import type { StockSettings } from "../firmware/settings";
 import { SNAKE_LEVEL } from "../firmware/snake-level";
@@ -13,8 +13,8 @@ import {
   snakeKey,
   snakeRender,
   stepSnake,
-} from "@hellotimber/nokia-kit/apps/games/snake/engine";
-import type { SnakeState } from "@hellotimber/nokia-kit/apps/games/snake/model";
+} from "@heywood.dev/nokia-kit/apps/games/snake/engine";
+import type { SnakeState } from "@heywood.dev/nokia-kit/apps/games/snake/model";
 import {
   GAME_CUES,
   SNAKE_DEATH_STEPS,
@@ -22,8 +22,8 @@ import {
   SNAKE_GRACE_MS,
   SNAKE_PERIODS,
   SNAKE_TOP_SCORE_MS,
-} from "@hellotimber/nokia-kit/ui/resources";
-import type { Flow, Widget } from "@hellotimber/nokia-kit/ui/widgets/flow";
+} from "@heywood.dev/nokia-kit/ui/resources";
+import type { Flow, Widget } from "@heywood.dev/nokia-kit/ui/widgets/flow";
 import { gameOver } from "./game-over";
 
 /** The settings Snake II reads and writes. */

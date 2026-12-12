@@ -1,12 +1,12 @@
 import { it, expect } from "vite-plus/test";
-import { Framebuffer } from "@hellotimber/phone-screen";
+import { Framebuffer } from "@heywood.dev/phone-screen";
 import {
   newSpaceImpactGame,
   spaceImpactKey,
   spaceImpactRender,
   stepSpaceImpact,
-} from "@hellotimber/nokia-kit/apps/games/space-impact/engine";
-import { paintSpaceImpact } from "@hellotimber/nokia-kit/ui/display/widgets/space-impact";
+} from "@heywood.dev/nokia-kit/apps/games/space-impact/engine";
+import { paintSpaceImpact } from "@heywood.dev/nokia-kit/ui/display/widgets/space-impact";
 import { observedSpaceImpactInput } from "../scripts/space-impact-delivery";
 import { deliverSpaceImpactEvent } from "./support/space-impact-replay";
 import { goldenImage, loadGolden } from "./support/goldens";

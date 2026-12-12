@@ -3,7 +3,7 @@
 // the Snake II engine's callers do. The widget decides when a key is a tap or a hold (`#` acts on
 // its release, digits on their press; holds are timed with TEXT_TIMINGS) and calls `textKey` or
 // `textHold`; every rule below cites the Task 0 capture it reproduces.
-import type { PhoneKey } from "@hellotimber/phone-core";
+import type { PhoneKey } from "@heywood.dev/phone-core";
 import { TEXT_TIMINGS } from "../resources";
 import { isTextKey, MULTITAP_KEYS, type TextKey } from "./keys";
 import type { T9Composing } from "./t9/engine";

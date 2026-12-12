@@ -1,5 +1,5 @@
 {
-  "name": "@hellotimber/phone-screen",
+  "name": "@heywood.dev/phone-screen",
   "version": "0.0.0",
   "private": true,
   "type": "module",
@@ -11,7 +11,7 @@
     "test": "vp test run"
   },
   "devDependencies": {
-    "@hellotimber/phone-core": "workspace:*",
+    "@heywood.dev/phone-core": "workspace:*",
     "jsdom": "^28",
     "typescript": "catalog:",
     "vite-plus": "catalog:"

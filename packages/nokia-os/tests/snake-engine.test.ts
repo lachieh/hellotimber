@@ -1,6 +1,6 @@
 // The Snake II engine (plan 23 Tasks 6-7): rules on hand-built states (H1-H11, H16). Each rule
 // was confirmed by Task 0's captures; the trace tests replay the recorded games.
-import type { PhoneKey } from "@hellotimber/phone-core";
+import type { PhoneKey } from "@heywood.dev/phone-core";
 import { describe, expect, it } from "vite-plus/test";
 import {
   blinkSnake,
@@ -9,8 +9,8 @@ import {
   snakeRender,
   stepSnake,
   type SnakeStep,
-} from "@hellotimber/nokia-kit/apps/games/snake/engine";
-import type { Heading, Segment, SnakeState } from "@hellotimber/nokia-kit/apps/games/snake/model";
+} from "@heywood.dev/nokia-kit/apps/games/snake/engine";
+import type { Heading, Segment, SnakeState } from "@heywood.dev/nokia-kit/apps/games/snake/model";
 import { replayBoards, SNAKE_TRACES } from "./support/game";
 
 /** A game at 10:10's seed (first food (14, 8)) with the given overrides. */

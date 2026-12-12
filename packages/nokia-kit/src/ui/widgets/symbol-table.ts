@@ -2,7 +2,7 @@
 // through its 31 cells, each wrapping (`text/symbols-down`, `-up`); Use inserts the selected
 // symbol into the entry below and closes the table, C closes it without inserting
 // (`text/symbols-use-*`, `-c`).
-import type { PhoneKey } from "@hellotimber/phone-core";
+import type { PhoneKey } from "@heywood.dev/phone-core";
 import type { SymbolsModel } from "../display/widgets";
 import { SYMBOLS } from "../text/keys";
 import type { Flow, Widget } from "./flow";

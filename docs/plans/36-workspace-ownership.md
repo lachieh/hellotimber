@@ -15,7 +15,7 @@ Delete the unpublished redirects at `/now`, `/snake` and `/work`.
 
 ## Phase 2 — Metadata and XML
 
-- [x] Add `@hellotimber/seo` with source exports and standalone tests. `head.ts` uses TanStack's
+- [x] Add `@heywood.dev/seo` with source exports and standalone tests. `head.ts` uses TanStack's
       meta, link and script types through a type-only peer/dev dependency. `open-graph.ts` builds
       Open Graph and article tags. `json-ld.ts` serializes `WithContext<T>` from the catalogued
       `schema-dts` dependency. `sitemap.ts` and `feed.ts` render XML from generic entries.
@@ -27,7 +27,7 @@ Delete the unpublished redirects at `/now`, `/snake` and `/work`.
 
 ## Phase 3 — Shared UI
 
-- [x] Rename `instrument-ui` to `@hellotimber/ui`. Move the existing controls under
+- [x] Rename `instrument-ui` to `@heywood.dev/ui`. Move the existing controls under
       `src/controls/` and keep `src/mount.tsx`. Update the website and all four experiment manifests
       and imports.
 - [x] Put palette, font, rhythm and focus under `src/tokens/`. Move Choices, SoundSwitch and Kbd

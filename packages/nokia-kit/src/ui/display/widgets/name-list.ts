@@ -1,6 +1,6 @@
 // The phone book's name list in its three views, the Assign tone page and Service Nos. (plan 19
 // D6, S3; measured on `phone-book/view-*`, `tone-pages`, `service-scroll`).
-import { textWidth, type Framebuffer, type PixelFont } from "@hellotimber/phone-screen";
+import { textWidth, type Framebuffer, type PixelFont } from "@heywood.dev/phone-screen";
 import { STOCK_FONTS, WIDGET_SPRITES } from "../../resources";
 import { paintRail } from "../rail";
 import { paintRows } from "../list-rows";

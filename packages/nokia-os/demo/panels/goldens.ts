@@ -1,7 +1,7 @@
 // Dev only: the committed goldens over the phone's LCD (an overlay or a pixel difference), to
 // compare the stock painter with the firmware's captures.
-import type { ScreenModel } from "@hellotimber/phone-core";
-import { Framebuffer } from "@hellotimber/phone-screen";
+import type { ScreenModel } from "@heywood.dev/phone-core";
+import { Framebuffer } from "@heywood.dev/phone-screen";
 import {
   LCD_HEIGHT,
   LCD_WIDTH,

@@ -1,6 +1,6 @@
 // Builds the T9 English dictionary (plan 18b D2, D3) from the open word-frequency list:
 //
-//   mise exec -- vp run @hellotimber/nokia-os#build-t9-dictionary <path-or-url>
+//   mise exec -- vp run @heywood.dev/nokia-os#build-t9-dictionary <path-or-url>
 //
 // The input is IlyaSemenov/wikipedia-word-frequency's `results/enwiki-2023-04-13.txt` at the
 // pinned commit (word, space, count per line, descending count; MIT). The script checks its

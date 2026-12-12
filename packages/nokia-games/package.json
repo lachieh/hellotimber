@@ -1,5 +1,5 @@
 {
-  "name": "@hellotimber/nokia-games",
+  "name": "@heywood.dev/nokia-games",
   "version": "0.0.0",
   "private": true,
   "type": "module",
@@ -15,7 +15,7 @@
     "export-packages": "node --import ./scripts/resolve-sources.ts scripts/export-packages.ts"
   },
   "dependencies": {
-    "@hellotimber/nokia-games-sdk": "workspace:*"
+    "@heywood.dev/nokia-games-sdk": "workspace:*"
   },
   "devDependencies": {
     "@types/node": "catalog:",

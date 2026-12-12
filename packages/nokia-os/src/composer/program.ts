@@ -7,9 +7,9 @@ import {
   COMPOSER_SOUND,
   RINGING_TONES,
   VOLUME_RULE,
-} from "@hellotimber/nokia-kit/ui/resources";
-import type { SoundProgram, SoundStep } from "@hellotimber/nokia-kit/ui/sound/program";
-import type { ComposerTone } from "@hellotimber/phone-services/messaging/ringtone";
+} from "@heywood.dev/nokia-kit/ui/resources";
+import type { SoundProgram, SoundStep } from "@heywood.dev/nokia-kit/ui/sound/program";
+import type { ComposerTone } from "@heywood.dev/phone-services/messaging/ringtone";
 import { NOTE_PITCHES, type ComposerToken } from "./notation";
 
 export type { ComposerTone };
