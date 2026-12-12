@@ -13,7 +13,8 @@ import { usePhone, type PhoneHandle } from "./phone-handle";
 
 const styles = stylex.create({
   lcd: { width: "100%" },
-  dividerContainer: { containerType: "inline-size" },
+  // Room for the divider's 2px past the bezel, which a gallery's scrolling track would clip.
+  dividerContainer: { containerType: "inline-size", paddingBlock: "2px" },
   pane: {
     position: "relative",
     width: "calc(100% - 1rem)",
@@ -30,10 +31,11 @@ const styles = stylex.create({
   pixels: { position: "relative" },
   divider: (left: string) => ({
     position: "absolute",
-    // The pane's 4% padding is 4cqi of the LCD; the line runs 2px past the screen's edges.
-    insetBlock: "calc(-4cqi - 2px)",
+    // Past the pane's 4% padding (4cqi of the LCD) and its 0.5rem bezel, then 2px more.
+    insetBlock: "calc(-4cqi - 0.5rem - 2px)",
     left,
-    width: "1px",
+    width: "3px",
+    marginLeft: "-1px",
     backgroundColor: color.signal,
     pointerEvents: "none",
     zIndex: 1,
