@@ -53,3 +53,9 @@ tmp/
 
 # Local homepage status
 .data/
+
+# Local tool state: pnpm's store, mise's lockfiles and Impeccable's hook cache
+.pnpm-store/
+.config/mise.lock
+.config/mise/
+**/.impeccable/hook.cache.json
