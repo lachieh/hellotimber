@@ -1,5 +1,7 @@
 import { useServerFn } from "@tanstack/react-start";
 import { useEffect, useState } from "react";
+import { setHomeBattery } from "../../phone/home-runtime";
+import { batteryBars } from "./battery";
 import { getLiveStats, type LiveStats } from "./functions";
 
 const MINUTE = 60_000;
@@ -54,6 +56,12 @@ export function useLiveStats(initial: LiveStats) {
       document.removeEventListener("visibilitychange", visibilityChanged);
     };
   }, [refresh]);
+
+  // The homepage phone's battery ladder follows the same reading as the spread's Battery row.
+  const level = stats.battery?.value.level;
+  useEffect(() => {
+    if (level !== undefined) setHomeBattery(batteryBars(level));
+  }, [level]);
 
   return stats;
 }

@@ -15,13 +15,16 @@ vi.mock("@hellotimber/nokia-kit/t9-english", async () => {
   const { createT9Dictionary } = await import("@hellotimber/nokia-os");
   return { englishT9: createT9Dictionary("english", "#0\nhello\nworld") };
 });
+const lcd = vi.hoisted(() => ({
+  render: vi.fn(),
+  paint: undefined as undefined | ((fb: unknown, screen: unknown) => void),
+}));
 vi.mock("@hellotimber/phone-screen", async (original) => ({
   ...(await original<typeof import("@hellotimber/phone-screen")>()),
-  createScreenRenderer: () => ({
-    canvas: document.createElement("canvas"),
-    version: 0,
-    render() {},
-  }),
+  createScreenRenderer: ({ paint }: { paint: (fb: unknown, screen: unknown) => void }) => {
+    lcd.paint = paint;
+    return { canvas: document.createElement("canvas"), version: 0, render: lcd.render };
+  },
 }));
 const { loadSiteGames } = vi.hoisted(() => ({
   loadSiteGames: vi.fn(async (_add: (game: unknown) => void) => {}),
@@ -81,6 +84,46 @@ it("creates one homepage runtime on its own EEPROM, with the personas' SIM and r
   expect(audioStart).not.toHaveBeenCalled();
   runtime.input("navi", "down");
   expect(audioStart).toHaveBeenCalledOnce();
+});
+
+it("reads the battery bars the site sets on every tick and repaints the standby ladder", async () => {
+  vi.stubGlobal("__BUILD_HASH__", "test");
+  vi.stubGlobal("requestAnimationFrame", vi.fn());
+  vi.stubGlobal("fetch", vi.fn());
+  vi.stubGlobal("matchMedia", () => ({ matches: true }));
+  vi.stubGlobal("requestIdleCallback", vi.fn());
+  const { Framebuffer } = await import("@hellotimber/phone-screen");
+  // A fresh document: the first test left its runtime in the menu.
+  vi.resetModules();
+  const { loadHomeRuntime, setHomeBattery } = await import("./home-runtime");
+  const { phone } = await loadHomeRuntime();
+  const painted = (screen: unknown) => {
+    const fb = new Framebuffer();
+    lcd.paint!(fb, screen);
+    // The battery ladder's bars are the rightmost column of the LCD.
+    let lit = 0;
+    for (let y = 0; y < 48; y++) lit += fb.getPixel(83, y);
+    return lit;
+  };
+  const renderedLevels = () =>
+    lcd.render.mock.calls.map(([screen]) => (screen as { battery?: number }).battery);
+  let now = performance.now() + 10_000;
+
+  expect(phone.screen).toMatchObject({ kind: "standby", battery: 4 });
+  const full = painted(phone.screen);
+  lcd.render.mockClear();
+  setHomeBattery(2);
+  phone.tick((now += 1000));
+  expect(renderedLevels().at(-1)).toBe(2);
+  expect(painted(phone.screen)).toBeLessThan(full);
+  setHomeBattery(0);
+  phone.tick((now += 1000));
+  expect(renderedLevels().at(-1)).toBe(0);
+  expect(painted(phone.screen)).toBeLessThan(full);
+  setHomeBattery(4);
+  phone.tick((now += 1000));
+  expect(renderedLevels().at(-1)).toBe(4);
+  expect(painted(phone.screen)).toBe(full);
 });
 
 it("boots the first time in a tab and starts on standby after a reload", async () => {

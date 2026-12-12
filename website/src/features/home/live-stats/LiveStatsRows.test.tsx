@@ -7,8 +7,12 @@ import type { LiveStats } from "./functions";
 import { LiveStatsRows } from "./LiveStatsRows";
 import { useLiveStats } from "./use-live-stats";
 
-const refresh = vi.hoisted(() => vi.fn());
+const { refresh, setHomeBattery } = vi.hoisted(() => ({
+  refresh: vi.fn(),
+  setHomeBattery: vi.fn(),
+}));
 vi.mock("./functions", () => ({ getLiveStats: refresh }));
+vi.mock("../../phone/home-runtime", () => ({ setHomeBattery }));
 vi.mock("@tanstack/react-start", () => ({
   useServerFn: (fn: unknown) => fn,
 }));
@@ -124,4 +128,30 @@ it("server-renders the read time with a cached time zone and hydrates before tic
   } finally {
     container.remove();
   }
+});
+
+it("sets the homepage phone's battery bars from the server's reading and each refresh, never without one", async () => {
+  vi.useFakeTimers();
+  vi.spyOn(document, "hidden", "get").mockReturnValue(false);
+  function Phone({ initial }: { initial: LiveStats }) {
+    useLiveStats(initial);
+    return null;
+  }
+  render(<Phone initial={publicRows} />);
+  expect(setHomeBattery).not.toHaveBeenCalled();
+  cleanup();
+
+  const at = (level: number): LiveStats => ({
+    ...publicRows,
+    battery: { value: { level, charging: false }, updatedAt },
+  });
+  render(<Phone initial={at(30)} />);
+  expect(setHomeBattery.mock.calls).toEqual([[2]]);
+  refresh.mockResolvedValue(at(82));
+  await act(() => vi.advanceTimersByTimeAsync(60_000));
+  expect(setHomeBattery.mock.calls).toEqual([[2], [4]]);
+  // A refresh without a battery reading keeps the last one.
+  refresh.mockResolvedValue(publicRows);
+  await act(() => vi.advanceTimersByTimeAsync(60_000));
+  expect(setHomeBattery.mock.calls).toEqual([[2], [4]]);
 });

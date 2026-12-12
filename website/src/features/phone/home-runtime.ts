@@ -4,6 +4,7 @@ import { sitePath, type SiteLink } from "../shell/links";
 import { PEOPLE } from "../about/people";
 import type { LinkTarget, SectionId } from "../sections/section";
 import { hostClock, hostDate } from "@hellotimber/browser-phone/host-clock";
+import type { StatusLevel } from "@hellotimber/phone-core";
 import { imeiForHash } from "@hellotimber/browser-phone/imei";
 import { createPortfolioNetwork } from "./network";
 import {
@@ -43,6 +44,14 @@ export function openLink(target: LinkTarget): void {
   for (const listener of Array.from(siteLinkListeners)) listener(target.page);
 }
 
+/** The standby battery ladder's bars, read by the phone on every tick. Full until the site knows. */
+let batteryLevel: StatusLevel = 4;
+
+/** Sets the homepage phone's battery bars; its standby shows them on its next tick. */
+export function setHomeBattery(bars: StatusLevel): void {
+  batteryLevel = bars;
+}
+
 type RuntimeConfig = Parameters<typeof startPhoneRuntime>[0];
 
 function createRuntime(english: RuntimeConfig["english"]) {
@@ -58,6 +67,7 @@ function createRuntime(english: RuntimeConfig["english"]) {
     clock: hostClock,
     date: hostDate,
     network: createPortfolioNetwork({ storage, simId: HOME_SIM.id }),
+    battery: () => batteryLevel,
   });
 }
 
