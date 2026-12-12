@@ -72,19 +72,3 @@ jobs:
         run: |
           printf '%s' "$GH_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
           docker push --platform linux/amd64 "$IMAGE"
-
-  deploy:
-    needs: build
-    if: github.ref == 'refs/heads/main' && vars.CLOUDFLARE_ACCOUNT_ID != ''
-    runs-on: ubuntu-latest
-    concurrency: heywood-pages
-    steps:
-      - uses: actions/download-artifact@v4
-        with:
-          name: heywood-pages
-          path: public
-      - uses: cloudflare/wrangler-action@v3
-        with:
-          apiToken: ${{ secrets.CLOUDFLARE_PAGES_TOKEN }}
-          accountId: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
-          command: pages deploy public --project-name=heywood-dev --branch=main --commit-hash=${{ github.sha }}

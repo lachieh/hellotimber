@@ -174,11 +174,17 @@ each allow browser requests from `https://heywood.dev`. Test those features ther
 A preview domain can verify static rendering but cannot access private conversations.
 
 The [Portfolio workflow](../.github/workflows/portfolio.yml) produces the
-`heywood-pages` artifact and publishes the tested API image by commit. A push to
-`main` deploys the artifact to the `heywood-dev` Pages project when the repository
-variable `CLOUDFLARE_ACCOUNT_ID` is set. Configure the Actions secret
-`CLOUDFLARE_PAGES_TOKEN` with Pages Edit permission before setting the variable.
-Keep the existing Vercel build available for rollback during the DNS migration.
+`heywood-pages` artifact and publishes the tested API image by commit. Download the artifact from the
+verified run on the deployment host. Use a clean directory so the upload includes
+only the public files. Keep the Pages credential on that host.
+
+```sh
+gh run download "$RUN_ID" --repo lachieh/hellotimber --name heywood-pages --dir public
+wrangler pages deploy public --project-name=heywood-dev --branch=main --commit-hash="$COMMIT"
+```
+
+Use a preview branch before promoting the same artifact to `main`. Keep the
+existing Vercel build available for rollback during the DNS migration.
 The standard `website#build` and local development server still serve their own APIs.
 
 ### Homelab API
