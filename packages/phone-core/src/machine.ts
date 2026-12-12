@@ -795,7 +795,14 @@ function standbyLine<Metadata>(m: Machine<Metadata>): string | undefined {
 
 /** Standby's host values that change with time: the clock, the indicators and the line. */
 function standbySignature<Metadata>(m: Machine<Metadata>): string {
-  const values = [m.carrier(), m.config.clock?.(), standbyIndicators(m), standbyLine(m)];
+  const values = [
+    m.carrier(),
+    m.config.clock?.(),
+    m.config.signal?.() ?? 4,
+    m.config.battery?.() ?? 4,
+    standbyIndicators(m),
+    standbyLine(m),
+  ];
   return JSON.stringify(values);
 }
 

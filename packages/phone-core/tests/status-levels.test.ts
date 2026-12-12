@@ -25,4 +25,22 @@ describe("standby signal and battery levels", () => {
     phone.tick(5000);
     expect(standby(phone.screen)).toMatchObject({ signal: 0, battery: 3 });
   });
+
+  it("tells subscribers when only a host level changed, and stays quiet while none does", () => {
+    let signal: StatusLevel = 4;
+    let battery: StatusLevel = 4;
+    const phone = bootedPhone({ signal: () => signal, battery: () => battery });
+    const seen: ScreenModel[] = [];
+    phone.subscribe((snapshot) => seen.push(snapshot.screen));
+    phone.tick(5000);
+    expect(seen).toEqual([]);
+    battery = 2;
+    phone.tick(6000);
+    expect(seen.map((screen) => standby(screen).battery)).toEqual([2]);
+    signal = 1;
+    phone.tick(7000);
+    expect(seen.map((screen) => standby(screen).signal)).toEqual([4, 1]);
+    phone.tick(8000);
+    expect(seen).toHaveLength(2);
+  });
 });
