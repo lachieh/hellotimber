@@ -9,6 +9,7 @@
     "dev": "vp dev --port 3000",
     "generate-routes": "tsr generate",
     "build": "vp run @hellotimber/nokia-doom#fetch && vp build",
+    "build:pages": "vp run @hellotimber/nokia-doom#fetch && VITE_API_ORIGIN=https://api.heywood.dev vp build",
     "preview": "vp preview",
     "test": "vp test run"
   },
@@ -45,6 +46,7 @@
     "three": "catalog:"
   },
   "devDependencies": {
+    "@cloudflare/workers-types": "5.20261210.1",
     "@hellotimber/dev-feedback": "workspace:*",
     "@mdx-js/rollup": "catalog:",
     "@shikijs/rehype": "catalog:",
@@ -61,6 +63,7 @@
     "@types/react-dom": "^19.2.0",
     "@types/three": "catalog:",
     "@vitejs/plugin-react": "^6.0.1",
+    "esbuild": "0.27.0",
     "jsdom": "^28.1.0",
     "remark-frontmatter": "catalog:",
     "remark-gfm": "catalog:",
@@ -68,7 +71,8 @@
     "typescript": "^6.0.2",
     "vite": "catalog:",
     "vite-plus": "catalog:",
-    "vitest": "catalog:"
+    "vitest": "catalog:",
+    "workerd": "1.20261210.1"
   },
   "browserslist": [
     "chrome >= 111",

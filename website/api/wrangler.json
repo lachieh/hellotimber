@@ -1,0 +1,8 @@
+{
+  "name": "heywood-api",
+  "main": "worker.mjs",
+  "compatibility_date": "2026-12-01",
+  "no_bundle": true,
+  "durable_objects": { "bindings": [{ "name": "PORTFOLIO", "class_name": "Portfolio" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Portfolio"] }]
+}
