@@ -38,9 +38,10 @@ const styles = stylex.create({
   description: {
     contain: "inline-size",
     margin: 0,
+    marginTop: rhythm.two,
     color: color.ink2,
-    fontSize: typography.label,
-    lineHeight: rhythm.three,
+    fontSize: typography.body,
+    lineHeight: rhythm.four,
   },
   pager: { display: "flex", justifyContent: "center" },
   page: {

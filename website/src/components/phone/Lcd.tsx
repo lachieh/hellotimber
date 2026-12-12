@@ -30,10 +30,11 @@ const styles = stylex.create({
   pixels: { position: "relative" },
   divider: (left: string) => ({
     position: "absolute",
-    insetBlock: "-4cqi",
+    // The pane's 4% padding is 4cqi of the LCD; the line runs 2px past the screen's edges.
+    insetBlock: "calc(-4cqi - 2px)",
     left,
     width: "1px",
-    backgroundColor: color.ink,
+    backgroundColor: color.signal,
     pointerEvents: "none",
     zIndex: 1,
   }),
