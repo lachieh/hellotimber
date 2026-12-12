@@ -1,4 +1,5 @@
 import { formatDate } from "../sections/date";
+import type { ReactNode } from "react";
 import { fields, rhythm } from "@hellotimber/ui/tokens/rhythm.stylex";
 import { type as typography } from "@hellotimber/ui/tokens/font.stylex";
 import type { PageBlock, Section } from "../sections/section";
@@ -110,11 +111,12 @@ function Block({ block }: { block: PageBlock }) {
   }
 }
 
-export function SectionPage({ section }: { section: Section }) {
+export function SectionPage({ section, children }: { section: Section; children?: ReactNode }) {
   return (
     <article {...stylex.props(styles.page)}>
       <SectionHeading section={section} />
       <div {...stylex.props(styles.body)}>
+        {children}
         {section.kind === "page" && section.page.map((block, i) => <Block key={i} block={block} />)}
         {section.kind === "games" && (
           <RuledList style={styles.table}>

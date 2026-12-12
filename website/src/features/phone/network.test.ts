@@ -11,9 +11,10 @@ import { createPortfolioNetwork, NO_ANSWER_MS } from "./network";
 import { createThreads } from "./threads";
 import type { PhoneKey } from "@hellotimber/phone-core";
 import { generateReply, validateSmsRequest } from "./generate-reply";
-import { PEOPLE } from "../about/people";
+import { LACHLAN, PERSONAS } from "../about/people";
+import { createConversation } from "../contact/chat/conversation";
 
-const number = PEOPLE[0]!.number;
+const number = PERSONAS[0].number;
 const firmware = homeFirmware(() => {});
 const describe = (screen: ScreenModel) => describeFirmwareScreen(firmware, screen);
 function setup(fetcher = vi.fn<typeof fetch>(async () => Response.json({ reply: "Hello!" }))) {
@@ -34,7 +35,7 @@ it("posts a persona's history and delivers its reply with New York time", async 
   expect(await network.send({ number, text: "Hi" })).toBe("sent");
   await vi.waitFor(() => expect(deliver).toHaveBeenCalledOnce());
   expect(requestBody(fetcher, 0)).toEqual({
-    contactId: "lachlan",
+    contactId: "recruiter-rachel",
     text: "Hi",
     history: [],
   });
@@ -96,7 +97,7 @@ function requestBody(fetcher: ReturnType<typeof setup>["fetcher"], index: number
   return JSON.parse(body);
 }
 
-function home() {
+function home(chat?: ReturnType<typeof createConversation>) {
   const storage = createMemoryStorage();
   const fetcher = vi.fn<typeof fetch>(async (_url, init) => {
     if (typeof init?.body !== "string") throw Error("Missing body");
@@ -114,6 +115,7 @@ function home() {
   const network = createPortfolioNetwork({
     storage,
     simId: HOME_SIM.id,
+    chat,
     fetch: fetcher,
   });
   const phone = createFirmwarePhone(firmware, {
@@ -140,11 +142,10 @@ function home() {
   wait(1000);
   return { phone, press, wait, fetcher };
 }
-it("uses the homepage Chat to send to a persona and show its reply", async () => {
-  const { phone, press, wait, fetcher } = home();
+function sendHi({ phone, press, wait }: ReturnType<typeof home>, recipient: string) {
   phone.navigate("menu/contact/chat");
   wait(1000);
-  for (const digit of number) press(digit as PhoneKey);
+  for (const digit of recipient) press(digit as PhoneKey);
   press("navi");
   wait(500);
   press("2");
@@ -161,11 +162,17 @@ it("uses the homepage Chat to send to a persona and show its reply", async () =>
   press("navi");
   wait(500);
   press("navi");
+}
+
+it("uses the homepage Chat to send to a persona and show its reply", async () => {
+  const handset = home();
+  sendHi(handset, number);
+  const { phone, wait, fetcher } = handset;
   await vi.waitFor(() => expect(fetcher).toHaveBeenCalledOnce());
   await new Promise((resolve) => setTimeout(resolve, 0));
   wait(10000);
   expect(requestBody(fetcher, 0).text).toBe("A: Hi");
-  expect(describe(phone.screen)).toContain("G'day!");
+  expect(describe(phone.screen)).toContain("Hi hi!");
 });
 
 it("rejects unknown dialled numbers with unallocated-number release", () => {
@@ -184,4 +191,62 @@ it("shows the stock network-failure screen for an unknown number, then standby",
   expect(describe(phone.screen)).toContain("Call 1, ended");
   wait(3000);
   expect(phone.screen.kind).toBe("standby");
+});
+
+const sent = { id: 4, sender: "visitor", text: "A: Hi", createdAt: Date.now() };
+const received = { id: 5, sender: "owner", text: "Hello Bo!", createdAt: Date.now() };
+
+it("sends only the new Nokia message to Lachlan's inbox and delivers his reply", async () => {
+  const inbox = vi
+    .fn<typeof fetch>()
+    .mockResolvedValueOnce(new Response(null, { status: 204 }))
+    .mockResolvedValueOnce(Response.json({ message: sent }))
+    .mockResolvedValueOnce(Response.json({ messages: [sent, received] }));
+  const chat = createConversation(inbox);
+  const handset = home(chat);
+  sendHi(handset, LACHLAN.number);
+  await vi.waitFor(() => expect(chat.snapshot().messages).toEqual([sent, received]));
+  expect(handset.fetcher).not.toHaveBeenCalled();
+  expect(inbox.mock.calls.map(([url]) => (url instanceof URL ? url.pathname : url))).toEqual([
+    "/api/visitor/session",
+    "/api/visitor/messages",
+    "/api/visitor/messages",
+  ]);
+  for (const [, options] of inbox.mock.calls) expect(options?.credentials).toBe("include");
+  expect(requestBody(inbox, 1)).toEqual({ text: "A: Hi", clientId: expect.any(String) });
+  handset.wait(10000);
+  expect(describe(handset.phone.screen)).toContain("Hello Bo!");
+});
+
+it("fails without a saved receipt and reuses the request ID when retrying", async () => {
+  const inbox = vi
+    .fn<typeof fetch>()
+    .mockResolvedValueOnce(new Response())
+    .mockRejectedValueOnce(new Error("Lost acknowledgement"))
+    .mockResolvedValueOnce(Response.json({ messages: [sent] }))
+    .mockResolvedValueOnce(new Response())
+    .mockResolvedValueOnce(Response.json({ message: sent }))
+    .mockResolvedValueOnce(Response.json({ messages: [sent] }));
+  const network = createPortfolioNetwork({
+    chat: createConversation(inbox),
+    storage: createMemoryStorage(),
+    simId: "test",
+  });
+  const sms = { number: LACHLAN.number, text: sent.text };
+  expect(await network.send(sms)).toBe("failed");
+  expect(await network.send(sms)).toBe("sent");
+  expect(requestBody(inbox, 4)).toEqual(requestBody(inbox, 1));
+});
+
+it("fails when the browser refuses the chat cookie", async () => {
+  const inbox = vi
+    .fn<typeof fetch>()
+    .mockResolvedValueOnce(new Response())
+    .mockResolvedValueOnce(new Response(null, { status: 401 }));
+  const network = createPortfolioNetwork({
+    chat: createConversation(inbox),
+    storage: createMemoryStorage(),
+    simId: "test",
+  });
+  expect(await network.send({ number: LACHLAN.number, text: sent.text })).toBe("failed");
 });

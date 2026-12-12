@@ -4,6 +4,7 @@ import * as stylex from "@stylexjs/stylex";
 import { ClientOnly, HeadContent, Scripts } from "@tanstack/react-router";
 import { lazy, Suspense, useEffect } from "react";
 import { RETURN_VISIT_SCRIPT } from "../phone/return-visit";
+import { UnreadReply } from "../contact/chat/ChatMessages";
 import { personJsonLd } from "../seo/site";
 import { color } from "@hellotimber/ui/tokens/color.stylex";
 import { font } from "@hellotimber/ui/tokens/font.stylex";
@@ -55,6 +56,7 @@ export function RootDocument({ children }: { children: React.ReactNode }) {
       </head>
       <body {...stylex.props(styles.body)}>
         {children}
+        <UnreadReply />
         {SiteDevtools !== null && (
           <ClientOnly>
             <Suspense fallback={null}>

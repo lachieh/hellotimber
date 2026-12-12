@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vite-plus/test";
-import { personById as contactById, PEOPLE as contacts } from "../about/people";
+import { PERSONAS } from "../about/people";
 import {
   cannedReply,
   generateReply,
@@ -10,7 +10,7 @@ import {
 } from "./generate-reply";
 import type { MessagesClient, SmsTurn } from "./generate-reply";
 
-const lachlan = contactById("lachlan")!;
+const rachel = PERSONAS[0];
 
 function fakeClient(reply: string | Error) {
   const calls: {
@@ -33,19 +33,23 @@ function fakeClient(reply: string | Error) {
 }
 
 describe("validateSmsRequest", () => {
+  it("never sends a visitor's message to the Lachlan persona", () => {
+    expect(validateSmsRequest({ contactId: "lachlan", text: "Private message" }).ok).toBe(false);
+  });
+
   it("accepts a valid request and resolves the contact", () => {
     const result = validateSmsRequest({
-      contactId: "lachlan",
+      contactId: "recruiter-rachel",
       text: "hi there",
       history: [{ who: "me", text: "earlier" }],
     });
     if (!result.ok) throw new Error(`expected ok, got: ${result.error}`);
-    expect(result.contact.id).toBe("lachlan");
+    expect(result.contact.id).toBe("recruiter-rachel");
     expect(result.request.history).toHaveLength(1);
   });
 
   it("treats a missing history as empty", () => {
-    const result = validateSmsRequest({ contactId: "lachlan", text: "hi" });
+    const result = validateSmsRequest({ contactId: "recruiter-rachel", text: "hi" });
     if (!result.ok) throw new Error(`expected ok, got: ${result.error}`);
     expect(result.request.history).toEqual([]);
   });
@@ -55,9 +59,13 @@ describe("validateSmsRequest", () => {
   });
 
   it("accepts three-part messages and rejects longer or empty text", () => {
-    expect(validateSmsRequest({ contactId: "lachlan", text: "x".repeat(459) }).ok).toBe(true);
-    expect(validateSmsRequest({ contactId: "lachlan", text: "x".repeat(460) }).ok).toBe(false);
-    expect(validateSmsRequest({ contactId: "lachlan", text: "   " }).ok).toBe(false);
+    expect(validateSmsRequest({ contactId: "recruiter-rachel", text: "x".repeat(459) }).ok).toBe(
+      true,
+    );
+    expect(validateSmsRequest({ contactId: "recruiter-rachel", text: "x".repeat(460) }).ok).toBe(
+      false,
+    );
+    expect(validateSmsRequest({ contactId: "recruiter-rachel", text: "   " }).ok).toBe(false);
   });
 
   it("rejects oversized history and malformed entries", () => {
@@ -65,10 +73,12 @@ describe("validateSmsRequest", () => {
       who: "me",
       text: "x",
     }));
-    expect(validateSmsRequest({ contactId: "lachlan", text: "hi", history: long }).ok).toBe(false);
+    expect(
+      validateSmsRequest({ contactId: "recruiter-rachel", text: "hi", history: long }).ok,
+    ).toBe(false);
     expect(
       validateSmsRequest({
-        contactId: "lachlan",
+        contactId: "recruiter-rachel",
         text: "hi",
         history: [{ who: "someone", text: "x" }],
       }).ok,
@@ -80,41 +90,41 @@ describe("validateSmsRequest", () => {
 
 describe("cannedReply", () => {
   it("cycles per thread based on how many replies were already sent", () => {
-    expect(cannedReply(lachlan, [])).toBe(lachlan.canned[0]);
+    expect(cannedReply(rachel, [])).toBe(rachel.canned[0]);
     const oneReply: SmsTurn[] = [
       { who: "me", text: "a" },
       { who: "them", text: "b" },
     ];
-    expect(cannedReply(lachlan, oneReply)).toBe(lachlan.canned[1]);
-    const wrap: SmsTurn[] = Array.from({ length: lachlan.canned.length }, () => ({
+    expect(cannedReply(rachel, oneReply)).toBe(rachel.canned[1]);
+    const wrap: SmsTurn[] = Array.from({ length: rachel.canned.length }, () => ({
       who: "them" as const,
       text: "x",
     }));
-    expect(cannedReply(lachlan, wrap)).toBe(lachlan.canned[0]);
+    expect(cannedReply(rachel, wrap)).toBe(rachel.canned[0]);
   });
 });
 
 describe("generateReply", () => {
   it("returns the canned reply when no client is available (no API key)", async () => {
-    const reply = await generateReply({ createClient: () => null }, lachlan, [], "hi");
-    expect(reply).toBe(lachlan.canned[0]);
+    const reply = await generateReply({ createClient: () => null }, rachel, [], "hi");
+    expect(reply).toBe(rachel.canned[0]);
   });
 
   it("returns the canned reply when the SDK call throws", async () => {
     const { client } = fakeClient(new Error("boom"));
-    const reply = await generateReply({ createClient: () => client }, lachlan, [], "hi");
-    expect(reply).toBe(lachlan.canned[0]);
+    const reply = await generateReply({ createClient: () => client }, rachel, [], "hi");
+    expect(reply).toBe(rachel.canned[0]);
   });
 
   it("returns the canned reply when the model returns empty text", async () => {
     const { client } = fakeClient("");
-    const reply = await generateReply({ createClient: () => client }, lachlan, [], "hi");
-    expect(reply).toBe(lachlan.canned[0]);
+    const reply = await generateReply({ createClient: () => client }, rachel, [], "hi");
+    expect(reply).toBe(rachel.canned[0]);
   });
 
   it("truncates model replies to 160 chars", async () => {
     const { client } = fakeClient("y".repeat(400));
-    const reply = await generateReply({ createClient: () => client }, lachlan, [], "hi");
+    const reply = await generateReply({ createClient: () => client }, rachel, [], "hi");
     expect(reply).toBe("y".repeat(MAX_SMS_CHARS));
   });
 
@@ -124,7 +134,7 @@ describe("generateReply", () => {
       { who: "me", text: "first" },
       { who: "them", text: "second" },
     ];
-    const reply = await generateReply({ createClient: () => client }, lachlan, history, "third");
+    const reply = await generateReply({ createClient: () => client }, rachel, history, "third");
     expect(reply).toBe("gday!");
     expect(calls).toHaveLength(1);
     const call = calls[0]!;
@@ -132,7 +142,7 @@ describe("generateReply", () => {
     expect(SMS_MODEL).toBe("claude-haiku-5-5");
     // Haiku 5.5 thinks by default; thinking tokens would eat the 120-token reply budget.
     expect(call.thinking).toEqual({ type: "disabled" });
-    expect(call.system).toContain(lachlan.system);
+    expect(call.system).toContain(rachel.system);
     expect(call.messages).toEqual([
       { role: "user", content: "first" },
       { role: "assistant", content: "second" },
@@ -147,20 +157,20 @@ describe("generateReply", () => {
       { who: "me", text: "hello" },
       { who: "them", text: "reply" },
     ];
-    await generateReply({ createClient: () => client }, lachlan, history, "next");
+    await generateReply({ createClient: () => client }, rachel, history, "next");
     expect(calls[0]!.messages[0]).toEqual({ role: "user", content: "hello" });
   });
 });
 
 describe("contacts sanity for the API", () => {
   it("every contact has canned replies for fallback mode", () => {
-    for (const c of contacts) expect(c.canned.length, c.id).toBeGreaterThan(0);
+    for (const c of PERSONAS) expect(c.canned.length, c.id).toBeGreaterThan(0);
   });
 });
 
 it("sanitises model punctuation and unsupported glyphs before truncating", async () => {
   const { client, calls } = fakeClient("‘Hi’ — … × 😀漢");
-  expect(await generateReply({ createClient: () => client }, lachlan, [], "hi")).toBe(
+  expect(await generateReply({ createClient: () => client }, rachel, [], "hi")).toBe(
     "'Hi' - ... x ",
   );
   expect(calls[0]?.system).toContain("plain ASCII");

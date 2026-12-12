@@ -1,11 +1,11 @@
-import { PEOPLE } from "../../about/people";
+import { LACHLAN, PEOPLE } from "../../about/people";
 import type { PhoneSection } from "../../sections/section";
 
 /** A phone-book number, spaced as it's read. */
 const spaced = (number: string) => number.replace(/^(\d{4})(\d{3})(\d{3})$/, "$1 $2 $3");
 
-/** Lachlan's persona number on the phone, spaced as it's read. */
-export const LACHLAN_NUMBER = spaced(PEOPLE[0].number);
+/** Lachlan's number on the phone, spaced as it's read. */
+export const LACHLAN_NUMBER = spaced(LACHLAN.number);
 
 /** Everyone in the phone book, by name and number. */
 const CONTACTS = PEOPLE.map((person) => ({ label: person.name, value: spaced(person.number) }));
@@ -21,7 +21,7 @@ export const CHAT = {
   page: [
     {
       kind: "text",
-      text: "I've set this up so anyone can send me a message. Give it a go! If you're still online, you'll see my reply. If you're still on the site you'll hear back but if not, check back later on the same device and you should see my reply.",
+      text: "I've set this up so anyone can send me a message. Pick Lachlan from the phone book or type my number on the Nokia. You'll see my reply here, even if you come back later in the same browser. Keep cookies and site data enabled. Recruiter Rachel and Y2K Support reply automatically.",
     },
     { kind: "specs", specs: CONTACTS },
   ],

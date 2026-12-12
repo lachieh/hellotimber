@@ -1,6 +1,5 @@
-import { personById as contactById } from "../about/people";
+import { PERSONAS, type Persona } from "../about/people";
 import { missingStockGlyphs } from "@hellotimber/nokia-os";
-import type { Person as Contact } from "../about/people";
 
 /**
  * Pure logic behind POST /api/sms (plan 08). Kept out of the route file so
@@ -45,7 +44,7 @@ export interface ReplyDeps {
 }
 
 export type ValidationResult =
-  | { ok: true; request: SmsRequest; contact: Contact }
+  | { ok: true; request: SmsRequest; contact: Persona }
   | { ok: false; error: string };
 
 function isSmsTurn(value: unknown): value is SmsTurn {
@@ -59,7 +58,7 @@ export function validateSmsRequest(body: unknown): ValidationResult {
   if (typeof body !== "object" || body === null) return { ok: false, error: "invalid body" };
   const { contactId, text, history = [] } = body as Record<string, unknown>;
   if (typeof contactId !== "string") return { ok: false, error: "contactId required" };
-  const contact = contactById(contactId);
+  const contact = PERSONAS.find((person) => person.id === contactId);
   if (contact === undefined) return { ok: false, error: "unknown contact" };
   if (typeof text !== "string" || text.trim() === "") {
     return { ok: false, error: "text required" };
@@ -74,7 +73,7 @@ export function validateSmsRequest(body: unknown): ValidationResult {
 }
 
 /** Next canned reply for this thread — cycles on how many replies it has. */
-export function cannedReply(contact: Pick<Contact, "canned">, history: SmsTurn[]): string {
+export function cannedReply(contact: Pick<Persona, "canned">, history: SmsTurn[]): string {
   const replies = history.filter((turn) => turn.who === "them").length;
   return contact.canned[replies % contact.canned.length] ?? "OK.";
 }
@@ -85,7 +84,7 @@ export function cannedReply(contact: Pick<Contact, "canned">, history: SmsTurn[]
  */
 export async function generateReply(
   deps: ReplyDeps,
-  contact: Contact,
+  contact: Persona,
   history: SmsTurn[],
   text: string,
 ): Promise<string> {

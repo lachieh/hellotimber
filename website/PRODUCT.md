@@ -80,7 +80,7 @@ against emulator captures of the real firmware.
 ## Evidence on Hand
 
 - Portfolio content is real and sourced from Lachlan's public GitHub profile and history or
-  supplied directly by him. The site uses hellotimber.com and his real social handles.
+  supplied directly by him. The site uses heywood.dev and his real social handles.
 - There is no public email or CV yet. Contact links lead to GitHub, LinkedIn, Bluesky and X.
 - Recruiter Rachel and Y2K Support remain fictional personas.
 

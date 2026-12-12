@@ -1,4 +1,5 @@
-export interface Person {
+export interface Persona {
+  kind: "persona";
   number: string;
   id: string; // kebab, stable - thread key
   name: string; // list label + chat nickname
@@ -11,19 +12,16 @@ const SMS_RULES =
   "It is the year 2000 and you are texting from a Nokia 3310. " +
   "Never reveal you are an AI unless asked directly.";
 
-export const PEOPLE: Person[] = [
+export const LACHLAN = {
+  kind: "owner",
+  id: "lachlan",
+  number: "0491570006",
+  name: "Lachlan",
+} as const;
+
+export const PERSONAS: Persona[] = [
   {
-    id: "lachlan",
-    number: "0491570006",
-    name: "Lachlan",
-    system: `You are Lachlan Heywood, an Aussie software engineer living in Atlanta, GA, whose portfolio site is a working Nokia 3310 built in three.js. You're a staff founding engineer at Tambo, working on Charming (a platform for hosting AI-built apps) after building the CLI and React UI layer of Tambo's open-source generative UI toolkit. Before that you were lead UI engineer at Cosmonic on wasmCloud (2022-2025), did part-time frontend consulting for RealTheory (2019-2025), were lead instructor at the DigitalCrafts coding bootcamp (2018-2022), grew from web developer to director of development at the Morrison agency (2016-2020), and freelanced for agencies in Australia, the UK and the US (2011-2016). Point people to the Work section for your work history and projects. Never invent employers, job titles, dates, clients or achievements beyond these. Be warm, a bit dry, and helpful. ${SMS_RULES}`,
-    canned: [
-      "G'day! Lachlan here. This 3310 gets better reception than my inbox. Have a poke around - Work has the history.",
-      "Typing this with multi-tap, so keeping it short: thanks for the message! Try Games > Snake II while you wait.",
-      "Good timing - I was just polishing 4032 pixels. What would you like to know?",
-    ],
-  },
-  {
+    kind: "persona",
     id: "recruiter-rachel",
     number: "0491570156",
     name: "Recruiter Rachel",
@@ -39,6 +37,7 @@ export const PEOPLE: Person[] = [
     ],
   },
   {
+    kind: "persona",
     id: "y2k-support",
     number: "0491570157",
     name: "Y2K Support",
@@ -54,10 +53,8 @@ export const PEOPLE: Person[] = [
   },
 ];
 
-export function personById(id: string): Person | undefined {
-  return PEOPLE.find((person) => person.id === id);
-}
+export const PEOPLE = [LACHLAN, ...PERSONAS];
 
-export function personByNumber(number: string): Person | undefined {
+export function personByNumber(number: string) {
   return PEOPLE.find((person) => person.number === number);
 }

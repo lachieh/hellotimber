@@ -149,7 +149,7 @@ describe("feed, sitemap and head", () => {
     const xml = renderFeed([post]);
     expect(xml).toContain('<rss version="2.0"');
     expect(xml).toContain("<title>How I built a Nokia &lt;3310&gt; &amp; co</title>");
-    expect(xml).toContain("<link>https://hellotimber.com/writing/a-post</link>");
+    expect(xml).toContain("<link>https://heywood.dev/writing/a-post</link>");
     expect(xml).toContain("<pubDate>Tue, 03 Nov 2026 00:00:00 GMT</pubDate>");
     expect(xml).toContain("<lastBuildDate>Tue, 03 Nov 2026 00:00:00 GMT</lastBuildDate>");
     expect(xml.match(/<item>/g)).toHaveLength(1);
@@ -171,7 +171,7 @@ describe("feed, sitemap and head", () => {
     const head = postHead(post);
     expect(head.links[0]).toEqual({
       rel: "canonical",
-      href: "https://hellotimber.com/writing/a-post",
+      href: "https://heywood.dev/writing/a-post",
     });
     expect(head.meta).toContainEqual({ property: "og:type", content: "article" });
     expect(head.meta).toContainEqual({ property: "article:published_time", content: "2026-11-03" });

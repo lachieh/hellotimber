@@ -31,7 +31,7 @@ order, key semantics, timings, sounds — is a hard requirement, specified in
 ## Non-goals
 
 - The website owns no telephony. nokia-os's network ports carry SMS and calls to website
-  adapters for LLM personas and links. The firmware owns the phone and SIM behaviour.
+  adapters for Lachlan's inbox, fictional contacts and links. The firmware owns the phone and SIM behaviour.
 - Maintaining a website T9 dictionary. The website loads nokia-os's English dictionary,
   built from an openly licensed word-frequency list (plan 18b).
 - Mobile-first 3D performance heroics. It should run fine on a laptop; on small
@@ -46,18 +46,18 @@ The homepage firmware (`website/src/features/phone/firmware.ts`) is a hand-writt
 `composeFirmware` over the stock handset; Chat and Snake II are the stock features remounted
 to their places. Each top-level item is one section and one route:
 
-| Menu | Item        | LCD                                                   | Route           | Page                                                                                |
-| ---- | ----------- | ----------------------------------------------------- | --------------- | ----------------------------------------------------------------------------------- |
-| —    | Standby     | Operator `LACHLAN` and US Eastern time                | `/`             | The spread of the highlighted item (an intro at standby)                            |
-| 1    | About       | Bio, jobs and projects; each opens reader pages       | `/about`        | Bio, jobs and projects with years and links                                         |
-| 2    | Writing     | A list of posts; Select opens `/writing/<slug>`       | `/writing`      | The post index                                                                      |
-| 3    | Experiments | A list of experiments; Select opens the demo          | `/experiments`  | The Nokia 3310 emulator, the 2017 Hellotimber website, and both Scatman experiments |
-| 4    | Contact     | GitHub, LinkedIn, Bluesky, X, Hours and Chat          | `/contact`      | Links, Chat and hours                                                               |
-| 4-6  | Chat        | Stock Chat; personas answer over the SMS network port | `/contact/chat` | Key guide beside the phone                                                          |
-| 5    | Games       | A list of games                                       | `/games`        | Game links                                                                          |
-| 5-1  | Snake       | Stock Snake II                                        | `/games/snake`  | Key guide beside the phone                                                          |
-| 5-2  | 2048        | Slide and merge matching tiles                        | `/games/2048`   | Key guide beside the phone                                                          |
-| 5-3  | Doom        | Doom, where its package was built (plan 34)           | `/games/doom`   | Doom shareware episode and key guide                                                |
+| Menu | Item        | LCD                                               | Route           | Page                                                                                |
+| ---- | ----------- | ------------------------------------------------- | --------------- | ----------------------------------------------------------------------------------- |
+| —    | Standby     | Operator `LACHLAN` and US Eastern time            | `/`             | The spread of the highlighted item (an intro at standby)                            |
+| 1    | About       | Bio, jobs and projects; each opens reader pages   | `/about`        | Bio, jobs and projects with years and links                                         |
+| 2    | Writing     | A list of posts; Select opens `/writing/<slug>`   | `/writing`      | The post index                                                                      |
+| 3    | Experiments | A list of experiments; Select opens the demo      | `/experiments`  | The Nokia 3310 emulator, the 2017 Hellotimber website, and both Scatman experiments |
+| 4    | Contact     | GitHub, LinkedIn, Bluesky, X, Hours and Chat      | `/contact`      | Links, Chat and hours                                                               |
+| 4-6  | Chat        | Stock Chat with Lachlan or two fictional contacts | `/contact/chat` | Contact numbers and the visitor's conversation with Lachlan                         |
+| 5    | Games       | A list of games                                   | `/games`        | Game links                                                                          |
+| 5-1  | Snake       | Stock Snake II                                    | `/games/snake`  | Key guide beside the phone                                                          |
+| 5-2  | 2048        | Slide and merge matching tiles                    | `/games/2048`   | Key guide beside the phone                                                          |
+| 5-3  | Doom        | Doom, where its package was built (plan 34)       | `/games/doom`   | Doom shareware episode and key guide                                                |
 
 The phone follows the route of the section it is in (`website/src/features/phone/routes.ts`).
 Opening Chat or a game goes to its nested route. Backing out returns to Contact or Games.
@@ -74,13 +74,14 @@ short form (reader text or a list of readers and links, checked against the stoc
 record, so they can't drift apart. Writing's record (`features/writing/content.ts`) is built from the
 posts. Games uses its entries for the page's links and the LCD list. Packaged entries carry
 their download URLs. The phone lists a packaged game once it loads in the sandbox, and the HTML
-page lists every entry. The homepage SIM carries only the three personas in its phone book, so
-Chat's Search finds them.
+page lists every entry. Chat's Search finds Lachlan, Recruiter Rachel and Y2K Support in the
+homepage phone book. [Plan 38](docs/plans/38-personal-inbox.md) connects Lachlan's number
+to his private inbox. The other two contacts reply automatically.
 
 **Around the phone (D8, D9, D11, D12).** `website/src/features/home/view.ts` derives what the page shows
 from the route and the phone. The homepage shows the highlighted menu item's spread, with an
-intro at standby. Section pages show the phone beside the content. The Chat and individual
-game pages show a key guide. A contents column of plain links to each top-level section is
+intro at standby. Section pages show the phone beside the content. The individual game
+pages show a key guide. A contents column of plain links to each top-level section is
 always present and works without JavaScript. The page is set as a Braun product catalogue
 (`website/DESIGN.md`). The phone is the exhibit, and the index uses the phone's menu numbers.
 The phone keeps the homepage size as visitors move between the menu and section pages. On
