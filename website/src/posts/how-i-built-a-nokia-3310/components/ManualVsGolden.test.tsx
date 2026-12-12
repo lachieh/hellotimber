@@ -4,13 +4,20 @@ import { afterEach, expect, it, onTestFinished, vi } from "vite-plus/test";
 import { ManualVsGolden } from "./ManualVsGolden";
 import { COMPARISONS, goldenPixels } from "./manual-vs-golden";
 
-const { renderPixels } = vi.hoisted(() => ({ renderPixels: vi.fn() }));
+// One renderer per LCD, in the order the slides mount, so each screen's frames stay apart however
+// its capture's load races the other's.
+const { renderers } = vi.hoisted(() => ({ renderers: [] as { mock: { calls: unknown[][] } }[] }));
 
 vi.mock("@hellotimber/phone-screen", () => ({
-  createScreenRenderer: () => ({ canvas: document.createElement("canvas"), render: renderPixels }),
+  createScreenRenderer: () => {
+    const render = vi.fn();
+    renderers.push(render);
+    return { canvas: document.createElement("canvas"), render };
+  },
 }));
 
 afterEach(() => {
+  renderers.length = 0;
   cleanup();
   vi.unstubAllGlobals();
 });
@@ -35,7 +42,10 @@ it("wipes both gallery slides together", async () => {
     standby.findByRole("img", { name: /Standby.*50%/ }),
   ]);
   const slider = figure.getByRole("slider", { name: "Compare screen versions" });
-  const frames = () => renderPixels.mock.calls.slice(-2).map(([screen]) => screen.frame.pixels);
+  const frames = () =>
+    renderers.map(
+      (render) => (render.mock.calls.at(-1)![0] as { frame: { pixels: Uint8Array } }).frame.pixels,
+    );
   const captured = await Promise.all(
     COMPARISONS.map(async (screen) => goldenPixels(await screen.load(), screen.golden)),
   );
