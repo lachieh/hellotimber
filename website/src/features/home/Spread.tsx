@@ -1,10 +1,12 @@
-import { fields, rhythm, type as typography } from "../../tokens.stylex";
+import { fields, rhythm } from "@hellotimber/ui/tokens/rhythm.stylex";
+import { type as typography } from "@hellotimber/ui/tokens/font.stylex";
 import * as stylex from "@stylexjs/stylex";
 import { useContext } from "react";
-import { Display, Standfirst } from "../../components/Display";
+import { Display, Standfirst } from "@hellotimber/ui/layout/Display";
 import { RouteLink } from "../../components/Link";
-import { SpecSheet, Spec } from "../../components/SpecSheet";
-import { color, ease, media } from "@hellotimber/instrument-ui/tokens.stylex";
+import { SpecSheet, Spec } from "@hellotimber/ui/layout/SpecSheet";
+import { color } from "@hellotimber/ui/tokens/color.stylex";
+import { ease, media } from "@hellotimber/ui/tokens/rhythm.stylex";
 import { SectionHeading } from "./SectionDetails";
 import { HomeViewContext } from "./view-context";
 

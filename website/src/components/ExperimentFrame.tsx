@@ -1,7 +1,9 @@
-import { rhythm, type as typography } from "../tokens.stylex";
+import { rhythm } from "@hellotimber/ui/tokens/rhythm.stylex";
+import { type as typography } from "@hellotimber/ui/tokens/font.stylex";
 import * as stylex from "@stylexjs/stylex";
-import { instrument, instrumentFont } from "@hellotimber/instrument-ui/tokens.stylex";
-import { instrumentStyles } from "@hellotimber/instrument-ui/controls/instrument";
+import { instrument } from "@hellotimber/ui/tokens/color.stylex";
+import { instrumentFont } from "@hellotimber/ui/tokens/font.stylex";
+import { instrumentStyles } from "@hellotimber/ui/controls/instrument";
 import { Link, useRouter } from "@tanstack/react-router";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import { useEffect, useState, type MouseEvent, type ReactNode } from "react";

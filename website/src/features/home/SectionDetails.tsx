@@ -1,9 +1,9 @@
 import * as stylex from "@stylexjs/stylex";
 import type { StyleXStyles } from "@stylexjs/stylex";
-import { Display, Standfirst } from "../../components/Display";
+import { Display, Standfirst } from "@hellotimber/ui/layout/Display";
 import type { Section } from "../../content/section";
 import { SECTIONS } from "../../content/sections";
-import { color } from "@hellotimber/instrument-ui/tokens.stylex";
+import { color } from "@hellotimber/ui/tokens/color.stylex";
 
 const styles = stylex.create({
   number: { fontWeight: 400, color: color.ink2, fontVariantNumeric: "tabular-nums" },

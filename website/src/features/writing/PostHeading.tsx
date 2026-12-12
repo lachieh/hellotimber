@@ -1,12 +1,14 @@
-import { rhythm, type as typography } from "../../tokens.stylex";
+import { rhythm } from "@hellotimber/ui/tokens/rhythm.stylex";
+import { type as typography } from "@hellotimber/ui/tokens/font.stylex";
 import { Link2 } from "lucide-react";
 import type { ComponentProps } from "react";
 import * as stylex from "@stylexjs/stylex";
 import { use } from "react";
-import { color, ease } from "@hellotimber/instrument-ui/tokens.stylex";
+import { color } from "@hellotimber/ui/tokens/color.stylex";
+import { ease } from "@hellotimber/ui/tokens/rhythm.stylex";
 import { TextLink } from "../../components/Link";
-import { ProseContext } from "../../components/Prose";
-import { headingMarker, footnotesMarker } from "../../components/Reading.stylex";
+import { ProseContext } from "@hellotimber/ui/layout/Prose";
+import { headingMarker, footnotesMarker } from "@hellotimber/ui/layout/Reading.stylex";
 
 const styles = stylex.create({
   h2: {

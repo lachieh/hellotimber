@@ -1,7 +1,7 @@
 import * as stylex from "@stylexjs/stylex";
 import type { StyleXStyles } from "@stylexjs/stylex";
 import { createContext, type ReactNode, type Ref } from "react";
-import { media } from "@hellotimber/instrument-ui/tokens.stylex";
+import { media } from "@hellotimber/ui/tokens/rhythm.stylex";
 
 const styles = stylex.create({
   phone: {

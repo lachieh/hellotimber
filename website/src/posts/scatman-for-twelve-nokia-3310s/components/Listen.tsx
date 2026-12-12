@@ -1,6 +1,6 @@
 import * as stylex from "@stylexjs/stylex";
 import type { ReactNode } from "react";
-import { Figure } from "../../../components/Figure";
+import { Figure } from "@hellotimber/ui/figures/Figure";
 
 const styles = stylex.create({ player: { display: "block", width: "100%" } });
 

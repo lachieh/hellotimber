@@ -1,4 +1,5 @@
-import { fields, rhythm, type as typography } from "../../tokens.stylex";
+import { fields, rhythm } from "@hellotimber/ui/tokens/rhythm.stylex";
+import { type as typography } from "@hellotimber/ui/tokens/font.stylex";
 // A post's reading layout (plan 32 D10, D16; website/DESIGN.md "Reading layout"): the catalogue's
 // running head, the post's details in the index column with the way back to the phone, and the
 // post in a 68ch column. No phone docks here.
@@ -6,12 +7,13 @@ import * as stylex from "@stylexjs/stylex";
 import { useRef } from "react";
 import { Catalogue, CatalogueMain, Masthead } from "../../components/Catalogue";
 import { ContentsMenu } from "../../components/Contents";
-import { Display, Standfirst } from "../../components/Display";
+import { Display, Standfirst } from "@hellotimber/ui/layout/Display";
 import { RouteLink, TextLink } from "../../components/Link";
-import { SpecSheet, Spec } from "../../components/SpecSheet";
-import { ProseBody } from "../../components/Prose";
-import { sideMarker } from "../../components/Reading.stylex";
-import { color, ease, media, page } from "@hellotimber/instrument-ui/tokens.stylex";
+import { SpecSheet, Spec } from "@hellotimber/ui/layout/SpecSheet";
+import { ProseBody } from "@hellotimber/ui/layout/Prose";
+import { sideMarker } from "@hellotimber/ui/layout/Reading.stylex";
+import { color } from "@hellotimber/ui/tokens/color.stylex";
+import { ease, media, page } from "@hellotimber/ui/tokens/rhythm.stylex";
 import { POST_BODIES } from "./bodies";
 import { PostContents } from "./PostContents";
 import { POST_COMPONENTS } from "./mdx-components";

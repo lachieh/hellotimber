@@ -1,9 +1,11 @@
+import { createElement, type ComponentProps } from "react";
+import { TextLink } from "../../components/Link";
 // What every post's MDX can use without importing it: the prose elements and the figures any post
 // might want. A figure only one post uses is imported by that post, from its own folder.
 import type { MDXComponents } from "mdx/types";
-import { Callout, Tldr } from "../../components/Callout";
-import { Gallery, GalleryCaption, GalleryItem } from "../../components/Gallery";
-import { Screenshot } from "../../components/Screenshot";
+import { Callout, Tldr } from "@hellotimber/ui/figures/Callout";
+import { Gallery, GalleryCaption, GalleryItem } from "@hellotimber/ui/figures/Gallery";
+import { Screenshot as SharedScreenshot } from "@hellotimber/ui/figures/Screenshot";
 import {
   ProseParagraph,
   ProseUl,
@@ -19,9 +21,13 @@ import {
   ProseTd,
   ProseSup,
   ProseSection,
-} from "../../components/Prose";
+} from "@hellotimber/ui/layout/Prose";
 import { PostH2, PostH3 } from "./PostHeading";
 import { PostLink } from "./PostLink";
+
+function Screenshot(props: ComponentProps<typeof SharedScreenshot>) {
+  return createElement(SharedScreenshot, { ...props, Link: TextLink });
+}
 
 export const POST_COMPONENTS: MDXComponents = {
   p: ProseParagraph,

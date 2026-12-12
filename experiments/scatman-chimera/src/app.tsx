@@ -1,4 +1,4 @@
-import { mountReact } from "@hellotimber/instrument-ui/mount";
+import { mountReact } from "@hellotimber/ui/mount";
 import ScatmanChimera from "./ScatmanChimera";
 
 export function mount(element: HTMLElement) {

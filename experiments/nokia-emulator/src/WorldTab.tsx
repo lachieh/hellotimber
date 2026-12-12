@@ -1,24 +1,24 @@
 import * as stylex from "@stylexjs/stylex";
-import { instrumentStyles } from "@hellotimber/instrument-ui/controls/instrument";
+import { instrumentStyles } from "@hellotimber/ui/controls/instrument";
 import {
   Field,
   FieldCount,
   FieldForm,
   FieldInput,
   FieldTextarea,
-} from "@hellotimber/instrument-ui/controls/Field";
-import { Button, ButtonRow } from "@hellotimber/instrument-ui/controls/Button";
-import { Hint } from "@hellotimber/instrument-ui/controls/Hint";
-import { Led, Readout, Readouts } from "@hellotimber/instrument-ui/controls/Readout";
+} from "@hellotimber/ui/controls/Field";
+import { Button, ButtonRow } from "@hellotimber/ui/controls/Button";
+import { Hint } from "@hellotimber/ui/controls/Hint";
+import { Led, Readout, Readouts } from "@hellotimber/ui/controls/Readout";
 import { HardDrive, MessageSquare, Phone, PhoneOff, RotateCcw } from "lucide-react";
 import { useEffect, useId, useState } from "react";
 import { hostClock } from "@hellotimber/browser-phone/host-clock";
 import { updateSettings, useSettings } from "@hellotimber/browser-phone/settings";
-import { Icon } from "@hellotimber/instrument-ui/controls/Icon";
-import { Section } from "@hellotimber/instrument-ui/controls/Section";
-import { Segmented } from "@hellotimber/instrument-ui/controls/Segmented";
-import { Slider } from "@hellotimber/instrument-ui/controls/Slider";
-import { Toggle } from "@hellotimber/instrument-ui/controls/Toggle";
+import { Icon } from "@hellotimber/ui/controls/Icon";
+import { Section } from "@hellotimber/ui/controls/Section";
+import { Segmented } from "@hellotimber/ui/controls/Segmented";
+import { Slider } from "@hellotimber/ui/controls/Slider";
+import { Toggle } from "@hellotimber/ui/controls/Toggle";
 import { useLive } from "./live";
 import type { Emulator, EmulatorState } from "./emulator";
 import {

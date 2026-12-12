@@ -11,8 +11,9 @@ import type { Song, Staging } from "./song";
 import { FOLLOW, LAYOUTS } from "./storyboard";
 import type { TeleFile } from "./tele";
 import { Transport } from "./transport";
-import { instrumentStyles } from "@hellotimber/instrument-ui/controls/instrument";
-import { instrument, instrumentFont } from "@hellotimber/instrument-ui/tokens.stylex";
+import { instrumentStyles } from "@hellotimber/ui/controls/instrument";
+import { instrument } from "@hellotimber/ui/tokens/color.stylex";
+import { instrumentFont } from "@hellotimber/ui/tokens/font.stylex";
 
 import "./fonts.css";
 import tracksUrl from "../assets/tracks.json?url";

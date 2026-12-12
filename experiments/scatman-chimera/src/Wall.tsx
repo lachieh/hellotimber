@@ -13,7 +13,7 @@ import { useEffect, useRef, useState } from "react";
 import * as THREE from "three";
 import { mouthWords } from "./chimera/ui/mouthWords.ts";
 import { label, labelWidth } from "./chimera/ui/render/vector.ts";
-import { instrument } from "@hellotimber/instrument-ui/tokens.stylex";
+import { instrument } from "@hellotimber/ui/tokens/color.stylex";
 import { CAST, cueAt } from "./cast";
 import { pointerOver } from "./pointer";
 import { Singer } from "./singer";

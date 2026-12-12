@@ -1,13 +1,14 @@
 import type { Ref } from "react";
 import * as stylex from "@stylexjs/stylex";
 import type { StyleXStyles } from "@stylexjs/stylex";
-import { color, page } from "@hellotimber/instrument-ui/tokens.stylex";
+import { color } from "@hellotimber/ui/tokens/color.stylex";
+import { page } from "@hellotimber/ui/tokens/rhythm.stylex";
 // The phone's LCD outside the 3D handset: a live phone's canvas, or raw 84×48 pixels. It keeps the
 // phone's own green-grey whatever page it sits on.
 import { createScreenRenderer, type ScreenRenderer } from "@hellotimber/phone-screen";
 import { useEffect, useRef, type KeyboardEvent } from "react";
 import { phoneKeyForKeyboardKey } from "@hellotimber/browser-phone/keyboard";
-import { focus } from "../focus";
+import { focus } from "@hellotimber/ui/tokens/focus";
 import { ScreenMirror } from "./ScreenMirror";
 import { usePhone, type PhoneHandle } from "./phone-handle";
 

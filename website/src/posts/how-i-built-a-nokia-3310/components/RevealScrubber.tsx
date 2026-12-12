@@ -5,11 +5,11 @@ import { StageBoundary } from "@hellotimber/browser-phone/StageBoundary";
 import { hasWebGL } from "../../../features/phone/webgl";
 import { REVEAL_MS, revealAt } from "@hellotimber/browser-phone/reveal";
 import { DESK_FIT } from "../../../features/phone/stage-frame";
-import { media } from "@hellotimber/instrument-ui/tokens.stylex";
-import { focus } from "../../../components/focus";
-import { VisuallyHidden } from "../../../components/VisuallyHidden";
-import { SpecSheet, Spec } from "../../../components/SpecSheet";
-import { Figure, FigureButton, FigureNote } from "../../../components/Figure";
+import { media } from "@hellotimber/ui/tokens/rhythm.stylex";
+import { focus } from "@hellotimber/ui/tokens/focus";
+import { VisuallyHidden } from "@hellotimber/ui/layout/VisuallyHidden";
+import { SpecSheet, Spec } from "@hellotimber/ui/layout/SpecSheet";
+import { Figure, FigureButton, FigureNote } from "@hellotimber/ui/figures/Figure";
 
 const styles = stylex.create({
   body: { overflow: "clip" },

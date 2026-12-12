@@ -10,7 +10,7 @@ import {
 } from "@hellotimber/experiments";
 import { ExpFrame, ExperimentLoading } from "../../components/ExperimentFrame";
 import { CatalogueMain } from "../../components/Catalogue";
-import { Display } from "../../components/Display";
+import { Display } from "@hellotimber/ui/layout/Display";
 import { SiteCatalogue } from "../../components/SiteCatalogue";
 
 const styles = stylex.create({

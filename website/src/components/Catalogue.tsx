@@ -1,12 +1,15 @@
+import { CatalogueMainContext } from "@hellotimber/ui/layout/Display";
 // The catalogue page (website/DESIGN.md): one grid every page of the site sets its columns on, the
 // running head across its top, and the column the page's own content reads in.
 import * as stylex from "@stylexjs/stylex";
 import type { StyleXStyles, CompiledStyles } from "@stylexjs/stylex";
-import { createContext, lazy, Suspense, type ComponentProps, type ReactNode } from "react";
+import { lazy, Suspense, type ComponentProps, type ReactNode } from "react";
 import { site } from "../content/site";
-import { color, media, page } from "@hellotimber/instrument-ui/tokens.stylex";
+import { color } from "@hellotimber/ui/tokens/color.stylex";
+import { media, page } from "@hellotimber/ui/tokens/rhythm.stylex";
 import { ClientOnly } from "@tanstack/react-router";
-import { rhythm, type as typography } from "../tokens.stylex";
+import { rhythm } from "@hellotimber/ui/tokens/rhythm.stylex";
+import { type as typography } from "@hellotimber/ui/tokens/font.stylex";
 import { RouteLink } from "./Link";
 
 const GridOverlay = import.meta.env.DEV ? lazy(() => import("./GridOverlay")) : null;
@@ -97,7 +100,6 @@ export function Masthead({ children }: { children?: ReactNode }) {
 }
 
 /** True inside `<CatalogueMain>`: a `<Display>` there lines its capitals up with the row's top. */
-export const CatalogueMainContext = createContext(false);
 
 /** The page's content column. */
 export function CatalogueMain({ children, style }: { children: ReactNode; style?: StyleXStyles }) {

@@ -1,11 +1,14 @@
-import { fields, rhythm, type as typography } from "../tokens.stylex";
+import { CatalogueMainContext } from "@hellotimber/ui/layout/Display";
+import { fields, rhythm } from "@hellotimber/ui/tokens/rhythm.stylex";
+import { type as typography } from "@hellotimber/ui/tokens/font.stylex";
 import * as stylex from "@stylexjs/stylex";
 import { useRouter, type ErrorComponentProps } from "@tanstack/react-router";
 import { use, useId, useState, type ReactNode } from "react";
-import { color, ease, media } from "@hellotimber/instrument-ui/tokens.stylex";
-import { CatalogueMain, CatalogueMainContext } from "./Catalogue";
-import { Display, Standfirst } from "./Display";
-import { focus } from "./focus";
+import { color } from "@hellotimber/ui/tokens/color.stylex";
+import { ease, media } from "@hellotimber/ui/tokens/rhythm.stylex";
+import { CatalogueMain } from "./Catalogue";
+import { Display, Standfirst } from "@hellotimber/ui/layout/Display";
+import { focus } from "@hellotimber/ui/tokens/focus";
 import { RouteLink } from "./Link";
 import { SiteCatalogue } from "./SiteCatalogue";
 

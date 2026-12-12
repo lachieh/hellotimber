@@ -7,7 +7,7 @@ import { createElement, type ComponentType } from "react";
 import * as runtime from "react/jsx-runtime";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vite-plus/test";
-import { Callout } from "../../../components/Callout";
+import { Callout } from "@hellotimber/ui/figures/Callout";
 import { PostLink } from "../PostLink";
 import { remarkAlerts } from "./remark-alerts";
 

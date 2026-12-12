@@ -1,7 +1,7 @@
 import type { StyleXStyles } from "@stylexjs/stylex";
 import type { ReactNode } from "react";
 import type { FigureFirmware } from "./figure-phone";
-import { Figure } from "../../../components/Figure";
+import { Figure } from "@hellotimber/ui/figures/Figure";
 import { Keypad } from "../../../components/phone/Keypad";
 import { LcdScreen } from "../../../components/phone/Lcd";
 import { FigurePhoneProvider, useFigurePhoneContext } from "./use-figure-phone";

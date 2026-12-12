@@ -1,4 +1,4 @@
-import { mountReact } from "@hellotimber/instrument-ui/mount";
+import { mountReact } from "@hellotimber/ui/mount";
 import type { ExperimentRouter } from "@hellotimber/experiments";
 import { Website2017 } from "./Website2017";
 

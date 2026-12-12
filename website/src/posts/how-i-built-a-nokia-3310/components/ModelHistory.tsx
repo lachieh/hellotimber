@@ -1,6 +1,8 @@
 import * as stylex from "@stylexjs/stylex";
-import { color, font, media, page } from "@hellotimber/instrument-ui/tokens.stylex";
-import { focus } from "../../../components/focus";
+import { color } from "@hellotimber/ui/tokens/color.stylex";
+import { font } from "@hellotimber/ui/tokens/font.stylex";
+import { media, page } from "@hellotimber/ui/tokens/rhythm.stylex";
+import { focus } from "@hellotimber/ui/tokens/focus";
 import { versionStop } from "./model-history.stylex";
 import {
   lazy,
@@ -14,9 +16,9 @@ import {
 } from "react";
 import { StageBoundary } from "@hellotimber/browser-phone/StageBoundary";
 import { hasWebGL } from "../../../features/phone/webgl";
-import { FullWidthViewport } from "../../../components/FullWidthViewport";
+import { FullWidthViewport } from "@hellotimber/ui/layout/FullWidthViewport";
 import { MODEL_VERSIONS } from "./model-history";
-import { Figure } from "../../../components/Figure";
+import { Figure } from "@hellotimber/ui/figures/Figure";
 
 const styles = stylex.create({
   // The figure pins for a run of scrolling; the ruler travels under the here mark.

@@ -1,12 +1,12 @@
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
 import { useRef, useState, type ReactNode } from "react";
-import { FullWidthViewport } from "../../../components/FullWidthViewport";
-import { Figure } from "../../../components/Figure";
+import { FullWidthViewport } from "@hellotimber/ui/layout/FullWidthViewport";
+import { Figure } from "@hellotimber/ui/figures/Figure";
 import { REFERENCES } from "./references";
 import * as stylex from "@stylexjs/stylex";
-import { color } from "@hellotimber/instrument-ui/tokens.stylex";
+import { color } from "@hellotimber/ui/tokens/color.stylex";
 import { TextLink } from "../../../components/Link";
-import { focus } from "../../../components/focus";
+import { focus } from "@hellotimber/ui/tokens/focus";
 
 const styles = stylex.create({
   grid: {

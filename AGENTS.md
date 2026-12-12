@@ -80,7 +80,7 @@ packages/
   dev-feedback/     @hellotimber/dev-feedback — dev-server feedback picker and editorial review (React, StyleX, a Vite plugin)
   experiments/      @hellotimber/experiments — experiment metadata, mount contract and typed routes
   browser-phone/    @hellotimber/browser-phone — browser runtime, settings and phone input shared with the emulator
-  instrument-ui/    @hellotimber/instrument-ui — shared controls, StyleX tokens and React mounting
+  ui/    @hellotimber/ui — shared controls, StyleX tokens and React mounting
 experiments/
   <slug>/           @hellotimber/experiment-<slug> — four workspace experiments, discovered from website dependencies
   font-secret-mask/ standalone prototype, excluded from the workspace
@@ -111,7 +111,7 @@ use `"catalog:"` specifiers where a catalog entry exists.
    ```
    website ──▶ nokia-os, nokia-kit, phone-services, phone-core (types/router bridge), phone-screen (renderer), phone-3d,
                nokia-games-sandbox, nokia-games (its built package files only, as URLs), dev-feedback (dev server only),
-               experiments, browser-phone, instrument-ui, experiment packages (through the registry),
+               experiments, browser-phone, ui, experiment packages (through the registry),
                nokia-doom (its built package file only, by path when built or fetched by its `fetch` task
                from the build script; no import, no dependency)
    nokia-os ──▶ nokia-kit, phone-services, phone-core, phone-screen, nokia-games-sdk
@@ -123,7 +123,7 @@ use `"catalog:"` specifiers where a catalog entry exists.
    nokia-doom ──▶ nokia-games-sdk (devDependency: build script and tests)
    nokia-games-sdk ──▶ (no runtime deps)
    browser-phone ──▶ nokia-kit, nokia-os, phone-core, phone-screen, phone-3d
-   experiments, instrument-ui, phone-3d, dev-feedback ──▶ (no internal deps)
+   experiments, ui, phone-3d, dev-feedback ──▶ (no internal deps)
    experiment packages ──▶ experiments and any package the website may use
    ```
 

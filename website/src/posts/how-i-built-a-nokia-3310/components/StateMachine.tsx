@@ -1,10 +1,11 @@
 import type { StyleXStyles } from "@stylexjs/stylex";
 import * as stylex from "@stylexjs/stylex";
-import { color, page } from "@hellotimber/instrument-ui/tokens.stylex";
+import { color } from "@hellotimber/ui/tokens/color.stylex";
+import { page } from "@hellotimber/ui/tokens/rhythm.stylex";
 import type { ReactNode } from "react";
 import type { FigureFirmware } from "./figure-phone";
 import { focusPath, pathAndAncestors, type MachineNode } from "./machine";
-import { Figure } from "../../../components/Figure";
+import { Figure } from "@hellotimber/ui/figures/Figure";
 import { Keypad } from "../../../components/phone/Keypad";
 import { LcdScreen } from "../../../components/phone/Lcd";
 import { FigurePhoneProvider, useFigurePhoneContext } from "./use-figure-phone";

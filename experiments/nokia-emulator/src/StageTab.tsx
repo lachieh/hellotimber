@@ -1,15 +1,15 @@
 import * as stylex from "@stylexjs/stylex";
-import { instrumentStyles } from "@hellotimber/instrument-ui/controls/instrument";
-import { IconButton } from "@hellotimber/instrument-ui/controls/Button";
-import { Hint } from "@hellotimber/instrument-ui/controls/Hint";
+import { instrumentStyles } from "@hellotimber/ui/controls/instrument";
+import { IconButton } from "@hellotimber/ui/controls/Button";
+import { Hint } from "@hellotimber/ui/controls/Hint";
 import { Play, RotateCcw } from "lucide-react";
 import { useState } from "react";
 import { REVEAL_MS } from "@hellotimber/browser-phone/reveal";
-import { Icon } from "@hellotimber/instrument-ui/controls/Icon";
-import { Knob } from "@hellotimber/instrument-ui/controls/Knob";
-import { Section } from "@hellotimber/instrument-ui/controls/Section";
-import { Slider } from "@hellotimber/instrument-ui/controls/Slider";
-import { Toggle } from "@hellotimber/instrument-ui/controls/Toggle";
+import { Icon } from "@hellotimber/ui/controls/Icon";
+import { Knob } from "@hellotimber/ui/controls/Knob";
+import { Section } from "@hellotimber/ui/controls/Section";
+import { Slider } from "@hellotimber/ui/controls/Slider";
+import { Toggle } from "@hellotimber/ui/controls/Toggle";
 import {
   DEFAULT_STAGE,
   LIGHT_ANGLE,

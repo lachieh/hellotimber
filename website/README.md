@@ -73,7 +73,7 @@ A test sits beside the file it tests (`view.ts`, `view.test.ts`).
   `home-runtime.ts` starts the homepage phone with `@hellotimber/browser-phone/runtime`.
 - **A post:** `src/posts/<slug>/post.mdx`. A figure only that post uses sits beside it and
   the post imports it. Shared StyleX tokens and instrument controls live in
-  `@hellotimber/instrument-ui`. Tags a post doesn't import (`<Gallery>`, `<Screenshot>`, `<TLDR>`, links,
+  `@hellotimber/ui`. Tags a post doesn't import (`<Gallery>`, `<Screenshot>`, `<TLDR>`, links,
   headings) come from `src/features/writing/mdx-components.ts`.
 - **A new post:** a new folder under `src/posts/` with a `post.mdx`. Its folder name is its slug.
 - **An experiment:** add a marked workspace package from `../experiments/` to this app’s dependencies.

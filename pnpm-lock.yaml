@@ -136,9 +136,9 @@ importers:
       '@hellotimber/experiments':
         specifier: workspace:*
         version: link:../../packages/experiments
-      '@hellotimber/instrument-ui':
+      '@hellotimber/ui':
         specifier: workspace:*
-        version: link:../../packages/instrument-ui
+        version: link:../../packages/ui
       '@stylexjs/stylex':
         specifier: 'catalog:'
         version: 0.19.2
@@ -167,9 +167,6 @@ importers:
       '@hellotimber/experiments':
         specifier: workspace:*
         version: link:../../packages/experiments
-      '@hellotimber/instrument-ui':
-        specifier: workspace:*
-        version: link:../../packages/instrument-ui
       '@hellotimber/nokia-kit':
         specifier: workspace:*
         version: link:../../packages/nokia-kit
@@ -185,6 +182,9 @@ importers:
       '@hellotimber/phone-screen':
         specifier: workspace:*
         version: link:../../packages/phone-screen
+      '@hellotimber/ui':
+        specifier: workspace:*
+        version: link:../../packages/ui
       '@react-three/fiber':
         specifier: 'catalog:'
         version: 9.6.1(patch_hash=9e79167448f341acfb00d38bde2af4ab693d2c0b905159971080817bf6f31ff2)(@types/react@19.2.17)(react-dom@19.2.7(react@19.2.7))(react@19.2.7)(three@0.184.0)
@@ -219,9 +219,6 @@ importers:
       '@hellotimber/experiments':
         specifier: workspace:*
         version: link:../../packages/experiments
-      '@hellotimber/instrument-ui':
-        specifier: workspace:*
-        version: link:../../packages/instrument-ui
       '@hellotimber/nokia-kit':
         specifier: workspace:*
         version: link:../../packages/nokia-kit
@@ -234,6 +231,9 @@ importers:
       '@hellotimber/phone-screen':
         specifier: workspace:*
         version: link:../../packages/phone-screen
+      '@hellotimber/ui':
+        specifier: workspace:*
+        version: link:../../packages/ui
       '@react-three/fiber':
         specifier: 'catalog:'
         version: 9.6.1(patch_hash=9e79167448f341acfb00d38bde2af4ab693d2c0b905159971080817bf6f31ff2)(@types/react@19.2.17)(react-dom@19.2.7(react@19.2.7))(react@19.2.7)(three@0.184.0)
@@ -271,9 +271,9 @@ importers:
       '@hellotimber/experiments':
         specifier: workspace:*
         version: link:../../packages/experiments
-      '@hellotimber/instrument-ui':
+      '@hellotimber/ui':
         specifier: workspace:*
-        version: link:../../packages/instrument-ui
+        version: link:../../packages/ui
       '@stylexjs/stylex':
         specifier: 'catalog:'
         version: 0.19.2
@@ -379,34 +379,6 @@ importers:
       '@tanstack/router-core':
         specifier: 'catalog:'
         version: 1.171.39
-      typescript:
-        specifier: 'catalog:'
-        version: 5.9.3
-      vite-plus:
-        specifier: 'catalog:'
-        version: 0.1.24(@edge-runtime/vm@3.2.0)(@types/node@24.19.2)(esbuild@0.27.0)(jiti@2.7.0)(jsdom@28.1.0)(tsx@4.21.0)(typescript@5.9.3)(vite@8.0.16(@types/node@24.19.2)(esbuild@0.27.0)(jiti@2.7.0)(tsx@4.21.0))
-
-  packages/instrument-ui:
-    dependencies:
-      '@stylexjs/stylex':
-        specifier: 'catalog:'
-        version: 0.19.2
-      lucide-react:
-        specifier: ^0.545.0
-        version: 0.545.0(react@19.2.7)
-    devDependencies:
-      '@types/react':
-        specifier: 'catalog:'
-        version: 19.2.17
-      '@types/react-dom':
-        specifier: 'catalog:'
-        version: 19.2.3(@types/react@19.2.17)
-      react:
-        specifier: 'catalog:'
-        version: 19.2.7
-      react-dom:
-        specifier: 'catalog:'
-        version: 19.2.7(react@19.2.7)
       typescript:
         specifier: 'catalog:'
         version: 5.9.3
@@ -623,6 +595,46 @@ importers:
         specifier: 'catalog:'
         version: 0.1.24(@edge-runtime/vm@3.2.0)(@types/node@24.19.2)(esbuild@0.27.0)(jiti@2.7.0)(jsdom@28.1.0)(tsx@4.21.0)(typescript@5.9.3)(vite@8.0.16(@types/node@24.19.2)(esbuild@0.27.0)(jiti@2.7.0)(tsx@4.21.0))
 
+  packages/ui:
+    dependencies:
+      lucide-react:
+        specifier: ^0.545.0
+        version: 0.545.0(react@19.2.7)
+    devDependencies:
+      '@stylexjs/stylex':
+        specifier: 'catalog:'
+        version: 0.19.2
+      '@stylexjs/unplugin':
+        specifier: 'catalog:'
+        version: 0.19.2(unplugin@3.7.0(esbuild@0.27.0)(rolldown@1.1.1)(rollup@4.62.0)(vite@8.0.16(@types/node@24.19.2)(esbuild@0.27.0)(jiti@2.7.0)(tsx@4.21.0)))
+      '@testing-library/dom':
+        specifier: ^10.4.1
+        version: 10.4.1
+      '@testing-library/react':
+        specifier: ^16.3.0
+        version: 16.3.2(@testing-library/dom@10.4.1)(@types/react-dom@19.2.3(@types/react@19.2.17))(@types/react@19.2.17)(react-dom@19.2.7(react@19.2.7))(react@19.2.7)
+      '@types/react':
+        specifier: 'catalog:'
+        version: 19.2.17
+      '@types/react-dom':
+        specifier: 'catalog:'
+        version: 19.2.3(@types/react@19.2.17)
+      jsdom:
+        specifier: ^28.1.0
+        version: 28.1.0
+      react:
+        specifier: 'catalog:'
+        version: 19.2.7
+      react-dom:
+        specifier: 'catalog:'
+        version: 19.2.7(react@19.2.7)
+      typescript:
+        specifier: 'catalog:'
+        version: 5.9.3
+      vite-plus:
+        specifier: 'catalog:'
+        version: 0.1.24(@edge-runtime/vm@3.2.0)(@types/node@24.19.2)(esbuild@0.27.0)(jiti@2.7.0)(jsdom@28.1.0)(tsx@4.21.0)(typescript@5.9.3)(vite@8.0.16(@types/node@24.19.2)(esbuild@0.27.0)(jiti@2.7.0)(tsx@4.21.0))
+
   website:
     dependencies:
       '@anthropic-ai/sdk':
@@ -646,9 +658,6 @@ importers:
       '@hellotimber/experiments':
         specifier: workspace:*
         version: link:../packages/experiments
-      '@hellotimber/instrument-ui':
-        specifier: workspace:*
-        version: link:../packages/instrument-ui
       '@hellotimber/nokia-games':
         specifier: workspace:*
         version: link:../packages/nokia-games
@@ -673,6 +682,9 @@ importers:
       '@hellotimber/seo':
         specifier: workspace:*
         version: link:../packages/seo
+      '@hellotimber/ui':
+        specifier: workspace:*
+        version: link:../packages/ui
       '@react-three/drei':
         specifier: 'catalog:'
         version: 10.7.7(@react-three/fiber@9.6.1(patch_hash=9e79167448f341acfb00d38bde2af4ab693d2c0b905159971080817bf6f31ff2)(@types/react@19.2.17)(react-dom@19.2.7(react@19.2.7))(react@19.2.7)(three@0.184.0))(@types/react@19.2.17)(@types/three@0.184.1)(react-dom@19.2.7(react@19.2.7))(react@19.2.7)(three@0.184.0)
@@ -6736,6 +6748,19 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
+  '@stylexjs/unplugin@0.19.2(unplugin@3.7.0(esbuild@0.27.0)(rolldown@1.1.1)(rollup@4.62.0)(vite@8.0.16(@types/node@24.19.2)(esbuild@0.27.0)(jiti@2.7.0)(tsx@4.21.0)))':
+    dependencies:
+      '@babel/core': 7.29.7
+      '@babel/plugin-syntax-flow': 7.29.17(@babel/core@7.29.7)
+      '@babel/plugin-syntax-jsx': 7.29.17(@babel/core@7.29.7)
+      '@babel/plugin-syntax-typescript': 7.29.17(@babel/core@7.29.7)
+      '@stylexjs/babel-plugin': 0.19.2
+      browserslist: 4.28.2
+      lightningcss: 1.33.0
+      unplugin: 3.7.0(esbuild@0.27.0)(rolldown@1.1.1)(rollup@4.62.0)(vite@8.0.16(@types/node@24.19.2)(esbuild@0.27.0)(jiti@2.7.0)(tsx@4.21.0))
+    transitivePeerDependencies:
+      - supports-color
+
   '@tanstack/devtools-bundler-core@0.1.4(@emnapi/core@1.11.0)(@emnapi/runtime@1.11.0)':
     dependencies:
       '@tanstack/devtools-client': 0.0.8
@@ -10382,6 +10407,18 @@ snapshots:
       rolldown: 1.1.1
       rollup: 4.62.0
       vite: '@voidzero-dev/vite-plus-core@0.1.24(@types/node@22.19.21)(esbuild@0.27.0)(jiti@2.7.0)(tsx@4.21.0)(typescript@6.0.3)'
+
+  unplugin@3.7.0(esbuild@0.27.0)(rolldown@1.1.1)(rollup@4.62.0)(vite@8.0.16(@types/node@24.19.2)(esbuild@0.27.0)(jiti@2.7.0)(tsx@4.21.0)):
+    dependencies:
+      '@jridgewell/remapping': 2.3.5
+      '@rolldown/pluginutils': 1.0.1
+      picomatch: 4.0.7
+      webpack-virtual-modules: 0.6.2
+    optionalDependencies:
+      esbuild: 0.27.0
+      rolldown: 1.1.1
+      rollup: 4.62.0
+      vite: 8.0.16(@types/node@24.19.2)(esbuild@0.27.0)(jiti@2.7.0)(tsx@4.21.0)
 
   unstorage@2.0.0-alpha.7(@vercel/blob@2.4.0)(chokidar@5.0.0)(db0@0.3.4)(lru-cache@11.5.1)(ofetch@2.0.0-alpha.3):
     optionalDependencies:

@@ -1,7 +1,7 @@
 import * as stylex from "@stylexjs/stylex";
 import { useLocation } from "@tanstack/react-router";
-import { media, page } from "@hellotimber/instrument-ui/tokens.stylex";
-import { rhythm } from "../tokens.stylex";
+import { media, page } from "@hellotimber/ui/tokens/rhythm.stylex";
+import { rhythm } from "@hellotimber/ui/tokens/rhythm.stylex";
 
 const styles = stylex.create({
   overlay: {

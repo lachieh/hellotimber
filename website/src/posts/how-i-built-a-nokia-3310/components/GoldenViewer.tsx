@@ -24,11 +24,12 @@ import {
   type Playback,
   type SourceMap,
 } from "./goldens";
-import { Choices, Choice } from "../../../components/Choices";
-import { Figure, FigureButton } from "../../../components/Figure";
-import { color, media, page } from "@hellotimber/instrument-ui/tokens.stylex";
-import { focus } from "../../../components/focus";
-import { VisuallyHidden } from "../../../components/VisuallyHidden";
+import { Choices, Choice } from "@hellotimber/ui/controls/Choices";
+import { Figure, FigureButton } from "@hellotimber/ui/figures/Figure";
+import { color } from "@hellotimber/ui/tokens/color.stylex";
+import { media, page } from "@hellotimber/ui/tokens/rhythm.stylex";
+import { focus } from "@hellotimber/ui/tokens/focus";
+import { VisuallyHidden } from "@hellotimber/ui/layout/VisuallyHidden";
 import { PixelLcd } from "../../../components/phone/Lcd";
 
 import { useMidpointAutoplay } from "./use-midpoint-autoplay";

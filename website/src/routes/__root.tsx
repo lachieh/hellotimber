@@ -1,4 +1,5 @@
-import { rhythm, type as typography } from "../tokens.stylex";
+import { rhythm } from "@hellotimber/ui/tokens/rhythm.stylex";
+import { type as typography } from "@hellotimber/ui/tokens/font.stylex";
 import * as stylex from "@stylexjs/stylex";
 import { ClientOnly, HeadContent, Scripts, createRootRoute } from "@tanstack/react-router";
 import { lazy, Suspense, useEffect } from "react";
@@ -6,7 +7,8 @@ import { RouteNotFound } from "../components/RouteError";
 import { site } from "../content/site";
 import { RETURN_VISIT_SCRIPT } from "../features/phone/return-visit";
 import { personJsonLd } from "../features/seo/site";
-import { color, font } from "@hellotimber/instrument-ui/tokens.stylex";
+import { color } from "@hellotimber/ui/tokens/color.stylex";
+import { font } from "@hellotimber/ui/tokens/font.stylex";
 
 import globalCss from "../global.css?url";
 

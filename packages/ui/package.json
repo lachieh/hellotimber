@@ -1,0 +1,43 @@
+{
+  "name": "@hellotimber/ui",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./controls/*": "./src/controls/*.tsx",
+    "./controls/instrument": "./src/controls/instrument.ts",
+    "./controls/markers.stylex": "./src/controls/markers.stylex.ts",
+    "./mount": "./src/mount.tsx",
+    "./package.json": "./package.json",
+    "./controls/choices.stylex": "./src/controls/choices.stylex.ts",
+    "./layout/Reading.stylex": "./src/layout/Reading.stylex.ts",
+    "./layout/*": "./src/layout/*.tsx",
+    "./figures/*": "./src/figures/*.tsx",
+    "./tokens/*": "./src/tokens/*.ts",
+    "./text-link": "./src/text-link.tsx"
+  },
+  "scripts": {
+    "test": "vp test run"
+  },
+  "dependencies": {
+    "lucide-react": "^0.545.0"
+  },
+  "devDependencies": {
+    "@stylexjs/stylex": "catalog:",
+    "@stylexjs/unplugin": "catalog:",
+    "@testing-library/dom": "^10.4.1",
+    "@testing-library/react": "^16.3.0",
+    "@types/react": "catalog:",
+    "@types/react-dom": "catalog:",
+    "jsdom": "^28.1.0",
+    "react": "catalog:",
+    "react-dom": "catalog:",
+    "typescript": "catalog:",
+    "vite-plus": "catalog:"
+  },
+  "peerDependencies": {
+    "@stylexjs/stylex": "catalog:",
+    "react": "catalog:",
+    "react-dom": "catalog:"
+  }
+}

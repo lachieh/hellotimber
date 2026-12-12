@@ -1,19 +1,23 @@
-import { fields, rhythm, type as typography } from "../../tokens.stylex";
+import { formatDate } from "../../content/date";
+import { fields, rhythm } from "@hellotimber/ui/tokens/rhythm.stylex";
+import { type as typography } from "@hellotimber/ui/tokens/font.stylex";
 import type { PageBlock, Section } from "../../content/section";
 import * as stylex from "@stylexjs/stylex";
 import {
   DatedEntries,
   DatedEntry,
   EntryTitle,
+  entryTitleLink,
   EntryDate,
   EntryWhen,
   EntryBody,
-} from "../../components/DatedEntries";
-import { Kbd } from "../../components/Kbd";
-import { RouteLink, TextLink } from "../../components/Link";
-import { RuledList, RuledItem } from "../../components/RuledList";
-import { SpecSheet, Spec } from "../../components/SpecSheet";
-import { color, media } from "@hellotimber/instrument-ui/tokens.stylex";
+} from "@hellotimber/ui/layout/DatedEntries";
+import { Kbd } from "@hellotimber/ui/controls/Kbd";
+import { PageLink, RouteLink, TextLink } from "../../components/Link";
+import { RuledList, RuledItem } from "@hellotimber/ui/layout/RuledList";
+import { SpecSheet, Spec } from "@hellotimber/ui/layout/SpecSheet";
+import { color } from "@hellotimber/ui/tokens/color.stylex";
+import { media } from "@hellotimber/ui/tokens/rhythm.stylex";
 import { SectionHeading } from "./SectionDetails";
 
 const styles = stylex.create({
@@ -66,9 +70,21 @@ function Block({ block }: { block: PageBlock }) {
         <DatedEntries style={styles.table}>
           {block.entries.map((entry) => (
             <DatedEntry key={entry.title}>
-              <EntryTitle link={entry.link}>{entry.title}</EntryTitle>
+              <EntryTitle>
+                {entry.link === undefined ? (
+                  entry.title
+                ) : "page" in entry.link ? (
+                  <PageLink page={entry.link.page} style={entryTitleLink}>
+                    {entry.title}
+                  </PageLink>
+                ) : (
+                  <TextLink href={entry.link.href} rel={entry.link.rel} style={entryTitleLink}>
+                    {entry.title}
+                  </TextLink>
+                )}
+              </EntryTitle>
               {entry.datetime !== undefined ? (
-                <EntryDate date={entry.datetime} />
+                <EntryDate date={entry.datetime} formatDate={formatDate} />
               ) : entry.when !== undefined ? (
                 <EntryWhen>{entry.when}</EntryWhen>
               ) : null}

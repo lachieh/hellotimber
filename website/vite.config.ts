@@ -57,7 +57,7 @@ const config = defineConfig(async ({ command, isPreview }) => {
       // Workspace packages export raw TypeScript and must be bundled for Node.
       noExternal: [
         /^@hellotimber\/experiment(?:s|-)/,
-        "@hellotimber/instrument-ui",
+        "@hellotimber/ui",
         "@hellotimber/browser-phone",
         "@hellotimber/phone-core",
         "@hellotimber/phone-screen",

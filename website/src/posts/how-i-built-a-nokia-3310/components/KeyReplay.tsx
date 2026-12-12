@@ -1,11 +1,13 @@
 import type { StyleXStyles } from "@stylexjs/stylex";
 import * as stylex from "@stylexjs/stylex";
-import { color, font, page } from "@hellotimber/instrument-ui/tokens.stylex";
-import { Kbd } from "../../../components/Kbd";
+import { color } from "@hellotimber/ui/tokens/color.stylex";
+import { font } from "@hellotimber/ui/tokens/font.stylex";
+import { page } from "@hellotimber/ui/tokens/rhythm.stylex";
+import { Kbd } from "@hellotimber/ui/controls/Kbd";
 import { useEffect, useMemo, useReducer, useState, type ReactNode } from "react";
 import type { FigureFirmware } from "./figure-phone";
 import { parseKeys, replay, REPLAY_START, type ReplayAction } from "./machine";
-import { Figure, FigureButton } from "../../../components/Figure";
+import { Figure, FigureButton } from "@hellotimber/ui/figures/Figure";
 import { LcdScreen } from "../../../components/phone/Lcd";
 import { keyName } from "@hellotimber/browser-phone/keyboard";
 import { FigurePhoneProvider, useFigurePhoneContext } from "./use-figure-phone";

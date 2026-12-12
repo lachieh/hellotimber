@@ -1,8 +1,10 @@
-import { rhythm, type as typography } from "../../tokens.stylex";
+import { rhythm } from "@hellotimber/ui/tokens/rhythm.stylex";
+import { type as typography } from "@hellotimber/ui/tokens/font.stylex";
 import * as stylex from "@stylexjs/stylex";
-import { color, ease, media } from "@hellotimber/instrument-ui/tokens.stylex";
-import { focus } from "../../components/focus";
-import { sideMarker } from "../../components/Reading.stylex";
+import { color } from "@hellotimber/ui/tokens/color.stylex";
+import { ease, media } from "@hellotimber/ui/tokens/rhythm.stylex";
+import { focus } from "@hellotimber/ui/tokens/focus";
+import { sideMarker } from "@hellotimber/ui/layout/Reading.stylex";
 import { useEffect, useId, useRef, useState, type RefObject } from "react";
 import type { PostHeading } from "./frontmatter";
 

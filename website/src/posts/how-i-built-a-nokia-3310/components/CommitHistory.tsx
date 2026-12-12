@@ -6,12 +6,13 @@ import {
   monthLabel,
   PLOT_HEIGHT,
 } from "./commit-history-plot";
-import { Figure } from "../../../components/Figure";
+import { Figure } from "@hellotimber/ui/figures/Figure";
 import * as stylex from "@stylexjs/stylex";
-import { color, font } from "@hellotimber/instrument-ui/tokens.stylex";
-import { focus } from "../../../components/focus";
+import { color } from "@hellotimber/ui/tokens/color.stylex";
+import { font } from "@hellotimber/ui/tokens/font.stylex";
+import { focus } from "@hellotimber/ui/tokens/focus";
 import { TextLink } from "../../../components/Link";
-import { VisuallyHidden } from "../../../components/VisuallyHidden";
+import { VisuallyHidden } from "@hellotimber/ui/layout/VisuallyHidden";
 
 const styles = stylex.create({
   chart: { width: "100%", minWidth: 0, fontVariantNumeric: "tabular-nums" },

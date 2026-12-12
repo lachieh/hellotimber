@@ -1,5 +1,5 @@
 import * as stylex from "@stylexjs/stylex";
-import { instrumentStyles } from "@hellotimber/instrument-ui/controls/instrument";
+import { instrumentStyles } from "@hellotimber/ui/controls/instrument";
 import { useFrame } from "@react-three/fiber";
 import { PhoneStage, type Nokia3310Key } from "@hellotimber/phone-3d";
 import { Nokia3310Sketch } from "@hellotimber/phone-3d/sketch";

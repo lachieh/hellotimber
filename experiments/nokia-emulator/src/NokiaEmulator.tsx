@@ -1,21 +1,15 @@
 import * as stylex from "@stylexjs/stylex";
-import { instrument, instrumentFont } from "@hellotimber/instrument-ui/tokens.stylex";
-import { instrumentStyles } from "@hellotimber/instrument-ui/controls/instrument";
+import { instrument } from "@hellotimber/ui/tokens/color.stylex";
+import { instrumentFont } from "@hellotimber/ui/tokens/font.stylex";
+import { instrumentStyles } from "@hellotimber/ui/controls/instrument";
 import {
   Dock,
   Panel as DockPanel,
   PanelBar,
   panelToggleStyle,
-} from "@hellotimber/instrument-ui/controls/Dock";
-import { IconButton } from "@hellotimber/instrument-ui/controls/Button";
-import {
-  Tabs,
-  TabList,
-  Tab,
-  TabLabel,
-  TabPanel,
-  TabContent,
-} from "@hellotimber/instrument-ui/controls/Tabs";
+} from "@hellotimber/ui/controls/Dock";
+import { IconButton } from "@hellotimber/ui/controls/Button";
+import { Tabs, TabList, Tab, TabLabel, TabPanel, TabContent } from "@hellotimber/ui/controls/Tabs";
 import { Nokia3310Sketch } from "@hellotimber/phone-3d/sketch";
 import { Globe, PanelRightClose, PanelRightOpen, ScanSearch, SunMedium } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
@@ -33,7 +27,7 @@ import type { KeyboardEvent, ReactNode } from "react";
 import { StageBoundary } from "@hellotimber/browser-phone/StageBoundary";
 import { REVEAL_MS } from "@hellotimber/browser-phone/reveal";
 import type { PhoneRuntime } from "@hellotimber/browser-phone/runtime";
-import { Icon } from "@hellotimber/instrument-ui/controls/Icon";
+import { Icon } from "@hellotimber/ui/controls/Icon";
 import { Emulator } from "./emulator";
 import { Inspector } from "./Inspector";
 import {

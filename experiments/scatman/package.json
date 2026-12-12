@@ -14,11 +14,11 @@
   },
   "dependencies": {
     "@hellotimber/experiments": "workspace:*",
-    "@hellotimber/instrument-ui": "workspace:*",
     "@hellotimber/nokia-kit": "workspace:*",
     "@hellotimber/nokia-os": "workspace:*",
     "@hellotimber/phone-3d": "workspace:*",
     "@hellotimber/phone-screen": "workspace:*",
+    "@hellotimber/ui": "workspace:*",
     "@react-three/fiber": "catalog:",
     "@stylexjs/stylex": "catalog:",
     "lucide-react": "^0.545.0"

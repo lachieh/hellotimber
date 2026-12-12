@@ -6,7 +6,8 @@
 import * as stylex from "@stylexjs/stylex";
 import { useEffect, useRef, useState } from "react";
 import * as THREE from "three";
-import { instrument, instrumentFont } from "@hellotimber/instrument-ui/tokens.stylex";
+import { instrument } from "@hellotimber/ui/tokens/color.stylex";
+import { instrumentFont } from "@hellotimber/ui/tokens/font.stylex";
 import { V } from "./chimera/ui/colors.ts";
 import { mouthWords } from "./chimera/ui/mouthWords.ts";
 import { Glow } from "./chimera/ui/render/vector.ts";

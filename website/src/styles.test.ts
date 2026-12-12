@@ -20,8 +20,6 @@ const DROPPED =
  * the weight never changes on an element once it's drawn.
  */
 const WEIGHT_VARIANTS = new Set([
-  "components/Callout.tsx#gist", // the TL;DR callout's body, chosen by its kind
-  "components/Prose.tsx#headCell", // a table's header cells
   "features/writing/PostHeading.tsx#h2", // a heading's level
   "features/writing/PostHeading.tsx#h3",
 ]);

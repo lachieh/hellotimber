@@ -1,5 +1,5 @@
 import * as stylex from "@stylexjs/stylex";
-import { media } from "@hellotimber/instrument-ui/tokens.stylex";
+import { media } from "@hellotimber/ui/tokens/rhythm.stylex";
 import { Nokia3310Sketch } from "@hellotimber/phone-3d/sketch";
 import { ClientOnly } from "@tanstack/react-router";
 import {
