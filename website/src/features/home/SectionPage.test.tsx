@@ -57,10 +57,18 @@ it("renders the bio, career and projects together on About", async () => {
   expect(work.getByText("2025–now")).toBeDefined();
   const projects = within(page.getByLabelText("Projects"));
   expect(projects.getAllByRole("term").map((term) => term.textContent)).toEqual([
-    "herdr-plugin-cmux",
     "hellotimber",
+    "Bubsie",
+    "Railway provider",
+    "Mise for Raycast",
+    "fontsecret",
+    "skills",
+    "Webhook Delivery Builder",
+    "herdr-plugin-cmux",
     "Open Source",
   ]);
+  expect(projects.getByText("A shared baby log: feeds, sleep and diapers in a tap")).toBeDefined();
+  expect(projects.queryByText("2026")).toBeNull();
   expect(projects.getByText(/^Algolia, Meta, .*wasmCloud$/)).toBeDefined();
   expect(page.getByRole("link", { name: "Tambo" }).getAttribute("href")).toBe("https://tambo.co");
   expect(page.getByRole("link", { name: "hellotimber" }).getAttribute("href")).toBe(

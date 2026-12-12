@@ -7,8 +7,8 @@ interface AboutEntry {
   readonly title: string;
   /** The LCD row, where the title doesn't fit one. */
   readonly row?: string;
-  /** The row's value: when, or for Open Source, where. */
-  readonly when: string;
+  /** The row's value: when, for a job; what it is, for a project. */
+  readonly value: string;
   /** Where the title links on the page. */
   readonly href?: string;
   readonly lcd: string;
@@ -18,42 +18,42 @@ const WORK: readonly AboutEntry[] = [
   {
     slug: "tambo",
     title: "Tambo",
-    when: "2025–now",
+    value: "2025–now",
     href: "https://tambo.co",
     lcd: "Tambo, 2025-now. Staff founding engineer on Charming and the Tambo generative UI toolkit.",
   },
   {
     slug: "cosmonic",
     title: "Cosmonic",
-    when: "2022–2025",
+    value: "2022–2025",
     href: "https://cosmonic.com",
     lcd: "Cosmonic, 2022-2025. Lead UI engineer for wasmCloud and Cosmonic's platform.",
   },
   {
     slug: "real-theory",
     title: "RealTheory",
-    when: "2019–2025",
+    value: "2019–2025",
     href: "https://realtheory.io",
     lcd: "RealTheory, 2019-2025. Part-time frontend lead on a Kubernetes intelligence platform.",
   },
   {
     slug: "digitalcrafts",
     title: "DigitalCrafts",
-    when: "2018–2022",
+    value: "2018–2022",
     href: "https://digitalcrafts.com",
     lcd: "DigitalCrafts, 2018-2022. Lead instructor at a coding bootcamp in Atlanta.",
   },
   {
     slug: "morrison",
     title: "Morrison",
-    when: "2016–2020",
+    value: "2016–2020",
     href: "https://morrison.agency",
     lcd: "Morrison, 2016-2020. Web developer to director of development at an Atlanta agency.",
   },
   {
     slug: "freelance",
     title: "Freelance",
-    when: "2011–2016",
+    value: "2011–2016",
     lcd: "Freelance, 2011-2016. Agencies in Australia, the UK and the US.",
   },
 ];
@@ -76,32 +76,76 @@ const UPSTREAM = [
 
 const PROJECTS: readonly AboutEntry[] = [
   {
+    slug: "hellotimber",
+    title: "hellotimber",
+    value: "This site: a Nokia 3310 that's also a website",
+    href: REPOSITORIES.source.href,
+    lcd: "hellotimber. This site: a Nokia 3310 that's also a website.",
+  },
+  {
+    slug: "bubsie",
+    title: "Bubsie",
+    value: "A shared baby log: feeds, sleep and diapers in a tap",
+    href: "https://bubsie.app",
+    lcd: "Bubsie. A shared baby log: feeds, sleep and diapers in a tap.",
+  },
+  {
+    slug: "railway-provider",
+    title: "Railway provider",
+    row: "Railway TF",
+    value: "Terraform and OpenTofu for Railway environments",
+    href: "https://registry.terraform.io/providers/lachieh/railway",
+    lcd: "Railway provider. Terraform and OpenTofu for Railway environments.",
+  },
+  {
+    slug: "raycast-mise",
+    title: "Mise for Raycast",
+    row: "Raycast mise",
+    value: "Install and switch dev tools from Raycast",
+    href: "https://www.raycast.com/lachieh/mise",
+    lcd: "Mise for Raycast. Install and switch dev tools from Raycast.",
+  },
+  {
+    slug: "fontsecret",
+    title: "fontsecret",
+    value: "A font patch that hides tokens on screen",
+    href: "https://github.com/lachieh/fontsecret",
+    lcd: "fontsecret. A font patch that hides tokens on screen.",
+  },
+  {
+    slug: "skills",
+    title: "skills",
+    value: "Agent skills for building the way I do",
+    href: "https://github.com/lachieh/skills",
+    lcd: "skills. Agent skills for building the way I do.",
+  },
+  {
+    slug: "webhook-delivery-builder",
+    title: "Webhook Delivery Builder",
+    row: "HA webhooks",
+    value: "Scheduled webhooks from Home Assistant",
+    lcd: "Webhook Delivery Builder. Scheduled webhooks from Home Assistant.",
+  },
+  {
     slug: "herdr-cmux",
     title: "herdr-plugin-cmux",
     row: "herdr cmux",
-    when: "2026",
+    value: "A cmux plugin for herdr",
     href: REPOSITORIES.herdrCmux.href,
-    lcd: "herdr-plugin-cmux, 2026. A cmux plugin for herdr.",
-  },
-  {
-    slug: "hellotimber",
-    title: "hellotimber",
-    when: "2026",
-    href: REPOSITORIES.source.href,
-    lcd: "hellotimber, 2026. This site: a Nokia 3310 that is also a website.",
+    lcd: "herdr-plugin-cmux. A cmux plugin for herdr.",
   },
   {
     slug: "open-source",
     title: "Open Source",
-    when: UPSTREAM.join(", "),
+    value: UPSTREAM.join(", "),
     lcd: `Merged PRs at ${UPSTREAM.join(", ")}.`,
   },
 ];
 
-/** An entry as a stat row: its name, linked where it lives, and when. */
-const row = ({ title, when, href }: AboutEntry) => ({
+/** An entry as a stat row: its name, linked where it lives, and its value. */
+const row = ({ title, value, href }: AboutEntry) => ({
   label: title,
-  value: when,
+  value,
   ...(href === undefined ? {} : { labelLink: { href } }),
 });
 
