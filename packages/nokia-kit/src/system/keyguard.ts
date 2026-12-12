@@ -446,8 +446,12 @@ export class KeyguardOverlay {
 
   /** The keyguard's screen now, or undefined while the kernel's shows. */
   get screen(): ScreenModel | undefined {
+    return this.screenFor(this.#kernel.screen);
+  }
+
+  /** Reuse the kernel snapshot when the phone already has it. */
+  screenFor(kernel: ScreenModel): ScreenModel | undefined {
     this.engine.tick();
-    const kernel = this.#kernel.screen;
     if (kernel.kind === "standby") {
       // The locked standby keeps its ladders: Menu's `leaving` frame belongs to the carousel.
       const { leaving: _leaving, ...standby } = kernel;

@@ -11,9 +11,12 @@ Run from the monorepo root with mise Node 22:
 mise exec -- vp install
 mise exec -- vp run website#dev
 mise exec -- vp check
-mise exec -- vp run -r --no-cache test
+mise exec -- vp run -r test
 mise exec -- vp run website#build
 ```
+
+For just the site, use `mise exec -- vp run website#test`. See [Tests](../README.md#tests)
+for cache diagnostics and how to force a fresh run.
 
 If a host shell hook overrides Node, use the absolute `mise which node` executable for
 `node_modules/vite-plus/bin/vp`, with its directory first on PATH and `SHELL=/bin/sh`.

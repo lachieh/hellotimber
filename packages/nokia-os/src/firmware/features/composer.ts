@@ -72,7 +72,7 @@ export const composerFeature: StockFeature = {
   levels: {
     [COMPOSER_LEVEL]: (services) => {
       const composer = composerOf(services);
-      return { label: (_slug, order) => composer.slot(order)?.name };
+      return { label: (_slug, order) => composer.slotName(order) };
     },
   },
 };

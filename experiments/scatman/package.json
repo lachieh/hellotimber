@@ -9,7 +9,7 @@
     "./assets/*": "./assets/*"
   },
   "scripts": {
-    "test": "vp test run",
+    "test": "vp test run --configLoader runner",
     "render": "node scripts/render.ts"
   },
   "dependencies": {

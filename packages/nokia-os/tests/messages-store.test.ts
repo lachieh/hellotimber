@@ -37,6 +37,16 @@ describe("MESSAGES_RECORD", () => {
     expect(one.outbox()).toEqual([{ slot: 2, text: "Kept", number: "0412345678" }]);
   });
 
+  it("keeps stored messages isolated from callers of inbox and outbox", () => {
+    const messages = new StockMessages(new StockEeprom(createMemoryStorage()), "sim-1");
+    messages.receive(sms("1", "Hello"));
+    messages.save("Draft");
+    Object.assign(messages.inbox()[0]!, { read: true });
+    Object.assign(messages.outbox()[0]!, { text: "Changed" });
+    expect(messages.unread()).toBe(1);
+    expect(messages.outbox()[0]?.text).toBe("Draft");
+  });
+
   it("stores the shape pinned here", () => {
     const storage = createMemoryStorage();
     const messages = new StockMessages(new StockEeprom(storage), "sim-1");

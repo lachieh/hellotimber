@@ -131,7 +131,7 @@ use `"catalog:"` specifiers where a catalog entry exists.
 
    Anything else is a boundary violation. Packages import each other only by package
    specifier (`@heywood.dev/nokia-kit/ui/resources`), never by a relative path into a sibling
-   (`packages/nokia-os/tests/package-boundaries.test.ts`). Inside nokia-kit, `apps/<app>` may
+   (`tests/package-boundaries.test.ts`). Inside nokia-kit, `apps/<app>` may
    import its own app, `system` and `ui`; `system` imports `ui`; `ui` imports only `ui`, phone-core
    and phone-screen (`packages/nokia-kit/tests/layers.test.ts`). `phone-3d` receives a ready-made
    `HTMLCanvasElement` for the screen texture and reports key presses via callback —

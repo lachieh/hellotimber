@@ -8,7 +8,7 @@
     "./package.json": "./package.json"
   },
   "scripts": {
-    "test": "vp test run"
+    "test": "vp test run --configLoader runner"
   },
   "dependencies": {
     "@heywood.dev/experiments": "workspace:*",

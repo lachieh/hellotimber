@@ -157,7 +157,8 @@ export class StockMessages {
 
   /** The stored copy of this SIM's messages, else what the SIM itself holds. */
   #own(): OwnMessages {
-    const stored = this.#eeprom.read(MESSAGES_RECORD).sims[this.#sim.id];
+    // Standby polls full() and unread() every tick. Only copy messages that leave the store.
+    const stored = this.#eeprom.peek(MESSAGES_RECORD).sims[this.#sim.id];
     if (stored !== undefined) return stored;
     const inbox: InboxMessage[] = [];
     this.#sim.messages.entries.forEach((m, i) => {
@@ -184,12 +185,12 @@ export class StockMessages {
    */
   inbox(): readonly InboxMessage[] {
     const inbox = [...this.#own().inbox].sort(bySlot);
-    return [...inbox.filter((m) => !m.read), ...inbox.filter((m) => m.read)];
+    return structuredClone([...inbox.filter((m) => !m.read), ...inbox.filter((m) => m.read)]);
   }
 
   /** Saved messages, in slot order (`sms/outbox-list`). */
   outbox(): readonly SavedMessage[] {
-    return [...this.#own().outbox].sort(bySlot);
+    return structuredClone([...this.#own().outbox]).sort(bySlot);
   }
 
   /** An arrival, unread, in the first free slot; `full` when every slot is used (`sms/full`). */
