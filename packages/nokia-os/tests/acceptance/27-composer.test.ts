@@ -63,8 +63,13 @@ const SCENARIOS: Record<string, Scenario> = {
   ),
 };
 
-/** The still fixtures whose images replay long setups (50 tokens, then ▲/▼ key by key). */
-const LONG_STILLS = ["composer/cursor-up", "composer/cursor-down", "composer/persist"];
+/** Cursor cases enter 50 tokens. Each persistence image saves tones and reboots the phone. */
+const LONG_STILLS = [
+  "composer/cursor-up",
+  "composer/cursor-down",
+  "composer/persist",
+  "composer/persist-slots",
+];
 
 acceptancePlan({
   plan: "27",

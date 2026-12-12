@@ -169,8 +169,9 @@ export function Label({
 No deployment is performed by the plans. After approval to merge and deploy:
 
 1. Content and profile/project URLs are sourced from Lachlan's public GitHub profile and history or supplied directly by him. There is no public email or CV yet.
-2. Set `ANTHROPIC_API_KEY` in the Vercel project for live persona replies. Without it, SMS and
-   Chat use the recorded canned responses. A live-model reply still needs an environment check.
+2. Deploy the [private inbox](../inbox/README.md) for Lachlan's messages. Set
+   `ANTHROPIC_API_KEY` in Vercel for live replies from Recruiter Rachel and Y2K Support.
+   Without it those two contacts use recorded responses.
 3. Set `BUILD_HASH` to the deployed revision when building, for a stable per-build IMEI.
    Doom needs no step: the `build` script first downloads its package from the GitHub release
    CI published for the checkout's Doom inputs (`nokia-doom#fetch`), so Vercel's build needs no

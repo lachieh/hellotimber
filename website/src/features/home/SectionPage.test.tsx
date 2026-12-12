@@ -184,6 +184,7 @@ it("shows Chat as a note and one contact list, without the key guide", async () 
   const page = within(html);
   expect(page.getByText("txt me! or maybe ur 2 boring?")).toBeTruthy();
   expect(page.getByText(/anyone can send me a message/)).toBeTruthy();
+  expect(page.getByText(/come back later in the same browser/)).toBeTruthy();
   expect(page.queryByRole("list", { name: "Keys" })).toBeNull();
   expect(page.queryByText("Middle key (Enter), then type with 0-9")).toBeNull();
   expect(page.getAllByRole("term").map((term) => term.textContent)).toEqual([

@@ -11,6 +11,8 @@ const publicFeatureModules = new Set([
   "about/people",
   "contact/content",
   "contact/chat/content",
+  "contact/chat/conversation",
+  "contact/chat/ChatMessages",
   "dev/SiteDevtools",
   "experiments/content",
   "games/content",

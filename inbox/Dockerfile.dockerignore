@@ -1,0 +1,11 @@
+**
+!package.json
+!pnpm-lock.yaml
+!pnpm-workspace.yaml
+!patches/**
+!inbox/**
+inbox/node_modules
+inbox/dist
+inbox/.env*
+inbox/.wrangler
+inbox/tests

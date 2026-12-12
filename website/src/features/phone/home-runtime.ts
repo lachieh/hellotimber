@@ -19,7 +19,7 @@ import { loadSiteGames, SITE_PACKAGES } from "./games";
 
 export const HOME_STORAGE_PREFIX = "hellotimber.home/";
 
-/** The SIM: the personas in the phone book, so Chat's Search finds them. */
+/** The SIM: the contacts in the phone book, so Chat's Search finds them. */
 export const HOME_SIM = {
   id: "hellotimber-home",
   phoneBook: { entries: PEOPLE.map(({ name, number }) => ({ name, number })) },
