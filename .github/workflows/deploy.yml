@@ -1,0 +1,49 @@
+name: Deploy
+# Publishes main to Cloudflare Pages once CI has passed on it. It uploads the Portfolio run's
+# `heywood-pages` artifact for the same commit, so production gets the build that was checked.
+on:
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
+    branches: [main]
+
+permissions:
+  actions: read
+  contents: read
+
+concurrency:
+  group: pages-production
+  cancel-in-progress: false
+
+jobs:
+  pages:
+    if: github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push'
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      COMMIT: ${{ github.event.workflow_run.head_sha }}
+    steps:
+      - name: Wait for the Portfolio build of this commit
+        run: |
+          for _ in $(seq 60); do
+            run="$(gh run list -R "$GITHUB_REPOSITORY" --workflow Portfolio --commit "$COMMIT" \
+              --event push --json databaseId -q '.[0].databaseId')"
+            [ -n "$run" ] && break
+            sleep 10
+          done
+          test -n "$run"
+          gh run watch "$run" -R "$GITHUB_REPOSITORY" --exit-status > /dev/null
+          echo "RUN_ID=$run" >> "$GITHUB_ENV"
+      - run: gh run download "$RUN_ID" -R "$GITHUB_REPOSITORY" --name heywood-pages --dir public
+      - uses: 1password/load-secrets-action@v2
+        with:
+          export-env: true
+        env:
+          OP_SERVICE_ACCOUNT_TOKEN: ${{ secrets.OP_SERVICE_ACCOUNT_TOKEN }}
+          CLOUDFLARE_API_TOKEN: op://project-heywood.dev/cloudflare-pages-deploy/credential
+      - name: Deploy to Cloudflare Pages
+        env:
+          CLOUDFLARE_ACCOUNT_ID: 80455b166b5749e896bf0abc62a49503
+        run: |
+          npx --yes wrangler@4 pages deploy public --project-name=heywood-dev --branch=main \
+            --commit-hash="$COMMIT" --commit-dirty=false

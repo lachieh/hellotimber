@@ -177,18 +177,15 @@ each allow browser requests from `https://heywood.dev`. Test those features ther
 A preview domain can verify static rendering but cannot access private conversations.
 
 The [Portfolio workflow](../.github/workflows/portfolio.yml) produces the
-`heywood-pages` artifact and publishes the tested API image by commit. Download the artifact from the
-verified run on the deployment host. Use a clean directory so the upload includes
-only the public files. The Pages deploy token is in the 1Password `Infrastructure` vault,
-not `project-heywood.dev`; do not ask for it again.
+`heywood-pages` artifact and publishes the tested API image by commit. Production deploys
+only from CI: when the [CI workflow](../.github/workflows/ci.yml) passes on `main`, the
+[Deploy workflow](../.github/workflows/deploy.yml) uploads that commit's `heywood-pages`
+artifact to the `heywood-dev` Pages project. It reads the Pages token,
+`op://project-heywood.dev/cloudflare-pages-deploy/credential`, with the repository's
+`OP_SERVICE_ACCOUNT_TOKEN` secret. Do not deploy from a local machine. To redeploy a commit,
+rerun its Deploy run.
 
-```sh
-gh run download "$RUN_ID" --repo lachieh/heywood.dev --name heywood-pages --dir public
-wrangler pages deploy public --project-name=heywood-dev --branch=main --commit-hash="$COMMIT"
-```
-
-Use a preview branch before promoting the same artifact to `main`. Vercel is no longer
-used (since 2026-12-12), so ignore any Vercel check on a pull request.
+Vercel is no longer used (since 2026-12-12), so ignore any Vercel check on a pull request.
 The standard `website#build` and local development server still serve their own APIs.
 
 ### Homelab API
