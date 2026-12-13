@@ -45,6 +45,7 @@ const styles = stylex.create({
     fontSize: typography.body,
     lineHeight: rhythm.four,
   },
+  descriptionAbove: { marginTop: 0, marginBottom: rhythm.two },
   pager: { display: "flex", justifyContent: "center" },
   page: {
     display: "grid",
@@ -73,21 +74,31 @@ const styles = stylex.create({
 });
 
 interface GalleryItemProps {
-  /** Under the item, in the label's grey. */
+  /** Under the item (or over it), in the label's grey. */
   description?: ReactNode;
+  /** Where the description sits: under the item by default. */
+  descriptionPlacement?: "above" | "below";
   /** What the pager and assistive technology call it: the description, when that's plain text. */
   label?: string;
   children: ReactNode;
 }
 
-/** One panel of a `Gallery`: its content, with its description under it. */
-export function GalleryItem({ description, children }: GalleryItemProps) {
+/** One panel of a `Gallery`: its content, with its description under or over it. */
+export function GalleryItem({
+  description,
+  descriptionPlacement = "below",
+  children,
+}: GalleryItemProps) {
+  if (description === undefined) return children;
+  const above = descriptionPlacement === "above";
+  const text = (
+    <p {...stylex.props(styles.description, above && styles.descriptionAbove)}>{description}</p>
+  );
   return (
     <>
+      {above && text}
       {children}
-      {description === undefined ? null : (
-        <p {...stylex.props(styles.description)}>{description}</p>
-      )}
+      {!above && text}
     </>
   );
 }

@@ -11,7 +11,7 @@ import {
 } from "react";
 import { color } from "../tokens/color.stylex";
 import { font } from "../tokens/font.stylex";
-import { page } from "../tokens/rhythm.stylex";
+import { ease, page } from "../tokens/rhythm.stylex";
 import { focus } from "../tokens/focus";
 import { choiceMarker } from "./choices.stylex";
 
@@ -53,23 +53,16 @@ const styles = stylex.create({
     color: color.ink,
   },
   label: {
-    textDecorationLine: {
-      default: null,
-      [stylex.when.ancestor(":hover", choiceMarker)]: "underline",
-    },
+    textDecorationLine: "underline",
+    textDecorationThickness: "1px",
     textDecorationColor: {
-      default: null,
-      [stylex.when.ancestor(":hover", choiceMarker)]:
-        `color-mix(in oklch, ${color.ink} 35%, transparent)`,
+      default: `color-mix(in oklch, ${color.ink} 35%, transparent)`,
+      [stylex.when.ancestor(":hover", choiceMarker)]: color.ink,
     },
-    textDecorationThickness: {
-      default: null,
-      [stylex.when.ancestor(":hover", choiceMarker)]: "1px",
-    },
-    textUnderlineOffset: {
-      default: null,
-      [stylex.when.ancestor(":hover", choiceMarker)]: "0.22em",
-    },
+    textUnderlineOffset: "0.22em",
+    transitionProperty: "text-decoration-color",
+    transitionDuration: "150ms",
+    transitionTimingFunction: ease.out,
   },
   detail: {
     color: color.ink2,

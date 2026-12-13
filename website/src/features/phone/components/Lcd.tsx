@@ -32,8 +32,8 @@ const styles = stylex.create({
   pixels: { position: "relative" },
   divider: (left: string) => ({
     position: "absolute",
-    // Past the pane's 4% padding (4cqi of the LCD) and its 0.5rem bezel, then 2px more.
-    insetBlock: "calc(-4cqi - 0.5rem - 2px)",
+    top: "calc(-4cqi - 0.5rem)",
+    bottom: "calc(-4cqi - 0.5rem - 2px)",
     left,
     width: "3px",
     marginLeft: "-1px",

@@ -127,10 +127,10 @@ const styles = stylex.create({
     flexWrap: { default: null, [media.narrow]: "wrap" },
     rowGap: { default: null, [media.narrow]: 0 },
     columnGap: { default: null, [media.narrow]: "1.25rem" },
-    boxShadow: {
-      default: null,
-      [media.narrow]: `inset 0 1px ${color.ink}, inset 0 -1px ${color.hairline}`,
-    },
+    borderTopColor: color.hairline,
+    borderBottomWidth: { default: 0, [media.narrow]: 1 },
+    borderBottomStyle: "solid",
+    borderBottomColor: color.hairline,
     fontSize: typography.label,
   },
   detail: {
@@ -138,7 +138,7 @@ const styles = stylex.create({
     gridTemplateColumns: "4.75rem minmax(0, 1fr)",
     gap: rhythm.step,
     paddingBlock: rhythm.step,
-    boxShadow: { default: `inset 0 -1px ${color.hairline}`, [media.narrow]: "none" },
+    borderBottomWidth: { default: 1, [media.narrow]: 0 },
   },
   detailValue: { fontSize: typography.label, lineHeight: rhythm.three },
   main: { zIndex: { default: 2, [media.wide]: 4 } },
