@@ -23,82 +23,35 @@ import homepage4Desk2001 from "./images/homepage-4-desk-2001.webp";
 
 <TLDR>
 
-I rebuilt the Nokia 3310 as the foundation of my website. The phone runs the site menu, sends texts and yep, even runs Snake. Building it allowed me to take a closer look at how I build with AI and what that means for me.
-
-If you want the full nostalgia hit, you can also play with the complete firmware [in the emulator](/experiments/nokia-emulator).
+I wanted a new website so I went down many rabbit trails and eventually landed on building a virtual Nokia 3310. The phone runs the site menu, sends texts and, yep, even runs Snake. This project allowed me to take a closer look at how I build with AI and what that means for me.
 
 </TLDR>
 
-For almost a decade, my personal website was [a small experiment with the HTML `<canvas>` API](/experiments/website-2017). I kept meaning to go back and turn it into a proper site, but something else always took priority.
+For almost a decade, my personal website was [a small, simple experiment](/experiments/website-2017) with the HTML `<canvas>` API. I kept meaning to go back and turn it into a proper site, but something else always took priority.
 
-The explosion of AI capability in recent months has been a force multiplier. It has given me the bandwidth to get projects like this done.
+The increase of AI capability in the last year, at least to me, has been a force multiplier. I've gone from skeptically using it with small code suggestions, to confidently leveraging it for complete tasks in my workflow. It has given me the bandwidth to finally get projects like this done.
 
-The clearest representation of this growth is visualization of my GitHub contributions—my code commits and activity—over the span of my career. There are various periods of activity, representing different process practices at various companies and projects, but then January 2026 marks the start of the hockey-stick.
+The clearest representation of this growth is the graph of my GitHub contributions[^github]. It's easy to see distinct periods where activity levels ebb and flow. These align pretty clearly to the different process practices at various companies and spikes for key projects, but then January 2026 marks the start of the hockey-stick.
+
+[^github]: Github Contributions represent the activity I've performed on the platform, like opening issues, reviewing code, and making code commits.
 
 <CommitHistory caption="My GitHub contributions over time, from joining in 2012 to today." />
 
-I've spent years honing my skills in traditional software development[^traditional]. I've gone through what feels like a weekly existential crisis about what I do, how work happens, and all the related implications of this AI shift.
-
-[^traditional]: Gotta say, not loving this naming. I'm going to feel pretty old if we keep pushing this term.
+During the last few months, I've gone through what feels like a weekly existential crisis about what I do, how work happens, and all the related implications of this AI shift.
 
 This post is about that journey. If you've questioned your own work, or even your purpose, read on. Maybe you'll find some resonance here.
 
-## The crisis of worth
-
-As a software engineer with some years of experience, I've seen a few technological leaps that have changed how we "do software" and improved our collective developer experience. I remember my first boss, Rob, saying he was going to "launch a website". What he actually meant was "manually copy files from his computer to the production web server and hope the connection stays up".
-
-When we finally had the tools to automate much of this process, no one was sorry when that particular engineering [quadrille](https://en.wikipedia.org/wiki/Quadrille) was removed from the dance card.
-
-This AI shift feels different. It isn't automating one existing process. It's replacing skills that took hours and hours to learn.
-
-I used to spend a good chunk of time in my code editor adjusting keymaps, setting up chorded shortcuts and configuring plugins, memorizing syntax and making my code elegant and readable. I put my 10,000 hours in. I got good at my craft. Today, most of my time is spent holding a single key on my [ridiculous keyboard](https://zsa.io/moonlander) and yapping into a mic.
-
-So, if I'm no longer directly writing the code, does that mean I didn't actually build anything? Who owns the output? If that's not me, then does that mean my value as an engineer in the marketplace is diminished? Scary to think about on the surface.
-
-> [!NOTE] A note on faith
-> When dealing with questions of worth and purpose, it would be disingenuous to say that my faith does not influence my perspective here. Personally, my faith assures me that my value does not come from what I do, but from who I am in Christ. This post is not about my faith specifically, and I don't typically share much in a professional context, but if you're interested in chatting one-on-one&mdash;[let's connect sometime](https://lachi.es/calendar).
-
-I've found that the answer depends on how we value engineering contributions when writing code isn't the main thing we measure. The typical metric of value in engineering has been the ability to write code effectively and efficiently. AI models are only going to get better on this metric. If you tie your personal worth to the skills you possess rather than the outcomes you create, it's easy to feel obsolete when those skills are no longer in demand.
-
-I do miss the hands-on side of coding, and the satisfaction of hitting that flow state, fully immersed in the code. I will mourn that loss for a good while yet.
-
-I don't think I've thought about a keyboard shortcut in months. I removed a bunch of aliases and plugins from my [dotfiles](https://github.com/lachieh/dotfiles) because I no longer spend nearly as much time in my terminal as I once did. I'm going to take this as a sign of acceptance. I've found new ways to build and the satisfaction comes from seeing the outcomes of my work, even if the process looks different than it used to.
-
-### The indestructible Nokia 3310
-
-I've always been a fan of the Nokia 3310. It was one of my first phones and it lasted me for years. It's got a somewhat notorious reputation for indestructibility and I certainly wasn't one to handle it gently. I've had the idea of recreating it in some form for a few years. I was originally just going to try to replicate its look and feel in a 3D model, but as you'll see, what I ended up with went far beyond that.
-
-Unfortunately, I don't have my original 3310 anymore but I still wanted to know how the original phone worked. I started by manually searching for videos and taking screenshots to get some references of the phone's interface. Then I tried translating the screenshots into data by typing out crude ASCII art examples for each one I could find. This was an absolute timesuck. Do not recommend.
-
-<ReferenceGrid caption="The reference pile: menus, icons and screens collected from the web and YouTube." />
-
-One of the tricks to effective, long-running prompts is giving the agents the ability to verify their work. The agents needed a way to check that their screens matched the original. I needed a way to get those screens without drawing each one by hand.
-
-People were [modifying the 3310 firmware](https://youtu.be/d_LTJYh7biQ?t=531) while the phone was still popular. That gave me a lead. I found a [dump of the original firmware](https://archive.org/download/Nokia_DCT3_firmwares) that I could run in an emulator.
-
-I pointed a swarm of agents at the original firmware to record all the relevant display information that was rendered. After about two hours I had a set of golden captures—recordings of what the original firmware displayed that I could use to verify output in tests. The agents also extended my text format to describe sequences of frames.
-
-<GoldenViewer caption="Golden captures, with source and animation views" />
-
-Once everything had been processed, we ended up with more than 3,000 captures. I compared my hand-drawn screens with the relevant captures. Every single one I drew was off.
-
-<ManualVsGolden caption="Compare two screens recreated from screenshots with the same screens captured from the original firmware. The Difference view marks differing pixels in red." />
-
-### Owning the result
-
-So, did I create something worthwhile? Did I actually create _anything?_ Some people argue that anything created with AI is not truly "creative," but I think it's much more nuanced than that. A naïve stance on creativity would dismiss the role of AI entirely, but I see it as a tool that extends my capabilities rather than replacing them.
-
-I orchestrated the creation, guided development, reframed intent when agents went off on their own tangents, and ensured the end result met both my vision and my standards. While I may not have typed every line of code, I am ultimately accountable for the result, and that is the ownership that matters.
-
 ## The crisis of control
 
-How much do I have to let go of something to still be considered "in control"?
+How much do you have to let go of something to still be considered "in control" of it?
 
-In March 2025, I was able to generate output that worked reasonably well with the models available[^models]. I was on a company offsite for [Cosmonic](https://cosmonic.com/). I had recently set up a [Storybook](https://storybook.js.org/) instance for our UI library, and I knew I wasn't going to have time to maintain it. So, I set an agent to start writing stories for it autonomously. It wasn't _good_, but it worked. This was also the first time I heard the false whispers of the _Crisis of Worth_, but the tinkerer in me was more excited to play with a new toy than worried about its implications.
+In March 2025, I was able to generate output that worked reasonably well with the models available[^models]. I was on a company offsite for [Cosmonic](https://cosmonic.com/). I had recently set up a [Storybook](https://storybook.js.org/) instance for our UI library, and I knew I wasn't going to have time to maintain it. So, I set an agent to start writing stories for it autonomously. It wasn't _good_, but it worked. This was also the first time I heard the false whispers of the _Crisis of Worth_ (we'll get to this later), but the tinkerer in me was more excited to play with a new toy than worried about its implications.
 
-[^models]: I was using Opus 3 for most of my work at the time.
+[^models]: I was using Claude Sonnet 3.7 for most of my work at the time.
 
-In *The Sorcerer's Apprentice*, Mickey Mouse is left to carry buckets of water in the sorcerer's workshop. He decides to outsource his work by using a spell that brings the broom to life. The problem is, the broom doesn't stop, chaos ensues and Mickey struggles to regain control.[^fantasia] That's about how my early attempts at delegating to agents felt.
+As of December 2025, frontier models have become much better at inferring intent and context from limited prompt input, but I've found you still have to know where the control is needed. You have to be critical with the output, constantly evaluating and guiding the agents to ensure the result actually aligns with your goals. You can offload tasks. You cannot offload critical thinking. Knowing the difference is what turns the outcome from AI slop into something useful.
+
+In *The Sorcerer's Apprentice*, Mickey Mouse is left to refill a fountain in the sorcerer's workshop by carrying buckets of water. He decides to outsource his work by using a spell that brings the broom to life. The problem is, the broom doesn't stop, chaos ensues and Mickey struggles to regain control.[^fantasia] That's pretty comparable to how I felt when delegating entirely to agents.
 
 [^fantasia]: [*Fantasia*](https://www.disneyplus.com/browse/entity-f08e9233-5325-45ac-a070-134f9725f1fd) still holds up. Get it on your watchlist if you haven't seen it.
 
@@ -115,34 +68,35 @@ In *The Sorcerer's Apprentice*, Mickey Mouse is left to carry buckets of water i
   <GalleryCaption>Stills from The Sorcerer's Apprentice.</GalleryCaption>
 </Gallery>
 
-Our brains have [two systems of thinking](https://en.wikipedia.org/wiki/Thinking,_Fast_and_Slow): System One (fast) and System Two (slow). Fast thinking is intuitive, automatic, and often relies on heuristics. Slow thinking is deliberate, analytical, and requires conscious effort. As we continue to produce information at exponential rates, it would be impossible for us to function without being able to switch between these two modes. AI can augment both modes of thinking[^system-one], but letting it take over either mode entirely is where cognitive offloading gives way to cognitive surrender.
+[Daniel Kahneman suggests](https://en.wikipedia.org/wiki/Thinking,_Fast_and_Slow) that our brains have two systems of thinking: System One (fast) and System Two (slow). Fast thinking is intuitive, automatic, and often relies on heuristics. Slow thinking is deliberate, analytical, and requires conscious effort. As we, as a species, continue to produce information at exponential rates, it would be impossible for us to function without being able to switch between these two modes. Current AI models can already augment both these modes of thinking[^system-one], but letting them take over either mode entirely is where cognitive offloading gives way to cognitive surrender.
 
-[^system-one]: The first model from [TypeSafe.ai](https://typesafe.ai/), Jev, is what the team calls a [System One](https://docs.typesafe.ai/concepts/system-one) model, because it is based on the same principles.
+[^system-one]: LLMs (Large Language Models) can function as System One thinkers, providing fast, intuitive responses. The first model from [TypeSafe.ai](https://typesafe.ai/), Jev, is what the team calls a [System One](https://docs.typesafe.ai/concepts/system-one) model, because it is based on the same principles.
 
-As I write this, frontier models have become much better at inferring intent and context from limited input, but I've found you still have to know where the control is needed. You have to be critical with the output, constantly evaluating and guiding the agents to ensure the result actually aligns with your goals. You can offload tasks. You cannot offload critical thinking. Knowing the difference is what turns the outcome from AI slop into something useful.
+### The indestructible Nokia 3310
 
-### Everything in its right place
+I've always been a fan of the Nokia 3310. It was one of my first phones and it lasted me for years. It's got a somewhat notorious reputation for indestructibility and I certainly wasn't one to handle it gently. I've had the idea of recreating it in some form for a few years. I was originally just going to try to replicate its look and feel in a 3D model, but as you'll see, what I ended up with went far beyond that.
 
-As I started to move onto implementation, I noticed that the swarm had taken the pixel accuracy I wanted for the screens as a brief for the whole project. One group chased millisecond-accurate timing. Another set out to reproduce the firmware's architecture. I knew I was building the phone so that it would act as the menu for my website, but I'd never actually said that in any of my prompts.
+Unfortunately, I don't have my original 3310 anymore but I still wanted to know how the original phone worked. I started by manually searching for videos and taking screenshots to get some references of the phone's interface. Then I tried translating the screenshots into data by typing out crude ASCII art examples for each one I could find. This was an absolute timesuck. Do not recommend.
 
-I eventually landed on a collection of packages needed for the site, as well as everything needed to reproduce the firmware as it is in the original device.
+<ReferenceGrid caption="The reference pile: menus, icons and screens collected from the web and YouTube." />
 
-- `phone-core`: the main application kernel (menu model, keys, timeline, path)
-- `phone-screen`: an 84&#x00d7;48 framebuffer, the fonts, a canvas renderer
-- `phone-services`: the handset state (SMS, phone book, SIM, calls, network port)
-- `phone-3d`: a three.js handset; takes a canvas, reports key presses
-- `nokia-kit`: the Nokia OS as a collection of parts (`ui`, `system`, apps)
+One of the tricks to effective, long-running prompts is giving the agents the ability to verify their work. The agents needed a way to check that their screens matched the original. I needed a way to get those screens without drawing each one by hand.
 
-> [!NOTE] OSS Packages
-> If you're interested in exploring the individual components of the Nokia 3310 emulation, these packages are all open source and can be found in [the repository](https://github.com/lachieh/heywood.dev). If you end up building something, [tell me about it!](/contact)
+People were [modifying the 3310 firmware](https://youtu.be/d_LTJYh7biQ?t=531) while the phone was still popular. That gave me a lead. I found a dump of the original firmware[^firmware] that I could run in an emulator.
 
-Opus' attempt to recreate the phone exactly piqued my interest, so just to see if I could, I assembled the parts from `nokia-kit` into a fully functioning `nokia-os`. You can play with it yourself [in the emulator](/experiments/nokia-emulator).
+[^firmware]: The dump of the original firmware I used is available on [Archive.org](https://archive.org/download/Nokia_DCT3_firmwares) along with some additional resources for the Nokia DCT3 series.
 
-<LiveLcd firmware="stock" digits sideBySide caption="A working copy of the stock v6.39 firmware. Take 30 seconds and play a game of Snake II." />
+I directed a swarm of agents at the original firmware to record all the relevant display information that was rendered. After about two hours I had a set of golden captures—recordings of what the original firmware displayed that I could use to verify output in tests. The agents also extended my text format to describe sequences of frames.
+
+<GoldenViewer caption="Golden captures, with source and animation views" />
+
+Once everything had been processed, we ended up with more than 3,000 captures. I compared my hand-drawn screens with the relevant captures. Every single one I drew was off. This is another one of the situations I keep coming across where I realize that agents are just faster and more accurate than my own hamfisted attempts at writing code in 2026.
+
+<ManualVsGolden caption="Compare two screens recreated from screenshots with the same screens captured from the original firmware. Move the slider to wipe between the two versions." />
 
 ### I'm just a T9 dirtbag, baby
 
-T9 predictive text was another place where I had to balance fidelity with usability.
+Implementing the [T9 predictive text](https://en.wikipedia.org/wiki/T9_(predictive_text)) system was another place where I had to control the balance of fidelity and usability.
 
 Before touch keyboards were a thing, text input on phones relied on tapping the same key multiple times to cycle through the letters. I could probably still tap out a message on a keypad if I had to, but it might trigger a relapse into the emotional turmoil of teenage angst and we just don't need to go there.
 
@@ -153,7 +107,7 @@ Before touch keyboards were a thing, text input on phones relied on tapping the 
   caption='Multi-tap typing: pressing "4 4 3 3 5 5 5" for "Hel", then "up" to get out of character mode, then "5 5 5 6 6 6" for "lo", with "0" for space followed by "9 6 6 6 7 7 7 5 5 5 3" for "world"'
 />
 
-When the T9 predictive text system was introduced, it allowed teens to burn through top-up credit (and in my case, social capital) at lightning speed. It did this by predicting the intended word based on the key sequence and a dictionary of common words rather than multiple taps on each key. My version ranks its dictionary by how often each word appears in Wikipedia, counted by a word-frequency generator.[^word-frequency]
+When T9 was introduced, it allowed teens to burn through top-up credit (and in my case, social capital) at lightning speed. It did this by predicting the intended word based on the key sequence and a dictionary of common words rather than multiple taps on each key. My version ranks its dictionary by how often each word appears in Wikipedia, counted by a word-frequency generator.[^word-frequency]
 
 [^word-frequency]: [Ilya Semenov's word-frequency generator](https://github.com/IlyaSemenov/wikipedia-word-frequency) creates a word list by counting over words in Wikipedia and assigning each word a weight.
 
@@ -165,11 +119,13 @@ When the T9 predictive text system was introduced, it allowed teens to burn thro
   caption='T9 English on the stock firmware: 4 3 5 5 6 gives "Hello" (the editor starts in sentence case), 0 is a space, and 9 6 7 5 3 gives "world".'
 />
 
-This is a much simpler version of the original T9 system, but it's enough for this project. If I'd let Opus cook, it would have generated a full-fledged predictive text engine with nine different languages, a sophisticated ranking algorithm and a whole lot of complexity this project didn't need. That complexity is just slop of a different kind.
+This is a much simpler version of the original T9 system, but it's enough for this project. If I had let Opus cook, it would have generated a full-fledged predictive text engine with nine different languages, a sophisticated ranking algorithm and a whole lot of complexity this project didn't need. Unnecessary complexity is just slop of a different kind.
 
 The challenge with external intelligence[^external-intelligence] is not surrendering control of your own thinking. Without deliberation or verification you end up with slop. It's low effort, and people can tell. Slop lowers the quality bar for everyone involved and undermines genuine effort and creativity.
 
 [^external-intelligence]: In this case, I'm referring to AI models, but the same principle applies to people as well. Don't outsource your thinking to other people, either.
+
+Use your brain, stretch that mental muscle, and make sure you stay in control of who is doing the thinking.
 
 ## The crisis of choice
 
@@ -179,11 +135,11 @@ Some people thrive on a blank canvas. They see the empty state of the platform a
 
 ### Just do something
 
-I've found that the best way to overcome the blank canvas problem is to just do something. As you build or experiment you will find the edges of the medium that you're working with, and it's actually those constraints that lead to a better outcome. In this case, the constraints of the 3310 guided my creative process. The other constraint was the AI models and what they could produce (or rather, fail to produce).
+I've found that the best way to overcome the blank canvas problem is to just do something. As you build or experiment you will find the edges of the medium that you're working with, and it's actually those constraints that lead to a better outcome. In this case, the constraints of the 3310 guided my creative process. The other constraint was what the AI models were capable of producing—or rather, incapable of producing—as you'll see.
 
 <ModelHistory caption="The phone's 3D model, version by version." />
 
-So once I knew what the phone looked like, and what it would be capable of, I had a better sense of what to build around it. Originally I had the goal to put everything on the phone itself but, let's be honest, no one wants to read an entire blog post on an 84&#x00d7;48 pixel screen. There was a reason [SMS speak](https://en.wikipedia.org/wiki/SMS_language) existed.
+Once I knew what the phone looked like, and what it would be capable of, I had a better sense of what to build around it. Originally I had the goal to put everything on the phone itself but, let's be honest, no one wants to read an entire blog post on an 84&#x00d7;48 pixel screen. There was a reason [SMS speak](https://en.wikipedia.org/wiki/SMS_language) existed. `yru readn lg txt on sm scrn?`
 
 For this site, "just doing something" looked like experimenting with different nostalgic presentations and contexts for the phone. I was going to lean into the early 2000s aesthetic, and I used [Impeccable](https://impeccable.style) to whip up a couple of themes, but what I found was that the most effective presentations were those that highlighted the phone itself rather than the surrounding era. As cool as it was to see a UI control in the form of a Post-it note, it just didn't match the minimal and focused aesthetic I was aiming for.
 
@@ -202,7 +158,7 @@ For this site, "just doing something" looked like experimenting with different n
   </GalleryItem>
 </Gallery>
 
-One of [Dieter Rams'](https://www.cnn.com/style/article/dieter-rams-film-exhibition-style-intl) key principles is that _good design is as little design as possible_. I like that. His style is the foundation of the site I landed on. It lets the phone take center stage while the rest of the UI still feels intentional. Simple lines and subtle accents keep the focus on the content.
+One of [Dieter Rams'](https://www.cnn.com/style/article/dieter-rams-film-exhibition-style-intl) key principles is that _good design is as little design as possible_. Rams' philosophy and the similar-era style of the Josef Müller-Brockmann grid are what form the foundation of the style I landed on. It lets the phone take center stage as if it were a device being showcased in a catalogue, while the rest of the UI still feels intentional. Simple lines and subtle accents keep the focus on the content.
 
 Maybe one of these other designs appeals to you over my final homepage design—_and that is totally fine_. This is my taste. I've made a choice and it feels right to me.
 
@@ -217,6 +173,38 @@ What I ended up with was a 3D sticker effect where the technical drawing of the 
 <RevealScrubber caption="The final result of the reveal sequence" />
 
 So, as you stare at your next blank canvas, my advice is to make a choice—just do something. As you see the results of your choices unfold, you'll refine your taste and better understand the constraints that shape your work.
+
+## The crisis of worth
+
+I've seen a few technological leaps that have changed how we "do software" and improved our collective developer experience. I remember my first boss, Rob, saying he was going to "launch a website". What he actually meant was "manually copy files from his computer to the production web server and hope the connection stays up".
+
+When we finally had the tools to automate much of this process, no one was sorry when that particular engineering [quadrille](https://en.wikipedia.org/wiki/Quadrille) was removed from the dance card.
+
+This AI shift feels different. It isn't automating one existing process. It's replacing skills that took hours and hours to learn.
+
+I used to spend a good chunk of time in my code editor adjusting keymaps, setting up chorded shortcuts and configuring plugins, memorizing syntax and making my code elegant and readable. I put my 10,000 hours in. I got good at my craft. Today, most of my time is spent holding a single key on my [ridiculous keyboard](https://zsa.io/moonlander) and yapping into a mic.
+
+So, if I'm no longer directly writing the code, does that mean I didn't actually build anything? Who owns the output? If that's not me, then does that mean my value as an engineer in the marketplace is diminished? Scary to think about on the surface.
+
+> [!NOTE] A note on faith
+> When dealing with questions of worth and purpose, it would be disingenuous to say that my faith does not influence my perspective here. Personally, my faith assures me that my value does not come from what I do, but from who I am in Christ. This post is not about my faith specifically, and I don't typically share much in a professional context, but if you're interested in chatting one-on-one&mdash;[let's connect sometime](https://lachi.es/calendar).
+
+I've found that the answer depends on how we value engineering contributions when writing code isn't the main thing we measure. The typical metric of value in engineering has been the ability to write code effectively and efficiently. AI models are only going to get better on this metric. If you tie your personal worth to the skills you possess rather than the outcomes you create, it's easy to feel obsolete when those skills are no longer in demand.
+
+I do miss the hands-on side of coding, and the satisfaction of hitting that flow state, fully immersed in the code. I will mourn that loss for a good while yet.
+
+I don't think I've thought about a keyboard shortcut in months. I removed a bunch of aliases and plugins from my [dotfiles](https://github.com/lachieh/dotfiles) because I no longer spend nearly as much time in my terminal as I once did. I'm going to take this as a sign of acceptance. I've found new ways to build and the satisfaction comes from seeing the outcomes of my work, even if the process looks different than it used to.
+
+In an earlier iteration, Opus' attempted to recreate the phone exactly as the original firmware was implemented. This wasn't the right choice for me but it did pique my interest enough that, just to see if I could, I assembled the parts from the packages I ended up with into a (mostly) fully functioning [Nokia 3310 Emulator](/experiments/nokia-emulator).
+
+> [!NOTE] Build on this yourself
+> The phone (and this whole website) is open source. If you're interested in exploring the individual components of the Nokia 3310 emulation, the packages that make up the phone can be found in [the repository](https://github.com/lachieh/heywood.dev). If you end up building something, [tell me about it!](/contact)
+
+### Owning the result
+
+So, did I create something worthwhile? Did I personally create _anything?_ There is an argument that anything generated with AI is not actually created (or creative) but I think it's more nuanced than that. A naïve stance on creativity would dismiss the role of AI entirely, but I see it as a tool that extends my capabilities rather than replacing them. We're going to see it used in new and unexpected ways as creative people start to see it for the tool that it is.
+
+I orchestrated the creation, guided development, reframed intent when agents went off on their own tangents, and ensured the end result met both my standards and my vision. While I may not have typed every line of code, I am ultimately accountable for the result, and that is the ownership that matters.
 
 ## The next crisis
 
