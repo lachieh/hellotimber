@@ -58,6 +58,15 @@ Vite+ docs are local at `node_modules/vite-plus/docs/`. Command reference:
 | `vp check --fix`                                                               | format + lint + typecheck (runs on pre-commit via `.vite-hooks`) |
 | `vp create vite:library --directory packages/<name> --no-interactive --no-git` | scaffold a new package                                           |
 
+### Dev server
+
+Run the dev server in its own Herdr tab, never a harness background shell, which times out:
+`FEEDBACK_THREAD=$T3CODE_THREAD_ID vp run website#dev --host`. `--host` is required because
+feedback notes come from the LAN address. When another worktree's stale server holds :3000,
+stop it and start this worktree's server on :3000. Do not move to another port. Restart the
+server in its tab after a change it does not hot-reload, such as a rebuilt package, and check
+the change in a browser before calling it working.
+
 Packages are consumed **from TypeScript source** (`"exports": { ".": "./src/index.ts" }`)
 — no build step, and React Fast Refresh works across package boundaries. `vp pack`
 exists for future npm publishing only; do not add `build` scripts to packages.
