@@ -35,7 +35,6 @@ const styles = stylex.create({
     fontSize: typography.body,
     lineHeight: rhythm.four,
   },
-  // The TL;DR closes the header: heavier ink above, an ink rule under, and a reversed label.
   tldr: {
     gap: rhythm.two,
     backgroundImage: "none",
@@ -47,7 +46,10 @@ const styles = stylex.create({
     marginInline: 0,
     paddingBlock: rhythm.three,
     paddingInline: 0,
-    boxShadow: `inset 0 2px ${color.ink}, inset 0 -1px ${color.ink}`,
+    // Borders, not inset shadows: a border snaps to whole device pixels wherever the box lands.
+    borderBlockWidth: 1,
+    borderBlockStyle: "solid",
+    borderBlockColor: color.hairline,
   },
   tldrTitle: {
     justifySelf: "start",

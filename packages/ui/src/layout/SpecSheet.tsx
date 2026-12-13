@@ -6,14 +6,18 @@ import type { ReactNode } from "react";
 import { color } from "../tokens/color.stylex";
 
 const styles = stylex.create({
-  sheet: { boxShadow: `inset 0 1px ${color.ink}` },
+  // Rules are borders, not inset shadows: a border snaps to whole device pixels, so a row at a
+  // fractional position never smears its rule across two.
+  sheet: { borderTopWidth: 1, borderTopStyle: "solid", borderTopColor: color.ink },
   row: {
     display: "grid",
     gridTemplateColumns: "minmax(0, clamp(5rem, 35%, 10rem)) minmax(0, 1fr)",
     columnGap: rhythm.three,
     alignItems: "first baseline",
     paddingBlock: rhythm.step,
-    boxShadow: `inset 0 -1px ${color.hairline}`,
+    borderBottomWidth: 1,
+    borderBottomStyle: "solid",
+    borderBottomColor: color.hairline,
     fontVariantNumeric: "tabular-nums",
   },
   term: {
