@@ -33,6 +33,8 @@ it("starts once even if a route error arrives before the shell mounts", async ()
   expect(options).toMatchObject({
     capture_pageview: "history_change",
     capture_exceptions: true,
+    tracing_headers: expect.arrayContaining(["api.heywood.dev"]),
+    trace_propagation_targets: ["https://api.heywood.dev"],
     capture_performance: { web_vitals: true },
     autocapture: false,
     session_recording: { maskAllInputs: true, recordBody: false, recordHeaders: false },

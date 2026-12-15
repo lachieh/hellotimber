@@ -37,6 +37,7 @@ function config(service: App): Partial<PostHogConfig> {
       service === "website"
         ? ["api.heywood.dev", "inbox.heywood.dev", "heywood.dev"]
         : ["inbox.heywood.dev"],
+    trace_propagation_targets: service === "website" ? ["https://api.heywood.dev"] : [],
     person_profiles: "never",
     cross_subdomain_cookie: false,
     disable_surveys: true,
@@ -90,8 +91,12 @@ export function browserTelemetry(service: App, key: string | undefined) {
   let client: Promise<PostHog | undefined> | undefined;
   function start() {
     if (!key?.startsWith("phc_") || import.meta.env.DEV || import.meta.env.SSR) return;
-    return (client ??= import("posthog-js")
-      .then(({ default: sdk }) => {
+    // Install the fetch patch during init, without waiting for a separate CDN script.
+    return (client ??= Promise.all([
+      import("posthog-js"),
+      import("posthog-js/dist/tracing-headers").catch(() => undefined),
+    ])
+      .then(([{ default: sdk }]) => {
         sdk.init(key, config(service));
         sdk.captureLog({ body: "app started", attributes: { service } });
         return sdk;

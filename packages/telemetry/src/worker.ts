@@ -2,15 +2,35 @@ type Service = "api" | "website-server" | "inbox-api" | "inbox-sw";
 type Lifetime = { waitUntil(task: Promise<unknown>): void };
 type Incoming = Pick<Request, "url" | "method"> & { headers: { get(name: string): string | null } };
 export const allowedHeaders =
-  "content-type, x-posthog-distinct-id, x-posthog-session-id, x-posthog-window-id";
+  "content-type, traceparent, x-posthog-distinct-id, x-posthog-session-id, x-posthog-window-id";
 
 // These IDs link a request to a replay. They never identify or authenticate an inbox visitor.
 function replay(request: Incoming) {
   const distinct = request.headers.get("x-posthog-distinct-id");
   const session = request.headers.get("x-posthog-session-id");
   const uuid = /^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i;
-  if (distinct && session && uuid.test(distinct) && uuid.test(session))
-    return { posthogDistinctId: distinct, sessionId: session };
+  return {
+    ...(distinct && uuid.test(distinct) && { posthogDistinctId: distinct }),
+    ...(session && uuid.test(session) && { sessionId: session }),
+  };
+}
+
+// Each observation owns its span, including while other requests are awaiting work.
+function startSpan(source: Job | Incoming) {
+  const job = typeof source === "string";
+  const header = job ? null : source.headers.get("traceparent");
+  // W3C version 00 reserves all-zero trace and parent IDs.
+  const parent = /^00-((?!0{32})[a-f0-9]{32})-((?!0{16})[a-f0-9]{16})-([a-f0-9]{2})$/.exec(
+    header ?? "",
+  );
+  return {
+    started: Date.now(),
+    kind: job ? 1 : 2, // OTLP INTERNAL or SERVER
+    traceId: parent?.[1] ?? crypto.randomUUID().replaceAll("-", ""),
+    parentSpanId: parent?.[2],
+    spanId: crypto.randomUUID().replaceAll("-", "").slice(0, 16),
+    flags: parent ? parseInt(parent[3], 16) & 1 : 1,
+  };
 }
 
 type Details = {
@@ -97,35 +117,42 @@ function exception(error: unknown, details: Details) {
   };
 }
 
-function log(details: Details) {
+type Span = ReturnType<typeof startSpan>;
+
+function otlp(details: Details, span: Span) {
   const failed = details.status >= 500;
   const warn = details.status >= 400;
+  const resource = {
+    attributes: [{ key: "service.name", value: { stringValue: details.service } }],
+  };
+  const scope = { name: "heywood.dev" };
   const attributes = Object.entries(details).map(([key, value]) => ({
     key,
     value: typeof value === "number" ? { intValue: String(value) } : { stringValue: value },
   }));
+  const { started, kind, parentSpanId, ...context } = span;
+  const endTimeUnixNano = String(started + details.duration_ms) + "000000";
+  const record = {
+    ...context,
+    timeUnixNano: endTimeUnixNano,
+    severityNumber: failed ? 17 : warn ? 13 : 9,
+    severityText: failed ? "ERROR" : warn ? "WARN" : "INFO",
+    body: { stringValue: details.operation },
+    attributes,
+  };
+  const completedSpan = {
+    ...context,
+    parentSpanId,
+    kind,
+    name: details.operation,
+    startTimeUnixNano: String(started) + "000000",
+    endTimeUnixNano,
+    attributes,
+    status: { code: failed ? 2 : 0 },
+  };
   return {
-    resourceLogs: [
-      {
-        resource: {
-          attributes: [{ key: "service.name", value: { stringValue: details.service } }],
-        },
-        scopeLogs: [
-          {
-            scope: { name: "heywood.dev" },
-            logRecords: [
-              {
-                timeUnixNano: String(Date.now()) + "000000",
-                severityNumber: failed ? 17 : warn ? 13 : 9,
-                severityText: failed ? "ERROR" : warn ? "WARN" : "INFO",
-                body: { stringValue: details.operation },
-                attributes,
-              },
-            ],
-          },
-        ],
-      },
-    ],
+    resourceLogs: [{ resource, scopeLogs: [{ scope, logRecords: [record] }] }],
+    resourceSpans: [{ resource, scopeSpans: [{ scope, spans: [completedSpan] }] }],
   };
 }
 
@@ -139,11 +166,13 @@ async function post(path: string, body: unknown) {
   if (!response.ok) console.warn("PostHog rejected telemetry", response.status);
 }
 
-async function send(key: string, details: Details, event: string, error?: unknown) {
+async function send(key: string, span: Span, details: Details, event: string, error?: unknown) {
   const { posthogDistinctId, sessionId, ...fields } = details;
   const properties = {
     ...fields,
     $session_id: sessionId,
+    $trace_id: span.traceId,
+    $span_id: span.spanId,
     $process_person_profile: false,
     $geoip_disable: true,
     $lib: "heywood-worker",
@@ -168,9 +197,11 @@ async function send(key: string, details: Details, event: string, error?: unknow
       },
     });
   }
+  const { resourceLogs, resourceSpans } = otlp(details, span);
   await Promise.allSettled([
     post("/batch/", { api_key: key, batch }),
-    post("/i/v1/logs?token=" + encodeURIComponent(key), log(details)),
+    post("/i/v1/logs?token=" + encodeURIComponent(key), { resourceLogs }),
+    span.flags && post("/i/v1/traces?token=" + encodeURIComponent(key), { resourceSpans }),
   ]);
 }
 
@@ -183,7 +214,7 @@ async function observe<T>(
   ctx?: Lifetime,
 ): Promise<T> {
   if (!key?.startsWith("phc_")) return work();
-  const started = Date.now();
+  const span = startSpan(source);
   const job = typeof source === "string";
   const name = job ? source : operation(source);
   let code = 500;
@@ -199,12 +230,13 @@ async function observe<T>(
     if (name !== "GET /healthz" || code >= 400) {
       const delivery = send(
         key,
+        span,
         {
           service,
           ...(!job && replay(source)),
           operation: name,
           status: code,
-          duration_ms: Date.now() - started,
+          duration_ms: Date.now() - span.started,
           request_id: crypto.randomUUID(),
         },
         job ? source : "http request",

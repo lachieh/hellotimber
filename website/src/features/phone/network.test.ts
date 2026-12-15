@@ -260,3 +260,18 @@ it("fails when the browser refuses the chat cookie", async () => {
   });
   expect(await network.send({ number: LACHLAN.number, text: sent.text })).toBe("failed");
 });
+
+it("uses the current fetch for SMS when the SDK loads after the phone starts", async () => {
+  const early = vi.fn(async () => new Response(null, { status: 503 }));
+  const current = vi.fn(async () => Response.json({ reply: "Hello!" }));
+  vi.stubGlobal("fetch", early);
+  try {
+    const network = createPortfolioNetwork({ storage: createMemoryStorage(), simId: "test" });
+    vi.stubGlobal("fetch", current);
+    expect(await network.send({ number, text: "Hi" })).toBe("sent");
+    expect(current).toHaveBeenCalledOnce();
+    expect(early).not.toHaveBeenCalled();
+  } finally {
+    vi.unstubAllGlobals();
+  }
+});
