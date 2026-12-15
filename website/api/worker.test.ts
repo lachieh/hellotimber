@@ -59,7 +59,9 @@ it("serves the Pages app, persists private status and keeps personal SMS out of 
     ).toBe(403);
     const preflight = await request("/api/sms", { method: "OPTIONS", headers });
     expect(preflight.status).toBe(204);
-    expect(preflight.headers.get("access-control-allow-headers")).toContain("x-posthog-session-id");
+    for (const header of ["traceparent", "x-posthog-session-id", "x-posthog-distinct-id"]) {
+      expect(preflight.headers.get("access-control-allow-headers")).toContain(header);
+    }
     expect(preflight.headers.get("access-control-allow-origin")).toBe(origin);
     expect((await post("/api/sms", { contactId: "lachlan", text: "Hi" })).status).toBe(400);
     expect(

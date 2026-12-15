@@ -46,10 +46,18 @@ The route allowlist replaces thread IDs and collapses unknown paths to
 accepted requests, including successful retries. Failures that throw and
 responses with status 500 or above produce an additional `$exception`.
 
-The SDK adds tracing headers for first-party API requests after initialization.
-Valid anonymous PostHog IDs connect logs and events to the browser session.
-Requests without those headers and background jobs use the service name.
-Authentication never depends on these IDs.
+The website loads the SDK’s tracing extension with PostHog and gives it up to
+500 ms on the first API call. The SDK sends `traceparent` to `https://api.heywood.dev`.
+Each Worker request continues a valid W3C trace or starts a new one. Jobs start
+their own traces. Logs carry the span’s `traceId` and `spanId`, and events and
+exceptions carry `$trace_id` and `$span_id`. The Worker sends sampled spans to
+PostHog’s OTLP traces endpoint.
+
+The Worker validates the anonymous UUIDs in `x-posthog-session-id` and
+`x-posthog-distinct-id` independently. Logs and spans include each available
+ID as `sessionId` or `posthogDistinctId`. Background jobs, CORS preflights
+and requests without the SDK have no browser IDs. Events without a distinct
+ID use the service name. Authentication never depends on these headers.
 
 Use `observeJob` for background work. Pass the workerd context to extend the
 request lifetime without blocking the response. The inbox service worker passes

@@ -1,5 +1,5 @@
 import { afterEach, expect, it, vi } from "vite-plus/test";
-import { observeRequest } from "../src/worker";
+import { observeJob, observeRequest } from "../src/worker";
 
 const send = vi.fn<(url: string, options: { body: string }) => Promise<Response>>();
 afterEach(() => {
@@ -123,4 +123,109 @@ it("links Worker events and logs to replay using only valid anonymous IDs", asyn
   expect(event.properties.$session_id).toBe(session);
   expect(JSON.stringify(sent.find((r) => r.url.includes("/i/v1/logs")))).toContain(session);
   expect(JSON.stringify(sent)).not.toContain("private");
+});
+
+async function correlation() {
+  const sent = await drain();
+  const batch = sent.find((r) => r.url.endsWith("/batch/"))!.data.batch;
+  const log = sent.find((r) => r.url.includes("/i/v1/logs?"))!.data.resourceLogs[0].scopeLogs[0]
+    .logRecords[0];
+  const span = sent.find((r) => r.url.includes("/i/v1/traces?"))?.data.resourceSpans[0]
+    .scopeSpans[0].spans[0];
+  return { batch, log, span };
+}
+
+it("continues the browser trace with one server span shared by the log and exception", async () => {
+  vi.stubGlobal("fetch", send.mockResolvedValue(new Response()));
+  const traceId = "4bf92f3577b34da6a3ce929d0e0e4736";
+  const parentSpanId = "00f067aa0ba902b7";
+  const distinct = crypto.randomUUID();
+  const session = crypto.randomUUID();
+  const headers = {
+    traceparent: `00-${traceId}-${parentSpanId}-01`,
+    "x-posthog-distinct-id": distinct,
+    "x-posthog-session-id": session,
+  };
+  const request = new Request("https://api.heywood.dev/api/stats", { headers });
+  await observeRequest(
+    "api",
+    "phc_test",
+    request,
+    async () => new Response(null, { status: 503 }),
+    ctx,
+  );
+  const { batch, log, span } = await correlation();
+  expect(log).toMatchObject({ traceId, spanId: expect.stringMatching(/^[a-f0-9]{16}$/), flags: 1 });
+  expect(log.spanId).not.toBe(parentSpanId);
+  expect(span).toMatchObject({
+    name: "GET /api/stats",
+    kind: 2,
+    traceId,
+    parentSpanId,
+    spanId: log.spanId,
+    status: { code: 2 },
+  });
+  for (const record of [span, log]) {
+    expect(record.attributes).toContainEqual({ key: "sessionId", value: { stringValue: session } });
+    expect(record.attributes).toContainEqual({
+      key: "posthogDistinctId",
+      value: { stringValue: distinct },
+    });
+  }
+  expect(batch.map((item: { event: string }) => item.event)).toEqual([
+    "http request",
+    "$exception",
+  ]);
+  for (const item of batch) {
+    expect(item.distinct_id).toBe(distinct);
+    expect(item.properties).toMatchObject({
+      $trace_id: traceId,
+      $span_id: log.spanId,
+      $session_id: session,
+    });
+  }
+});
+
+it.each([
+  ["x-posthog-session-id", "sessionId", "x-posthog-distinct-id"],
+  ["x-posthog-distinct-id", "posthogDistinctId", "x-posthog-session-id"],
+])(
+  "keeps a valid %s independently and rejects invalid trace context",
+  async (header, key, invalid) => {
+    vi.stubGlobal("fetch", send.mockResolvedValue(new Response()));
+    const id = crypto.randomUUID();
+    const headers = {
+      [header]: id,
+      [invalid]: "private",
+      traceparent: "00-00000000000000000000000000000000-00f067aa0ba902b7-01",
+    };
+    const request = new Request("https://api.heywood.dev/api/stats", { headers });
+    await observeRequest("api", "phc_test", request, async () => new Response(), ctx);
+    const { log, span, batch } = await correlation();
+    expect(log.attributes).toContainEqual({ key, value: { stringValue: id } });
+    expect(log.traceId).toMatch(/^(?!0{32})[a-f0-9]{32}$/);
+    expect(span.traceId).toBe(log.traceId);
+    expect(span.parentSpanId).toBeUndefined();
+    expect(JSON.stringify({ log, span, batch })).not.toContain("private");
+  },
+);
+
+it("starts an independent trace for a background refresh without inventing a user", async () => {
+  vi.stubGlobal("fetch", send.mockResolvedValue(new Response()));
+  await observeJob("api", "phc_test", "contributions refresh", async () => {}, ctx);
+  const { log, span } = await correlation();
+  expect(log.traceId).toMatch(/^[a-f0-9]{32}$/);
+  expect(span).toMatchObject({ traceId: log.traceId, spanId: log.spanId, kind: 1 });
+  expect(JSON.stringify(log)).not.toMatch(/sessionId|posthogDistinctId/);
+});
+
+it("keeps unsampled trace context on logs without exporting a span", async () => {
+  vi.stubGlobal("fetch", send.mockResolvedValue(new Response()));
+  const traceId = "4bf92f3577b34da6a3ce929d0e0e4736";
+  const headers = { traceparent: `00-${traceId}-00f067aa0ba902b7-00` };
+  const request = new Request("https://api.heywood.dev/api/status", { headers });
+  await observeRequest("api", "phc_test", request, async () => new Response(), ctx);
+  const { log, span } = await correlation();
+  expect(log).toMatchObject({ traceId, flags: 0 });
+  expect(span).toBeUndefined();
 });

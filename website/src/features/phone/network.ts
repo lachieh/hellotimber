@@ -1,5 +1,5 @@
 import type { StockIncomingSms, StockNetworkPort, StockStorage } from "@heywood.dev/nokia-os";
-import { apiOrigin } from "../../app/api";
+import { apiOrigin, fetchApi } from "../../app/api";
 import { LACHLAN, personByNumber } from "../about/people";
 import { conversation } from "../contact/chat/conversation";
 import { hostTimestamp } from "@heywood.dev/browser-phone/host-clock";
@@ -18,7 +18,7 @@ export function createPortfolioNetwork(options: NetworkOptions): StockNetworkPor
   const chat = options.chat ?? conversation;
   const threads = createThreads(options.storage, options.simId);
   const subscribers = new Set<(sms: StockIncomingSms) => void>();
-  const fetcher = options.fetch ?? globalThis.fetch.bind(globalThis);
+  const fetcher = options.fetch ?? fetchApi;
   return {
     subscribe(deliver) {
       subscribers.add(deliver);
