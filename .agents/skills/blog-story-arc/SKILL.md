@@ -50,6 +50,19 @@ If the turn needs an invented belief or a deliberately withheld answer, skip
 it. A straightforward explanation can lead with the answer and show how it
 works. Let the material determine the section lengths and headings.
 
+## Give every post a TL;DR
+
+Plan a one-paragraph TL;DR for the top of every post. Follow the example in
+`website/src/posts/how-i-built-a-nokia-3310/post.mdx`. In Lachie's words, say
+what he wanted, what he built or found, and why it mattered to him. Give
+the result away. Leave the reader a reason to try the example.
+
+When drafting, make `<TLDR>` the first visible block after the frontmatter
+and imports. Leave a blank line on each side of the paragraph inside the
+tags. The site supplies the label. The frontmatter summary appears
+under the title as well as in the index and feed. Read it, the TL;DR and the
+opening together. Give each a different job.
+
 ## Plan the figures
 
 When a reader could hear a difference, compare versions or discover a pattern,
