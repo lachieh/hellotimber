@@ -50,6 +50,13 @@ If the turn needs an invented belief or a deliberately withheld answer, skip
 it. A straightforward explanation can lead with the answer and show how it
 works. Let the material determine the section lengths and headings.
 
+## Plan the figures
+
+When a reader could hear a difference, compare versions or discover a pattern,
+read [Interactive elements in a post](references/interactive-elements.md).
+Use it to decide whether a still, a few slides or a working example would help
+and where to place it in the story.
+
 ## Hand back an outline
 
 Give the five lines, then a bullet outline in reading order. Use the beats as
