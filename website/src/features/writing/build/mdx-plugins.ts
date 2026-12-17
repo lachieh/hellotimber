@@ -5,7 +5,7 @@ import remarkFrontmatter from "remark-frontmatter";
 import remarkGfm from "remark-gfm";
 import type { Plugin } from "vite-plus";
 import { CATALOGUE_CODE_THEME } from "./code-theme.ts";
-import { postHeadings, proseWords, splitFrontmatter } from "../frontmatter.ts";
+import { parseFrontmatter, postHeadings, proseWords, splitFrontmatter } from "../frontmatter.ts";
 import { remarkLinkPreviews } from "./link-previews.ts";
 import { remarkAlerts } from "./remark-alerts.ts";
 import { remarkHeadingIds } from "./remark-heading-ids.ts";
@@ -17,10 +17,18 @@ export function writingFrontmatter(): Plugin {
     name: "heywood.dev:writing-frontmatter",
     enforce: "pre",
     async load(id) {
-      if (!id.endsWith(`.mdx${FRONTMATTER_QUERY}`)) return null;
-      const file = id.slice(0, -FRONTMATTER_QUERY.length);
+      const metadata = id.endsWith(`.mdx${FRONTMATTER_QUERY}`);
+      const building = this.environment.mode === "build";
+      if (!metadata && !(building && id.endsWith("/post.mdx"))) return null;
+      const file = metadata ? id.slice(0, -FRONTMATTER_QUERY.length) : id;
       this.addWatchFile(file);
-      const { block, body } = splitFrontmatter(await readFile(file, "utf8"));
+      const source = await readFile(file, "utf8");
+      const { block, body } = splitFrontmatter(source);
+      // Both eager globs include drafts. Strip them before MDX resolves imports and emits assets.
+      if (building && parseFrontmatter(block, file).draft) {
+        return metadata ? "export default null;" : "";
+      }
+      if (!metadata) return source;
       return `export default ${JSON.stringify({ block, words: proseWords(body), headings: postHeadings(body) })};`;
     },
   };
