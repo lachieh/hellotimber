@@ -1,0 +1,112 @@
+---
+title: The disposable podcast
+lcd: My podcast
+date: 2026-12-16
+summary: I asked two fictional people to talk me through a problem with a booking page.
+draft: true
+---
+
+import { Availability } from "./Availability";
+import { FollowUp } from "./FollowUp";
+
+<TLDR>
+
+I built a skill that turns my research into a podcast I can listen to once and throw away. Hearing the ideas out loud helped me make sense of them. I wanted the interviewer to ask the questions I'd missed, too.
+
+</TLDR>
+
+I had to leave for an event and I wanted to keep learning about formal verification in the car.
+
+I'd spent days trying to work out how much I could prove about a piece of code an AI agent had written. I had a long conversation with the agent, a research document and the results of running the same task against six different models. What could I do with all of that while I was driving?
+
+So I asked the agent to make me a podcast.
+
+It was 33 minutes long. I listened to it on the way there.
+
+The voices had no sense of pacing. The sentences all flowed into each other like a big long filibuster. If I hadn't already been well briefed on the topic, I wouldn't have been able to follow it.
+
+Even so, hearing a few of those ideas phrased out loud helped solidify my understanding.
+
+## The booking page that returns nothing
+
+Say I ask my agent to build a booking page. It needs to read my calendar so you can pick a time to meet with me. You should only see the times I'm available.
+
+I was experimenting with [Bend](https://bend-lang.com/), a language that lets you write down a rule about a program and check a proof that the program follows it. One rule we could write for the booking page is that changing the titles of my appointments can never change what you see.
+
+Take two copies of my calendar. Change "Dentist" to "Lunch" in one of them. You should get exactly the same list of times from both. The proof has to hold for every such pair of calendars.
+
+I'd already asked the agent what would happen if we left out a key piece of functionality when we wrote the rule. Here's how that came up in the podcast. Sam was the interviewer and Priya was the expert, both invented for the episode.
+
+> Priya: So tell me the simplest route that satisfies it.
+>
+> Sam: One that returns nothing?
+>
+> Priya: An empty list, every time. It reveals nothing about titles. It is perfectly secure and no use to anyone.
+
+I could prove that the page kept my appointment titles private and still have a booking page where nobody could book a meeting.
+
+## A podcast for one drive
+
+I used to listen to a lot more podcasts and audiobooks. I went remote shortly before the pandemic and yard work has since become my "commute".
+
+I wanted to be able to do this again, on whatever incredibly niche topic I'd just spent a few days learning about. I'd probably listen to each episode once. I didn't want to pay for ElevenLabs to make something that disposable.
+
+Having heard what Siri could do, I was surprised by how difficult it was to get the tone and pacing right with local voices.
+
+That first episode used the Mac's `say` command. I tried a few more voice models, settled on Kokoro and turned the process into a [podcast skill](https://github.com/lachieh/skills/tree/main/skills/podcast). I've since been using Caramel-2.
+
+Each speaker's turn gets its own audio file. That lets me change the gap between a question and its answer without recording either of them again. If a voice gets someone's name wrong, I can redo just that line.
+
+I even had a rule for how often the speakers should chip in with a "Right" or an "Okay".
+
+## About one turn in six
+
+Here's an instruction from the first version of the skill.
+
+> About one turn in six is a reaction of four words or fewer.
+
+I wanted it to sound like two people having a conversation. By the time I got around to making a podcast about why I'd made a podcast, I had an interviewer asking poorly formed questions and an expert who had very little of substance to say.
+
+The bit I wanted from an interview was the question I hadn't thought to ask.
+
+I changed the instructions for writing the script. The first decision is who you'd interview. For an episode about learning, that was a cognitive psychologist. I wanted to ask her what I could get out of listening to an interview about something I'd already spent hours reading about.
+
+The interviewer knows what I know going in. His next question has to make sense given the answer he's just heard.
+
+In a later version of that episode, Maya, the fictional psychologist, describes [an experiment](https://doi.org/10.1111/j.1467-9280.2006.01693.x). People who tested themselves after reading a passage remembered more of it a week later than people who read it twice.
+
+Dan, the interviewer, wants to know when they first tested themselves. Maya tells him they did it straight after reading. The researchers came back a week later to see how much they remembered.
+
+What would you ask her next?
+
+<FollowUp>
+
+Should I test myself straight after reading, then?
+
+</FollowUp>
+
+There's a difference between asking when they did it and when I should do it. To find out whether I'd be better off waiting until tomorrow, we'd need a group who'd done that too.
+
+## What can you tell from my calendar?
+
+There's another exchange in the script from that first drive.
+
+Suppose the booking page works. You can book a meeting, and I've proved that changing the titles of my appointments has no effect on the list of free times.
+
+Here's what you get to see. Compare a few weeks. Is there a time you'd give up trying to book?
+
+<Availability />
+
+Every Tuesday from 4 to 5 pm is missing.
+
+> Sam: And the shape says things. Every Tuesday at four, for an hour.
+>
+> Priya: A recurring block might be therapy or a standing interview, and the visitor never needs the title.
+
+You can't tell why I'm unavailable. You can tell I haven't offered you that hour once in four weeks.
+
+Change "Dentist" to "Lunch" and the proof still holds. You'd still see the gap.
+
+I'd been asking how to stop the code from giving away the title of an appointment. Reading back through the script, there's a question I hadn't thought to ask when I started.
+
+How many weeks of my calendar should I let you see?

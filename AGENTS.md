@@ -30,6 +30,11 @@ at `/games/snake`, 2048 at `/games/2048`, and Doom at `/games/doom` when its pac
 - `docs/specs/integration-notes.md` — verified Vite+/TanStack/R3F patterns (versions,
   configs, gotchas). `docs/specs/nokia-3310.md` — phone behavior ground truth.
 
+## Planning blog posts
+
+For a new post or a change to its story arc, use the local
+[blog-story-arc](.agents/skills/blog-story-arc/SKILL.md) skill to outline it with Lachie.
+
 ## Environment & toolchain
 
 Tooling is managed by [mise](https://mise.jdx.dev) via `.config/mise.toml` (Node 22 +

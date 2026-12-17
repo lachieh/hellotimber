@@ -89,6 +89,7 @@ describe("the post list", () => {
 
   it("comes from the files' frontmatter, newest first, with drafts only when asked", () => {
     const files = {
+      "../../posts/omitted/post.mdx": null,
       "../../posts/older/post.mdx": file(VALID.replace("2026-11-03", "2026-01-01")),
       "../../posts/newer/post.mdx": file(VALID),
       "../../posts/wip/post.mdx": file(VALID.replace("draft: false", "draft: true")),

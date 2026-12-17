@@ -30,10 +30,11 @@ export function slugOfFile(file: string): string {
 
 /** Posts from their files' frontmatter, newest first; drafts only when `drafts`. */
 export function postsFrom(
-  files: Readonly<Record<string, FrontmatterModule>>,
+  files: Readonly<Record<string, FrontmatterModule | null>>,
   { drafts }: { drafts: boolean },
 ): Post[] {
   return Object.entries(files)
+    .filter((entry): entry is [string, FrontmatterModule] => entry[1] !== null)
     .map(([file, { block, words, headings }]): Post => {
       const meta = parseFrontmatter(block, file);
       return {
@@ -48,7 +49,7 @@ export function postsFrom(
     .sort((a, b) => (a.date === b.date ? a.slug.localeCompare(b.slug) : a.date < b.date ? 1 : -1));
 }
 
-const FILES = import.meta.glob<FrontmatterModule>("../../posts/*/post.mdx", {
+const FILES = import.meta.glob<FrontmatterModule | null>("../../posts/*/post.mdx", {
   query: "?frontmatter",
   import: "default",
   eager: true,
